@@ -203,7 +203,7 @@ input::selection,textarea::selection{background:rgba(34,211,238,.35)}
 .chip[aria-pressed="true"]{background:var(--a);color:var(--on-a);border-color:var(--a)}
 .chip-sep{width:1px;background:var(--edge);margin:4px 2px}
 #hs .short{flex:0 0 280px}
-#hs .card:not(.short){flex:0 0 320px}
+#hs .card:not(.short){flex:0 0 320px;align-self:flex-start}
 .explore{display:flex;flex-wrap:wrap;gap:8px}
 .explore a{padding:8px 16px;border-radius:999px;border:1px solid var(--edge);background:var(--card);font-weight:600;font-size:.92rem}
 .explore a:hover{border-color:var(--edge-h)}
@@ -340,7 +340,7 @@ const escA=t=>String(t||'').replace(/"/g,'');
 const thumbForVideo=v=>{const u=v[3]||'';return isDefaultThumb(u)?(THUMBS[ytId(v[2])]||'assets/article-share-default.jpg'):u};
 const thumbForLong=v=>{const u=v[4]||'';return isDefaultThumb(u)?(THUMBS[ytId(v[3])]||'assets/article-share-default.jpg'):u};
 const thumbForArticle=a=>{const u=a[5]||'';if(!isDefaultThumb(u))return u;const id=ytId(a[4]);if(!id)return u;const v=VID.find(x=>ytId(x[2])===id),l=LONG.find(x=>ytId(x[3])===id);const img=v?thumbForVideo(v):(l?thumbForLong(l):'');return img||THUMBS[id]||'assets/article-share-default.jpg'};
-const longCard=(v,eager)=>{const img=thumbForLong(v);return `<a class="card s-${v[0]}" href="${v[3]}" target="_blank" rel="noopener"><div class="content"><div class="word"><div class="img">${img?`<img src="${img}" alt="${escA(v[1])}" loading="${eager?'eager':'lazy'}" style="width:100%;height:100%;object-fit:cover;display:block"><span class="play"></span>`:`<span class="play"></span>`}</div></div><div class="word cb"><span class="badge">${nm(v[0])}</span>${v[5]?`<span class="badge series">${escA(v[5])}</span>`:``}<h3>${v[1]}</h3><span class="m">${v[2]} min</span></div></div></a>`};
+const longCard=(v,eager)=>{const img=thumbForLong(v);return `<a class="card s-${v[0]}" href="${v[3]}" target="_blank" rel="noopener"><div class="content"><div class="word"><div class="img">${img?`<img src="${img}" alt="${escA(v[1])}" loading="${eager?'eager':'lazy'}" style="width:100%;height:100%;object-fit:cover;display:block"><span class="play"></span>`:`<span class="play"></span>`}</div></div><div class="word cb"><span class="badge">${nm(v[0])}</span>${v[5]?`<span class="badge series">${escA(v[5])}</span>`:``}<h3>${v[1]}</h3><span class="m">${v[2]?v[2]+' min':''}</span></div></div></a>`};
 function mostViewed(){const items=VID.map(v=>({k:'s',v})).concat(LONG.map(v=>({k:'l',v})));const rank=x=>{const id=ytId(x.k==='s'?x.v[2]:x.v[3]);return VIEWS[id]!=null?VIEWS[id]:-1};return items.map((x,i)=>({x,i})).sort((a,b)=>rank(b.x)-rank(a.x)||a.i-b.i).map(o=>o.x)}
 function picksList(){if(PICKS.length){const got=PICKS.map(t=>ARTS.find(a=>a[1].toLowerCase()===String(t).toLowerCase())).filter(Boolean);if(got.length)return got}const keys=['Tiny Dragon','Fake Hand','See-Through','Specks of Dust','Venus'];return keys.map(k=>ARTS.find(a=>a[1].includes(k))).filter(Boolean)}
 function renderRelated(){const cur=ARTS[0];if(!cur)return;const others=ARTS.slice(1);const same=others.filter(a=>a[0]===cur[0]),rest=others.filter(a=>a[0]!==cur[0]);$('#rel').innerHTML=same.concat(rest).slice(0,3).map(a=>card(a)).join('');const rv=$('#relVid');if(rv)rv.innerHTML=VID.filter(v=>v[0]===cur[0]).map(v=>short(v)).join('')+LONG.filter(v=>v[0]===cur[0]).map(v=>longCard(v)).join('')||'<p style="color:var(--muted)">No videos in this category yet.</p>'}
@@ -380,7 +380,7 @@ if(c.articles&&c.articles.length)ARTS=c.articles.map(a=>[mapTag(a.category),a.ti
 if(c.picks&&c.picks.length)PICKS=c.picks;
 if(c.platforms&&c.platforms.length)SOC=c.platforms.map(p=>[p.name,p.url]);
 if(c.todayFact){TODAYFACT=c.todayFact;const t=$('#todayFact');if(t)t.innerHTML=`<span class="badge s-${mapTag(c.todayFact.category||'space')}">Today\u2019s fact \u00b7 ${nm(mapTag(c.todayFact.category||'space'))}</span>${c.todayFact.series?`<span class="badge series">${escA(c.todayFact.series)}</span>`:''}<b>${c.todayFact.title}</b><small>${c.todayFact.text||''}</small>`;}
-if(c.videos){if(c.videos.shorts&&c.videos.shorts.length)VID=c.videos.shorts.map(v=>[mapTag(v.category),v.title,v.link,v.image||'',v.series||'']);if(c.videos.long&&c.videos.long.length)LONG=c.videos.long.map(v=>[mapTag(v.category),v.title,v.duration||'',v.link,v.image||'',v.series||'']);}
+if(c.videos){if(c.videos.shorts&&c.videos.shorts.length)VID=c.videos.shorts.map(v=>[mapTag(v.category),v.title,v.link,v.image||'',v.series||'']);if(c.videos.long&&c.videos.long.length){const sd={};LONG.forEach(v=>{const id=ytId(v[3]);if(id)sd[id]=v[2]});LONG=c.videos.long.map(v=>[mapTag(v.category),v.title,v.duration||sd[ytId(v.link)]||'',v.link,v.image||'',v.series||'']);}}
 renderAll();
 }).catch(()=>{});
 function go(id){
