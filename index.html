@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Denoriva – One science fact a day</title>
+<meta name="description" content="Denoriva — one science fact every day. A short video, a long video and an article on the same topic, published together each morning.">
+<meta property="og:title" content="Denoriva – One science fact a day">
+<meta property="og:description" content="One science fact every day. A short video, a long video and an article on the same topic, published together each morning.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://denoriva.uzairkadher.tech/">
+<meta property="og:image" content="https://denoriva.uzairkadher.tech/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://denoriva.uzairkadher.tech/assets/og-image.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Denoriva","url":"https://denoriva.uzairkadher.tech/","publisher":{"@type":"Organization","name":"Denoriva","logo":{"@type":"ImageObject","url":"https://denoriva.uzairkadher.tech/assets/logo-main.png"}},"potentialAction":{"@type":"SearchAction","target":"https://denoriva.uzairkadher.tech/#sr?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://denoriva.uzairkadher.tech/"},{"@type":"ListItem","position":2,"name":"Article","item":"https://denoriva.uzairkadher.tech/#article"},{"@type":"ListItem","position":3,"name":"On Venus, Your Birthday Comes Before Your Day Ends","item":"https://denoriva.wordpress.com/2026/11/29/on-venus-your-birthday-comes-before-your-day-ends/"}]},{"@type":"Article","headline":"On Venus, Your Birthday Comes Before Your Day Ends","datePublished":"2026-11-29","author":{"@type":"Organization","name":"Denoriva"},"mainEntityOfPage":"https://denoriva.wordpress.com/2026/11/29/on-venus-your-birthday-comes-before-your-day-ends/","image":"https://denoriva.uzairkadher.tech/assets/article-share-default.jpg"}]}</script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:wght@400;600&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -37,6 +49,11 @@ header .tabs button[aria-current="page"]{background:var(--a);color:var(--on-a);b
 .orb{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--a) 35%,var(--b) 100%);box-shadow:0 0 14px var(--a);position:relative}
 :root[data-theme="light"] .orb{box-shadow:none}
 .orb::after{content:"";position:absolute;left:-5px;right:-5px;top:50%;height:2px;background:linear-gradient(90deg,transparent,#fff8,transparent);transform:rotate(-24deg)}
+.logo img{width:38px;height:38px;border-radius:10px;object-fit:cover;display:block;box-shadow:0 0 14px rgba(34,211,238,.35)}
+footer .logo img{width:34px;height:34px}
+.plogo{width:22px;height:22px;flex:none;background:#fff;border-radius:6px;padding:2px;vertical-align:-5px}
+.follow a{display:flex;align-items:center;justify-content:center;gap:8px}
+footer .links a{display:inline-flex;align-items:center;gap:6px}
 nav{display:none;gap:4px;margin-left:auto}
 nav button{background:none;border:0;padding:8px 12px;border-radius:999px;color:var(--text);opacity:.85;font-weight:500}
 nav button:hover,nav button[aria-current="page"]{color:var(--text);background:color-mix(in srgb,var(--a) 14%,transparent)}
@@ -151,6 +168,39 @@ input,textarea{-webkit-user-select:text;user-select:text}
 img,svg,canvas,a{-webkit-user-drag:none}
 ::selection{background:transparent}
 input::selection,textarea::selection{background:rgba(34,211,238,.35)}
+
+/* one-phase batch: breadcrumbs, progress, TOC, share, search, archive, picks, explore */
+.crumbs{font-size:.9rem;color:var(--muted);margin:20px 0 4px}
+.crumbs a{text-decoration:underline;text-underline-offset:3px}
+#readProg{height:4px;background:var(--edge);border-radius:99px;overflow:hidden;margin:12px 0 0;position:sticky;top:70px;z-index:5}
+#readProgBar{height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b))}
+#toc{margin:18px 0 4px;padding:14px 16px;border:1px solid var(--edge);border-radius:14px;background:var(--card)}
+#toc b{display:block;margin-bottom:8px}
+#toc a{display:block;padding:4px 0;color:var(--a);text-decoration:underline;text-underline-offset:3px}
+.share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 6px}
+.share a,.share button{padding:8px 14px;border-radius:999px;border:1px solid var(--edge);background:var(--card);font-weight:600;font-size:.9rem}
+.share a:hover,.share button:hover{border-color:var(--edge-h)}
+#sugg{display:none;margin-top:6px;border:1px solid var(--edge);border-radius:12px;background:var(--card);overflow:hidden;z-index:5}
+.sugg-item{display:flex;gap:10px;align-items:center;padding:10px 12px;cursor:pointer}
+.sugg-item.active,.sugg-item:hover{background:rgba(139,92,246,.15)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{padding:6px 12px;border-radius:999px;border:1px solid var(--edge);background:var(--card);font-size:.85rem;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--a);color:var(--on-a);border-color:var(--a)}
+.chip-sep{width:1px;background:var(--edge);margin:4px 2px}
+#hs .short{flex:0 0 280px}
+#hs .short .img{aspect-ratio:16/9}
+#hs .short .img img{object-fit:contain;background:#0B1026}
+:root[data-theme="light"] #hs .short .img img{background:#EEF2F7}
+.explore{display:flex;flex-wrap:wrap;gap:8px}
+.explore a{padding:8px 16px;border-radius:999px;border:1px solid var(--edge);background:var(--card);font-weight:600;font-size:.92rem}
+.explore a:hover{border-color:var(--edge-h)}
+.arch-item{padding:14px 0;border-top:1px solid var(--edge)}
+.arch-item b{display:block;margin:6px 0 2px}
+.arch-item small{color:var(--muted)}
+.arch-item p{margin:4px 0 0;color:var(--muted)}
+.picks-note{color:var(--muted);margin:-8px 0 14px}
+.logo img#logoImg{width:auto;height:38px;max-width:200px;border-radius:8px;object-fit:contain;box-shadow:none}
+footer .logo img{width:auto;height:34px;max-width:190px;object-fit:contain;box-shadow:none}
 </style>
 </head>
 <body>
@@ -158,7 +208,7 @@ input::selection,textarea::selection{background:rgba(34,211,238,.35)}
 <div class="nebula"></div><div id="sky"><canvas></canvas></div>
 <header>
 <div class="bar">
-<button class="logo" data-go="home" aria-label="Denoriva home"><span class="orb"></span><span class="t">Denoriva</span></button>
+<button class="logo" data-go="home" aria-label="Denoriva home"><img id="logoImg" src="assets/logo-horizontal.png" alt="Denoriva logo"><span class="t">Denoriva</span></button>
 <nav id="nav"></nav>
 <div class="tools">
 <button class="ib" id="srch" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
@@ -167,7 +217,7 @@ input::selection,textarea::selection{background:rgba(34,211,238,.35)}
 <div class="tabs" id="tabs"></div>
 </header>
 <main>
-<div id="sr"><input id="q" type="search" placeholder="Search facts and articles" aria-label="Search"><div class="grid" id="res" style="margin-top:12px"></div></div>
+<div id="sr"><input id="q" type="search" placeholder="Search facts and articles" aria-label="Search facts, articles and videos" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list"><div id="sugg" role="listbox" aria-label="Search suggestions"></div><div class="chips" id="schips" role="group" aria-label="Filter search results"><button class="chip" type="button" data-type="all" aria-pressed="true">All</button><button class="chip" type="button" data-type="articles" aria-pressed="false">Articles</button><button class="chip" type="button" data-type="shorts" aria-pressed="false">Shorts</button><button class="chip" type="button" data-type="long" aria-pressed="false">Long-form</button><span class="chip-sep" aria-hidden="true"></span><button class="chip" type="button" data-cat="" aria-pressed="true">All topics</button><button class="chip" type="button" data-cat="space" aria-pressed="false">Space</button><button class="chip" type="button" data-cat="ocean" aria-pressed="false">Ocean</button><button class="chip" type="button" data-cat="body" aria-pressed="false">Body</button><button class="chip" type="button" data-cat="animals" aria-pressed="false">Animals</button><button class="chip" type="button" data-cat="earth" aria-pressed="false">Earth</button><button class="chip" type="button" data-cat="tech" aria-pressed="false">Tech</button></div><div class="grid" id="res" style="margin-top:12px"></div></div>
 
 <section class="view on" id="home">
 <div class="hero"><div class="planet"></div>
@@ -175,17 +225,23 @@ input::selection,textarea::selection{background:rgba(34,211,238,.35)}
 <p>A short video, a long video and an article on the same topic, published together each morning.</p>
 <div class="row"><div class="btn clk" role="button" tabindex="0" data-go="article">Read today’s article</div><div class="btn ghost clk" role="button" tabindex="0" data-go="videos">Watch the videos</div></div></div>
 <div class="fact" id="todayFact"><span class="badge s-animals">Today’s fact · Animals</span><b>Scientists found a tiny dragon — 156 million years old.</b><small>A newly described pterosaur fossil is one of the smallest flying reptiles ever found, a dragon no bigger than a cat that flew over Jurassic seas.</small></div>
+<div class="row"><a class="btn ghost clk" href="#archive" data-go="archive">Browse past facts</a></div>
 <h2>Latest articles</h2><div class="grid g3" id="arts"></div>
-<h2>Latest videos</h2><div class="shorts" id="hs"></div>
+<h2 id="picks-h">Editor's Picks</h2><p class="picks-note">Selected by the Denoriva editors — the facts readers keep coming back to.</p><div class="grid g3" id="picks"></div>
+<h2>Most-viewed videos</h2><div class="shorts" id="hs"></div>
 <h2>Categories</h2><div class="cats" id="cats"></div>
+<h2>Explore</h2><div class="explore"><a href="/category/astronomy/">Astronomy</a><a href="/category/biology/">Biology</a><a href="/category/physics/">Physics</a><a href="/category/technology/">Technology</a><a href="/category/earth-science/">Earth Science</a><a href="/category/history/">History</a><a href="/quiz/">Science quizzes</a><a href="/timeline/">Discovery timelines</a><a href="/glossary/">Science glossary</a><a href="/archive/">Fact archive</a><a href="/picks/">Editor's Picks</a></div>
 <div class="news"><h2 style="margin-top:0">Get the daily fact by email</h2><p style="color:var(--muted);margin:6px 0 0">One short email each morning. No spam.</p>
 <div class="inl"><input id="em" type="email" placeholder="you@example.com" aria-label="Email address"><div class="btn clk" role="button" tabindex="0" id="sub">Subscribe</div></div><div class="toast" id="subm"></div></div>
 </section>
 
 <section class="view" id="article"><div class="art">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="#home" data-go="home">Home</a><span aria-hidden="true"> / </span><a href="#article" data-go="article">Article</a><span aria-hidden="true"> / </span><span aria-current="page">On Venus, Your Birthday Comes Before Your Day Ends</span></nav>
+<div id="readProg" aria-hidden="true"><div id="readProgBar"></div></div>
 <div class="img s-space"><svg viewBox="0 0 100 56"><circle cx="72" cy="22" r="14" fill="none" stroke="#fff" stroke-width=".6"/><circle cx="72" cy="22" r="22" fill="none" stroke="#fff" stroke-width=".3"/><circle cx="20" cy="40" r="1.2" fill="#fff"/><circle cx="38" cy="12" r=".8" fill="#fff"/><circle cx="50" cy="46" r=".8" fill="#fff"/></svg></div>
-<p class="meta" style="margin:16px 0 0"><span class="badge s-space">Space</span> &nbsp; 29 November 2026 · 5 min read</p>
-<h1>On Venus, Your Birthday Comes Before Your Day Ends</h1>
+<p class="meta" id="artMeta" style="margin:16px 0 0"><span class="badge s-space">Space</span> &nbsp; 29 November 2026 · <span id="readTime">5 min read</span></p>
+<h1 id="artTitle">On Venus, Your Birthday Comes Before Your Day Ends</h1>
+<nav id="toc" aria-label="In this article"></nav>
 <div class="body">
 <p>Venus spins so slowly that one full rotation takes about 243 Earth days, while its trip around the Sun takes only 225. Your birthday would arrive before your day had even ended.</p>
 <p>The planet also turns backwards compared with most of the Solar System, so the Sun rises in the west. Astronomers think a giant impact or the pull of its thick atmosphere may have flipped or slowed its spin long ago.</p>
@@ -193,15 +249,25 @@ input::selection,textarea::selection{background:rgba(34,211,238,.35)}
 <h3>Why it matters</h3>
 <p>Venus is almost the same size as Earth, yet it ended up with crushing pressure and surface heat above 460 °C. Understanding how its rotation and thick carbon-dioxide atmosphere locked together helps scientists judge which planets around other stars could stay habitable. Read the full article on WordPress and watch the video on YouTube.</p>
 </div>
-<h2>Related articles</h2><div class="grid" id="rel"></div></div>
+<div class="share" aria-label="Share this article"><span>Share:</span><a id="shX" href="https://twitter.com/intent/tweet?text=On%20Venus%2C%20Your%20Birthday%20Comes%20Before%20Your%20Day%20Ends&amp;url=https%3A%2F%2Fdenoriva.wordpress.com%2F2026%2F11%2F29%2Fon-venus-your-birthday-comes-before-your-day-ends%2F" target="_blank" rel="noopener">X</a><a id="shFb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdenoriva.wordpress.com%2F2026%2F11%2F29%2Fon-venus-your-birthday-comes-before-your-day-ends%2F" target="_blank" rel="noopener">Facebook</a><a id="shWa" href="https://wa.me/?text=On%20Venus%2C%20Your%20Birthday%20Comes%20Before%20Your%20Day%20Ends%20https%3A%2F%2Fdenoriva.wordpress.com%2F2026%2F11%2F29%2Fon-venus-your-birthday-comes-before-your-day-ends%2F" target="_blank" rel="noopener">WhatsApp</a><button id="shCopy" type="button">Copy link</button><span class="toast" id="copyToast" role="status"></span></div>
+<h2>Related articles</h2><div class="grid" id="rel"></div>
+<h2>Related videos</h2><div class="shorts" id="relVid"></div></div>
 </section>
 
+<section class="view" id="archive"><div class="panel" style="margin-top:24px">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="#home" data-go="home">Home</a><span aria-hidden="true"> / </span><span aria-current="page">Fact archive</span></nav>
+<h1 style="font-size:clamp(2rem,7vw,3rem);margin-bottom:8px">Fact of the Day archive</h1>
+<p style="color:var(--muted);margin:0 0 14px">Every daily fact, newest first.</p>
+<input id="aq" type="search" placeholder="Search past facts" aria-label="Search past facts">
+<div id="archList" style="margin-top:16px"></div>
+</div></section>
 <section class="view" id="videos">
 <h2 style="margin-top:24px">Shorts</h2><div class="shorts" id="sh"></div>
 <h2>Long-form videos</h2><div class="wide" id="lv"></div>
 </section>
 
 <section class="view" id="about"><div class="panel" style="margin-top:24px;max-width:720px">
+<img src="assets/logo-icon.png" alt="Denoriva logo" width="64" height="64" loading="lazy" style="border-radius:16px;margin-bottom:12px;display:block">
 <h1 style="font-size:clamp(2rem,7vw,3rem);margin-bottom:12px">What Denoriva is</h1>
 <p style="color:var(--muted)">Denoriva explains one science idea a day, in three formats that suit how you like to learn: a fast short, a deeper video and a written article. All three cover the same topic, so you can start with 30 seconds and keep going.</p>
 <h3 style="margin:22px 0 8px">Published every day</h3>
@@ -218,46 +284,80 @@ input::selection,textarea::selection{background:rgba(34,211,238,.35)}
 <div class="row"><div class="btn clk" role="button" tabindex="0" id="send">Send message</div></div><div class="toast" id="sm"></div></div></section>
 </main>
 <footer>
-<button class="logo" data-go="home" style="margin-inline:auto"><span class="orb"></span><span class="t">Denoriva</span></button>
+<button class="logo" data-go="home" style="margin-inline:auto"><img src="assets/logo-footer.png" alt="Denoriva logo"><span class="t">Denoriva</span></button>
 <div>Daily science facts in short video, long video and article.</div>
 <div class="links" id="ff"></div>
 <div>denoriva.uzairkadher.tech · denoriva@uzairkadher.tech</div>
-<div><a href="/sitemap.xml" style="color:inherit">Sitemap</a></div>
+<div><a href="/sitemap.xml" style="color:inherit">Sitemap</a> · <a href="/privacy/" style="color:inherit">Privacy</a> · <a href="/terms/" style="color:inherit">Terms</a> · <a href="/editorial-standards/" style="color:inherit">Editorial Standards</a> · <a href="/sources/" style="color:inherit">Sources</a> · <a href="/robots.txt" style="color:inherit">Robots</a></div>
 </footer>
 <script>
 const $=s=>document.querySelector(s);
-const PAGES=[['home','Home'],['article','Article'],['videos','Videos'],['about','About'],['contact','Contact']];
+const PAGES=[['home','Home'],['article','Article'],['videos','Videos'],['archive','Archive'],['about','About'],['contact','Contact']];
 let SOC=[['YouTube','https://www.youtube.com/@denoriva'],['TikTok','https://www.tiktok.com/@denoriva'],['Instagram','https://www.instagram.com/denoriva'],['Facebook','https://www.facebook.com/profile.php?id=61596904143504'],['Threads','https://www.threads.com/@denoriva'],['Pinterest','https://www.pinterest.com/thedenoriva'],['Tumblr','https://www.tumblr.com/denoriva'],['Spotify','https://open.spotify.com/show/5OhVMDofXF4TQWLPyNq3Qa'],['WordPress','https://denoriva.wordpress.com/']];
 const CAT=[['space','Space'],['ocean','Ocean'],['body','Body'],['animals','Animals'],['earth','Earth'],['tech','Tech']];
 let ARTS=[
 ['space','On Venus, Your Birthday Comes Before Your Day Ends','Venus spins so slowly its day outlasts its year.','5 min','https://denoriva.wordpress.com/2026/11/29/on-venus-your-birthday-comes-before-your-day-ends/',''],
-['animals','Scientists Found a Tiny Dragon — 156 Million Years Old','A tiny pterosaur fossil, a dragon no bigger than a cat.','4 min','https://www.youtube.com/shorts/8ikBg9KCmQQ','https://i.ytimg.com/vi/8ikBg9KCmQQ/hqdefault.jpg'],
+['animals','Scientists Found a Tiny Dragon — 156 Million Years Old','A tiny pterosaur fossil, a dragon no bigger than a cat.','4 min','https://www.youtube.com/shorts/8ikBg9KCmQQ','assets/thumbs/tiny-dragon-16x9.jpg'],
 ['body','Your Brain Claims a Fake Hand Before You Feel It','28 of 45 people felt a rubber hand as their own.','4 min','https://denoriva.wordpress.com/2026/11/29/your-brain-claims-a-fake-hand-before-you-feel-it/',''],
-['animals','This Frog Is See-Through — You Can Watch Its Heart Beat','The glass frog shows its organs through clear skin.','4 min','https://www.youtube.com/shorts/tvGKj8WY8qU','https://i.ytimg.com/vi/tvGKj8WY8qU/hqdefault.jpg'],
-['space','12 Specks of Dust Found an Ocean Beyond Neptune','Tiny grains hold clues to ancient ice in the Kuiper Belt.','5 min','https://www.youtube.com/shorts/9Mw-BNuMh3Q','https://i.ytimg.com/vi/9Mw-BNuMh3Q/hqdefault.jpg']];
-let VID=[['space','This Black Hole Existed When the Universe Was 5% Its Age','https://www.youtube.com/shorts/BeoIxMvaasU','https://i.ytimg.com/vi/BeoIxMvaasU/hqdefault.jpg'],['animals','This Shrimp Punches Faster Than a Bullet','https://www.youtube.com/shorts/SiY--CktIDQ','https://i.ytimg.com/vi/SiY--CktIDQ/hqdefault.jpg'],['space','12 Specks of Dust Found an Ocean Beyond Neptune','https://www.youtube.com/shorts/9Mw-BNuMh3Q','https://i.ytimg.com/vi/9Mw-BNuMh3Q/hqdefault.jpg'],['animals','This Frog Is See-Through — You Can Watch Its Heart Beat','https://www.youtube.com/shorts/tvGKj8WY8qU','https://i.ytimg.com/vi/tvGKj8WY8qU/hqdefault.jpg'],['body','Your Brain Claims a Fake Hand Before You Feel It','https://www.youtube.com/shorts/rGebhk9upLg','https://i.ytimg.com/vi/rGebhk9upLg/hqdefault.jpg'],['animals','Scientists Found a Tiny Dragon — 156 Million Years Old','https://www.youtube.com/shorts/8ikBg9KCmQQ','https://i.ytimg.com/vi/8ikBg9KCmQQ/hqdefault.jpg']];
-let LONG=[['earth','What If YOU Were There? Pompeii, 79 AD — The Day the Sky Went Black','9:28','https://youtu.be/ZOqLyxH8pSA','https://i.ytimg.com/vi/ZOqLyxH8pSA/hqdefault.jpg'],['tech','You Are 24. The Computer Just Said 1202 — and the Moon Landing Hangs on You','9:45','https://youtu.be/ibceGJ1mXoc','https://i.ytimg.com/vi/ibceGJ1mXoc/hqdefault.jpg'],['earth','You Are Holding the Camera. The First Airplane Is About to Fly — and You Have Never Used a Camera Before','9:52','https://youtu.be/vSB9x61_wLA','https://i.ytimg.com/vi/vSB9x61_wLA/hqdefault.jpg'],['earth','What If YOU Were There? AD 536 - The Year the Sun Went Out','9:09','https://www.youtube.com/watch?v=-lqpd0rNhb8','https://i.ytimg.com/vi/-lqpd0rNhb8/hqdefault.jpg'],['earth','What If YOU Were There? The Tooth That Belongs to No One','9:14','https://www.youtube.com/watch?v=6T4rN4BQTYU','https://i.ytimg.com/vi/6T4rN4BQTYU/hqdefault.jpg']];
+['animals','This Frog Is See-Through — You Can Watch Its Heart Beat','The glass frog shows its organs through clear skin.','4 min','https://www.youtube.com/shorts/tvGKj8WY8qU','assets/thumbs/glass-frog-16x9.jpg'],
+['space','12 Specks of Dust Found an Ocean Beyond Neptune','Tiny grains hold clues to ancient ice in the Kuiper Belt.','5 min','https://www.youtube.com/shorts/9Mw-BNuMh3Q','assets/thumbs/dust-kuiper-16x9.jpg']];
+let VID=[['space','This Black Hole Existed When the Universe Was 5% Its Age','https://www.youtube.com/shorts/BeoIxMvaasU','assets/thumbs/quasar-16x9.jpg'],['animals','This Shrimp Punches Faster Than a Bullet','https://www.youtube.com/shorts/SiY--CktIDQ','assets/thumbs/mantis-shrimp-16x9.jpg'],['space','12 Specks of Dust Found an Ocean Beyond Neptune','https://www.youtube.com/shorts/9Mw-BNuMh3Q','assets/thumbs/dust-kuiper-16x9.jpg'],['animals','This Frog Is See-Through — You Can Watch Its Heart Beat','https://www.youtube.com/shorts/tvGKj8WY8qU','assets/thumbs/glass-frog-16x9.jpg'],['body','Your Brain Claims a Fake Hand Before You Feel It','https://www.youtube.com/shorts/rGebhk9upLg','assets/thumbs/rubber-hand-16x9.jpg'],['animals','Scientists Found a Tiny Dragon — 156 Million Years Old','https://www.youtube.com/shorts/8ikBg9KCmQQ','assets/thumbs/tiny-dragon-16x9.jpg']];
+let LONG=[['earth','What If YOU Were There? Pompeii, 79 AD — The Day the Sky Went Black','9:28','https://youtu.be/ZOqLyxH8pSA','assets/thumbs/pompeii-longform-16x9.jpg'],['tech','You Are 24. The Computer Just Said 1202 — and the Moon Landing Hangs on You','9:45','https://youtu.be/ibceGJ1mXoc','assets/thumbs/apollo-11-16x9.jpg'],['earth','You Are Holding the Camera. The First Airplane Is About to Fly — and You Have Never Used a Camera Before','9:52','https://youtu.be/vSB9x61_wLA','assets/thumbs/kitty-hawk-16x9.jpg'],['earth','What If YOU Were There? AD 536 - The Year the Sun Went Out','9:09','https://www.youtube.com/watch?v=-lqpd0rNhb8','assets/thumbs/ad-536-16x9.jpg'],['earth','What If YOU Were There? The Tooth That Belongs to No One','9:14','https://www.youtube.com/watch?v=6T4rN4BQTYU','assets/thumbs/tooth-16x9.jpg']];
 const SVG='<svg viewBox="0 0 100 56"><circle cx="75" cy="20" r="10" fill="none" stroke="#fff" stroke-width=".5"/><circle cx="18" cy="38" r="1" fill="#fff"/><circle cx="40" cy="14" r=".7" fill="#fff"/></svg>';
 const nm=c=>CAT.find(x=>x[0]===c)[1];
-const pic=u=>u?`<img src="${u}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`:SVG;
-const card=(a,go='article')=>a[4]?`<a class="card s-${a[0]}" href="${a[4]}" target="_blank" rel="noopener"><div class="content"><div class="word"><div class="img">${pic(a[5])}</div></div><div class="word cb"><span class="badge">${nm(a[0])}</span><h3>${a[1]}</h3></div><div class="word cb"><p>${a[2]}</p><span class="m">${a[3]} read</span></div></div></a>`:`<div class="card s-${a[0]}" role="button" tabindex="0" data-go="${go}"><div class="content"><div class="word"><div class="img">${pic(a[5])}</div></div><div class="word cb"><span class="badge">${nm(a[0])}</span><h3>${a[1]}</h3></div><div class="word cb"><p>${a[2]}</p><span class="m">${a[3]} read</span></div></div></div>`;
-const short=v=>`<a class="card short s-${v[0]}" href="${v[2]}" target="_blank" rel="noopener"><div class="content"><div class="word"><div class="img">${v[3]?`<img src="${v[3]}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"><span class="play"></span>`: `<span class="play"></span>`}</div></div><div class="word cb"><span class="badge">${nm(v[0])}</span><h3>${v[1]}</h3></div></div></a>`;
+/* one-phase batch helpers */
+let TODAYFACT=null;let PICKS=[];
+const VIEWS={'8ikBg9KCmQQ':360,'rGebhk9upLg':316,'tvGKj8WY8qU':121,'9Mw-BNuMh3Q':84,'BeoIxMvaasU':21,'vSB9x61_wLA':17,'SiY--CktIDQ':11,'ZOqLyxH8pSA':5,'ibceGJ1mXoc':5,'6T4rN4BQTYU':4,'-lqpd0rNhb8':3};
+const THUMBS={'8ikBg9KCmQQ':'assets/thumbs/tiny-dragon-16x9.jpg','tvGKj8WY8qU':'assets/thumbs/glass-frog-16x9.jpg','9Mw-BNuMh3Q':'assets/thumbs/dust-kuiper-16x9.jpg','rGebhk9upLg':'assets/thumbs/rubber-hand-16x9.jpg','BeoIxMvaasU':'assets/thumbs/quasar-16x9.jpg','SiY--CktIDQ':'assets/thumbs/mantis-shrimp-16x9.jpg','ZOqLyxH8pSA':'assets/thumbs/pompeii-longform-16x9.jpg','ibceGJ1mXoc':'assets/thumbs/apollo-11-16x9.jpg','vSB9x61_wLA':'assets/thumbs/kitty-hawk-16x9.jpg','-lqpd0rNhb8':'assets/thumbs/ad-536-16x9.jpg','6T4rN4BQTYU':'assets/thumbs/tooth-16x9.jpg'};
+const ARCHIVE=[
+['29 November 2026','space','On Venus, Your Birthday Comes Before Your Day Ends','Venus spins so slowly its day outlasts its year — your birthday arrives before your day ends.'],
+['29 November 2026','animals','Scientists Found a Tiny Dragon — 156 Million Years Old','A tiny pterosaur fossil, a dragon no bigger than a cat that flew over Jurassic seas.'],
+['29 November 2026','body','Your Brain Claims a Fake Hand Before You Feel It','28 of 45 people felt a rubber hand as their own.'],
+['28 November 2026','animals','This Frog Is See-Through — You Can Watch Its Heart Beat','The glass frog shows its organs through clear skin.'],
+['27 November 2026','space','12 Specks of Dust Found an Ocean Beyond Neptune','Tiny grains hold clues to ancient ice in the Kuiper Belt.']];
+const ytId=u=>{const m=String(u||'').match(/(?:shorts\/|youtu\.be\/|watch\?v=)([\w-]{11})/);return m?m[1]:''};
+const isDefaultThumb=u=>/i\.ytimg\.com\/vi\/[^/]+\/(hqdefault|maxresdefault|default|mqdefault|sddefault)/.test(String(u||''));
+const escA=t=>String(t||'').replace(/"/g,'');
+const thumbForVideo=v=>{const u=v[3]||'';return isDefaultThumb(u)?(THUMBS[ytId(v[2])]||u):u};
+const thumbForLong=v=>{const u=v[4]||'';return isDefaultThumb(u)?(THUMBS[ytId(v[3])]||u):u};
+const thumbForArticle=a=>{const u=a[5]||'';if(!isDefaultThumb(u))return u;const id=ytId(a[4]);if(!id)return u;const v=VID.find(x=>ytId(x[2])===id),l=LONG.find(x=>ytId(x[3])===id);const img=v?thumbForVideo(v):(l?thumbForLong(l):'');return img||THUMBS[id]||u};
+const longCard=v=>{const img=thumbForLong(v);return `<a class="card s-${v[0]}" href="${v[3]}" target="_blank" rel="noopener"><div class="content"><div class="word"><div class="img">${img?`<img src="${img}" alt="${escA(v[1])}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"><span class="play"></span>`:`<span class="play"></span>`}</div></div><div class="word cb"><span class="badge">${nm(v[0])}</span><h3>${v[1]}</h3><span class="m">${v[2]} min</span></div></div></a>`};
+function mostViewed(){const items=VID.map(v=>({k:'s',v})).concat(LONG.map(v=>({k:'l',v})));const rank=x=>{const id=ytId(x.k==='s'?x.v[2]:x.v[3]);return VIEWS[id]!=null?VIEWS[id]:-1};return items.map((x,i)=>({x,i})).sort((a,b)=>rank(b.x)-rank(a.x)||a.i-b.i).map(o=>o.x)}
+function picksList(){if(PICKS.length){const got=PICKS.map(t=>ARTS.find(a=>a[1].toLowerCase()===String(t).toLowerCase())).filter(Boolean);if(got.length)return got}const keys=['Tiny Dragon','Fake Hand','See-Through','Specks of Dust','Venus'];return keys.map(k=>ARTS.find(a=>a[1].includes(k))).filter(Boolean)}
+function renderRelated(){const cur=ARTS[0];if(!cur)return;const others=ARTS.slice(1);const same=others.filter(a=>a[0]===cur[0]),rest=others.filter(a=>a[0]!==cur[0]);$('#rel').innerHTML=same.concat(rest).slice(0,3).map(a=>card(a)).join('');const rv=$('#relVid');if(rv)rv.innerHTML=VID.filter(v=>v[0]===cur[0]).map(v=>short(v)).join('')+LONG.filter(v=>v[0]===cur[0]).map(v=>longCard(v)).join('')||'<p style="color:var(--muted)">No videos in this category yet.</p>'}
+function renderArchive(){const el=$('#archList');if(!el)return;const q=($('#aq')?$('#aq').value:'').toLowerCase().trim();const list=ARCHIVE.filter(f=>!q||(f[0]+' '+f[2]+' '+f[3]).toLowerCase().includes(q));el.innerHTML=list.map(f=>`<div class="arch-item"><span class="badge s-${f[1]}">${nm(f[1])}</span><b>${f[2]}</b><small>${f[0]}</small><p>${f[3]}</p></div>`).join('')||'<p style="color:var(--muted)">No past facts match.</p>'}
+function buildToc(){const body=document.querySelector('#article .body');if(!body)return;const heads=[...body.querySelectorAll('h3')];const toc=$('#toc');if(!toc)return;if(!heads.length){toc.style.display='none';return}heads.forEach((h,i)=>{if(!h.id)h.id='art-h'+i});toc.innerHTML='<b>In this article</b>'+heads.map(h=>`<a href="#${h.id}">${h.textContent}</a>`).join('');const words=body.innerText.trim().split(/\s+/).length;const mins=Math.max(1,Math.round(words/200));const rt=$('#readTime');if(rt)rt.textContent=mins+' min read'}
+function updProg(){const bar=$('#readProgBar');if(!bar)return;const art=$('#article');if(!art||!art.classList.contains('on')){bar.style.width='0%';return}const el=art.querySelector('.art');if(!el)return;const r=el.getBoundingClientRect();const total=r.height-innerHeight;const p=total>0?Math.min(1,Math.max(0,-r.top/total)):1;bar.style.width=(p*100).toFixed(1)+'%'}
+const SHARE_URL='https://denoriva.wordpress.com/2026/11/29/on-venus-your-birthday-comes-before-your-day-ends/';
+const SHARE_TITLE='On Venus, Your Birthday Comes Before Your Day Ends';
+function initShare(){const x=$('#shX');if(!x)return;x.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(SHARE_TITLE)+'&url='+encodeURIComponent(SHARE_URL);$('#shFb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(SHARE_URL);$('#shWa').href='https://wa.me/?text='+encodeURIComponent(SHARE_TITLE+' '+SHARE_URL);$('#shCopy').onclick=async()=>{try{await navigator.clipboard.writeText(SHARE_URL);$('#copyToast').textContent='Link copied'}catch(e){$('#copyToast').textContent='Could not copy automatically.'}}}
+function applyLogo(){const im=$('#logoImg');if(im)im.src=document.documentElement.dataset.theme==='light'?'assets/logo-light.png':'assets/logo-dark.png'}
+
+const pic=(u,alt)=>u?`<img src="${u}" alt="${escA(alt)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`:SVG;
+const card=(a,go='article')=>a[4]?`<a class="card s-${a[0]}" href="${a[4]}" target="_blank" rel="noopener"><div class="content"><div class="word"><div class="img">${pic(thumbForArticle(a),a[1])}</div></div><div class="word cb"><span class="badge">${nm(a[0])}</span><h3>${a[1]}</h3></div><div class="word cb"><p>${a[2]}</p><span class="m">${a[3]} read</span></div></div></a>`:`<div class="card s-${a[0]}" role="button" tabindex="0" data-go="${go}"><div class="content"><div class="word"><div class="img">${pic(thumbForArticle(a),a[1])}</div></div><div class="word cb"><span class="badge">${nm(a[0])}</span><h3>${a[1]}</h3></div><div class="word cb"><p>${a[2]}</p><span class="m">${a[3]} read</span></div></div></div>`;
+const short=(v,wide)=>{const img=thumbForVideo(v);return `<a class="card short s-${v[0]}" href="${v[2]}" target="_blank" rel="noopener"><div class="content"><div class="word"><div class="img">${img?`<img src="${img}" alt="${escA(v[1])}" loading="lazy" style="width:100%;height:100%;object-fit:${wide?'contain':'cover'};display:block"><span class="play"></span>`:`<span class="play"></span>`}</div></div><div class="word cb"><span class="badge">${nm(v[0])}</span><h3>${v[1]}</h3></div></div></a>`};
+const LOGO={YouTube:'assets/logos/youtube.svg',TikTok:'assets/logos/tiktok.svg',Instagram:'assets/logos/instagram.svg',Facebook:'assets/logos/facebook.svg',Threads:'assets/logos/threads.svg',Pinterest:'assets/logos/pinterest.svg',Tumblr:'assets/logos/tumblr.svg',Spotify:'assets/logos/spotify.svg',WordPress:'assets/logos/wordpress.svg'};
+const plink=s=>`<a href="${s[1]}" target="_blank" rel="noopener">${LOGO[s[0]]?`<img class="plogo" src="${LOGO[s[0]]}" alt="${s[0]} logo" loading="lazy">`:''}${s[0]}</a>`;
 function renderAll(){
 $('#arts').innerHTML=ARTS.map(a=>card(a)).join('');
-$('#rel').innerHTML=ARTS.slice(1,3).map(a=>card(a)).join('');
-$('#hs').innerHTML=$('#sh').innerHTML=VID.map(short).join('');
-$('#lv').innerHTML=LONG.map(v=>`<a class="card s-${v[0]}" href="${v[3]}" target="_blank" rel="noopener"><div class="content"><div class="word"><div class="img">${v[4]?`<img src="${v[4]}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"><span class="play"></span>`:`<span class="play"></span>`}</div></div><div class="word cb"><span class="badge">${nm(v[0])}</span><h3>${v[1]}</h3><span class="m">${v[2]} min</span></div></div></a>`).join('');
-$('#cats').innerHTML=CAT.map(c=>`<button class="badge s-${c[0]}" data-q="${c[1]}">${c[1]}</button>`).join('');
-$('#fl').innerHTML=SOC.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join('');
-$('#ff').innerHTML=SOC.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join('');
-$('#nav').innerHTML=PAGES.map(p=>`<button data-go="${p[0]}">${p[1]}</button>`).join('');
-$('#tabs').innerHTML=PAGES.map(p=>`<button data-go="${p[0]}">${p[1]}</button>`).join('');
+renderRelated();
+$('#picks').innerHTML=picksList().map(a=>card(a)).join('');
+$('#sh').innerHTML=VID.map(v=>short(v)).join('');
+$('#hs').innerHTML=mostViewed().map(x=>x.k==='s'?short(x.v,true):longCard(x.v)).join('');
+$('#lv').innerHTML=LONG.map(v=>longCard(v)).join('');
+$('#cats').innerHTML=CAT.map(c=>`<button class="badge s-${c[0]}" data-q="${c[1]}" aria-label="Search ${c[1]}">${c[1]}</button>`).join('');
+$('#fl').innerHTML=SOC.map(plink).join('');
+$('#ff').innerHTML=SOC.map(plink).join('');
+$('#nav').innerHTML=PAGES.map(p=>`<button data-go="${p[0]}" aria-label="Go to ${p[1]}">${p[1]}</button>`).join('');
+$('#tabs').innerHTML=PAGES.map(p=>`<button data-go="${p[0]}" aria-label="Go to ${p[1]}">${p[1]}</button>`).join('');
+renderArchive();
 }
 renderAll();
 fetch('/api/content').then(r=>{if(!r.ok)throw new Error('no content');return r.json()}).then(c=>{
 if(c.articles&&c.articles.length)ARTS=c.articles.map(a=>[a.category,a.title,a.excerpt,a.read||'',a.link,a.image||'']);
+if(c.picks&&c.picks.length)PICKS=c.picks;
 if(c.platforms&&c.platforms.length)SOC=c.platforms.map(p=>[p.name,p.url]);
-if(c.todayFact){const t=$('#todayFact');if(t)t.innerHTML=`<span class="badge s-${c.todayFact.category||'space'}">Today\u2019s fact \u00b7 ${nm(c.todayFact.category||'space')}</span><b>${c.todayFact.title}</b><small>${c.todayFact.text||''}</small>`;}
+if(c.todayFact){TODAYFACT=c.todayFact;const t=$('#todayFact');if(t)t.innerHTML=`<span class="badge s-${c.todayFact.category||'space'}">Today\u2019s fact \u00b7 ${nm(c.todayFact.category||'space')}</span><b>${c.todayFact.title}</b><small>${c.todayFact.text||''}</small>`;}
 if(c.videos){if(c.videos.shorts&&c.videos.shorts.length)VID=c.videos.shorts.map(v=>[v.category,v.title,v.link,v.image||'']);if(c.videos.long&&c.videos.long.length)LONG=c.videos.long.map(v=>[v.category,v.title,v.duration||'',v.link,v.image||'']);}
 renderAll();
 }).catch(()=>{});
@@ -267,29 +367,64 @@ function go(id){
  document.querySelectorAll('[data-go]').forEach(b=>{if(b.closest('#nav,#tabs')){b.toggleAttribute('aria-current',b.dataset.go===id);if(b.dataset.go===id)b.setAttribute('aria-current','page')}});
  $('#sr').style.display='none';scrollTo({top:0,left:0,behavior:'instant'});
  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+ updProg();
 }
 document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
  const c=e.target.closest('[data-q]');if(c){search(c.dataset.q)}
 });
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
-function search(t){
+let searchType='all',searchCat='';
+function search(t,scroll){
  $('#sr').style.display='block';$('#q').value=t;
- const k=t.toLowerCase().trim();
- const r=ARTS.filter(a=>!k||(a[1]+a[2]+nm(a[0])).toLowerCase().includes(k));
- const vs=VID.filter(v=>!k||(v[1]+nm(v[0])).toLowerCase().includes(k));
- const vl=LONG.filter(v=>!k||(v[1]+nm(v[0])).toLowerCase().includes(k));
- const out=r.map(a=>card(a)).join('')+vs.map(v=>short(v)).join('')+vl.map(v=>`<a class="card s-${v[0]}" href="${v[3]}" target="_blank" rel="noopener"><div class="content"><div class="word"><div class="img">${v[4]?`<img src="${v[4]}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`:SVG}</div></div><div class="word cb"><span class="badge">${nm(v[0])}</span><h3>${v[1]}</h3><span class="m">${v[2]} min</span></div></div></a>`).join('');
- $('#res').innerHTML=out||'<p style="color:var(--muted)">No matches. Try “space” or “ocean”.</p>';
- $('#sr').scrollIntoView({block:'start'});
+ const k=String(t||'').toLowerCase().trim();
+ const has=s=>(s||'').toLowerCase().includes(k);
+ const r=ARTS.filter(a=>(!k||has(a[1]+a[2]+nm(a[0])))&&(!searchCat||a[0]===searchCat));
+ const vs=VID.filter(v=>(!k||has(v[1]+nm(v[0])))&&(!searchCat||v[0]===searchCat));
+ const vl=LONG.filter(v=>(!k||has(v[1]+nm(v[0])))&&(!searchCat||v[0]===searchCat));
+ let out='';
+ if(searchType==='all'||searchType==='articles')out+=r.map(a=>card(a)).join('');
+ if(searchType==='all'||searchType==='shorts')out+=vs.map(v=>short(v)).join('');
+ if(searchType==='all'||searchType==='long')out+=vl.map(v=>longCard(v)).join('');
+ $('#res').innerHTML=out||'<p style="color:var(--muted)">No matches. Try \u201cspace\u201d or \u201cocean\u201d.</p>';
+ if(scroll!==false)$('#sr').scrollIntoView({block:'start'});
+}
+let suggIdx=-1,suggItems=[];
+function paintSugg(){[...document.querySelectorAll('.sugg-item')].forEach((el,i)=>{el.classList.toggle('active',i===suggIdx);el.setAttribute('aria-selected',i===suggIdx?'true':'false')})}
+function activateSugg(i){const it=suggItems[i];if(!it)return;const box=$('#sugg');box.style.display='none';$('#q').setAttribute('aria-expanded','false');suggIdx=-1;if(it.url){window.open(it.url,'_blank','noopener')}else if(it.go){go(it.go)}}
+function updateSugg(){
+ const q=$('#q').value.trim().toLowerCase();const box=$('#sugg');
+ if(!q){box.style.display='none';box.innerHTML='';suggItems=[];$('#q').setAttribute('aria-expanded','false');return}
+ const items=[];
+ ARTS.forEach(a=>{if((a[1]+' '+a[2]).toLowerCase().includes(q))items.push({t:'Article',title:a[1],url:a[4]||'',go:'article'})});
+ VID.forEach(v=>{if(v[1].toLowerCase().includes(q))items.push({t:'Short',title:v[1],url:v[2]})});
+ LONG.forEach(v=>{if(v[1].toLowerCase().includes(q))items.push({t:'Long-form',title:v[1],url:v[3]})});
+ if(TODAYFACT&&((TODAYFACT.title+' '+((TODAYFACT.text)||'')).toLowerCase().includes(q)))items.push({t:'Fact',title:TODAYFACT.title,go:'home'});
+ ARCHIVE.forEach(f=>{if((f[2]+' '+f[3]).toLowerCase().includes(q))items.push({t:'Fact',title:f[2]+' \u2014 '+f[0],go:'archive'})});
+ suggItems=items.slice(0,6);suggIdx=-1;
+ if(!suggItems.length){box.style.display='none';box.innerHTML='';$('#q').setAttribute('aria-expanded','false');return}
+ box.innerHTML=suggItems.map((s2,i)=>`<div class="sugg-item" role="option" id="sugg-${i}" aria-selected="false" data-i="${i}"><span class="badge">${s2.t}</span><span>${s2.title}</span></div>`).join('');
+ box.style.display='block';$('#q').setAttribute('aria-expanded','true');
 }
 $('#srch').onclick=()=>{const s=$('#sr');if(s.style.display==='block'){s.style.display='none'}else{search('');$('#q').focus()}};
-$('#q').oninput=e=>search(e.target.value);
+$('#q').addEventListener('input',e=>{search(e.target.value,false);updateSugg()});
+$('#q').addEventListener('keydown',e=>{
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!suggItems.length)return;e.preventDefault();suggIdx=e.key==='ArrowDown'?(suggIdx+1)%suggItems.length:(suggIdx-1+suggItems.length)%suggItems.length;paintSugg()}
+ else if(e.key==='Enter'&&suggIdx>=0){e.preventDefault();activateSugg(suggIdx)}
+ else if(e.key==='Escape'){$('#sugg').style.display='none';suggIdx=-1;$('#q').setAttribute('aria-expanded','false')}
+});
+$('#sugg').addEventListener('click',e=>{const it=e.target.closest('.sugg-item');if(it)activateSugg(+it.dataset.i)});
+$('#schips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+ if(b.dataset.type){searchType=b.dataset.type;document.querySelectorAll('#schips .chip[data-type]').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'))}
+ if(b.dataset.cat!==undefined){searchCat=b.dataset.cat;document.querySelectorAll('#schips .chip[data-cat]').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'))}
+ search($('#q').value,false)});
+document.addEventListener('click',e=>{if(!e.target.closest('#sr')){const box=$('#sugg');if(box)box.style.display='none'}});
 $('#sub').onclick=async()=>{const v=$('#em').value;if(!/\S+@\S+\.\S+/.test(v)){$('#subm').textContent='Enter a valid email address.';return}$('#subm').textContent='Subscribing…';try{const r=await fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:v})});const j=await r.json();$('#subm').textContent=j.ok?'Subscribed. Tomorrow’s fact is on its way.':(j.error||'Could not subscribe. Try again.')}catch(e){$('#subm').textContent='Could not subscribe. Try again.'}};
 $('#send').onclick=()=>{const ok=$('#n').value&&/\S+@\S+\.\S+/.test($('#e2').value)&&$('#m').value;$('#sm').textContent=ok?'Message sent (preview only, nothing is stored).':'Fill in your name, a valid email and a message.'};
 /* theme */
-function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('dn-theme',t)}catch(e){}}
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('dn-theme',t)}catch(e){}applyLogo()}
 try{const s=localStorage.getItem('dn-theme');if(s==='light'||s==='dark')document.documentElement.dataset.theme=s}catch(e){}
+applyLogo();
 $('#tg').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role="button"]')){e.preventDefault();e.target.click()}});
 /* liquid glass (ported from the React LiquidGlass component) */
@@ -386,7 +521,10 @@ async function loadV(){let done=0;const q=[...Array(NF).keys()];
  await Promise.all([wk(),wk(),wk(),wk()]);lastF=-1;upd()}
 addEventListener('resize',()=>{sizeV();upd()});
 addEventListener('scroll',upd,{passive:true});new ResizeObserver(measure).observe(document.body);loadV();
+buildToc();initShare();addEventListener('scroll',updProg,{passive:true});const aq=$('#aq');if(aq)aq.addEventListener('input',renderArchive);
 go(location.hash.slice(1)||'home');
+/* ?q= from the 404 page search form */
+try{const qp=new URLSearchParams(location.search).get('q');if(qp)search(qp)}catch(e){}
 </script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6a23f040efd34c7397905ee828d8fe38"}'></script>
 </body>
