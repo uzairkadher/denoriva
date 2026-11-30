@@ -119,8 +119,6 @@ document.addEventListener('DOMContentLoaded',dnLogos);
 <section><h2>Today</h2><div id="dn-today">
 <!-- static snapshot (generated from /api/content; live fetch re-renders) -->
 <article class="card"><div class="body"><span class="chip animals">animals</span><h3>Scientists found a tiny dragon — 156 million years old.</h3><p>A newly described pterosaur fossil is one of the smallest flying reptiles ever found, a dragon no bigger than a cat that flew over Jurassic seas.</p><p><a href="https://www.youtube.com/shorts/8ikBg9KCmQQ">Read / watch &rarr;</a></p></div></article>
-</div></article>
-</div></article>
 </div></section>
 <section><h2>Past facts</h2>
 <p><input type="search" placeholder="Search past facts…" aria-label="Search past facts" oninput="dnSearchArchive(this.value)"></p>
@@ -156,7 +154,7 @@ function dnRelFor(item,others,isVideo){
 }
 function dnCard(a,isVideo,rel){
   var img=dnImg(a);
-  var media=img?'<img class="thumb" src="'+img+'" alt="'+String(a.title||'').replace(/"/g,'&quot;')+'" loading="lazy">':'<div class="thumb grad" style="background:linear-gradient(135deg,#22D3EE,#8B5CF6)">'+a.title+'</div>';
+  var media=img?'<img class="thumb" src="'+img+'" alt="'+String(a.title||'').replace(/"/g,'&quot;')+'" loading="lazy">':'';
   var dur=a.duration?' &middot; '+a.duration:'';
   var read=a.read?' &middot; '+a.read+' read':'';
   var ex=a.excerpt?'<p>'+a.excerpt+'</p>':'';
