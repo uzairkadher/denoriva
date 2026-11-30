@@ -203,9 +203,6 @@ input::selection,textarea::selection{background:rgba(34,211,238,.35)}
 .chip[aria-pressed="true"]{background:var(--a);color:var(--on-a);border-color:var(--a)}
 .chip-sep{width:1px;background:var(--edge);margin:4px 2px}
 #hs .short{flex:0 0 280px}
-#hs .short .img{aspect-ratio:16/9}
-#hs .short .img img{object-fit:contain;background:#0B1026}
-:root[data-theme="light"] #hs .short .img img{background:#EEF2F7}
 .explore{display:flex;flex-wrap:wrap;gap:8px}
 .explore a{padding:8px 16px;border-radius:999px;border:1px solid var(--edge);background:var(--card);font-weight:600;font-size:.92rem}
 .explore a:hover{border-color:var(--edge-h)}
@@ -366,7 +363,7 @@ renderRelated();
 $('#picks').innerHTML=picksList().map(a=>card(a)).join('');
 populateSeriesFilter();
 $('#sh').innerHTML=VID.filter(v=>!seriesFilter||v[4]===seriesFilter).map(v=>short(v)).join('');
-$('#hs').innerHTML=mostViewed().map(x=>x.k==='s'?short(x.v,true,true):longCard(x.v,true)).join('');
+$('#hs').innerHTML=mostViewed().map(x=>x.k==='s'?short(x.v,false,true):longCard(x.v,true)).join('');
 $('#lv').innerHTML=LONG.filter(v=>!seriesFilter||v[5]===seriesFilter).map(v=>longCard(v)).join('');
 $('#cats').innerHTML=CAT.map(c=>`<button class="badge s-${c[0]}" data-q="${c[1]}" data-cat="${c[0]}" aria-label="Search ${c[1]}">${c[1]}</button>`).join('');
 $('#fl').innerHTML=SOC.map(plink).join('');
