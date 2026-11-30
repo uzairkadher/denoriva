@@ -74,6 +74,12 @@ nav button:hover,nav button[aria-current="page"]{color:var(--text);background:co
 .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 #mnav{display:none}
 @media(max-width:959px){.tabs{display:none!important}.burger{display:grid}#mnav.open{display:flex;flex-direction:column;background:var(--card);border-top:1px solid var(--edge);padding:6px 16px 12px;gap:2px}#mnav.open button{display:block;width:100%;text-align:left;background:none;border:0;padding:12px 8px;font-size:1rem;color:var(--text);cursor:pointer;border-radius:10px}#mnav.open button:hover,#mnav.open button[aria-current="page"]{background:rgba(34,211,238,.14)}}
+@keyframes mnavIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+#mnav.open{animation:mnavIn .2s ease}
+[data-sub-btn]{box-shadow:0 0 0 1px var(--a),0 8px 24px rgba(34,211,238,.35);transition:transform .2s,box-shadow .2s}
+[data-sub-btn]:hover{transform:translateY(-1px);box-shadow:0 0 0 1px var(--a),0 12px 32px rgba(34,211,238,.5)}
+.sugg-item{animation:suggIn .18s ease}
+@keyframes suggIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 16px 40px}
 .view{display:none}.view.on{display:block;animation:in .35s ease}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
