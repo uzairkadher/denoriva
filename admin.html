@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>denoriva — Admin</title>
+<style>
+:root{--bg:#070b1d;--card:rgba(255,255,255,.06);--edge:rgba(255,255,255,.14);--txt:#eef2ff;--muted:#9aa3c7;--acc:#7c9cff;--good:#3ddc84;--bad:#ff6b6b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 600px at 70% -10%,#1b2a6b 0%,transparent 60%),radial-gradient(800px 500px at 10% 110%,#3b1d6e 0%,transparent 55%),var(--bg);color:var(--txt);min-height:100vh;padding:24px 14px 60px}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:26px;margin:6px 0 2px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:16px;margin:0 0 14px;backdrop-filter:blur(8px)}
+.card h2{font-size:17px;margin:0 0 12px}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--edge);background:rgba(0,0,0,.35);color:var(--txt);font-size:14px}
+textarea{min-height:56px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:140px}
+button{cursor:pointer;border:0;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:600;background:var(--acc);color:#06102e}
+button.ghost{background:transparent;border:1px solid var(--edge);color:var(--txt)}
+button.danger{background:transparent;border:1px solid var(--bad);color:var(--bad)}
+button:disabled{opacity:.5;cursor:default}
+.item{border:1px solid var(--edge);border-radius:12px;padding:12px;margin:0 0 10px;background:rgba(0,0,0,.2)}
+.item .head{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.item .head b{font-size:14px}
+.item .head span{font-size:12px;color:var(--muted)}
+#msg{position:sticky;top:10px;z-index:5;display:none;padding:12px 14px;border-radius:12px;margin:0 0 14px;font-weight:600}
+#msg.ok{display:block;background:#0f3d24;color:#b9f5d2;border:1px solid #1f7a45}
+#msg.err{display:block;background:#3d0f0f;color:#ffc4c4;border:1px solid #7a1f1f}
+#login{max-width:420px;margin:12vh auto 0}
+.small{font-size:12px;color:var(--muted)}
+ul.clean{list-style:none;padding:0;margin:0}
+ul.clean li{padding:6px 0;border-bottom:1px solid var(--edge);font-size:13px;word-break:break-all}
+.hidden{display:none}
+.thumb{max-width:120px;border-radius:8px;margin-top:6px;display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div id="msg"></div>
+
+<div id="login" class="card">
+  <h1>denoriva admin</h1>
+  <p class="sub">Sign in to edit the website. The password is kept only in this tab.</p>
+  <label>Admin password</label>
+  <input id="pw" type="password" autocomplete="current-password" placeholder="Admin password">
+  <div style="height:12px"></div>
+  <button id="loginBtn" style="width:100%">Log in</button>
+  <p class="small" id="loginErr"></p>
+</div>
+
+<div id="panel" class="hidden">
+  <h1>denoriva admin</h1>
+  <p class="sub">Changes go live on <a href="/" style="color:var(--acc)">denoriva.uzairkadher.tech</a> as soon as you save. <button class="ghost" id="logoutBtn" style="padding:4px 10px;font-size:12px">Log out</button></p>
+
+  <div class="row" style="margin-bottom:14px">
+    <button id="saveBtn">Save all changes</button>
+    <button id="undoBtn" class="ghost">Undo last save</button>
+    <button id="refreshBtn" class="ghost">Reload from site</button>
+  </div>
+
+  <div class="card">
+    <h2>Today&rsquo;s fact</h2>
+    <div class="row">
+      <div><label>Category</label><select id="tfCat"></select></div>
+      <div style="flex:3"><label>Title</label><input id="tfTitle" placeholder="Scientists found a tiny dragon — 156 million years old."></div>
+    </div>
+    <label>Text</label>
+    <textarea id="tfText" placeholder="One or two sentences about the fact."></textarea>
+  </div>
+
+  <div class="card">
+    <h2>Articles <button class="ghost" id="addArticle" style="float:right;padding:6px 12px">+ Add article</button></h2>
+    <div id="articles"></div>
+  </div>
+
+  <div class="card">
+    <h2>Videos <button class="ghost" id="addVideo" style="float:right;padding:6px 12px">+ Add video</button></h2>
+    <div id="videos"></div>
+  </div>
+
+  <div class="card">
+    <h2>Platform links <button class="ghost" id="addPlatform" style="float:right;padding:6px 12px">+ Add platform</button></h2>
+    <div id="platforms"></div>
+  </div>
+
+  <div class="card">
+    <h2>Change log <span class="small">(last 20 saves)</span></h2>
+    <ul class="clean" id="history"><li class="small">Loading…</li></ul>
+  </div>
+
+  <div class="card">
+    <h2>Email subscribers <span class="small" id="subCount"></span></h2>
+    <ul class="clean" id="subs"><li class="small">Loading…</li></ul>
+  </div>
+</div>
+</div>
+
+<script>
+const CATS=[['space','Space'],['ocean','Ocean'],['body','Body'],['animals','Animals'],['earth','Earth'],['tech','Tech']];
+let content=null;
+let pw=sessionStorage.getItem('dn-admin-pw')||'';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function showMsg(t,ok){const m=$('#msg');m.textContent=t;m.className=ok?'ok':'err';m.style.display='block';setTimeout(()=>{m.style.display='none'},5000);}
+function ytThumb(url){
+  const m=String(url||'').match(/(?:youtube\.com\/(?:shorts\/|watch\?v=)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  return m?'https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg':'';
+}
+function catOptions(sel){return CATS.map(c=>`<option value="${c[0]}"${c[0]===sel?' selected':''}>${c[1]}</option>`).join('');}
+function field(label,cls,val,ph){return `<div><label>${label}</label><input class="${cls}" value="${esc(val)}" placeholder="${esc(ph||'')}"></div>`;}
+
+function render(){
+  $('#tfCat').innerHTML=catOptions(content.todayFact.category||'space');
+  $('#tfTitle').value=content.todayFact.title||'';
+  $('#tfText').value=content.todayFact.text||'';
+  $('#articles').innerHTML=content.articles.map((a,i)=>`
+    <div class="item" data-i="${i}">
+      <div class="head"><b>Article ${i+1}</b><span>${esc(a.category||'')}</span></div>
+      <div class="row">
+        <div><label>Category</label><select class="f-cat">${catOptions(a.category)}</select></div>
+        <div style="flex:3"><label>Title</label><input class="f-title" value="${esc(a.title)}"></div>
+      </div>
+      <label>Excerpt</label><textarea class="f-excerpt">${esc(a.excerpt)}</textarea>
+      <div class="row">
+        <div style="flex:2"><label>Link</label><input class="f-link" value="${esc(a.link)}" placeholder="https://…"></div>
+        <div><label>Read time</label><input class="f-read" value="${esc(a.read||'')}"></div>
+      </div>
+      <label>Image URL</label>
+      <input class="f-image" value="${esc(a.image||'')}" placeholder="https://… (auto-filled from YouTube link)">
+      ${a.image?`<img class="thumb" src="${esc(a.image)}" alt="">`:''}
+      <label>Or upload a thumbnail (under 1MB)</label>
+      <input type="file" accept="image/*" class="f-upload">
+      <div style="margin-top:10px"><button class="danger del-article">Delete article</button></div>
+    </div>`).join('')||'<p class="small">No articles yet.</p>';
+
+  const shorts=(content.videos.shorts||[]).map((v,i)=>({v,kind:'short',i}));
+  const longs=(content.videos.long||[]).map((v,i)=>({v,kind:'long',i}));
+  $('#videos').innerHTML=shorts.concat(longs).map(o=>{const v=o.v;return `
+    <div class="item" data-kind="${o.kind}" data-i="${o.i}">
+      <div class="head"><b>${o.kind==='short'?'Short':'Long-form'} ${o.i+1}</b></div>
+      <div class="row">
+        <div><label>Category</label><select class="f-cat">${catOptions(v.category)}</select></div>
+        <div><label>Type</label><select class="f-kind"><option value="short"${o.kind==='short'?' selected':''}>Short</option><option value="long"${o.kind==='long'?' selected':''}>Long-form</option></select></div>
+        <div style="flex:3"><label>Title</label><input class="f-title" value="${esc(v.title)}"></div>
+      </div>
+      <div class="row">
+        <div style="flex:2"><label>Link (YouTube)</label><input class="f-link" value="${esc(v.link)}" placeholder="https://www.youtube.com/shorts/…"></div>
+        <div><label>Duration</label><input class="f-duration" value="${esc(v.duration||'')}" placeholder="9:28"></div>
+      </div>
+      <label>Thumbnail URL</label>
+      <input class="f-image" value="${esc(v.image||'')}" placeholder="Auto-filled from the YouTube link">
+      ${v.image?`<img class="thumb" src="${esc(v.image)}" alt="">`:''}
+      <label>Or upload a thumbnail (under 1MB)</label>
+      <input type="file" accept="image/*" class="f-upload">
+      <div style="margin-top:10px"><button class="danger del-video">Delete video</button></div>
+    </div>`;}).join('')||'<p class="small">No videos yet.</p>';
+
+  $('#platforms').innerHTML=content.platforms.map((p,i)=>`
+    <div class="item" data-i="${i}">
+      <div class="row">
+        <div><label>Name</label><input class="f-name" value="${esc(p.name)}"></div>
+        <div style="flex:3"><label>URL</label><input class="f-url" value="${esc(p.url)}"></div>
+      </div>
+      <div style="margin-top:10px"><button class="danger del-platform">Delete link</button></div>
+    </div>`).join('')||'<p class="small">No platform links yet.</p>';
+}
+
+function collect(){
+  content.todayFact={category:$('#tfCat').value,title:$('#tfTitle').value.trim(),text:$('#tfText').value.trim()};
+  content.articles=Array.from(document.querySelectorAll('#articles .item')).map(el=>({
+    category:el.querySelector('.f-cat').value,
+    title:el.querySelector('.f-title').value.trim(),
+    excerpt:el.querySelector('.f-excerpt').value.trim(),
+    read:el.querySelector('.f-read').value.trim(),
+    link:el.querySelector('.f-link').value.trim(),
+    image:el.querySelector('.f-image').value.trim()
+  })).filter(a=>a.title);
+  const shorts=[],longs=[];
+  document.querySelectorAll('#videos .item').forEach(el=>{
+    const v={category:el.querySelector('.f-cat').value,title:el.querySelector('.f-title').value.trim(),link:el.querySelector('.f-link').value.trim(),image:el.querySelector('.f-image').value.trim()};
+    const d=el.querySelector('.f-duration').value.trim(); if(d)v.duration=d;
+    if(!v.title)return;
+    (el.querySelector('.f-kind').value==='long'?longs:shorts).push(v);
+  });
+  content.videos={shorts:shorts,long:longs};
+  content.platforms=Array.from(document.querySelectorAll('#platforms .item')).map(el=>({
+    name:el.querySelector('.f-name').value.trim(),
+    url:el.querySelector('.f-url').value.trim()
+  })).filter(p=>p.name&&p.url);
+  return content;
+}
+
+async function api(path,opts){
+  opts=opts||{};
+  opts.headers=Object.assign({'X-Admin-Password':pw},opts.headers||{});
+  const r=await fetch(path,opts);
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error||('Request failed ('+r.status+')'));
+  return j;
+}
+
+async function load(){
+  const r=await fetch('/api/content');
+  if(!r.ok)throw new Error('Could not load site content');
+  content=await r.json();
+  if(!content.videos)content.videos={shorts:[],long:[]};
+  if(!content.todayFact)content.todayFact={category:'space',title:'',text:''};
+  render(); loadHistory(); loadSubs();
+}
+async function loadHistory(){
+  try{const j=await api('/api/admin/history');$('#history').innerHTML=j.history.length?j.history.map(h=>`<li>${esc(h.at)} — ${h.articles} articles</li>`).join(''):'<li class="small">No saves yet.</li>';}
+  catch(e){$('#history').innerHTML='<li class="small">Could not load change log.</li>';}
+}
+async function loadSubs(){
+  try{const j=await api('/api/admin/subscribers');$('#subCount').textContent='('+j.count+')';$('#subs').innerHTML=j.subscribers.length?j.subscribers.map(s=>`<li>${esc(s)}</li>`).join(''):'<li class="small">No subscribers yet.</li>';}
+  catch(e){$('#subs').innerHTML='<li class="small">Could not load subscribers.</li>';}
+}
+
+document.addEventListener('input',e=>{
+  // YouTube auto-fill: thumbnail URL only, never the title
+  if(e.target.classList.contains('f-link')){
+    const t=ytThumb(e.target.value);
+    if(t){
+      const item=e.target.closest('.item');
+      const img=item&&item.querySelector('.f-image');
+      if(img&&!img.value)img.value=t;
+    }
+  }
+});
+document.addEventListener('change',async e=>{
+  if(!e.target.classList.contains('f-upload'))return;
+  const file=e.target.files[0]; if(!file)return;
+  if(file.size>1048576){showMsg('Image is over 1MB — pick a smaller file.',false);e.target.value='';return;}
+  const reader=new FileReader();
+  reader.onload=async ()=>{
+    try{
+      const j=await api('/api/admin/upload',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({data:reader.result,mime:file.type||'image/jpeg'})});
+      const item=e.target.closest('.item');
+      const img=item.querySelector('.f-image');
+      if(img)img.value=j.url;
+      showMsg('Image uploaded: '+j.url,true);
+    }catch(err){showMsg('Upload failed: '+err.message+' — you can still paste an image URL instead.',false);}
+  };
+  reader.readAsDataURL(file);
+});
+document.addEventListener('click',e=>{
+  if(e.target.classList.contains('del-article')){const i=+e.target.closest('.item').dataset.i;content.articles.splice(i,1);render();}
+  if(e.target.classList.contains('del-video')){const el=e.target.closest('.item');content.videos[el.dataset.kind==='long'?'long':'shorts'].splice(+el.dataset.i,1);render();}
+  if(e.target.classList.contains('del-platform')){const i=+e.target.closest('.item').dataset.i;content.platforms.splice(i,1);render();}
+});
+
+$('#loginBtn').onclick=async ()=>{
+  pw=$('#pw').value;
+  if(!pw){$('#loginErr').textContent='Enter the admin password.';return;}
+  $('#loginBtn').disabled=true;
+  try{
+    await api('/api/admin/history'); // password check
+    sessionStorage.setItem('dn-admin-pw',pw);
+    $('#login').classList.add('hidden');$('#panel').classList.remove('hidden');
+    await load();
+  }catch(err){
+    $('#loginErr').textContent='Wrong password. Try again.';
+    pw='';
+  }finally{$('#loginBtn').disabled=false;}
+};
+$('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#loginBtn').click();});
+$('#logoutBtn').onclick=()=>{sessionStorage.removeItem('dn-admin-pw');pw='';location.reload();};
+$('#addArticle').onclick=()=>{collect();content.articles.unshift({category:'space',title:'',excerpt:'',read:'',link:'',image:''});render();};
+$('#addVideo').onclick=()=>{collect();content.videos.shorts.unshift({category:'space',title:'',link:'',image:''});render();};
+$('#addPlatform').onclick=()=>{collect();content.platforms.push({name:'',url:''});render();};
+$('#refreshBtn').onclick=async ()=>{try{await load();showMsg('Reloaded from the live site.',true);}catch(e){showMsg('Reload failed: '+e.message,false);}};
+$('#undoBtn').onclick=async ()=>{
+  if(!confirm('Undo the last save and restore the previous version?'))return;
+  try{const j=await api('/api/admin/undo',{method:'POST'});await load();showMsg('Undone — restored the version from '+j.restored_at,true);}
+  catch(e){showMsg('Undo failed: '+e.message,false);}
+};
+$('#saveBtn').onclick=async ()=>{
+  const data=collect();
+  $('#saveBtn').disabled=true;
+  try{await api('/api/admin/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});await loadHistory();showMsg('Saved — the live site is updated.',true);}
+  catch(e){showMsg('Save failed: '+e.message,false);}
+  finally{$('#saveBtn').disabled=false;}
+};
+
+// Auto-login if the password is already in this tab
+if(pw){$('#pw').value=pw;$('#loginBtn').click();}
+</script>
+</body>
+</html>

@@ -174,7 +174,7 @@ input::selection,textarea::selection{background:rgba(34,211,238,.35)}
 <h1>One science fact. Every day.</h1>
 <p>A short video, a long video and an article on the same topic, published together each morning.</p>
 <div class="row"><div class="btn clk" role="button" tabindex="0" data-go="article">Read today’s article</div><div class="btn ghost clk" role="button" tabindex="0" data-go="videos">Watch the videos</div></div></div>
-<div class="fact"><span class="badge s-animals">Today’s fact · Animals</span><b>Scientists found a tiny dragon — 156 million years old.</b><small>A newly described pterosaur fossil is one of the smallest flying reptiles ever found, a dragon no bigger than a cat that flew over Jurassic seas.</small></div>
+<div class="fact" id="todayFact"><span class="badge s-animals">Today’s fact · Animals</span><b>Scientists found a tiny dragon — 156 million years old.</b><small>A newly described pterosaur fossil is one of the smallest flying reptiles ever found, a dragon no bigger than a cat that flew over Jurassic seas.</small></div>
 <h2>Latest articles</h2><div class="grid g3" id="arts"></div>
 <h2>Latest videos</h2><div class="shorts" id="hs"></div>
 <h2>Categories</h2><div class="cats" id="cats"></div>
@@ -222,34 +222,45 @@ input::selection,textarea::selection{background:rgba(34,211,238,.35)}
 <div>Daily science facts in short video, long video and article.</div>
 <div class="links" id="ff"></div>
 <div>denoriva.uzairkadher.tech · denoriva@uzairkadher.tech</div>
-<div>Made with AI. The science facts are verified.</div>
+<div><a href="/sitemap.xml" style="color:inherit">Sitemap</a></div>
 </footer>
 <script>
 const $=s=>document.querySelector(s);
 const PAGES=[['home','Home'],['article','Article'],['videos','Videos'],['about','About'],['contact','Contact']];
-const SOC=[['YouTube','https://www.youtube.com/@denoriva'],['TikTok','https://www.tiktok.com/@denoriva'],['Instagram','https://www.instagram.com/denoriva'],['Facebook','https://www.facebook.com/profile.php?id=61596904143504'],['Threads','https://www.threads.com/@denoriva'],['Pinterest','https://www.pinterest.com/thedenoriva'],['Tumblr','https://www.tumblr.com/denoriva'],['Spotify','https://open.spotify.com/show/5OhVMDofXF4TQWLPyNq3Qa'],['WordPress','https://denoriva.wordpress.com/']];
+let SOC=[['YouTube','https://www.youtube.com/@denoriva'],['TikTok','https://www.tiktok.com/@denoriva'],['Instagram','https://www.instagram.com/denoriva'],['Facebook','https://www.facebook.com/profile.php?id=61596904143504'],['Threads','https://www.threads.com/@denoriva'],['Pinterest','https://www.pinterest.com/thedenoriva'],['Tumblr','https://www.tumblr.com/denoriva'],['Spotify','https://open.spotify.com/show/5OhVMDofXF4TQWLPyNq3Qa'],['WordPress','https://denoriva.wordpress.com/']];
 const CAT=[['space','Space'],['ocean','Ocean'],['body','Body'],['animals','Animals'],['earth','Earth'],['tech','Tech']];
-const ARTS=[
-['space','On Venus, Your Birthday Comes Before Your Day Ends','Venus spins so slowly its day outlasts its year.','5 min','https://denoriva.wordpress.com/2026/11/29/on-venus-your-birthday-comes-before-your-day-ends/'],
-['animals','Scientists Found a Tiny Dragon — 156 Million Years Old','A tiny pterosaur fossil, a dragon no bigger than a cat.','4 min','https://www.youtube.com/shorts/8ikBg9KCmQQ'],
-['body','Your Brain Claims a Fake Hand Before You Feel It','28 of 45 people felt a rubber hand as their own.','4 min','https://denoriva.wordpress.com/2026/11/29/your-brain-claims-a-fake-hand-before-you-feel-it/'],
-['animals','This Frog Is See-Through — You Can Watch Its Heart Beat','The glass frog shows its organs through clear skin.','4 min','https://www.youtube.com/@denoriva'],
-['space','12 Specks of Dust Found an Ocean Beyond Neptune','Tiny grains hold clues to ancient ice in the Kuiper Belt.','5 min','https://www.youtube.com/@denoriva']];
-const VID=[['space','Why Venus spins backwards'],['ocean','Blue blood explained'],['body','How acid spares your stomach'],['animals','Crows hold grudges'],['earth','Where lightning begins'],['tech','Apollo’s tiny computer']];
-const LONG=[['space','Venus: the planet that broke the rules','12:40'],['ocean','Inside the octopus brain','9:15'],['earth','The physics of a thunderstorm','14:02']];
+let ARTS=[
+['space','On Venus, Your Birthday Comes Before Your Day Ends','Venus spins so slowly its day outlasts its year.','5 min','https://denoriva.wordpress.com/2026/11/29/on-venus-your-birthday-comes-before-your-day-ends/',''],
+['animals','Scientists Found a Tiny Dragon — 156 Million Years Old','A tiny pterosaur fossil, a dragon no bigger than a cat.','4 min','https://www.youtube.com/shorts/8ikBg9KCmQQ','https://i.ytimg.com/vi/8ikBg9KCmQQ/hqdefault.jpg'],
+['body','Your Brain Claims a Fake Hand Before You Feel It','28 of 45 people felt a rubber hand as their own.','4 min','https://denoriva.wordpress.com/2026/11/29/your-brain-claims-a-fake-hand-before-you-feel-it/',''],
+['animals','This Frog Is See-Through — You Can Watch Its Heart Beat','The glass frog shows its organs through clear skin.','4 min','https://www.youtube.com/shorts/tvGKj8WY8qU','https://i.ytimg.com/vi/tvGKj8WY8qU/hqdefault.jpg'],
+['space','12 Specks of Dust Found an Ocean Beyond Neptune','Tiny grains hold clues to ancient ice in the Kuiper Belt.','5 min','https://www.youtube.com/shorts/9Mw-BNuMh3Q','https://i.ytimg.com/vi/9Mw-BNuMh3Q/hqdefault.jpg']];
+let VID=[['space','This Black Hole Existed When the Universe Was 5% Its Age','https://www.youtube.com/shorts/BeoIxMvaasU','https://i.ytimg.com/vi/BeoIxMvaasU/hqdefault.jpg'],['animals','This Shrimp Punches Faster Than a Bullet','https://www.youtube.com/shorts/SiY--CktIDQ','https://i.ytimg.com/vi/SiY--CktIDQ/hqdefault.jpg'],['space','12 Specks of Dust Found an Ocean Beyond Neptune','https://www.youtube.com/shorts/9Mw-BNuMh3Q','https://i.ytimg.com/vi/9Mw-BNuMh3Q/hqdefault.jpg'],['animals','This Frog Is See-Through — You Can Watch Its Heart Beat','https://www.youtube.com/shorts/tvGKj8WY8qU','https://i.ytimg.com/vi/tvGKj8WY8qU/hqdefault.jpg'],['body','Your Brain Claims a Fake Hand Before You Feel It','https://www.youtube.com/shorts/rGebhk9upLg','https://i.ytimg.com/vi/rGebhk9upLg/hqdefault.jpg'],['animals','Scientists Found a Tiny Dragon — 156 Million Years Old','https://www.youtube.com/shorts/8ikBg9KCmQQ','https://i.ytimg.com/vi/8ikBg9KCmQQ/hqdefault.jpg']];
+let LONG=[['earth','What If YOU Were There? Pompeii, 79 AD — The Day the Sky Went Black','9:28','https://youtu.be/ZOqLyxH8pSA','https://i.ytimg.com/vi/ZOqLyxH8pSA/hqdefault.jpg'],['tech','You Are 24. The Computer Just Said 1202 — and the Moon Landing Hangs on You','9:45','https://youtu.be/ibceGJ1mXoc','https://i.ytimg.com/vi/ibceGJ1mXoc/hqdefault.jpg'],['earth','You Are Holding the Camera. The First Airplane Is About to Fly — and You Have Never Used a Camera Before','9:52','https://youtu.be/vSB9x61_wLA','https://i.ytimg.com/vi/vSB9x61_wLA/hqdefault.jpg'],['earth','What If YOU Were There? AD 536 - The Year the Sun Went Out','9:09','https://www.youtube.com/watch?v=-lqpd0rNhb8','https://i.ytimg.com/vi/-lqpd0rNhb8/hqdefault.jpg'],['earth','What If YOU Were There? The Tooth That Belongs to No One','9:14','https://www.youtube.com/watch?v=6T4rN4BQTYU','https://i.ytimg.com/vi/6T4rN4BQTYU/hqdefault.jpg']];
 const SVG='<svg viewBox="0 0 100 56"><circle cx="75" cy="20" r="10" fill="none" stroke="#fff" stroke-width=".5"/><circle cx="18" cy="38" r="1" fill="#fff"/><circle cx="40" cy="14" r=".7" fill="#fff"/></svg>';
 const nm=c=>CAT.find(x=>x[0]===c)[1];
-const card=(a,go='article')=>a[4]?`<a class="card s-${a[0]}" href="${a[4]}" target="_blank" rel="noopener"><div class="content"><div class="word"><div class="img">${SVG}</div></div><div class="word cb"><span class="badge">${nm(a[0])}</span><h3>${a[1]}</h3></div><div class="word cb"><p>${a[2]}</p><span class="m">${a[3]} read</span></div></div></a>`:`<div class="card s-${a[0]}" role="button" tabindex="0" data-go="${go}"><div class="content"><div class="word"><div class="img">${SVG}</div></div><div class="word cb"><span class="badge">${nm(a[0])}</span><h3>${a[1]}</h3></div><div class="word cb"><p>${a[2]}</p><span class="m">${a[3]} read</span></div></div></div>`;
-const short=v=>`<div class="card short s-${v[0]}" role="button" tabindex="0" data-go="videos"><div class="content"><div class="word"><div class="img"><span class="play"></span></div></div><div class="word cb"><span class="badge">${nm(v[0])}</span><h3>${v[1]}</h3></div></div></div>`;
+const pic=u=>u?`<img src="${u}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`:SVG;
+const card=(a,go='article')=>a[4]?`<a class="card s-${a[0]}" href="${a[4]}" target="_blank" rel="noopener"><div class="content"><div class="word"><div class="img">${pic(a[5])}</div></div><div class="word cb"><span class="badge">${nm(a[0])}</span><h3>${a[1]}</h3></div><div class="word cb"><p>${a[2]}</p><span class="m">${a[3]} read</span></div></div></a>`:`<div class="card s-${a[0]}" role="button" tabindex="0" data-go="${go}"><div class="content"><div class="word"><div class="img">${pic(a[5])}</div></div><div class="word cb"><span class="badge">${nm(a[0])}</span><h3>${a[1]}</h3></div><div class="word cb"><p>${a[2]}</p><span class="m">${a[3]} read</span></div></div></div>`;
+const short=v=>`<a class="card short s-${v[0]}" href="${v[2]}" target="_blank" rel="noopener"><div class="content"><div class="word"><div class="img">${v[3]?`<img src="${v[3]}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"><span class="play"></span>`: `<span class="play"></span>`}</div></div><div class="word cb"><span class="badge">${nm(v[0])}</span><h3>${v[1]}</h3></div></div></a>`;
+function renderAll(){
 $('#arts').innerHTML=ARTS.map(a=>card(a)).join('');
 $('#rel').innerHTML=ARTS.slice(1,3).map(a=>card(a)).join('');
 $('#hs').innerHTML=$('#sh').innerHTML=VID.map(short).join('');
-$('#lv').innerHTML=LONG.map(v=>`<div class="card s-${v[0]}" role="button" tabindex="0" data-go="videos"><div class="content"><div class="word"><div class="img"><span class="play"></span></div></div><div class="word cb"><span class="badge">${nm(v[0])}</span><h3>${v[1]}</h3><span class="m">${v[2]} min</span></div></div></div>`).join('');
+$('#lv').innerHTML=LONG.map(v=>`<a class="card s-${v[0]}" href="${v[3]}" target="_blank" rel="noopener"><div class="content"><div class="word"><div class="img">${v[4]?`<img src="${v[4]}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"><span class="play"></span>`:`<span class="play"></span>`}</div></div><div class="word cb"><span class="badge">${nm(v[0])}</span><h3>${v[1]}</h3><span class="m">${v[2]} min</span></div></div></a>`).join('');
 $('#cats').innerHTML=CAT.map(c=>`<button class="badge s-${c[0]}" data-q="${c[1]}">${c[1]}</button>`).join('');
 $('#fl').innerHTML=SOC.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join('');
 $('#ff').innerHTML=SOC.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join('');
 $('#nav').innerHTML=PAGES.map(p=>`<button data-go="${p[0]}">${p[1]}</button>`).join('');
 $('#tabs').innerHTML=PAGES.map(p=>`<button data-go="${p[0]}">${p[1]}</button>`).join('');
+}
+renderAll();
+fetch('/api/content').then(r=>{if(!r.ok)throw new Error('no content');return r.json()}).then(c=>{
+if(c.articles&&c.articles.length)ARTS=c.articles.map(a=>[a.category,a.title,a.excerpt,a.read||'',a.link,a.image||'']);
+if(c.platforms&&c.platforms.length)SOC=c.platforms.map(p=>[p.name,p.url]);
+if(c.todayFact){const t=$('#todayFact');if(t)t.innerHTML=`<span class="badge s-${c.todayFact.category||'space'}">Today\u2019s fact \u00b7 ${nm(c.todayFact.category||'space')}</span><b>${c.todayFact.title}</b><small>${c.todayFact.text||''}</small>`;}
+if(c.videos){if(c.videos.shorts&&c.videos.shorts.length)VID=c.videos.shorts.map(v=>[v.category,v.title,v.link,v.image||'']);if(c.videos.long&&c.videos.long.length)LONG=c.videos.long.map(v=>[v.category,v.title,v.duration||'',v.link,v.image||'']);}
+renderAll();
+}).catch(()=>{});
 function go(id){
  if(!PAGES.some(p=>p[0]===id))id='home';
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));
@@ -266,12 +277,15 @@ function search(t){
  $('#sr').style.display='block';$('#q').value=t;
  const k=t.toLowerCase().trim();
  const r=ARTS.filter(a=>!k||(a[1]+a[2]+nm(a[0])).toLowerCase().includes(k));
- $('#res').innerHTML=r.length?r.map(a=>card(a)).join(''):'<p style="color:var(--muted)">No matches. Try “space” or “ocean”.</p>';
+ const vs=VID.filter(v=>!k||(v[1]+nm(v[0])).toLowerCase().includes(k));
+ const vl=LONG.filter(v=>!k||(v[1]+nm(v[0])).toLowerCase().includes(k));
+ const out=r.map(a=>card(a)).join('')+vs.map(v=>short(v)).join('')+vl.map(v=>`<a class="card s-${v[0]}" href="${v[3]}" target="_blank" rel="noopener"><div class="content"><div class="word"><div class="img">${v[4]?`<img src="${v[4]}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`:SVG}</div></div><div class="word cb"><span class="badge">${nm(v[0])}</span><h3>${v[1]}</h3><span class="m">${v[2]} min</span></div></div></a>`).join('');
+ $('#res').innerHTML=out||'<p style="color:var(--muted)">No matches. Try “space” or “ocean”.</p>';
  $('#sr').scrollIntoView({block:'start'});
 }
 $('#srch').onclick=()=>{const s=$('#sr');if(s.style.display==='block'){s.style.display='none'}else{search('');$('#q').focus()}};
 $('#q').oninput=e=>search(e.target.value);
-$('#sub').onclick=()=>{const v=$('#em').value;$('#subm').textContent=/\S+@\S+\.\S+/.test(v)?'Subscribed. Tomorrow’s fact is on its way.':'Enter a valid email address.'};
+$('#sub').onclick=async()=>{const v=$('#em').value;if(!/\S+@\S+\.\S+/.test(v)){$('#subm').textContent='Enter a valid email address.';return}$('#subm').textContent='Subscribing…';try{const r=await fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:v})});const j=await r.json();$('#subm').textContent=j.ok?'Subscribed. Tomorrow’s fact is on its way.':(j.error||'Could not subscribe. Try again.')}catch(e){$('#subm').textContent='Could not subscribe. Try again.'}};
 $('#send').onclick=()=>{const ok=$('#n').value&&/\S+@\S+\.\S+/.test($('#e2').value)&&$('#m').value;$('#sm').textContent=ok?'Message sent (preview only, nothing is stored).':'Fill in your name, a valid email and a message.'};
 /* theme */
 function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('dn-theme',t)}catch(e){}}
@@ -374,5 +388,6 @@ addEventListener('resize',()=>{sizeV();upd()});
 addEventListener('scroll',upd,{passive:true});new ResizeObserver(measure).observe(document.body);loadV();
 go(location.hash.slice(1)||'home');
 </script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6a23f040efd34c7397905ee828d8fe38"}'></script>
 </body>
 </html>
