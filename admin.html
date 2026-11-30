@@ -5,36 +5,95 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>denoriva — Admin</title>
 <style>
-:root{--bg:#070b1d;--card:rgba(255,255,255,.06);--edge:rgba(255,255,255,.14);--txt:#eef2ff;--muted:#9aa3c7;--acc:#7c9cff;--good:#3ddc84;--bad:#ff6b6b}
+:root{--bg:#070b1d;--card:rgba(255,255,255,.06);--edge:rgba(255,255,255,.14);--txt:#eef2ff;--muted:#9aa3c7;--acc:#7c9cff;--good:#3ddc84;--bad:#ff6b6b;--warn:#ffb020}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 600px at 70% -10%,#1b2a6b 0%,transparent 60%),radial-gradient(800px 500px at 10% 110%,#3b1d6e 0%,transparent 55%),var(--bg);color:var(--txt);min-height:100vh;padding:24px 14px 60px}
-.wrap{max-width:860px;margin:0 auto}
+.wrap{max-width:1120px;margin:0 auto}
 h1{font-size:26px;margin:6px 0 2px}
 .sub{color:var(--muted);font-size:14px;margin:0 0 18px}
 .card{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:16px;margin:0 0 14px;backdrop-filter:blur(8px)}
 .card h2{font-size:17px;margin:0 0 12px}
+.card h3{font-size:15px;margin:14px 0 8px}
 label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
 input,select,textarea{width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--edge);background:rgba(0,0,0,.35);color:var(--txt);font-size:14px}
 textarea{min-height:56px;resize:vertical}
+input[type=checkbox]{width:auto}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row>*{flex:1;min-width:140px}
 button{cursor:pointer;border:0;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:600;background:var(--acc);color:#06102e}
 button.ghost{background:transparent;border:1px solid var(--edge);color:var(--txt)}
 button.danger{background:transparent;border:1px solid var(--bad);color:var(--bad)}
+button.warnb{background:transparent;border:1px solid var(--warn);color:var(--warn)}
+button.sm{padding:6px 10px;font-size:12px}
 button:disabled{opacity:.5;cursor:default}
 .item{border:1px solid var(--edge);border-radius:12px;padding:12px;margin:0 0 10px;background:rgba(0,0,0,.2)}
-.item .head{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.item .head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
 .item .head b{font-size:14px}
 .item .head span{font-size:12px;color:var(--muted)}
-#msg{position:sticky;top:10px;z-index:5;display:none;padding:12px 14px;border-radius:12px;margin:0 0 14px;font-weight:600}
+#msg{position:sticky;top:10px;z-index:50;display:none;padding:12px 14px;border-radius:12px;margin:0 0 14px;font-weight:600}
 #msg.ok{display:block;background:#0f3d24;color:#b9f5d2;border:1px solid #1f7a45}
 #msg.err{display:block;background:#3d0f0f;color:#ffc4c4;border:1px solid #7a1f1f}
 #login{max-width:420px;margin:12vh auto 0}
 .small{font-size:12px;color:var(--muted)}
+.warn{font-size:12px;color:var(--warn);font-weight:600}
+.bad{font-size:12px;color:var(--bad);font-weight:600}
+.good{font-size:12px;color:var(--good);font-weight:600}
 ul.clean{list-style:none;padding:0;margin:0}
 ul.clean li{padding:6px 0;border-bottom:1px solid var(--edge);font-size:13px;word-break:break-all}
-.hidden{display:none}
+.hidden{display:none!important}
 .thumb{max-width:120px;border-radius:8px;margin-top:6px;display:block}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;border:1px solid var(--edge);color:var(--muted)}
+.badge.published{color:var(--good);border-color:var(--good)}
+.badge.draft{color:var(--warn);border-color:var(--warn)}
+.badge.scheduled{color:var(--acc);border-color:var(--acc)}
+.badge.archived{color:var(--muted)}
+.layout{display:flex;gap:16px;align-items:flex-start}
+.sidebar{width:210px;flex:0 0 210px;position:sticky;top:14px}
+.sidebar .card{padding:10px}
+.navbtn{display:block;width:100%;text-align:left;background:transparent;color:var(--txt);border:0;border-radius:8px;padding:9px 10px;font-size:14px;font-weight:500}
+.navbtn:hover{background:rgba(255,255,255,.07)}
+.navbtn.active{background:var(--acc);color:#06102e;font-weight:700}
+.main{flex:1;min-width:0}
+.section{display:none}
+.section.active{display:block}
+#navToggle{display:none;margin-bottom:12px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabbtn{background:transparent;border:1px solid var(--edge);color:var(--txt);padding:8px 14px}
+.tabbtn.active{background:var(--acc);color:#06102e}
+.toolbar{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}
+.toolbar button{background:rgba(255,255,255,.08);color:var(--txt);padding:6px 10px;font-size:12px}
+.rich{border:1px solid var(--edge);border-radius:10px;background:rgba(0,0,0,.35);padding:10px;min-height:160px;font-size:14px;line-height:1.6;outline:none}
+.rich:empty:before{content:attr(data-ph);color:var(--muted)}
+.rich h2,.rich h3{margin:8px 0}
+.rich blockquote{border-left:3px solid var(--acc);margin:8px 0;padding:4px 12px;color:var(--muted)}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.media-item{border:1px solid var(--edge);border-radius:12px;padding:8px;background:rgba(0,0,0,.2);font-size:12px;word-break:break-all}
+.media-item img{width:100%;border-radius:8px;display:block;margin-bottom:6px;aspect-ratio:16/9;object-fit:cover;background:#111}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.stat{border:1px solid var(--edge);border-radius:12px;padding:12px;background:rgba(0,0,0,.2)}
+.stat b{font-size:22px;display:block}
+.stat span{font-size:12px;color:var(--muted)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.calday{border:1px solid var(--edge);border-radius:8px;min-height:64px;padding:6px;font-size:12px;cursor:pointer;background:rgba(0,0,0,.2)}
+.calday.gap{border-color:var(--warn);background:rgba(255,176,32,.07)}
+.calday.has{border-color:var(--good)}
+.calday.today{outline:2px solid var(--acc)}
+.calday .n{font-weight:700}
+.calday .t{color:var(--muted);font-size:11px;overflow:hidden}
+.calhead{font-size:12px;color:var(--muted);text-align:center;padding:4px}
+.checkline{display:flex;gap:8px;align-items:center;padding:5px 0;font-size:14px}
+.checkline input{flex:0 0 auto}
+.picker label{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--txt);margin:0;padding:5px 0}
+.picker input{flex:0 0 auto}
+.kv{font-size:13px}
+.kv b{color:var(--txt)}
+@media (max-width:820px){
+  .layout{flex-direction:column}
+  .sidebar{position:static;width:100%;flex:1 1 auto;display:none}
+  .sidebar.open{display:block}
+  #navToggle{display:inline-block}
+  .wrap{padding:0 2px}
+}
 </style>
 </head>
 <body>
@@ -44,16 +103,27 @@ ul.clean li{padding:6px 0;border-bottom:1px solid var(--edge);font-size:13px;wor
 <div id="login" class="card">
   <h1>denoriva admin</h1>
   <p class="sub">Sign in to edit the website. The password is kept only in this tab.</p>
-  <label>Admin password</label>
-  <input id="pw" type="password" autocomplete="current-password" placeholder="Admin password">
-  <div style="height:12px"></div>
-  <button id="loginBtn" style="width:100%">Log in</button>
-  <p class="small" id="loginErr"></p>
+  <div id="pwStep">
+    <label>Admin password</label>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Admin password">
+    <div style="height:12px"></div>
+    <button id="loginBtn" style="width:100%">Log in</button>
+    <p class="small" id="loginErr"></p>
+  </div>
+  <div id="totpStep" class="hidden">
+    <label>Two-factor code</label>
+    <input id="totpCode" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code (or an 8-digit backup code)" maxlength="8">
+    <div style="height:12px"></div>
+    <button id="totpBtn" style="width:100%">Verify code</button>
+    <div style="height:8px"></div>
+    <button id="totpBack" class="ghost" style="width:100%">Back to password</button>
+    <p class="small" id="totpErr"></p>
+  </div>
 </div>
 
 <div id="panel" class="hidden">
   <h1>denoriva admin</h1>
-  <p class="sub">Changes go live on <a href="/" style="color:var(--acc)">denoriva.uzairkadher.tech</a> as soon as you save. <button class="ghost" id="logoutBtn" style="padding:4px 10px;font-size:12px">Log out</button></p>
+  <p class="sub">Changes go live on <a href="/" style="color:var(--acc)">denoriva.uzairkadher.tech</a> as soon as you save. <button class="ghost sm" id="logoutBtn">Log out</button></p>
 
   <div class="row" style="margin-bottom:14px">
     <button id="saveBtn">Save all changes</button>
@@ -61,232 +131,1409 @@ ul.clean li{padding:6px 0;border-bottom:1px solid var(--edge);font-size:13px;wor
     <button id="refreshBtn" class="ghost">Reload from site</button>
   </div>
 
-  <div class="card">
-    <h2>Today&rsquo;s fact</h2>
-    <div class="row">
-      <div><label>Category</label><select id="tfCat"></select></div>
-      <div style="flex:3"><label>Title</label><input id="tfTitle" placeholder="Scientists found a tiny dragon — 156 million years old."></div>
+  <div class="layout">
+    <div class="sidebar" id="sidebar">
+      <div class="card">
+        <button class="navbtn active" data-sec="dashboard">Dashboard</button>
+        <button class="navbtn" data-sec="content">Content</button>
+        <button class="navbtn" data-sec="media">Media Library</button>
+        <button class="navbtn" data-sec="categories">Categories</button>
+        <button class="navbtn" data-sec="homepage">Homepage</button>
+        <button class="navbtn" data-sec="calendar">Calendar</button>
+        <button class="navbtn" data-sec="platforms">Platform Links</button>
+        <button class="navbtn" data-sec="seo">SEO</button>
+        <button class="navbtn" data-sec="analytics">Analytics</button>
+        <button class="navbtn" data-sec="activity">Activity</button>
+        <button class="navbtn" data-sec="security">Security</button>
+        <button class="navbtn" data-sec="backup">Backup &amp; Restore</button>
+        <button class="navbtn" data-sec="health">Health</button>
+        <button class="navbtn" data-sec="subscribers">Subscribers</button>
+      </div>
     </div>
-    <label>Text</label>
-    <textarea id="tfText" placeholder="One or two sentences about the fact."></textarea>
-  </div>
+    <div class="main">
+      <button id="navToggle" class="ghost">Menu</button>
 
-  <div class="card">
-    <h2>Articles <button class="ghost" id="addArticle" style="float:right;padding:6px 12px">+ Add article</button></h2>
-    <div id="articles"></div>
-  </div>
+      <!-- DASHBOARD -->
+      <div class="section active" id="sec-dashboard">
+        <div class="card"><h2>Dashboard</h2><div class="statgrid" id="dashCounts"></div>
+          <div id="dashGaps"></div>
+          <h3>Most-viewed (real data only)</h3><div id="dashTop"></div>
+          <h3>Health summary</h3><div id="dashHealth" class="small">Loading…</div>
+          <h3>Recent activity</h3><ul class="clean" id="dashActivity"><li class="small">Loading…</li></ul>
+          <h3>Quick links</h3>
+          <div class="row">
+            <button class="ghost" data-goto="content">Edit content</button>
+            <button class="ghost" data-goto="media">Media library</button>
+            <button class="ghost" data-goto="calendar">Calendar</button>
+            <button class="ghost" data-goto="backup">Backup</button>
+          </div>
+        </div>
+      </div>
 
-  <div class="card">
-    <h2>Videos <button class="ghost" id="addVideo" style="float:right;padding:6px 12px">+ Add video</button></h2>
-    <div id="videos"></div>
-  </div>
+      <!-- CONTENT -->
+      <div class="section" id="sec-content">
+        <div class="card">
+          <h2>Content</h2>
+          <div class="row">
+            <div style="flex:2"><label>Search</label><input id="contentSearch" placeholder="Search title or text…"></div>
+            <div><label>Status</label><select id="contentStatusFilter"><option value="">All statuses</option><option value="published">Published</option><option value="draft">Draft</option><option value="scheduled">Scheduled</option><option value="archived">Archived</option></select></div>
+            <div><label>Category</label><select id="contentCatFilter"><option value="">All categories</option></select></div>
+          </div>
+          <div class="tabs" style="margin-top:12px">
+            <button class="tabbtn active" data-tab="facts">Facts</button>
+            <button class="tabbtn" data-tab="articles">Articles</button>
+            <button class="tabbtn" data-tab="videos">Videos</button>
+          </div>
+          <div id="tab-facts">
+            <button class="ghost sm" id="addFactBtn">+ Schedule a fact</button>
+            <div id="factsList" style="margin-top:10px"></div>
+            <h3>Fact archive</h3>
+            <input id="factArchiveSearch" placeholder="Search archive by title or date…">
+            <div id="factArchiveList" style="margin-top:10px"></div>
+          </div>
+          <div id="tab-articles" class="hidden">
+            <button class="ghost sm" id="addArticle">+ Add article</button>
+            <div id="articlesList" style="margin-top:10px"></div>
+          </div>
+          <div id="tab-videos" class="hidden">
+            <button class="ghost sm" id="addVideo">+ Add video</button>
+            <div id="videosList" style="margin-top:10px"></div>
+          </div>
+        </div>
 
-  <div class="card">
-    <h2>Platform links <button class="ghost" id="addPlatform" style="float:right;padding:6px 12px">+ Add platform</button></h2>
-    <div id="platforms"></div>
-  </div>
+        <!-- Fact editor -->
+        <div class="card hidden" id="factEditor">
+          <h2 id="feHeading">Edit fact</h2>
+          <p class="warn hidden" id="feDupWarn"></p>
+          <div class="row">
+            <div><label>Category</label><select id="feCat"></select></div>
+            <div style="flex:3"><label>Title</label><input id="feTitle"></div>
+          </div>
+          <label>Text</label><textarea id="feText"></textarea>
+          <label>Sources</label><div id="feSources"></div>
+          <button class="ghost sm" id="feAddSource">+ Add source</button>
+          <div class="row">
+            <div><label>Status</label><select id="feStatus"><option value="published">Published</option><option value="scheduled">Scheduled</option><option value="draft">Draft</option><option value="archived">Archived</option></select></div>
+            <div><label>Date / schedule</label><input id="feSched" type="date"></div>
+            <div><label>Verification note</label><input id="feNote" placeholder="e.g. checked against the paper"></div>
+          </div>
+          <div class="checkline"><input type="checkbox" id="feVerified"><label for="feVerified" style="margin:0;color:var(--txt)">Verified</label></div>
+          <div class="row" style="margin-top:10px">
+            <button id="feSave">Save fact</button>
+            <button class="ghost" id="feClose">Close</button>
+          </div>
+        </div>
 
-  <div class="card">
-    <h2>Change log <span class="small">(last 20 saves)</span></h2>
-    <ul class="clean" id="history"><li class="small">Loading…</li></ul>
-  </div>
+        <!-- Article editor -->
+        <div class="card hidden" id="articleEditor">
+          <h2 id="aeHeading">Edit article</h2>
+          <p class="warn hidden" id="aeApprovalWarn"></p>
+          <div class="row">
+            <div><label>Category</label><select id="aeCat"></select></div>
+            <div><label>Status</label><select id="aeStatus"><option value="draft">Draft</option><option value="scheduled">Scheduled</option><option value="published">Published</option><option value="archived">Archived</option></select></div>
+            <div><label>Schedule (datetime)</label><input id="aeSched" type="datetime-local"></div>
+          </div>
+          <div class="row">
+            <div style="flex:3"><label>Title</label><input id="aeTitle"></div>
+            <div><label>Read time (auto)</label><input id="aeRead" readonly></div>
+          </div>
+          <label>Excerpt</label><textarea id="aeExcerpt"></textarea>
+          <label>Link (external article URL, if any)</label><input id="aeLink" placeholder="https://…">
+          <label>Body</label>
+          <div class="toolbar" id="aeToolbar">
+            <button type="button" data-cmd="bold"><b>B</b></button>
+            <button type="button" data-cmd="italic"><i>I</i></button>
+            <button type="button" data-cmd="formatBlock:h2">H2</button>
+            <button type="button" data-cmd="formatBlock:h3">H3</button>
+            <button type="button" data-cmd="insertUnorderedList">• List</button>
+            <button type="button" data-cmd="insertOrderedList">1. List</button>
+            <button type="button" data-cmd="formatBlock:blockquote">Quote</button>
+            <button type="button" data-cmd="createLink">Link</button>
+            <button type="button" data-cmd="insertImage">Image</button>
+            <button type="button" data-cmd="removeFormat">Clear</button>
+          </div>
+          <div class="rich" id="aeBody" contenteditable="true" data-ph="Write the article body here…"></div>
+          <p class="small" id="aeReadTime"></p>
+          <label>Image URL</label>
+          <input id="aeImage" placeholder="https://… or /api/img/…">
+          <p class="warn hidden" id="aeImageWarn"></p>
+          <div id="aeImagePreview"></div>
+          <label>Or upload a thumbnail (under 1MB)</label>
+          <input type="file" accept="image/*" id="aeUpload">
+          <label>Sources</label><div id="aeSources"></div>
+          <button class="ghost sm" id="aeAddSource">+ Add source</button>
+          <label>Related articles</label><div class="picker" id="aeRelated"></div>
+          <h3>SEO</h3>
+          <div class="row">
+            <div style="flex:2"><label>SEO title</label><input id="aeSeoTitle"></div>
+            <div><label>Slug</label><input id="aeSeoSlug" placeholder="article-slug"></div>
+          </div>
+          <label>Meta description</label><textarea id="aeSeoDesc"></textarea>
+          <div class="row">
+            <div><label>Canonical URL</label><input id="aeSeoCanon" placeholder="https://…"></div>
+            <div><label>OG image</label><input id="aeSeoOg" placeholder="https://… or /api/img/…"></div>
+          </div>
+          <div class="checkline"><input type="checkbox" id="aeSeoNoindex"><label for="aeSeoNoindex" style="margin:0;color:var(--txt)">Noindex (hide from search)</label></div>
+          <h3>Editorial checklist</h3>
+          <div id="aeChecklist"></div>
+          <label>Internal notes (never published)</label><textarea id="aeNotes" placeholder="Notes for editors only…"></textarea>
+          <p class="small" id="aeAutosaveNote"></p>
+          <div class="row" style="margin-top:10px">
+            <button id="aeSaveDraft">Save draft</button>
+            <button id="aePublish">Publish</button>
+            <button class="ghost" id="aeUnpublish">Unpublish</button>
+            <button class="ghost" id="aePreviewBtn">Preview</button>
+            <button class="ghost" id="aeClose">Close</button>
+          </div>
+          <h3>Versions</h3>
+          <ul class="clean" id="aeVersions"><li class="small">No versions loaded.</li></ul>
+          <div class="card hidden" id="aePreviewBox" style="margin-top:12px"><h3>Preview</h3><div id="aePreview"></div></div>
+        </div>
 
-  <div class="card">
-    <h2>Email subscribers <span class="small" id="subCount"></span></h2>
-    <ul class="clean" id="subs"><li class="small">Loading…</li></ul>
+        <!-- Video editor -->
+        <div class="card hidden" id="videoEditor">
+          <h2 id="veHeading">Edit video</h2>
+          <div class="row">
+            <div><label>Category</label><select id="veCat"></select></div>
+            <div><label>Type</label><select id="veKind"><option value="short">Short</option><option value="long">Long-form</option></select></div>
+            <div><label>Status</label><select id="veStatus"><option value="published">Published</option><option value="draft">Draft</option><option value="scheduled">Scheduled</option><option value="archived">Archived</option></select></div>
+          </div>
+          <label>Title</label><input id="veTitle">
+          <div class="row">
+            <div style="flex:2"><label>Link (YouTube)</label><input id="veLink" placeholder="https://www.youtube.com/shorts/…"></div>
+            <div><label>Duration</label><input id="veDuration" placeholder="9:28"></div>
+          </div>
+          <label>Description</label><textarea id="veDesc"></textarea>
+          <label>Thumbnail URL</label>
+          <input id="veImage" placeholder="Auto-filled from the YouTube link">
+          <p class="warn hidden" id="veImageWarn"></p>
+          <div id="veImagePreview"></div>
+          <label>Or upload a thumbnail (under 1MB)</label>
+          <input type="file" accept="image/*" id="veUpload">
+          <div class="row">
+            <div><label>Views (real number, or blank = not available)</label><input id="veViews" type="number" min="0" placeholder="not available"></div>
+            <div><label>Publish date</label><input id="vePublishedAt" type="date"></div>
+            <div><label>Schedule (datetime)</label><input id="veSched" type="datetime-local"></div>
+          </div>
+          <label>Internal notes (never published)</label><textarea id="veNotes"></textarea>
+          <div class="row" style="margin-top:10px">
+            <button id="veSave">Save video</button>
+            <button class="ghost" id="veClose">Close</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MEDIA -->
+      <div class="section" id="sec-media">
+        <div class="card">
+          <h2>Media Library</h2>
+          <div class="row">
+            <div style="flex:2"><label>Search</label><input id="mediaSearch" placeholder="Search by name or id…"></div>
+            <div><label>Upload (under 1MB)</label><input type="file" accept="image/*" id="mediaUpload"></div>
+            <div style="flex:0"><label>&nbsp;</label><button class="ghost" id="mediaRebuild">Rebuild index</button></div>
+          </div>
+          <p class="small" id="mediaNote"></p>
+          <div class="media-grid" id="mediaGrid" style="margin-top:12px"></div>
+        </div>
+      </div>
+
+      <!-- CATEGORIES -->
+      <div class="section" id="sec-categories">
+        <div class="card">
+          <h2>Categories</h2>
+          <div id="catList"></div>
+          <h3>Add category</h3>
+          <div class="row">
+            <div><label>Name</label><input id="catName" placeholder="Astronomy"></div>
+            <div><label>Slug</label><input id="catSlug" placeholder="astronomy"></div>
+            <div><label>Order</label><input id="catOrder" type="number" min="0" value="0"></div>
+          </div>
+          <label>Description</label><input id="catDesc" placeholder="Short description">
+          <label>Image URL</label><input id="catImage" placeholder="https://… or /api/img/…">
+          <div style="margin-top:10px"><button id="catAdd">Add category</button></div>
+        </div>
+      </div>
+
+      <!-- HOMEPAGE -->
+      <div class="section" id="sec-homepage">
+        <div class="card">
+          <h2>Homepage</h2>
+          <h3>Featured articles</h3><div class="picker" id="hpFeatArticles"></div>
+          <h3>Featured videos</h3><div class="picker" id="hpFeatVideos"></div>
+          <h3>Editor&rsquo;s Picks</h3><div class="picker" id="hpPicks"></div>
+          <h3>Section order</h3><div id="hpSectionOrder"></div>
+          <h3>Most-viewed video order</h3>
+          <p class="small">Auto-sorted by real views where available; use the arrows for a manual override.</p>
+          <div class="row"><button class="ghost sm" id="hpAutoSort">Auto-sort by views</button></div>
+          <div id="hpOrder" style="margin-top:10px"></div>
+          <h3>Preview (section order)</h3>
+          <div id="hpPreview"></div>
+        </div>
+      </div>
+
+      <!-- CALENDAR -->
+      <div class="section" id="sec-calendar">
+        <div class="card">
+          <h2>Calendar</h2>
+          <div class="row">
+            <button class="ghost sm" id="calPrev">&larr; Prev</button>
+            <button class="ghost sm" id="calNext">Next &rarr;</button>
+            <div><b id="calTitle"></b></div>
+          </div>
+          <div class="cal" id="calGrid" style="margin-top:12px"></div>
+          <p class="small">Days outlined in amber have no fact scheduled or published — a publishing gap.</p>
+          <h3>Selected day</h3>
+          <ul class="clean" id="calDayItems"><li class="small">Click a day to see its items.</li></ul>
+        </div>
+      </div>
+
+      <!-- PLATFORMS -->
+      <div class="section" id="sec-platforms">
+        <div class="card">
+          <h2>Platform Links</h2>
+          <button class="ghost sm" id="checkLinksBtn">Check links</button>
+          <div id="linkResults" style="margin-top:10px"></div>
+          <div id="platList" style="margin-top:10px"></div>
+          <h3>Add platform</h3>
+          <div class="row">
+            <div><label>Name</label><input id="platName" placeholder="YouTube"></div>
+            <div style="flex:2"><label>URL</label><input id="platUrl" placeholder="https://…"></div>
+          </div>
+          <div style="margin-top:10px"><button id="platAdd">Add platform</button></div>
+        </div>
+      </div>
+
+      <!-- SEO -->
+      <div class="section" id="sec-seo">
+        <div class="card">
+          <h2>SEO</h2>
+          <label>Site title</label><input id="seoTitle">
+          <label>Site description</label><textarea id="seoDesc"></textarea>
+          <label>Default OG image</label><input id="seoOg" placeholder="https://… or /api/img/…">
+          <h3>Per-article SEO status</h3>
+          <p class="small">Missing title, description or slug is flagged.</p>
+          <div id="seoArticleList"></div>
+        </div>
+      </div>
+
+      <!-- ANALYTICS -->
+      <div class="section" id="sec-analytics">
+        <div class="card">
+          <h2>Analytics (lite)</h2>
+          <div class="statgrid" id="anCounts"></div>
+          <h3>Most-viewed articles</h3><div id="anTopArticles"></div>
+          <h3>Most-viewed videos</h3><div id="anTopVideos"></div>
+          <h3>Subscribers</h3><div id="anSubs" class="small"></div>
+          <p class="small" id="anNote">Cloudflare Web Analytics is not connected yet.</p>
+        </div>
+      </div>
+
+      <!-- ACTIVITY -->
+      <div class="section" id="sec-activity">
+        <div class="card">
+          <h2>Activity</h2>
+          <div class="row">
+            <div><label>Filter</label><input id="actFilter" placeholder="Filter by action, actor or detail…"></div>
+          </div>
+          <ul class="clean" id="actList" style="margin-top:10px"><li class="small">Loading…</li></ul>
+          <h3>Change log <span class="small">(last 20 saves)</span></h3>
+          <ul class="clean" id="history"><li class="small">Loading…</li></ul>
+        </div>
+      </div>
+
+      <!-- SECURITY -->
+      <div class="section" id="sec-security">
+        <div class="card">
+          <h2>Security</h2>
+          <h3>Two-factor authentication (TOTP)</h3>
+          <p class="small" id="mfaStatus">Loading…</p>
+          <button class="ghost sm" id="mfaSetupBtn">Set up MFA</button>
+          <div id="mfaSecretBox" class="hidden" style="margin-top:10px">
+            <label>Secret (enter in your authenticator app)</label>
+            <input id="mfaSecret" readonly>
+            <label>otpauth URL (copy into your authenticator app)</label>
+            <input id="mfaOtpUrl" readonly>
+            <div class="row" style="margin-top:8px">
+              <button class="ghost sm" id="mfaCopySecret">Copy secret</button>
+              <button class="ghost sm" id="mfaCopyUrl">Copy otpauth URL</button>
+            </div>
+            <label>Code from your authenticator app</label>
+            <input id="mfaVerifyCode" inputmode="numeric" placeholder="6-digit code" maxlength="6">
+            <div style="margin-top:8px"><button id="mfaVerifyBtn">Verify &amp; enable MFA</button></div>
+          </div>
+          <div id="mfaBackupCodes" class="hidden" style="margin-top:10px">
+            <p class="warn">Backup codes — shown once. Save them somewhere safe.</p>
+            <ul class="clean" id="mfaBackupList"></ul>
+          </div>
+          <div style="margin-top:10px"><button class="danger sm" id="mfaDisableBtn">Disable MFA</button></div>
+          <h3>Active sessions</h3>
+          <ul class="clean" id="sessList"><li class="small">Loading…</li></ul>
+          <div style="margin-top:8px"><button class="danger sm" id="revokeAllBtn">Revoke all sessions</button></div>
+          <h3>Security settings</h3>
+          <div class="row">
+            <div><label>Max failed attempts</label><input id="secMaxAttempts" type="number" min="1"></div>
+            <div><label>Lockout (minutes)</label><input id="secLockout" type="number" min="1"></div>
+            <div><label>Session length (hours)</label><input id="secSessionHours" type="number" min="1"></div>
+          </div>
+          <div style="margin-top:10px"><button id="secSave">Save security settings</button></div>
+          <h3>Recent auth events</h3>
+          <ul class="clean" id="secAuthEvents"><li class="small">Loading…</li></ul>
+        </div>
+      </div>
+
+      <!-- BACKUP -->
+      <div class="section" id="sec-backup">
+        <div class="card">
+          <h2>Backup &amp; Restore</h2>
+          <div class="row">
+            <button id="dlBackupBtn">Download full backup (JSON)</button>
+          </div>
+          <h3>Restore from backup</h3>
+          <label>Backup file (JSON)</label>
+          <input type="file" accept="application/json,.json" id="restoreFile">
+          <div id="restoreDry" style="margin-top:10px"></div>
+          <div style="margin-top:10px"><button class="danger hidden" id="restoreConfirm">Confirm restore</button></div>
+          <p class="small" id="restoreResult"></p>
+          <h3>Export</h3>
+          <div class="row">
+            <button class="ghost sm" id="expArticlesJson">Articles (JSON)</button>
+            <button class="ghost sm" id="expArticlesCsv">Articles (CSV)</button>
+            <button class="ghost sm" id="expFactsJson">Facts (JSON)</button>
+            <button class="ghost sm" id="expFactsCsv">Facts (CSV)</button>
+          </div>
+          <h3>Import</h3>
+          <label>File (JSON or CSV — articles or facts)</label>
+          <input type="file" accept=".json,.csv,application/json,text/csv" id="importFile">
+          <p class="small" id="importResult"></p>
+        </div>
+      </div>
+
+      <!-- HEALTH -->
+      <div class="section" id="sec-health">
+        <div class="card">
+          <h2>Health</h2>
+          <button class="ghost sm" id="healthRun">Run health check now</button>
+          <div id="healthOut" style="margin-top:12px" class="small">Loading…</div>
+        </div>
+      </div>
+
+      <!-- SUBSCRIBERS -->
+      <div class="section" id="sec-subscribers">
+        <div class="card">
+          <h2>Email subscribers <span class="small" id="subCount"></span></h2>
+          <button class="ghost sm" id="subsExport">Export subscribers (CSV)</button>
+          <ul class="clean" id="subs" style="margin-top:10px"><li class="small">Loading…</li></ul>
+        </div>
+      </div>
+
+    </div>
   </div>
 </div>
 </div>
 
 <script>
-const CATS=[['space','Space'],['ocean','Ocean'],['body','Body'],['animals','Animals'],['earth','Earth'],['tech','Tech']];
-let content=null;
-let pw=sessionStorage.getItem('dn-admin-pw')||'';
+'use strict';
+/* denoriva admin v2 — single file, no external libs.
+   Auth: session token (Bearer) in sessionStorage, legacy X-Admin-Password
+   header fallback. Password is never stored in sessionStorage. */
+const OLD_CATS=[['space','Space'],['ocean','Ocean'],['body','Body'],['animals','Animals'],['earth','Earth'],['tech','Tech']];
+const DEFAULT_CATS=[
+  {id:'astronomy',name:'Astronomy',slug:'astronomy',description:'Space, stars, planets and the universe.',image:'',order:0},
+  {id:'biology',name:'Biology',slug:'biology',description:'Animals, plants and the living world.',image:'',order:1},
+  {id:'physics',name:'Physics',slug:'physics',description:'Matter, energy, forces and how things work.',image:'',order:2},
+  {id:'technology',name:'Technology',slug:'technology',description:'Computers, engineering and inventions.',image:'',order:3},
+  {id:'earth-science',name:'Earth Science',slug:'earth-science',description:'Earth, oceans, weather and geology.',image:'',order:4},
+  {id:'history',name:'History',slug:'history',description:'Science through history.',image:'',order:5}
+];
+const OLD_TO_NEW={space:'astronomy',earth:'earth-science',animals:'biology',body:'biology',tech:'technology',ocean:'earth-science'};
+const KNOWN_BROKEN_IMG='imgmx32awlcc6cd'; // 67-byte broken upload found 30 Nov 2026
+const CHECK_ITEMS=[['sources','Sources checked'],['spelling','Spelling checked'],['thumbnail','Custom thumbnail set'],['seo','SEO fields filled'],['mobilePreview','Mobile preview checked'],['approved','Approved']];
+let content=null, token=sessionStorage.getItem('dn-admin-token')||'', pw='';
+let totpChallenge=null, mediaIndex=null, activityLog=[], linkReport=null, healthData=null, secData=null;
+let editingArticle=null, editingVideo=null, editingFact=null, calCursor=new Date(), pendingRestore=null, autosaveTimer=null;
 const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-function showMsg(t,ok){const m=$('#msg');m.textContent=t;m.className=ok?'ok':'err';m.style.display='block';setTimeout(()=>{m.style.display='none'},5000);}
-function ytThumb(url){
-  const m=String(url||'').match(/(?:youtube\.com\/(?:shorts\/|watch\?v=)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-  return m?'https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg':'';
-}
-function catOptions(sel){return CATS.map(c=>`<option value="${c[0]}"${c[0]===sel?' selected':''}>${c[1]}</option>`).join('');}
-function field(label,cls,val,ph){return `<div><label>${label}</label><input class="${cls}" value="${esc(val)}" placeholder="${esc(ph||'')}"></div>`;}
+const fmtBytes=n=>n==null?'not available':(n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB');
+const fmtViews=v=>(v==null||v==='')?'not available':String(v);
+const isDefaultThumb=u=>/i\.ytimg\.com\/vi\/[^/]+\/(hqdefault|default|mqdefault|sddefault)\.jpg/i.test(String(u||''));
+const isCustomImg=u=>String(u||'').indexOf('/api/img/')===0;
+function showMsg(t,ok){const m=$('#msg');m.textContent=t;m.className=ok?'ok':'err';m.style.display='block';clearTimeout(m._t);m._t=setTimeout(()=>{m.style.display='none'},6000);}
+function ytThumb(url){const m=String(url||'').match(/(?:youtube\.com\/(?:shorts\/|watch\?v=)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);return m?'https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg':'';}
+function ytId(url){const m=String(url||'').match(/(?:youtube\.com\/(?:shorts\/|watch\?v=)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);return m?m[1]:'';}
+function mapCat(c){if(!c)return 'astronomy';return OLD_TO_NEW[c]||c;}
+function catName(id){const c=(content&&content.categories||[]).find(x=>x.id===id||x.slug===id);if(c)return c.name;const o=OLD_CATS.find(x=>x[0]===id);return o?o[1]:(id||'—');}
+function catOptions(sel){const cats=content&&content.categories&&content.categories.length?content.categories:DEFAULT_CATS;return cats.map(c=>`<option value="${esc(c.id)}"${c.id===sel?' selected':''}>${esc(c.name)}</option>`).join('');}
+function statusBadge(s){return `<span class="badge ${esc(s||'published')}">${esc(s||'published')}</span>`;}
+function newId(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 
-function render(){
-  $('#tfCat').innerHTML=catOptions(content.todayFact.category||'space');
-  $('#tfTitle').value=content.todayFact.title||'';
-  $('#tfText').value=content.todayFact.text||'';
-  $('#articles').innerHTML=content.articles.map((a,i)=>`
-    <div class="item" data-i="${i}">
-      <div class="head"><b>Article ${i+1}</b><span>${esc(a.category||'')}</span></div>
-      <div class="row">
-        <div><label>Category</label><select class="f-cat">${catOptions(a.category)}</select></div>
-        <div style="flex:3"><label>Title</label><input class="f-title" value="${esc(a.title)}"></div>
-      </div>
-      <label>Excerpt</label><textarea class="f-excerpt">${esc(a.excerpt)}</textarea>
-      <div class="row">
-        <div style="flex:2"><label>Link</label><input class="f-link" value="${esc(a.link)}" placeholder="https://…"></div>
-        <div><label>Read time</label><input class="f-read" value="${esc(a.read||'')}"></div>
-      </div>
-      <label>Image URL</label>
-      <input class="f-image" value="${esc(a.image||'')}" placeholder="https://… (auto-filled from YouTube link)">
-      ${a.image?`<img class="thumb" src="${esc(a.image)}" alt="">`:''}
-      <label>Or upload a thumbnail (under 1MB)</label>
-      <input type="file" accept="image/*" class="f-upload">
-      <div style="margin-top:10px"><button class="danger del-article">Delete article</button></div>
-    </div>`).join('')||'<p class="small">No articles yet.</p>';
-
-  const shorts=(content.videos.shorts||[]).map((v,i)=>({v,kind:'short',i}));
-  const longs=(content.videos.long||[]).map((v,i)=>({v,kind:'long',i}));
-  $('#videos').innerHTML=shorts.concat(longs).map(o=>{const v=o.v;return `
-    <div class="item" data-kind="${o.kind}" data-i="${o.i}">
-      <div class="head"><b>${o.kind==='short'?'Short':'Long-form'} ${o.i+1}</b></div>
-      <div class="row">
-        <div><label>Category</label><select class="f-cat">${catOptions(v.category)}</select></div>
-        <div><label>Type</label><select class="f-kind"><option value="short"${o.kind==='short'?' selected':''}>Short</option><option value="long"${o.kind==='long'?' selected':''}>Long-form</option></select></div>
-        <div style="flex:3"><label>Title</label><input class="f-title" value="${esc(v.title)}"></div>
-      </div>
-      <div class="row">
-        <div style="flex:2"><label>Link (YouTube)</label><input class="f-link" value="${esc(v.link)}" placeholder="https://www.youtube.com/shorts/…"></div>
-        <div><label>Duration</label><input class="f-duration" value="${esc(v.duration||'')}" placeholder="9:28"></div>
-      </div>
-      <label>Thumbnail URL</label>
-      <input class="f-image" value="${esc(v.image||'')}" placeholder="Auto-filled from the YouTube link">
-      ${v.image?`<img class="thumb" src="${esc(v.image)}" alt="">`:''}
-      <label>Or upload a thumbnail (under 1MB)</label>
-      <input type="file" accept="image/*" class="f-upload">
-      <div style="margin-top:10px"><button class="danger del-video">Delete video</button></div>
-    </div>`;}).join('')||'<p class="small">No videos yet.</p>';
-
-  $('#platforms').innerHTML=content.platforms.map((p,i)=>`
-    <div class="item" data-i="${i}">
-      <div class="row">
-        <div><label>Name</label><input class="f-name" value="${esc(p.name)}"></div>
-        <div style="flex:3"><label>URL</label><input class="f-url" value="${esc(p.url)}"></div>
-      </div>
-      <div style="margin-top:10px"><button class="danger del-platform">Delete link</button></div>
-    </div>`).join('')||'<p class="small">No platform links yet.</p>';
-}
-
-function collect(){
-  content.todayFact={category:$('#tfCat').value,title:$('#tfTitle').value.trim(),text:$('#tfText').value.trim()};
-  content.articles=Array.from(document.querySelectorAll('#articles .item')).map(el=>({
-    category:el.querySelector('.f-cat').value,
-    title:el.querySelector('.f-title').value.trim(),
-    excerpt:el.querySelector('.f-excerpt').value.trim(),
-    read:el.querySelector('.f-read').value.trim(),
-    link:el.querySelector('.f-link').value.trim(),
-    image:el.querySelector('.f-image').value.trim()
-  })).filter(a=>a.title);
-  const shorts=[],longs=[];
-  document.querySelectorAll('#videos .item').forEach(el=>{
-    const v={category:el.querySelector('.f-cat').value,title:el.querySelector('.f-title').value.trim(),link:el.querySelector('.f-link').value.trim(),image:el.querySelector('.f-image').value.trim()};
-    const d=el.querySelector('.f-duration').value.trim(); if(d)v.duration=d;
-    if(!v.title)return;
-    (el.querySelector('.f-kind').value==='long'?longs:shorts).push(v);
-  });
-  content.videos={shorts:shorts,long:longs};
-  content.platforms=Array.from(document.querySelectorAll('#platforms .item')).map(el=>({
-    name:el.querySelector('.f-name').value.trim(),
-    url:el.querySelector('.f-url').value.trim()
-  })).filter(p=>p.name&&p.url);
-  return content;
-}
-
+/* ---------- API ---------- */
 async function api(path,opts){
   opts=opts||{};
-  opts.headers=Object.assign({'X-Admin-Password':pw},opts.headers||{});
-  const r=await fetch(path,opts);
+  const headers=Object.assign({},opts.headers||{});
+  if(token)headers['Authorization']='Bearer '+token;
+  else if(pw)headers['X-Admin-Password']=pw;
+  const r=await fetch(path,Object.assign({},opts,{headers}));
   const j=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error(j.error||('Request failed ('+r.status+')'));
   return j;
 }
+async function apiSoft(path,opts){try{return await api(path,opts);}catch(e){return null;}}
+async function saveContent(){
+  const data=collectSiteSeo();
+  const j=await api('/api/admin/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});
+  if(j&&j.ok===false)throw new Error(j.error||'Save rejected');
+  return j;
+}
 
+/* ---------- Migration (additive, client-side; Worker also migrates) ---------- */
+function migrate(c){
+  c=c||{};
+  if(!c.videos)c.videos={shorts:[],long:[]};
+  if(!c.videos.shorts)c.videos.shorts=[];
+  if(!c.videos.long)c.videos.long=[];
+  if(!c.articles)c.articles=[];
+  if(!c.platforms)c.platforms=[];
+  if(!c.todayFact)c.todayFact={category:'astronomy',title:'',text:''};
+  c.articles.forEach((a,i)=>{if(!a.id)a.id='a'+(i+1);if(!a.status)a.status='published';a.category=mapCat(a.category);if(!a.seo)a.seo={};if(!a.sources)a.sources=[];if(!a.related)a.related=[];if(!a.checklist)a.checklist={};if(a.views===undefined)a.views=null;});
+  c.videos.shorts.forEach((v,i)=>{if(!v.id)v.id='v'+(i+1);if(!v.status)v.status='published';v.category=mapCat(v.category);if(v.views===undefined)v.views=null;});
+  c.videos.long.forEach((v,i)=>{if(!v.id)v.id='vl'+(i+1);if(!v.status)v.status='published';v.category=mapCat(v.category);if(v.views===undefined)v.views=null;});
+  c.platforms.forEach(p=>{if(p.showOnSite===undefined)p.showOnSite=true;});
+  if(!c.categories||!c.categories.length)c.categories=JSON.parse(JSON.stringify(DEFAULT_CATS));
+  if(!c.factsArchive)c.factsArchive=[];
+  if(!c.factsScheduled)c.factsScheduled=[];
+  if(!c.todayFact.status)c.todayFact.status='published';
+  if(!c.todayFact.sources)c.todayFact.sources=[];
+  if(!c.ideas)c.ideas=[];
+  if(!c.siteSeo)c.siteSeo={title:'',description:'',ogImage:''};
+  if(!c.settings)c.settings={requireApproval:false};
+  if(!c.homepage)c.homepage={featuredArticles:[],featuredVideos:[],editorsPicks:[],sectionOrder:['todayFact','featured','articles','videos','categories','picks']};
+  if(!c.schemaVersion)c.schemaVersion=2;
+  return c;
+}
+function allVideos(){return (content.videos.shorts||[]).map(v=>({v,kind:'short'})).concat((content.videos.long||[]).map(v=>({v,kind:'long'})));}
+function allFacts(){
+  const out=[];
+  if(content.todayFact&&content.todayFact.title)out.push(Object.assign({date:'today',isToday:true},content.todayFact));
+  (content.factsScheduled||[]).forEach(f=>out.push(f));
+  return out;
+}
+
+/* ---------- Load ---------- */
 async function load(){
-  const r=await fetch('/api/content');
-  if(!r.ok)throw new Error('Could not load site content');
-  content=await r.json();
-  if(!content.videos)content.videos={shorts:[],long:[]};
-  if(!content.todayFact)content.todayFact={category:'space',title:'',text:''};
-  render(); loadHistory(); loadSubs();
+  let c=null;
+  const authed=await apiSoft('/api/admin/content');
+  if(authed&&authed.content)c=authed.content;
+  else if(authed&&authed.articles)c=authed;
+  if(!c){const r=await fetch('/api/content');if(!r.ok)throw new Error('Could not load site content');c=await r.json();}
+  content=migrate(c);
+  renderAll();
+  loadHistory(); loadSubs(); loadActivity(); loadMedia(); loadAnalytics(); loadHealth(); loadSecurity(); loadSessions(); loadCalendarData();
 }
-async function loadHistory(){
-  try{const j=await api('/api/admin/history');$('#history').innerHTML=j.history.length?j.history.map(h=>`<li>${esc(h.at)} — ${h.articles} articles</li>`).join(''):'<li class="small">No saves yet.</li>';}
-  catch(e){$('#history').innerHTML='<li class="small">Could not load change log.</li>';}
+function renderAll(){
+  $('#contentCatFilter').innerHTML='<option value="">All categories</option>'+catOptions('');
+  renderDashboard(); renderContentLists(); renderFactArchive(); renderMedia(); renderCategories(); renderHomepage(); renderCalendar(); renderPlatforms(); renderSeo(); renderSubsCount();
 }
-async function loadSubs(){
-  try{const j=await api('/api/admin/subscribers');$('#subCount').textContent='('+j.count+')';$('#subs').innerHTML=j.subscribers.length?j.subscribers.map(s=>`<li>${esc(s)}</li>`).join(''):'<li class="small">No subscribers yet.</li>';}
-  catch(e){$('#subs').innerHTML='<li class="small">Could not load subscribers.</li>';}
+function showSection(id){
+  $$('.section').forEach(s=>s.classList.remove('active'));
+  const el=$('#sec-'+id); if(el)el.classList.add('active');
+  $$('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.sec===id));
+  $('#sidebar').classList.remove('open');
+}
+$$('.navbtn').forEach(b=>b.addEventListener('click',()=>showSection(b.dataset.sec)));
+$$('[data-goto]').forEach(b=>b.addEventListener('click',()=>showSection(b.dataset.goto)));
+$('#navToggle').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
+$$('.tabbtn').forEach(b=>b.addEventListener('click',()=>{
+  $$('.tabbtn').forEach(x=>x.classList.remove('active')); b.classList.add('active');
+  $('#tab-facts').classList.toggle('hidden',b.dataset.tab!=='facts');
+  $('#tab-articles').classList.toggle('hidden',b.dataset.tab!=='articles');
+  $('#tab-videos').classList.toggle('hidden',b.dataset.tab!=='videos');
+}));
+
+/* ---------- Dashboard ---------- */
+function renderDashboard(){
+  const shorts=content.videos.shorts.length, longs=content.videos.long.length;
+  const counts=[['Articles',content.articles.length],['Shorts',shorts],['Long-form',longs],['Platforms',content.platforms.length],['Subscribers','—'],['Images',mediaIndex?Object.keys(mediaIndex).length:'—'],['Facts archived',(content.factsArchive||[]).length]];
+  $('#dashCounts').innerHTML=counts.map(c=>`<div class="stat"><b>${esc(c[1])}</b><span>${esc(c[0])}</span></div>`).join('');
+  const withViews=allVideos().concat(content.articles.map(a=>({v:a,kind:'article'}))).filter(o=>o.v.views!=null&&o.v.views!=='').sort((a,b)=>b.v.views-a.v.views).slice(0,5);
+  $('#dashTop').innerHTML=withViews.length?withViews.map(o=>`<div class="small" style="padding:4px 0"><b>${esc(o.v.title||'Untitled')}</b> — ${fmtViews(o.v.views)} views</div>`).join(''):'<p class="small">Views: not available — no view counts recorded yet.</p>';
+  // publishing gap: no scheduled fact in the next 3 days
+  const today=new Date(); today.setHours(0,0,0,0);
+  const hasFactSoon=allFacts().some(f=>{if(f.isToday)return true;const d=new Date(f.date||f.scheduledAt||'');if(isNaN(d))return false;const diff=(d-today)/86400000;return diff>=0&&diff<=3;});
+  $('#dashGaps').innerHTML=hasFactSoon?'':'<p class="warn">Publishing gap: no fact scheduled for the next 3 days.</p>';
+  $('#dashHealth').textContent=healthData?(healthData.ok===false?'Health check reports a problem — see Health.':('Health: '+(healthData.summary||'last check ok'))):'Health check not run yet — open Health to run it.';
+  $('#dashActivity').innerHTML=activityLog.length?activityLog.slice(0,8).map(a=>`<li>${esc(a.at||'')} — ${esc(a.action||'')} ${esc(a.detail||'')}</li>`).join(''):'<li class="small">No activity yet.</li>';
 }
 
+/* ---------- Content lists ---------- */
+function contentFilter(items){
+  const q=($('#contentSearch').value||'').toLowerCase(), st=$('#contentStatusFilter').value, cat=$('#contentCatFilter').value;
+  return items.filter(it=>{const t=((it.title||'')+' '+((it.text||it.excerpt||''))).toLowerCase();return (!q||t.indexOf(q)>=0)&&(!st||(it.status||'published')===st)&&(!cat||mapCat(it.category)===cat);});
+}
+function renderContentLists(){
+  // Facts
+  const facts=contentFilter(allFacts());
+  $('#factsList').innerHTML=facts.map(f=>{
+    const date=f.isToday?'Today':(f.date||f.scheduledAt||'—');
+    return `<div class="item"><div class="head"><b>${esc(f.title||'Untitled')}</b><span>${esc(date)} · ${esc(catName(f.category))} ${statusBadge(f.status)}</span></div>
+    <p class="small">${esc(f.text||'')}</p>
+    <div class="row"><button class="ghost sm" data-edit-fact="${esc(f.isToday?'today':(f.date||f.id||''))}">Edit</button>
+    <button class="ghost sm" data-dup-fact="${esc(f.isToday?'today':(f.date||f.id||''))}">Duplicate</button>
+    <button class="danger sm" data-del-fact="${esc(f.isToday?'today':(f.date||f.id||''))}">Delete</button></div></div>`;
+  }).join('')||'<p class="small">No facts match.</p>';
+  // Articles
+  const arts=contentFilter(content.articles);
+  $('#articlesList').innerHTML=arts.map(a=>{
+    const missing=[]; if(!a.seo||!a.seo.title)missing.push('SEO title'); if(!a.seo||!a.seo.description)missing.push('meta description'); if(!a.seo||!a.seo.slug)missing.push('slug');
+    return `<div class="item"><div class="head"><b>${esc(a.title||'Untitled')}</b><span>${esc(catName(a.category))} ${statusBadge(a.status)} · views: ${fmtViews(a.views)}</span></div>
+    <p class="small">${esc(a.excerpt||'')}</p>
+    ${isDefaultThumb(a.image)?'<p class="warn">default YouTube frame — replace with a custom thumbnail</p>':''}
+    ${missing.length?'<p class="warn">SEO missing: '+esc(missing.join(', '))+'</p>':''}
+    <div class="row"><button class="ghost sm" data-edit-article="${esc(a.id)}">Edit</button>
+    <button class="ghost sm" data-dup-article="${esc(a.id)}">Duplicate</button>
+    <button class="ghost sm" data-arch-article="${esc(a.id)}">${a.status==='archived'?'Restore':'Archive'}</button>
+    <button class="danger sm" data-del-article="${esc(a.id)}">Delete</button></div></div>`;
+  }).join('')||'<p class="small">No articles match.</p>';
+  // Videos
+  const vids=contentFilter(allVideos().map(o=>o.v));
+  $('#videosList').innerHTML=vids.map(v=>{
+    const kind=(content.videos.long||[]).indexOf(v)>=0?'long':'short';
+    return `<div class="item"><div class="head"><b>${esc(v.title||'Untitled')}</b><span>${kind==='short'?'Short':'Long-form'} · ${esc(catName(v.category))} ${statusBadge(v.status)} · views: ${fmtViews(v.views)}</span></div>
+    <p class="small">${esc(v.link||'')}</p>
+    ${isDefaultThumb(v.image)?'<p class="warn">default YouTube frame — replace with a custom thumbnail</p>':''}
+    <div class="row"><button class="ghost sm" data-edit-video="${esc(v.id)}">Edit</button>
+    <button class="ghost sm" data-dup-video="${esc(v.id)}">Duplicate</button>
+    <button class="ghost sm" data-arch-video="${esc(v.id)}">${v.status==='archived'?'Restore':'Archive'}</button>
+    <button class="danger sm" data-del-video="${esc(v.id)}">Delete</button></div></div>`;
+  }).join('')||'<p class="small">No videos match.</p>';
+}
+function renderFactArchive(){
+  const q=($('#factArchiveSearch').value||'').toLowerCase();
+  const list=(content.factsArchive||[]).filter(f=>!q||((f.title||'')+' '+(f.date||'')).toLowerCase().indexOf(q)>=0);
+  $('#factArchiveList').innerHTML=list.map(f=>`<div class="item"><div class="head"><b>${esc(f.title||'Untitled')}</b><span>${esc(f.date||'')} · ${esc(catName(f.category))}</span></div><p class="small">${esc(f.text||'')}</p><div class="row"><button class="ghost sm" data-edit-archfact="${esc(f.date||'')}">Edit</button><button class="ghost sm" data-dup-archfact="${esc(f.date||'')}">Duplicate</button><button class="danger sm" data-del-archfact="${esc(f.date||'')}">Delete</button></div></div>`).join('')||'<p class="small">No archived facts yet.</p>';
+}
+$('#contentSearch').addEventListener('input',renderContentLists);
+$('#contentStatusFilter').addEventListener('change',renderContentLists);
+$('#contentCatFilter').addEventListener('change',renderContentLists);
+$('#factArchiveSearch').addEventListener('input',renderFactArchive);
+
+/* ---------- Fact editor ---------- */
+function openFactEditor(key){
+  let f=null;
+  if(key==='today')f=content.todayFact;
+  else f=(content.factsScheduled||[]).find(x=>(x.date||x.id)===key)||(content.factsArchive||[]).find(x=>(x.date||x.id)===key);
+  if(!f)return;
+  editingFact=f;
+  $('#feHeading').textContent=f===content.todayFact?"Edit today's fact":'Edit fact';
+  $('#feCat').innerHTML=catOptions(mapCat(f.category));
+  $('#feTitle').value=f.title||''; $('#feText').value=f.text||'';
+  $('#feStatus').value=f.status||'published';
+  $('#feSched').value=(f.date||f.scheduledAt||'').slice(0,10);
+  $('#feNote').value=f.note||'';
+  $('#feVerified').checked=!!f.verified;
+  renderSourcesEditor($('#feSources'),f.sources||(f.sources=[]));
+  checkFactDup();
+  $('#factEditor').classList.remove('hidden');
+  $('#factEditor').scrollIntoView({behavior:'smooth'});
+}
+function checkFactDup(){
+  const t=($('#feTitle').value||'').trim().toLowerCase(); if(!t){$('#feDupWarn').classList.add('hidden');return;}
+  const others=allFacts().concat(content.factsArchive||[]).filter(f=>f!==editingFact);
+  const dup=others.find(f=>(f.title||'').trim().toLowerCase()===t);
+  const w=$('#feDupWarn');
+  if(dup){w.textContent='Duplicate-entry warning: "'+dup.title+'" already exists ('+(dup.date||'today')+').';w.classList.remove('hidden');}
+  else w.classList.add('hidden');
+}
+$('#feTitle').addEventListener('input',checkFactDup);
+$('#addFactBtn').addEventListener('click',()=>{
+  const f={id:newId('f'),date:new Date().toISOString().slice(0,10),category:'astronomy',title:'',text:'',status:'scheduled',sources:[],verified:false};
+  content.factsScheduled.push(f); renderContentLists(); openFactEditor(f.date);
+});
+$('#feAddSource').addEventListener('click',()=>{editingFact.sources.push({label:'',url:''});renderSourcesEditor($('#feSources'),editingFact.sources);});
+$('#feClose').addEventListener('click',()=>{$('#factEditor').classList.add('hidden');editingFact=null;});
+$('#feSave').addEventListener('click',async()=>{
+  if(!editingFact)return;
+  editingFact.category=$('#feCat').value; editingFact.title=$('#feTitle').value.trim(); editingFact.text=$('#feText').value.trim();
+  editingFact.status=$('#feStatus').value; editingFact.note=$('#feNote').value.trim(); editingFact.verified=$('#feVerified').checked;
+  const d=$('#feSched').value; if(d){editingFact.date=d;editingFact.scheduledAt=d;}
+  collectSources($('#feSources'),editingFact.sources);
+  try{await saveContent();showMsg('Fact saved.',true);renderAll();}
+  catch(e){showMsg('Save failed: '+e.message,false);}
+});
+function renderSourcesEditor(box,list){
+  box.innerHTML=list.map((s,i)=>`<div class="row" data-src="${i}"><div><label>Label</label><input class="src-label" value="${esc(s.label||'')}"></div><div style="flex:2"><label>URL</label><input class="src-url" value="${esc(s.url||'')}"></div><div style="flex:0"><label>&nbsp;</label><button class="danger sm src-del">Remove</button></div></div>`).join('')||'<p class="small">No sources yet.</p>';
+  box.querySelectorAll('.src-del').forEach(b=>b.addEventListener('click',()=>{const i=+b.closest('[data-src]').dataset.src;list.splice(i,1);renderSourcesEditor(box,list);}));
+}
+function collectSources(box,list){
+  box.querySelectorAll('[data-src]').forEach(row=>{const i=+row.dataset.src;list[i]={label:row.querySelector('.src-label').value.trim(),url:row.querySelector('.src-url').value.trim()};});
+}
+
+/* ---------- Article editor ---------- */
+function checklistMissing(a){
+  const ck=a.checklist||{}; return CHECK_ITEMS.filter(c=>!ck[c[0]]).map(c=>c[1]);
+}
+function openArticleEditor(id){
+  const a=content.articles.find(x=>x.id===id); if(!a)return;
+  editingArticle=a;
+  $('#aeHeading').textContent='Edit article';
+  $('#aeCat').innerHTML=catOptions(mapCat(a.category));
+  $('#aeStatus').value=a.status||'draft';
+  $('#aeSched').value=(a.scheduledAt||'').slice(0,16);
+  $('#aeTitle').value=a.title||''; $('#aeExcerpt').value=a.excerpt||''; $('#aeLink').value=a.link||'';
+  $('#aeRead').value=a.read||'';
+  $('#aeBody').innerHTML=a.body||'';
+  $('#aeImage').value=a.image||'';
+  $('#aeNotes').value=a.notes||'';
+  $('#aeSeoTitle').value=(a.seo&&a.seo.title)||'';
+  $('#aeSeoDesc').value=(a.seo&&a.seo.description)||'';
+  $('#aeSeoSlug').value=(a.seo&&a.seo.slug)||'';
+  $('#aeSeoCanon').value=(a.seo&&a.seo.canonical)||'';
+  $('#aeSeoOg').value=(a.seo&&a.seo.ogImage)||'';
+  $('#aeSeoNoindex').checked=!!(a.seo&&a.seo.noindex);
+  renderSourcesEditor($('#aeSources'),a.sources||(a.sources=[]));
+  renderRelatedPicker(a);
+  renderChecklist(a);
+  updateReadTime(); updateImageWarn($('#aeImage'),$('#aeImageWarn'),$('#aeImagePreview'));
+  loadVersions('article:'+a.id);
+  $('#aeApprovalWarn').classList.add('hidden');
+  $('#articleEditor').classList.remove('hidden');
+  $('#articleEditor').scrollIntoView({behavior:'smooth'});
+  startAutosave();
+}
+function renderRelatedPicker(a){
+  $('#aeRelated').innerHTML=content.articles.filter(x=>x.id!==a.id).map(x=>`<label><input type="checkbox" data-rel="${esc(x.id)}"${(a.related||[]).indexOf(x.id)>=0?' checked':''}> ${esc(x.title||'Untitled')}</label>`).join('')||'<p class="small">No other articles yet.</p>';
+}
+function renderChecklist(a){
+  $('#aeChecklist').innerHTML=CHECK_ITEMS.map(c=>`<div class="checkline"><input type="checkbox" id="ck-${c[0]}" data-ck="${c[0]}"${a.checklist&&a.checklist[c[0]]?' checked':''}><label for="ck-${c[0]}" style="margin:0;color:var(--txt)">${c[1]}</label></div>`).join('');
+}
+function updateReadTime(){
+  const words=($('#aeBody').innerText||'').trim().split(/\s+/).filter(Boolean).length;
+  const mins=Math.max(1,Math.round(words/200));
+  $('#aeReadTime').textContent=words+' words — about '+mins+' min read (200 wpm).';
+  $('#aeRead').value=mins+' min';
+}
+function updateImageWarn(input,warnEl,prevEl){
+  const u=input.value.trim();
+  if(isDefaultThumb(u)){warnEl.textContent='default YouTube frame — replace with a custom thumbnail';warnEl.classList.remove('hidden');}
+  else warnEl.classList.add('hidden');
+  prevEl.innerHTML=u?`<img class="thumb" src="${esc(u)}" alt="" onerror="this.style.display='none'">`:'';
+}
+function collectArticleFromEditor(){
+  const a=editingArticle; if(!a)return null;
+  a.category=$('#aeCat').value; a.status=$('#aeStatus').value;
+  a.scheduledAt=$('#aeSched').value?new Date($('#aeSched').value).toISOString():'';
+  a.title=$('#aeTitle').value.trim(); a.excerpt=$('#aeExcerpt').value.trim(); a.link=$('#aeLink').value.trim();
+  a.read=$('#aeRead').value.trim(); a.body=$('#aeBody').innerHTML; a.image=$('#aeImage').value.trim();
+  a.notes=$('#aeNotes').value.trim();
+  a.seo={title:$('#aeSeoTitle').value.trim(),description:$('#aeSeoDesc').value.trim(),slug:$('#aeSeoSlug').value.trim(),canonical:$('#aeSeoCanon').value.trim(),ogImage:$('#aeSeoOg').value.trim(),noindex:$('#aeSeoNoindex').checked};
+  collectSources($('#aeSources'),a.sources);
+  a.related=$$('#aeRelated input[data-rel]:checked').map(x=>x.dataset.rel);
+  a.checklist={}; $$('#aeChecklist input[data-ck]').forEach(x=>{a.checklist[x.dataset.ck]=x.checked;});
+  return a;
+}
+function startAutosave(){
+  clearInterval(autosaveTimer);
+  autosaveTimer=setInterval(()=>{
+    if(!editingArticle)return;
+    collectArticleFromEditor();
+    try{localStorage.setItem('dn-admin-draft-'+editingArticle.id,JSON.stringify(editingArticle));$('#aeAutosaveNote').textContent='Draft autosaved locally at '+new Date().toLocaleTimeString()+'.';}
+    catch(e){}
+  },30000);
+}
+$('#aeBody').addEventListener('input',updateReadTime);
+$('#aeImage').addEventListener('input',()=>updateImageWarn($('#aeImage'),$('#aeImageWarn'),$('#aeImagePreview')));
+$('#aeToolbar').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-cmd]'); if(!b)return;
+  const cmd=b.dataset.cmd;
+  if(cmd.indexOf('formatBlock:')===0){document.execCommand('formatBlock',false,cmd.split(':')[1]);}
+  else if(cmd==='createLink'){const u=prompt('Link URL:');if(u)document.execCommand('createLink',false,u);}
+  else if(cmd==='insertImage'){const u=prompt('Image URL:');if(u)document.execCommand('insertImage',false,u);}
+  else document.execCommand(cmd,false,null);
+  $('#aeBody').focus(); updateReadTime();
+});
+$('#aeAddSource').addEventListener('click',()=>{editingArticle.sources.push({label:'',url:''});renderSourcesEditor($('#aeSources'),editingArticle.sources);});
+$('#aeClose').addEventListener('click',()=>{clearInterval(autosaveTimer);$('#articleEditor').classList.add('hidden');editingArticle=null;});
+$('#aeSaveDraft').addEventListener('click',async()=>{
+  const a=collectArticleFromEditor(); if(!a)return;
+  a.status='draft'; $('#aeStatus').value='draft';
+  try{localStorage.setItem('dn-admin-draft-'+a.id,JSON.stringify(a));await saveContent();showMsg('Draft saved.',true);renderAll();}
+  catch(e){showMsg('Save failed: '+e.message,false);}
+});
+$('#aePublish').addEventListener('click',async()=>{
+  const a=collectArticleFromEditor(); if(!a)return;
+  if(content.settings&&content.settings.requireApproval){
+    const missing=checklistMissing(a);
+    if(missing.length){const w=$('#aeApprovalWarn');w.textContent='Approval required — checklist incomplete: '+missing.join(', ')+'.';w.classList.remove('hidden');showMsg('Cannot publish: checklist incomplete.',false);return;}
+  }
+  a.status='published'; $('#aeStatus').value='published';
+  try{await saveContent();showMsg('Article published.',true);renderAll();}
+  catch(e){showMsg('Save failed: '+e.message,false);}
+});
+$('#aeUnpublish').addEventListener('click',async()=>{
+  const a=collectArticleFromEditor(); if(!a)return;
+  a.status='draft'; $('#aeStatus').value='draft';
+  try{await saveContent();showMsg('Article unpublished (now a draft).',true);renderAll();}
+  catch(e){showMsg('Save failed: '+e.message,false);}
+});
+$('#aePreviewBtn').addEventListener('click',()=>{
+  const a=collectArticleFromEditor(); if(!a)return;
+  $('#aePreviewBox').classList.remove('hidden');
+  $('#aePreview').innerHTML=`<h3 style="margin:0 0 6px">${esc(a.title)}</h3><p class="small">${esc(catName(a.category))} · ${esc(a.read||'')}</p>${a.image?`<img class="thumb" src="${esc(a.image)}" alt="">`:''}<div>${a.body||'<p class="small">'+esc(a.excerpt||'')+'</p>'}</div>${(a.sources||[]).length?'<h3>Sources</h3><ul class="clean">'+a.sources.map(s=>`<li><a href="${esc(s.url)}" style="color:var(--acc)">${esc(s.label||s.url)}</a></li>`).join('')+'</ul>':''}`;
+});
+async function loadVersions(entry){
+  const j=await apiSoft('/api/admin/versions?entry='+encodeURIComponent(entry));
+  const list=j&&(j.versions||j.entries||[]);
+  $('#aeVersions').innerHTML=list.length?list.map(v=>`<li>${esc(v.at||'')} — ${esc(v.label||v.actor||'')} <button class="ghost sm" data-restore-ver="${esc(v.at||'')}">Restore</button></li>`).join(''):'<li class="small">No per-entry versions yet (requires the v2 Worker).</li>';
+  $$('#aeVersions [data-restore-ver]').forEach(b=>b.addEventListener('click',async()=>{
+    if(!confirm('Restore this version? The current version is snapshotted first.'))return;
+    try{await api('/api/admin/versions/restore',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({entry,at:b.dataset.restoreVer})});await load();showMsg('Version restored.',true);}
+    catch(e){showMsg('Restore failed: '+e.message,false);}
+  }));
+}
+$('#addArticle').addEventListener('click',()=>{
+  const a={id:newId('a'),category:'astronomy',title:'',excerpt:'',read:'',link:'',image:'',status:'draft',body:'',seo:{},sources:[],related:[],notes:'',checklist:{}};
+  content.articles.unshift(a); renderContentLists(); openArticleEditor(a.id);
+});
+
+/* ---------- Video editor ---------- */
+function findVideo(id){
+  const s=(content.videos.shorts||[]).find(v=>v.id===id); if(s)return{v:s,kind:'short'};
+  const l=(content.videos.long||[]).find(v=>v.id===id); if(l)return{v:l,kind:'long'};
+  return null;
+}
+function openVideoEditor(id){
+  const f=findVideo(id); if(!f)return;
+  const v=f.v; editingVideo={v,kind:f.kind};
+  $('#veHeading').textContent='Edit video';
+  $('#veCat').innerHTML=catOptions(mapCat(v.category));
+  $('#veKind').value=f.kind; $('#veStatus').value=v.status||'published';
+  $('#veTitle').value=v.title||''; $('#veLink').value=v.link||''; $('#veDuration').value=v.duration||'';
+  $('#veDesc').value=v.description||''; $('#veImage').value=v.image||'';
+  $('#veViews').value=(v.views==null?'':v.views);
+  $('#vePublishedAt').value=(v.publishedAt||'').slice(0,10);
+  $('#veSched').value=(v.scheduledAt||'').slice(0,16);
+  $('#veNotes').value=v.notes||'';
+  updateImageWarn($('#veImage'),$('#veImageWarn'),$('#veImagePreview'));
+  $('#videoEditor').classList.remove('hidden');
+  $('#videoEditor').scrollIntoView({behavior:'smooth'});
+}
+$('#veImage').addEventListener('input',()=>updateImageWarn($('#veImage'),$('#veImageWarn'),$('#veImagePreview')));
+$('#veClose').addEventListener('click',()=>{$('#videoEditor').classList.add('hidden');editingVideo=null;});
+$('#veSave').addEventListener('click',async()=>{
+  if(!editingVideo)return;
+  const v=editingVideo.v, oldKind=editingVideo.kind, newKind=$('#veKind').value;
+  v.category=$('#veCat').value; v.title=$('#veTitle').value.trim(); v.link=$('#veLink').value.trim();
+  v.duration=$('#veDuration').value.trim(); v.description=$('#veDesc').value.trim(); v.image=$('#veImage').value.trim();
+  const vw=$('#veViews').value.trim(); v.views=vw===''?null:Math.max(0,Math.floor(Number(vw)||0));
+  v.publishedAt=$('#vePublishedAt').value||''; v.scheduledAt=$('#veSched').value?new Date($('#veSched').value).toISOString():'';
+  v.status=$('#veStatus').value; v.notes=$('#veNotes').value.trim();
+  if(newKind!==oldKind){
+    const arr=oldKind==='long'?content.videos.long:content.videos.shorts;
+    const i=arr.indexOf(v); if(i>=0)arr.splice(i,1);
+    (newKind==='long'?content.videos.long:content.videos.shorts).unshift(v);
+  }
+  try{await saveContent();showMsg('Video saved.',true);$('#videoEditor').classList.add('hidden');editingVideo=null;renderAll();}
+  catch(e){showMsg('Save failed: '+e.message,false);}
+});
+$('#addVideo').addEventListener('click',()=>{
+  const v={id:newId('v'),category:'astronomy',title:'',link:'',image:'',status:'draft',views:null};
+  content.videos.shorts.unshift(v); renderContentLists(); openVideoEditor(v.id);
+});
+
+/* ---------- Content item actions (delegated) ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-edit-fact],[data-dup-fact],[data-del-fact],[data-edit-article],[data-dup-article],[data-arch-article],[data-del-article],[data-edit-video],[data-dup-video],[data-arch-video],[data-del-video],[data-edit-archfact],[data-dup-archfact],[data-del-archfact]');
+  if(!t)return;
+  const k=Object.keys(t.dataset)[0], id=t.dataset[k];
+  if(k==='editFact')openFactEditor(id);
+  if(k==='dupFact'){const f=id==='today'?content.todayFact:(content.factsScheduled||[]).find(x=>(x.date||x.id)===id);if(f){const c=JSON.parse(JSON.stringify(f));c.id=newId('f');c.date=new Date().toISOString().slice(0,10);c.status='draft';content.factsScheduled.push(c);renderAll();openFactEditor(c.date);}}
+  if(k==='delFact'){if(!confirm('Delete this fact?'))return;if(id==='today'){content.todayFact={category:'astronomy',title:'',text:'',status:'published',sources:[]};}else{content.factsScheduled=(content.factsScheduled||[]).filter(x=>(x.date||x.id)!==id);}renderAll();}
+  if(k==='editArticle')openArticleEditor(id);
+  if(k==='dupArticle'){const a=content.articles.find(x=>x.id===id);if(a){const c=JSON.parse(JSON.stringify(a));c.id=newId('a');c.title=(c.title||'')+' (copy)';c.status='draft';content.articles.unshift(c);renderAll();openArticleEditor(c.id);}}
+  if(k==='archArticle'){const a=content.articles.find(x=>x.id===id);if(a){a.status=a.status==='archived'?'published':'archived';renderAll();}}
+  if(k==='delArticle'){if(!confirm('Delete this article?'))return;content.articles=content.articles.filter(x=>x.id!==id);renderAll();}
+  if(k==='editVideo')openVideoEditor(id);
+  if(k==='dupVideo'){const f=findVideo(id);if(f){const c=JSON.parse(JSON.stringify(f.v));c.id=newId('v');c.title=(c.title||'')+' (copy)';c.status='draft';(f.kind==='long'?content.videos.long:content.videos.shorts).unshift(c);renderAll();openVideoEditor(c.id);}}
+  if(k==='archVideo'){const f=findVideo(id);if(f){f.v.status=f.v.status==='archived'?'published':'archived';renderAll();}}
+  if(k==='delVideo'){if(!confirm('Delete this video?'))return;const f=findVideo(id);if(f){const arr=f.kind==='long'?content.videos.long:content.videos.shorts;const i=arr.indexOf(f.v);if(i>=0)arr.splice(i,1);}renderAll();}
+  if(k==='editArchfact'){const f=(content.factsArchive||[]).find(x=>(x.date||x.id)===id);if(f){editingFact=f;$('#feHeading').textContent='Edit archived fact';$('#feCat').innerHTML=catOptions(mapCat(f.category));$('#feTitle').value=f.title||'';$('#feText').value=f.text||'';$('#feStatus').value='archived';$('#feSched').value=(f.date||'').slice(0,10);$('#feNote').value=f.note||'';$('#feVerified').checked=!!f.verified;renderSourcesEditor($('#feSources'),f.sources||(f.sources=[]));$('#factEditor').classList.remove('hidden');}}
+  if(k==='dupArchfact'){const f=(content.factsArchive||[]).find(x=>(x.date||x.id)===id);if(f){const c=JSON.parse(JSON.stringify(f));c.id=newId('f');c.date=new Date().toISOString().slice(0,10);c.status='draft';content.factsScheduled.push(c);renderAll();openFactEditor(c.date);}}
+  if(k==='delArchfact'){if(!confirm('Delete this archived fact?'))return;content.factsArchive=(content.factsArchive||[]).filter(x=>(x.date||x.id)!==id);renderAll();}
+});
+
+/* ---------- Uploads + YouTube auto-fill (never overwrite a custom /api/img/ thumbnail) ---------- */
+async function uploadImage(file){
+  if(file.size>1048576)throw new Error('Image is over 1MB — pick a smaller file.');
+  const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file);});
+  const j=await api('/api/admin/upload',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({data,mime:file.type||'image/jpeg'})});
+  return j.url;
+}
 document.addEventListener('input',e=>{
-  // YouTube auto-fill: thumbnail URL only, never the title
-  if(e.target.classList.contains('f-link')){
+  if(e.target.classList.contains('f-link'))return;
+  if(e.target.id==='veLink'||e.target.id==='aeLink'){
+    // article link is not a YouTube thumbnail source; video link is
+  }
+  if(e.target.id==='veLink'){
     const t=ytThumb(e.target.value);
-    if(t){
-      const item=e.target.closest('.item');
-      const img=item&&item.querySelector('.f-image');
-      if(img&&!img.value)img.value=t;
-    }
+    if(t){const img=$('#veImage');if(img&&!img.value){img.value=t;updateImageWarn(img,$('#veImageWarn'),$('#veImagePreview'));}}
   }
 });
 document.addEventListener('change',async e=>{
-  if(!e.target.classList.contains('f-upload'))return;
-  const file=e.target.files[0]; if(!file)return;
-  if(file.size>1048576){showMsg('Image is over 1MB — pick a smaller file.',false);e.target.value='';return;}
-  const reader=new FileReader();
-  reader.onload=async ()=>{
+  const el=e.target;
+  if(el.id==='aeUpload'||el.id==='veUpload'||el.id==='mediaUpload'){
+    const file=el.files[0]; if(!file)return;
     try{
-      const j=await api('/api/admin/upload',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({data:reader.result,mime:file.type||'image/jpeg'})});
-      const item=e.target.closest('.item');
-      const img=item.querySelector('.f-image');
-      if(img)img.value=j.url;
-      showMsg('Image uploaded: '+j.url,true);
+      const url=await uploadImage(file);
+      if(el.id==='aeUpload'){$('#aeImage').value=url;updateImageWarn($('#aeImage'),$('#aeImageWarn'),$('#aeImagePreview'));}
+      if(el.id==='veUpload'){$('#veImage').value=url;updateImageWarn($('#veImage'),$('#veImageWarn'),$('#veImagePreview'));}
+      if(el.id==='mediaUpload'){await loadMedia();}
+      showMsg('Image uploaded: '+url,true);
     }catch(err){showMsg('Upload failed: '+err.message+' — you can still paste an image URL instead.',false);}
-  };
-  reader.readAsDataURL(file);
-});
-document.addEventListener('click',e=>{
-  if(e.target.classList.contains('del-article')){const i=+e.target.closest('.item').dataset.i;content.articles.splice(i,1);render();}
-  if(e.target.classList.contains('del-video')){const el=e.target.closest('.item');content.videos[el.dataset.kind==='long'?'long':'shorts'].splice(+el.dataset.i,1);render();}
-  if(e.target.classList.contains('del-platform')){const i=+e.target.closest('.item').dataset.i;content.platforms.splice(i,1);render();}
+    el.value='';
+  }
 });
 
-$('#loginBtn').onclick=async ()=>{
-  pw=$('#pw').value;
-  if(!pw){$('#loginErr').textContent='Enter the admin password.';return;}
-  $('#loginBtn').disabled=true;
+/* ---------- Media library ---------- */
+function mediaUsedBy(id){
+  const used=[];
+  content.articles.forEach(a=>{if((a.image||'').indexOf(id)>=0)used.push('article:'+a.id);if((a.seo&&a.seo.ogImage||'').indexOf(id)>=0)used.push('article:'+a.id);});
+  allVideos().forEach(o=>{if((o.v.image||'').indexOf(id)>=0)used.push('video:'+o.v.id);});
+  (content.categories||[]).forEach(c=>{if((c.image||'').indexOf(id)>=0)used.push('category:'+c.id);});
+  return used;
+}
+function fallbackMedia(){
+  const m={};
+  const add=(url)=>{const mm=String(url||'').match(/\/api\/img\/([A-Za-z0-9_-]+)/);if(mm)m[mm[1]]={id:mm[1],name:mm[1],bytes:null,mime:null,width:null,height:null,usedBy:mediaUsedBy(mm[1])};};
+  content.articles.forEach(a=>add(a.image));
+  allVideos().forEach(o=>add(o.v.image));
+  if(!m[KNOWN_BROKEN_IMG])m[KNOWN_BROKEN_IMG]={id:KNOWN_BROKEN_IMG,name:KNOWN_BROKEN_IMG,bytes:67,mime:null,width:null,height:null,usedBy:[]};
+  return m;
+}
+async function loadMedia(){
+  const j=await apiSoft('/api/admin/media');
+  if(j&&j.media){mediaIndex=Array.isArray(j.media)?Object.fromEntries(j.media.map(m=>[m.id,m])):j.media;}
+  else mediaIndex=fallbackMedia();
+  renderMedia(); renderDashboard();
+}
+function renderMedia(){
+  if(!content)return;
+  const q=($('#mediaSearch').value||'').toLowerCase();
+  const items=Object.values(mediaIndex||{}).filter(m=>!q||((m.name||m.id||'')+' '+m.id).toLowerCase().indexOf(q)>=0);
+  $('#mediaNote').textContent=mediaIndex?Object.keys(mediaIndex).length+' images. ':'Media index not available from the server — showing images referenced by content.';
+  $('#mediaGrid').innerHTML=items.map(m=>{
+    const broken=(m.bytes!=null&&m.bytes<1000)||m.id===KNOWN_BROKEN_IMG;
+    const used=m.usedBy&&m.usedBy.length?m.usedBy:mediaUsedBy(m.id);
+    return `<div class="media-item">
+      <img src="/api/img/${esc(m.id)}" alt="" onerror="this.style.display='none'">
+      <b>${esc(m.name||m.id)}</b><br>
+      <span class="small">${esc(m.id)}<br>${m.width&&m.height?m.width+'×'+m.height+' · ':''}${fmtBytes(m.bytes)}${m.mime?' · '+esc(m.mime):''}<br>Used by: ${used.length?esc(used.join(', ')):'nothing'}</span>
+      ${broken?'<p class="bad">Broken file — tiny/empty upload. Replace or delete it.</p>':''}
+      <div class="row" style="margin-top:6px">
+        <button class="ghost sm" data-media-rename="${esc(m.id)}">Rename</button>
+        <button class="ghost sm" data-media-replace="${esc(m.id)}">Replace</button>
+        <button class="danger sm" data-media-del="${esc(m.id)}">Delete</button>
+      </div></div>`;
+  }).join('')||'<p class="small">No images found.</p>';
+  $$('#mediaGrid [data-media-rename]').forEach(b=>b.addEventListener('click',async()=>{
+    const name=prompt('New name for '+b.dataset.mediaRename+':', (mediaIndex[b.dataset.mediaRename]||{}).name||b.dataset.mediaRename);
+    if(!name)return;
+    try{await api('/api/admin/media/rename',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:b.dataset.mediaRename,name})});showMsg('Renamed.',true);await loadMedia();}
+    catch(e){showMsg('Rename failed: '+e.message+' (requires the v2 Worker).',false);}
+  }));
+  $$('#mediaGrid [data-media-del]').forEach(b=>b.addEventListener('click',async()=>{
+    const id=b.dataset.mediaDel, used=mediaUsedBy(id);
+    if(used.length&&!confirm('This image is used by: '+used.join(', ')+'. Delete anyway?'))return;
+    if(!used.length&&!confirm('Delete image '+id+'?'))return;
+    try{await api('/api/admin/media/delete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id})});showMsg('Image deleted.',true);await loadMedia();}
+    catch(e){showMsg('Delete failed: '+e.message+' (requires the v2 Worker).',false);}
+  }));
+  $$('#mediaGrid [data-media-replace]').forEach(b=>b.addEventListener('click',()=>{
+    const inp=document.createElement('input'); inp.type='file'; inp.accept='image/*';
+    inp.onchange=async()=>{
+      const file=inp.files[0]; if(!file)return;
+      try{
+        const url=await uploadImage(file);
+        const newId=url.split('/').pop(), oldId=b.dataset.mediaReplace;
+        const swap=u=>u===('/api/img/'+oldId)?url:u;
+        content.articles.forEach(a=>{a.image=swap(a.image);if(a.seo)a.seo.ogImage=swap(a.seo.ogImage);});
+        allVideos().forEach(o=>{o.v.image=swap(o.v.image);});
+        await saveContent();
+        try{await api('/api/admin/media/delete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:oldId})});}catch(e){}
+        showMsg('Image replaced: '+url,true); await loadMedia(); renderAll();
+      }catch(err){showMsg('Replace failed: '+err.message,false);}
+    };
+    inp.click();
+  }));
+}
+$('#mediaSearch').addEventListener('input',renderMedia);
+$('#mediaRebuild').addEventListener('click',async()=>{
+  try{await api('/api/admin/media/rebuild',{method:'POST'});showMsg('Media index rebuilt.',true);await loadMedia();}
+  catch(e){showMsg('Rebuild failed: '+e.message+' (requires the v2 Worker).',false);}
+});
+
+/* ---------- Categories ---------- */
+function renderCategories(){
+  const cats=(content.categories||[]).slice().sort((a,b)=>(a.order||0)-(b.order||0));
+  $('#catList').innerHTML=cats.map(c=>{
+    const inUse=content.articles.filter(a=>mapCat(a.category)===c.id).length+allVideos().filter(o=>mapCat(o.v.category)===c.id).length;
+    return `<div class="item"><div class="head"><b>${esc(c.name)}</b><span>${esc(c.slug)} · order ${c.order||0} · in use: ${inUse}</span></div>
+    <p class="small">${esc(c.description||'')}</p>
+    <div class="row"><button class="ghost sm" data-cat-up="${esc(c.id)}">↑</button><button class="ghost sm" data-cat-down="${esc(c.id)}">↓</button>
+    <button class="ghost sm" data-cat-edit="${esc(c.id)}">Edit</button>
+    <button class="danger sm" data-cat-del="${esc(c.id)}">Delete</button></div></div>`;
+  }).join('')||'<p class="small">No categories yet.</p>';
+  $$('#catList [data-cat-up]').forEach(b=>b.addEventListener('click',()=>moveCat(b.dataset.catUp,-1)));
+  $$('#catList [data-cat-down]').forEach(b=>b.addEventListener('click',()=>moveCat(b.dataset.catDown,1)));
+  $$('#catList [data-cat-edit]').forEach(b=>b.addEventListener('click',()=>{
+    const c=content.categories.find(x=>x.id===b.dataset.catEdit); if(!c)return;
+    const name=prompt('Category name:',c.name); if(name==null)return;
+    const desc=prompt('Description:',c.description||''); if(desc==null)return;
+    c.name=name.trim(); c.description=desc.trim(); renderCategories();
+  }));
+  $$('#catList [data-cat-del]').forEach(b=>b.addEventListener('click',()=>{
+    const c=content.categories.find(x=>x.id===b.dataset.catDel); if(!c)return;
+    const inUse=content.articles.some(a=>mapCat(a.category)===c.id)||allVideos().some(o=>mapCat(o.v.category)===c.id);
+    if(inUse){showMsg('Cannot delete "'+c.name+'" — it is in use by articles or videos.',false);return;}
+    if(!confirm('Delete category "'+c.name+'"?'))return;
+    content.categories=content.categories.filter(x=>x.id!==c.id); renderCategories();
+  }));
+}
+function moveCat(id,dir){
+  const cats=(content.categories||[]).slice().sort((a,b)=>(a.order||0)-(b.order||0));
+  const i=cats.findIndex(c=>c.id===id), j=i+dir;
+  if(i<0||j<0||j>=cats.length)return;
+  const t=cats[i].order; cats[i].order=cats[j].order; cats[j].order=t;
+  renderCategories();
+}
+$('#catAdd').addEventListener('click',()=>{
+  const name=$('#catName').value.trim(), slug=($('#catSlug').value.trim()||name.toLowerCase().replace(/[^a-z0-9]+/g,'-')).replace(/^-|-$/g,'');
+  if(!name||!slug){showMsg('Name and slug are required.',false);return;}
+  if((content.categories||[]).some(c=>c.id===slug||c.slug===slug)){showMsg('A category with that slug already exists.',false);return;}
+  content.categories.push({id:slug,name,slug,description:$('#catDesc').value.trim(),image:$('#catImage').value.trim(),order:Number($('#catOrder').value)||0});
+  $('#catName').value='';$('#catSlug').value='';$('#catDesc').value='';$('#catImage').value='';
+  renderCategories(); renderAll();
+});
+
+/* ---------- Homepage ---------- */
+function renderHomepage(){
+  const hp=content.homepage||(content.homepage={featuredArticles:[],featuredVideos:[],editorsPicks:[],sectionOrder:['todayFact','featured','articles','videos','categories','picks']});
+  const pick=(list,items,key)=>{const el=$(list);el.innerHTML=items.map(x=>`<label><input type="checkbox" data-hp="${esc(key)}" value="${esc(x.id)}"${(hp[key]||[]).indexOf(x.id)>=0?' checked':''}> ${esc(x.title||'Untitled')}</label>`).join('')||'<p class="small">None yet.</p>';};
+  pick('#hpFeatArticles',content.articles,'featuredArticles');
+  pick('#hpFeatVideos',allVideos().map(o=>o.v),'featuredVideos');
+  pick('#hpPicks',content.articles.concat(allVideos().map(o=>o.v)),'editorsPicks');
+  $$('#sec-homepage input[data-hp]').forEach(cb=>cb.addEventListener('change',()=>{
+    const key=cb.dataset.hp;
+    hp[key]=$$('#sec-homepage input[data-hp="'+key+'"]:checked').map(x=>x.value);
+  }));
+  $('#hpSectionOrder').innerHTML=(hp.sectionOrder||[]).map((s,i)=>`<div class="item"><div class="head"><b>${esc(s)}</b><span><button class="ghost sm" data-sec-up="${i}">↑</button> <button class="ghost sm" data-sec-down="${i}">↓</button></span></div></div>`).join('');
+  $$('#hpSectionOrder [data-sec-up]').forEach(b=>b.addEventListener('click',()=>moveSection(+b.dataset.secUp,-1)));
+  $$('#hpSectionOrder [data-sec-down]').forEach(b=>b.addEventListener('click',()=>moveSection(+b.dataset.secDown,1)));
+  renderHpOrder();
+  $('#hpPreview').innerHTML='<ol class="clean">'+(hp.sectionOrder||[]).map(s=>`<li>${esc(s)}</li>`).join('')+'</ol>';
+}
+function moveSection(i,dir){
+  const o=content.homepage.sectionOrder, j=i+dir;
+  if(j<0||j>=o.length)return;
+  const t=o[i]; o[i]=o[j]; o[j]=t; renderHomepage();
+}
+function hpVideoOrder(){
+  if(content.homepage.videoOrder&&content.homepage.videoOrder.length){
+    const byId={}; allVideos().forEach(o=>byId[o.v.id]=o.v);
+    return content.homepage.videoOrder.map(id=>byId[id]).filter(Boolean).concat(allVideos().map(o=>o.v).filter(v=>content.homepage.videoOrder.indexOf(v.id)<0));
+  }
+  return allVideos().map(o=>o.v).slice().sort((a,b)=>{const av=a.views==null?-1:a.views, bv=b.views==null?-1:b.views;return bv-av;});
+}
+function renderHpOrder(){
+  const list=hpVideoOrder();
+  $('#hpOrder').innerHTML=list.map((v,i)=>`<div class="item"><div class="head"><b>${i+1}. ${esc(v.title||'Untitled')}</b><span>views: ${fmtViews(v.views)} <button class="ghost sm" data-hp-up="${i}">↑</button> <button class="ghost sm" data-hp-down="${i}">↓</button></span></div></div>`).join('')||'<p class="small">No videos yet.</p>';
+  $$('#hpOrder [data-hp-up]').forEach(b=>b.addEventListener('click',()=>moveHpVideo(+b.dataset.hpUp,-1)));
+  $$('#hpOrder [data-hp-down]').forEach(b=>b.addEventListener('click',()=>moveHpVideo(+b.dataset.hpDown,1)));
+}
+function moveHpVideo(i,dir){
+  const list=hpVideoOrder(), j=i+dir;
+  if(j<0||j>=list.length)return;
+  const t=list[i]; list[i]=list[j]; list[j]=t;
+  content.homepage.videoOrder=list.map(v=>v.id);
+  renderHpOrder();
+}
+$('#hpAutoSort').addEventListener('click',()=>{
+  content.homepage.videoOrder=null;
+  renderHpOrder(); showMsg('Video order reset to auto (by real views).',true);
+});
+
+/* ---------- Calendar ---------- */
+let calItems=[];
+async function loadCalendarData(){
+  const j=await apiSoft('/api/admin/calendar');
+  if(j&&j.items){calItems=j.items;}
+  else{
+    calItems=[];
+    allFacts().forEach(f=>{const d=f.date||f.scheduledAt;if(d)calItems.push({date:d.slice(0,10),type:'fact',title:f.title||'Fact',status:f.status||'published'});});
+    (content.factsArchive||[]).forEach(f=>{if(f.date)calItems.push({date:f.date.slice(0,10),type:'fact',title:f.title||'Fact',status:'published'});});
+    content.articles.forEach(a=>{const d=a.scheduledAt||a.publishedAt;if(d)calItems.push({date:d.slice(0,10),type:'article',title:a.title||'Article',status:a.status||'published'});});
+    allVideos().forEach(o=>{const d=o.v.scheduledAt||o.v.publishedAt;if(d)calItems.push({date:d.slice(0,10),type:'video',title:o.v.title||'Video',status:o.v.status||'published'});});
+  }
+  renderCalendar();
+}
+function renderCalendar(){
+  if(!content)return;
+  const y=calCursor.getFullYear(), m=calCursor.getMonth();
+  $('#calTitle').textContent=calCursor.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+  const first=new Date(y,m,1), startDay=(first.getDay()+6)%7, days=new Date(y,m+1,0).getDate();
+  const today=new Date(); today.setHours(0,0,0,0);
+  const byDate={}; calItems.forEach(it=>{(byDate[it.date]=byDate[it.date]||[]).push(it);});
+  let html=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="calhead">${d}</div>`).join('');
+  for(let i=0;i<startDay;i++)html+='<div></div>';
+  for(let d=1;d<=days;d++){
+    const ds=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const items=byDate[ds]||[];
+    const isToday=ds===today.toISOString().slice(0,10);
+    const hasFact=items.some(it=>it.type==='fact');
+    html+=`<div class="calday${isToday?' today':''}${items.length?' has':''}${!hasFact?' gap':''}" data-day="${ds}"><div class="n">${d}</div><div class="t">${items.map(it=>esc(it.type+': '+it.title)).slice(0,2).join('<br>')}${items.length>2?'<br>…':''}</div></div>`;
+  }
+  $('#calGrid').innerHTML=html;
+  $$('#calGrid .calday').forEach(el=>el.addEventListener('click',()=>{
+    const items=byDate[el.dataset.day]||[];
+    $('#calDayItems').innerHTML=items.length?items.map(it=>`<li>${esc(it.type)} — ${esc(it.title)} (${esc(it.status||'')})</li>`).join(''):'<li class="small">No items on '+esc(el.dataset.day)+' — a gap day.</li>';
+  }));
+}
+$('#calPrev').addEventListener('click',()=>{calCursor.setMonth(calCursor.getMonth()-1);renderCalendar();});
+$('#calNext').addEventListener('click',()=>{calCursor.setMonth(calCursor.getMonth()+1);renderCalendar();});
+
+/* ---------- Platforms ---------- */
+function renderPlatforms(){
+  $('#platList').innerHTML=content.platforms.map((p,i)=>`<div class="item"><div class="head"><b>${esc(p.name||'Unnamed')}</b><span>${p.showOnSite===false?'hidden from site':'shown on site'}</span></div>
+  <div class="row"><div><label>Name</label><input class="f-name" data-i="${i}" value="${esc(p.name)}"></div><div style="flex:2"><label>URL</label><input class="f-url" data-i="${i}" value="${esc(p.url)}"></div></div>
+  <div class="checkline"><input type="checkbox" class="f-show" data-i="${i}"${p.showOnSite!==false?' checked':''}><label style="margin:0;color:var(--txt)">Show on site</label></div>
+  <p class="small" data-link-status="${i}"></p>
+  <div style="margin-top:8px"><button class="danger sm" data-del-plat="${i}">Delete link</button></div></div>`).join('')||'<p class="small">No platform links yet.</p>';
+  $$('#platList .f-name').forEach(inp=>inp.addEventListener('input',()=>{content.platforms[+inp.dataset.i].name=inp.value;}));
+  $$('#platList .f-url').forEach(inp=>inp.addEventListener('input',()=>{content.platforms[+inp.dataset.i].url=inp.value;}));
+  $$('#platList .f-show').forEach(inp=>inp.addEventListener('change',()=>{content.platforms[+inp.dataset.i].showOnSite=inp.checked;}));
+  $$('#platList [data-del-plat]').forEach(b=>b.addEventListener('click',()=>{if(!confirm('Delete this platform link?'))return;content.platforms.splice(+b.dataset.delPlat,1);renderPlatforms();}));
+  if(linkReport)showLinkReport();
+}
+$('#platAdd').addEventListener('click',()=>{
+  const name=$('#platName').value.trim(), url=$('#platUrl').value.trim();
+  if(!name||!url){showMsg('Name and URL are required.',false);return;}
+  if(!/^https?:\/\//.test(url)){showMsg('URL must start with http:// or https://',false);return;}
+  content.platforms.push({name,url,showOnSite:true});
+  $('#platName').value='';$('#platUrl').value='';renderPlatforms();
+});
+function showLinkReport(){
+  if(!linkReport)return;
+  const res=linkReport.results||[];
+  $('#linkResults').innerHTML='<h3>Link check — '+esc(linkReport.at||'')+'</h3>'+(res.length?res.map(r=>`<div class="small" style="padding:4px 0">${r.ok?'<span class="good">OK</span>':'<span class="bad">FAIL</span>'} ${esc(r.status||'')} — ${esc(r.url)} <span class="small">(${esc(r.where||'')})</span></div>`).join(''):'<p class="small">No results.</p>');
+  res.forEach(r=>{
+    if(!r.ok){
+      const idx=content.platforms.findIndex(p=>p.url===r.url);
+      if(idx>=0){const el=document.querySelector('[data-link-status="'+idx+'"]');if(el)el.innerHTML='<span class="bad">Link check failed ('+esc(r.status||'error')+')</span>';}
+    }
+  });
+}
+$('#checkLinksBtn').addEventListener('click',async()=>{
+  $('#linkResults').innerHTML='<p class="small">Checking links…</p>';
+  const j=await apiSoft('/api/admin/links/check');
+  if(j){linkReport=j.report||j;showLinkReport();showMsg('Link check done.',true);}
+  else{const r=await apiSoft('/api/admin/links/report');if(r){linkReport=r.report||r;showLinkReport();}else showMsg('Link check failed (requires the v2 Worker).',false);}
+});
+
+/* ---------- SEO ---------- */
+function collectSiteSeo(){
+  if(content.siteSeo){content.siteSeo.title=$('#seoTitle').value;content.siteSeo.description=$('#seoDesc').value;content.siteSeo.ogImage=$('#seoOg').value;}
+  return content;
+}
+function renderSeo(){
+  $('#seoTitle').value=(content.siteSeo&&content.siteSeo.title)||'';
+  $('#seoDesc').value=(content.siteSeo&&content.siteSeo.description)||'';
+  $('#seoOg').value=(content.siteSeo&&content.siteSeo.ogImage)||'';
+  $('#seoArticleList').innerHTML=content.articles.map(a=>{
+    const missing=[]; if(!a.seo||!a.seo.title)missing.push('SEO title'); if(!a.seo||!a.seo.description)missing.push('meta description'); if(!a.seo||!a.seo.slug)missing.push('slug');
+    return `<div class="item"><div class="head"><b>${esc(a.title||'Untitled')}</b><span>${missing.length?'<span class="warn">Missing: '+esc(missing.join(', '))+'</span>':'<span class="good">SEO complete</span>'}</span></div></div>`;
+  }).join('')||'<p class="small">No articles yet.</p>';
+}
+
+/* ---------- Analytics / Activity / History / Subs ---------- */
+async function loadAnalytics(){
+  const j=await apiSoft('/api/admin/analytics');
+  const c=j&&j.counts?j.counts:{articles:content.articles.length,shorts:content.videos.shorts.length,long:content.videos.long.length,platforms:content.platforms.length,subscribers:null,images:mediaIndex?Object.keys(mediaIndex).length:null,facts:(content.factsArchive||[]).length};
+  $('#anCounts').innerHTML=[['Articles',c.articles],['Shorts',c.shorts],['Long-form',c.long],['Platforms',c.platforms],['Subscribers',c.subscribers==null?'not available':c.subscribers],['Images',c.images==null?'not available':c.images],['Facts archived',c.facts]].map(x=>`<div class="stat"><b>${esc(x[1])}</b><span>${esc(x[0])}</span></div>`).join('');
+  const topA=(j&&j.topArticles)||content.articles.filter(a=>a.views!=null).sort((a,b)=>b.views-a.views).slice(0,5);
+  const topV=(j&&j.topVideos)||allVideos().map(o=>o.v).filter(v=>v.views!=null).sort((a,b)=>b.views-a.views).slice(0,5);
+  $('#anTopArticles').innerHTML=topA.length?topA.map(a=>`<div class="small" style="padding:4px 0"><b>${esc(a.title)}</b> — ${fmtViews(a.views)} views</div>`).join(''):'<p class="small">Views: not available.</p>';
+  $('#anTopVideos').innerHTML=topV.length?topV.map(v=>`<div class="small" style="padding:4px 0"><b>${esc(v.title)}</b> — ${fmtViews(v.views)} views</div>`).join(''):'<p class="small">Views: not available.</p>';
+  $('#anSubs').textContent='Subscribers: '+(c.subscribers==null?'not available':c.subscribers);
+  if(j&&j.webAnalytics)$('#anNote').textContent=j.webAnalytics.connected?'Cloudflare Web Analytics is connected.':(j.webAnalytics.note||'Cloudflare Web Analytics is not connected yet.');
+}
+async function loadActivity(){
+  const j=await apiSoft('/api/admin/activity?limit=100');
+  activityLog=(j&&(j.activity||j.log))||[];
+  renderActivity(); renderDashboard();
+}
+function renderActivity(){
+  const q=($('#actFilter').value||'').toLowerCase();
+  const list=activityLog.filter(a=>!q||((a.action||'')+' '+(a.actor||'')+' '+(a.detail||'')).toLowerCase().indexOf(q)>=0);
+  $('#actList').innerHTML=list.length?list.map(a=>{
+    const sec=/login|logout|mfa|session|auth|failed/i.test(a.action||'');
+    return `<li>${sec?'<b style="color:var(--warn)">[security]</b> ':''}${esc(a.at||'')} — ${esc(a.action||'')} ${esc(a.detail||'')} ${a.actor?'('+esc(a.actor)+')':''}</li>`;
+  }).join(''):'<li class="small">No activity entries.</li>';
+  const auth=activityLog.filter(a=>/login|logout|mfa|session|auth|failed/i.test(a.action||''));
+  $('#secAuthEvents').innerHTML=auth.length?auth.slice(0,20).map(a=>`<li>${esc(a.at||'')} — ${esc(a.action||'')} ${esc(a.detail||'')}</li>`).join(''):'<li class="small">No auth events recorded.</li>';
+}
+$('#actFilter').addEventListener('input',renderActivity);
+async function loadHistory(){
+  const j=await apiSoft('/api/admin/history');
+  const h=j&&j.history?j.history:[];
+  $('#history').innerHTML=h.length?h.map(x=>`<li>${esc(x.at)} — ${x.articles} articles</li>`).join(''):'<li class="small">No saves yet.</li>';
+}
+async function loadSubs(){
+  const j=await apiSoft('/api/admin/subscribers');
+  const list=j&&j.subscribers?j.subscribers:[];
+  $('#subCount').textContent='('+(j?j.count:list.length)+')';
+  $('#subs').innerHTML=list.length?list.map(s=>`<li>${esc(s)}</li>`).join(''):'<li class="small">No subscribers yet.</li>';
+  renderSubsCount();
+}
+function renderSubsCount(){/* subscriber count also shown on dashboard after loadSubs */}
+$('#subsExport').addEventListener('click',async()=>{
+  const j=await apiSoft('/api/admin/subscribers');
+  const list=j&&j.subscribers?j.subscribers:[];
+  download('denoriva-subscribers.csv','email\n'+list.map(s=>'"'+String(s).replace(/"/g,'""')+'"').join('\n'),'text/csv');
+});
+
+/* ---------- Security ---------- */
+async function loadSecurity(){
+  const j=await apiSoft('/api/admin/security');
+  secData=j;
+  if(j){
+    $('#mfaStatus').textContent='MFA: '+(j.mfa&&j.mfa.enabled?'enabled':'not enabled');
+    if(j.security){$('#secMaxAttempts').value=j.security.maxAttempts!=null?j.security.maxAttempts:5;$('#secLockout').value=j.security.lockoutMinutes!=null?j.security.lockoutMinutes:15;$('#secSessionHours').value=j.security.sessionHours!=null?j.security.sessionHours:12;}
+    if(j.recentAuth)$('#secAuthEvents').innerHTML=j.recentAuth.length?j.recentAuth.map(a=>`<li>${esc(a.at||'')} — ${esc(a.action||'')} ${esc(a.detail||'')}</li>`).join(''):'<li class="small">No auth events recorded.</li>';
+  }else{
+    $('#mfaStatus').textContent='MFA status: not available (requires the v2 Worker).';
+  }
+}
+async function loadSessions(){
+  const j=await apiSoft('/api/admin/sessions');
+  const list=j&&j.sessions?j.sessions:[];
+  $('#sessList').innerHTML=list.length?list.map(s=>`<li>${esc(s.id||'')} — created ${esc(s.createdAt||'')} · expires ${esc(s.expiresAt||'')} · ${esc(s.ua||'')} <button class="danger sm" data-revoke-sess="${esc(s.id)}">Revoke</button></li>`).join(''):'<li class="small">No session data (requires the v2 Worker).</li>';
+  $$('#sessList [data-revoke-sess]').forEach(b=>b.addEventListener('click',async()=>{
+    try{await api('/api/admin/sessions/revoke',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:b.dataset.revokeSess})});showMsg('Session revoked.',true);await loadSessions();}
+    catch(e){showMsg('Revoke failed: '+e.message,false);}
+  }));
+}
+$('#revokeAllBtn').addEventListener('click',async()=>{
+  if(!confirm('Revoke ALL sessions, including this one? You will be logged out.'))return;
+  try{await api('/api/admin/sessions/revoke-all',{method:'POST'});logout();}
+  catch(e){showMsg('Revoke-all failed: '+e.message,false);}
+});
+$('#secSave').addEventListener('click',async()=>{
+  try{await api('/api/admin/security/settings',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({maxAttempts:Number($('#secMaxAttempts').value)||5,lockoutMinutes:Number($('#secLockout').value)||15,sessionHours:Number($('#secSessionHours').value)||12})});showMsg('Security settings saved.',true);}
+  catch(e){showMsg('Save failed: '+e.message+' (requires the v2 Worker).',false);}
+});
+$('#mfaSetupBtn').addEventListener('click',async()=>{
   try{
-    await api('/api/admin/history'); // password check
-    sessionStorage.setItem('dn-admin-pw',pw);
-    $('#login').classList.add('hidden');$('#panel').classList.remove('hidden');
+    const j=await api('/api/admin/mfa/setup',{method:'POST'});
+    $('#mfaSecret').value=j.secret||''; $('#mfaOtpUrl').value=j.otpauthUrl||'';
+    $('#mfaSecretBox').classList.remove('hidden');
+  }catch(e){showMsg('MFA setup failed: '+e.message+' (requires the v2 Worker).',false);}
+});
+function copyText(id){
+  const el=$(id); el.select(); el.setSelectionRange(0,99999);
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(el.value).catch(()=>{document.execCommand('copy');});
+  else document.execCommand('copy');
+}
+$('#mfaCopySecret').addEventListener('click',()=>copyText('#mfaSecret'));
+$('#mfaCopyUrl').addEventListener('click',()=>copyText('#mfaOtpUrl'));
+$('#mfaVerifyBtn').addEventListener('click',async()=>{
+  const code=$('#mfaVerifyCode').value.trim();
+  if(!/^\d{6}$/.test(code)){showMsg('Enter the 6-digit code.',false);return;}
+  try{
+    const j=await api('/api/admin/mfa/verify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code})});
+    if(j.backupCodes&&j.backupCodes.length){
+      $('#mfaBackupList').innerHTML=j.backupCodes.map(c=>`<li>${esc(c)}</li>`).join('');
+      $('#mfaBackupCodes').classList.remove('hidden');
+    }
+    showMsg('MFA enabled.',true); await loadSecurity();
+  }catch(e){showMsg('MFA verify failed: '+e.message,false);}
+});
+$('#mfaDisableBtn').addEventListener('click',async()=>{
+  const password=prompt('Enter the admin password to disable MFA:');
+  if(!password)return;
+  const code=prompt('Enter a current 6-digit code (or backup code):')||'';
+  try{await api('/api/admin/mfa/disable',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password,code})});showMsg('MFA disabled.',true);await loadSecurity();}
+  catch(e){showMsg('MFA disable failed: '+e.message,false);}
+});
+
+/* ---------- Backup & restore / export / import ---------- */
+function download(name,text,mime){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:mime||'application/json'}));
+  a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+function csvEscape(v){const s=String(v==null?'':v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+$('#dlBackupBtn').addEventListener('click',async()=>{
+  try{
+    const j=await api('/api/admin/backup');
+    download('denoriva-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(j,null,2),'application/json');
+    showMsg('Backup downloaded.',true);
+  }catch(e){
+    // Fallback: local export of the current content (no server data)
+    download('denoriva-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({exportedAt:new Date().toISOString(),version:2,content,note:'local export — server backup endpoint unavailable'},null,2),'application/json');
+    showMsg('Server backup unavailable — downloaded a local export instead.',false);
+  }
+});
+$('#restoreFile').addEventListener('change',async e=>{
+  const file=e.target.files[0]; if(!file)return;
+  const text=await file.text();
+  let backup; try{backup=JSON.parse(text);}catch(err){$('#restoreResult').textContent='Invalid JSON file.';return;}
+  pendingRestore=backup;
+  const j=await apiSoft('/api/admin/restore',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({backup,dryRun:true})});
+  if(j){
+    $('#restoreDry').innerHTML='<p class="small">Dry run: '+(j.counts?JSON.stringify(j.counts):'verified')+'. A safety snapshot is written before a real restore.</p>';
+  }else{
+    const c=backup.content||{};
+    $('#restoreDry').innerHTML='<p class="small">Dry run (local check): '+(c.articles||[]).length+' articles, '+(((c.videos||{}).shorts||[]).length+((c.videos||{}).long||[]).length)+' videos, '+(c.platforms||[]).length+' platforms. Server dry-run unavailable.</p>';
+  }
+  $('#restoreConfirm').classList.remove('hidden');
+  e.target.value='';
+});
+$('#restoreConfirm').addEventListener('click',async()=>{
+  if(!pendingRestore)return;
+  if(!confirm('Restore this backup? The current content is snapshotted first.'))return;
+  try{
+    const j=await api('/api/admin/restore',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({backup:pendingRestore,dryRun:false})});
+    $('#restoreResult').textContent='Restore applied.';
+    pendingRestore=null; $('#restoreConfirm').classList.add('hidden'); $('#restoreDry').innerHTML='';
+    await load(); showMsg('Backup restored.',true);
+  }catch(e){$('#restoreResult').textContent='Restore failed: '+e.message;}
+});
+function exportArticles(format){
+  if(format==='json'){download('denoriva-articles.json',JSON.stringify(content.articles,null,2),'application/json');return;}
+  const rows=[['id','title','category','status','excerpt','link','image','read','views'].join(',')].concat(content.articles.map(a=>[a.id,a.title,a.category,a.status,a.excerpt,a.link,a.image,a.read,a.views==null?'':a.views].map(csvEscape).join(',')));
+  download('denoriva-articles.csv',rows.join('\n'),'text/csv');
+}
+function exportFacts(format){
+  const facts=(content.factsArchive||[]).concat(allFacts());
+  if(format==='json'){download('denoriva-facts.json',JSON.stringify(facts,null,2),'application/json');return;}
+  const rows=[['date','title','category','status','text'].join(',')].concat(facts.map(f=>[f.date||'',f.title,f.category,f.status||'',f.text].map(csvEscape).join(',')));
+  download('denoriva-facts.csv',rows.join('\n'),'text/csv');
+}
+$('#expArticlesJson').addEventListener('click',()=>exportArticles('json'));
+$('#expArticlesCsv').addEventListener('click',()=>exportArticles('csv'));
+$('#expFactsJson').addEventListener('click',()=>exportFacts('json'));
+$('#expFactsCsv').addEventListener('click',()=>exportFacts('csv'));
+$('#importFile').addEventListener('change',async e=>{
+  const file=e.target.files[0]; if(!file)return;
+  const text=await file.text();
+  const format=file.name.toLowerCase().endsWith('.csv')?'csv':'json';
+  try{
+    const j=await api('/api/admin/import',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({format,data:format==='json'?JSON.parse(text):text})});
+    $('#importResult').textContent='Imported: '+(j.imported||0)+' · Skipped (duplicates): '+(j.skipped||0)+(j.errors&&j.errors.length?' · Errors: '+j.errors.join('; '):'');
     await load();
-  }catch(err){
-    $('#loginErr').textContent='Wrong password. Try again.';
-    pw='';
-  }finally{$('#loginBtn').disabled=false;}
-};
-$('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#loginBtn').click();});
-$('#logoutBtn').onclick=()=>{sessionStorage.removeItem('dn-admin-pw');pw='';location.reload();};
-$('#addArticle').onclick=()=>{collect();content.articles.unshift({category:'space',title:'',excerpt:'',read:'',link:'',image:''});render();};
-$('#addVideo').onclick=()=>{collect();content.videos.shorts.unshift({category:'space',title:'',link:'',image:''});render();};
-$('#addPlatform').onclick=()=>{collect();content.platforms.push({name:'',url:''});render();};
-$('#refreshBtn').onclick=async ()=>{try{await load();showMsg('Reloaded from the live site.',true);}catch(e){showMsg('Reload failed: '+e.message,false);}};
-$('#undoBtn').onclick=async ()=>{
+  }catch(err){$('#importResult').textContent='Import failed: '+err.message+' (requires the v2 Worker).';}
+  e.target.value='';
+});
+
+/* ---------- Health ---------- */
+async function loadHealth(){
+  const j=await apiSoft('/api/admin/health');
+  healthData=j;
+  renderHealth();
+  renderDashboard();
+}
+function renderHealth(){
+  const el=$('#healthOut');
+  if(!healthData){el.innerHTML='Health check not available yet (requires the v2 Worker). <br>Known issue: image <b>imgmx32awlcc6cd</b> is a 67-byte broken upload — replace or delete it in Media Library.';return;}
+  const c=healthData.checks||{};
+  const broken=healthData.brokenImages||[];
+  el.innerHTML='<ul class="clean">'
+    +'<li>Homepage: '+esc(c.homepage!=null?String(c.homepage):'not available')+'</li>'
+    +'<li>/api/content: '+esc(c.content!=null?String(c.content):'not available')+'</li>'
+    +'<li>/sitemap.xml: '+esc(c.sitemap!=null?String(c.sitemap):'not available')+'</li>'
+    +'<li>Images: '+esc(c.images!=null?String(c.images):'not available')+(broken.length?' — broken: '+esc(broken.join(', ')):'')+'</li>'
+    +'<li>Worker version: '+esc(healthData.workerVersion||'not available')+'</li>'
+    +'<li>Last check: '+esc(healthData.at||'not available')+'</li>'
+    +'<li>Last content save: '+esc(healthData.lastSave||'not available')+'</li>'
+    +'</ul>'
+    +(linkReport&&linkReport.results?'<h3>Broken pages (last link check)</h3>'+linkReport.results.filter(r=>!r.ok).map(r=>`<div class="small"><span class="bad">FAIL</span> ${esc(r.url)} (${esc(r.status||'')})</div>`).join(''):'')
+    +'<p class="small">Broken image on record: imgmx32awlcc6cd (67 bytes).</p>';
+}
+$('#healthRun').addEventListener('click',async()=>{
+  $('#healthOut').textContent='Running health check…';
+  await loadHealth();
+  showMsg(healthData?'Health check done.':'Health check unavailable (requires the v2 Worker).',!!healthData);
+});
+
+/* ---------- Save / Undo / Reload / Logout ---------- */
+$('#saveBtn').addEventListener('click',async()=>{
+  $('#saveBtn').disabled=true;
+  try{
+    if(editingArticle)collectArticleFromEditor();
+    await saveContent(); await loadHistory(); await loadActivity(); showMsg('Saved — the live site is updated.',true);
+  }catch(e){showMsg('Save failed: '+e.message,false);}
+  finally{$('#saveBtn').disabled=false;}
+});
+$('#undoBtn').addEventListener('click',async()=>{
   if(!confirm('Undo the last save and restore the previous version?'))return;
   try{const j=await api('/api/admin/undo',{method:'POST'});await load();showMsg('Undone — restored the version from '+j.restored_at,true);}
   catch(e){showMsg('Undo failed: '+e.message,false);}
-};
-$('#saveBtn').onclick=async ()=>{
-  const data=collect();
-  $('#saveBtn').disabled=true;
-  try{await api('/api/admin/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});await loadHistory();showMsg('Saved — the live site is updated.',true);}
-  catch(e){showMsg('Save failed: '+e.message,false);}
-  finally{$('#saveBtn').disabled=false;}
-};
+});
+$('#refreshBtn').addEventListener('click',async()=>{try{await load();showMsg('Reloaded from the live site.',true);}catch(e){showMsg('Reload failed: '+e.message,false);}});
+function logout(){
+  token=''; pw=''; sessionStorage.removeItem('dn-admin-token');
+  apiSoft('/api/admin/logout',{method:'POST'}).catch(()=>{});
+  location.reload();
+}
+$('#logoutBtn').addEventListener('click',logout);
 
-// Auto-login if the password is already in this tab
-if(pw){$('#pw').value=pw;$('#loginBtn').click();}
+/* ---------- Login (password → TOTP → token; legacy password-header fallback) ---------- */
+$('#loginBtn').addEventListener('click',async()=>{
+  pw=$('#pw').value;
+  if(!pw){$('#loginErr').textContent='Enter the admin password.';return;}
+  $('#loginBtn').disabled=true; $('#loginErr').textContent='';
+  try{
+    const r=await fetch('/api/admin/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:pw})});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.needTotp){totpChallenge=j.challenge||null;$('#pwStep').classList.add('hidden');$('#totpStep').classList.remove('hidden');$('#totpCode').focus();return;}
+    if(r.ok&&j.token){token=j.token;sessionStorage.setItem('dn-admin-token',token);pw='';enterPanel();return;}
+    throw new Error(j.error||'login failed');
+  }catch(err){
+    // Legacy fallback: password header against an existing endpoint
+    try{
+      await api('/api/admin/history');
+      enterPanel(); // token flow unavailable; password kept in memory only for this tab
+      showMsg('Logged in with the legacy password header (session tokens unavailable).',true);
+    }catch(e2){
+      $('#loginErr').textContent='Wrong password. Try again.';
+      pw='';
+    }
+  }finally{$('#loginBtn').disabled=false;}
+});
+$('#totpBtn').addEventListener('click',async()=>{
+  const code=$('#totpCode').value.trim();
+  if(!/^\d{6,8}$/.test(code)){$('#totpErr').textContent='Enter the 6-digit code or an 8-digit backup code.';return;}
+  $('#totpBtn').disabled=true; $('#totpErr').textContent='';
+  try{
+    const j=await api('/api/admin/login/totp',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({challenge:totpChallenge,code})});
+    if(!j.token)throw new Error(j.error||'invalid code');
+    token=j.token; sessionStorage.setItem('dn-admin-token',token); pw='';
+    enterPanel();
+  }catch(e){$('#totpErr').textContent='Wrong code. Try again.';}
+  finally{$('#totpBtn').disabled=false;}
+});
+$('#totpBack').addEventListener('click',()=>{$('#totpStep').classList.add('hidden');$('#pwStep').classList.remove('hidden');totpChallenge=null;});
+$('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#loginBtn').click();});
+$('#totpCode').addEventListener('keydown',e=>{if(e.key==='Enter')$('#totpBtn').click();});
+async function enterPanel(){
+  $('#login').classList.add('hidden'); $('#panel').classList.remove('hidden');
+  try{await load();}
+  catch(e){showMsg('Loaded with errors: '+e.message,false);}
+}
+// Auto-login only from a stored session token (never from a stored password)
+if(token){
+  $('#login').classList.add('hidden'); $('#panel').classList.remove('hidden');
+  load().catch(e=>{showMsg('Session expired — please log in again.',false);token='';sessionStorage.removeItem('dn-admin-token');$('#login').classList.remove('hidden');$('#panel').classList.add('hidden');});
+}
 </script>
 </body>
 </html>
