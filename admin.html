@@ -1373,7 +1373,7 @@ function renderDigest(){
   const saved=new Set(dg.items||[]);
   $('#dgItems').innerHTML=digestItems().map(it=>{
     const thisWeek=it.date&&now-new Date(it.date).getTime()<=7*864e5;
-    const checked=saved.size?saved.has(it.id):!!thisWeek;
+    const checked=saved.size?saved.has(it.id):(!it.date||!!thisWeek);
     return `<label class="small" style="display:block;padding:3px 0"><input type="checkbox" data-dg-id="${esc(it.id)}"${checked?' checked':''}> ${esc(it.kind)} — ${esc(it.title)}</label>`;
   }).join('')||'<p class="small">No articles or videos yet.</p>';
   renderDigestPreview();
