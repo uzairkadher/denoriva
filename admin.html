@@ -238,6 +238,7 @@ ul.clean li{padding:6px 0;border-bottom:1px solid var(--edge);font-size:13px;wor
             <div><label>Schedule (datetime)</label><input id="aeSched" type="datetime-local"></div>
             <div><label>Series (optional)</label><input id="aeSeries" placeholder="e.g. What If YOU Were There?"></div>
           </div>
+          <div class="checkline"><input type="checkbox" id="aeLong"><label for="aeLong" style="margin:0;color:var(--txt)">Long article (daily) — publish on the website as its own page at /articles/&lt;slug&gt;/ (needs a slug in SEO below)</label></div>
           <div class="row">
             <div style="flex:3"><label>Title</label><input id="aeTitle"></div>
             <div><label>Read time (auto)</label><input id="aeRead" readonly></div>
@@ -726,8 +727,10 @@ function renderContentLists(){
   const arts=contentFilter(content.articles);
   $('#articlesList').innerHTML=arts.map((a,ai)=>{
     const missing=[]; if(!a.seo||!a.seo.title)missing.push('SEO title'); if(!a.seo||!a.seo.description)missing.push('meta description'); if(!a.seo||!a.seo.slug)missing.push('slug');
-    return `<div class="item"><div class="head"><b>${esc(a.title||'Untitled')}</b><span>${esc(catName(a.category))} ${statusBadge(a.status)} · views: ${fmtViews(a.views)}</span></div>
+    return `<div class="item"><div class="head"><b>${esc(a.title||'Untitled')}</b><span>${esc(catName(a.category))} ${statusBadge(a.status)}${a.longArticle?' · Long article':''} · views: ${fmtViews(a.views)}</span></div>
     <p class="small">${esc(a.excerpt||'')}</p>
+    ${a.longArticle&&a.seo&&a.seo.slug?`<p class="small"><a href="/articles/${esc(a.seo.slug)}/" target="_blank">View on site: /articles/${esc(a.seo.slug)}/</a></p>`:''}
+    ${a.longArticle&&!(a.seo&&a.seo.slug)?'<p class="warn">long article needs a slug for its on-site page</p>':''}
     ${isDefaultThumb(a.image)?'<p class="warn">default YouTube frame — replace with a custom thumbnail</p>':''}
     ${missing.length?'<p class="warn">SEO missing: '+esc(missing.join(', '))+'</p>':''}
     <div class="row"><button class="ghost sm" data-move-article="${esc(a.id)}" data-dir="-1" title="Move up" ${ai===0?'disabled':''}>↑</button>
@@ -824,7 +827,7 @@ function openArticleEditor(id){
   editingArticle=a;
   $('#aeHeading').textContent='Edit article';
   $('#aeCat').innerHTML=catOptions(mapCat(a.category));
-  $('#aeStatus').value=a.status||'draft';
+  $('#aeStatus').value=a.status||'draft'; $('#aeLong').checked=!!a.longArticle;
   $('#aeSched').value=(a.scheduledAt||'').slice(0,16);
   $('#aeSeries').value=a.series||'';
   $('#aeTitle').value=a.title||''; $('#aeExcerpt').value=a.excerpt||''; $('#aeLink').value=a.link||'';
@@ -864,11 +867,12 @@ function updateImageWarn(input,warnEl,prevEl){
   const u=input.value.trim();
   if(isDefaultThumb(u)){warnEl.textContent='default YouTube frame — replace with a custom thumbnail';warnEl.classList.remove('hidden');}
   else warnEl.classList.add('hidden');
-  prevEl.innerHTML=u?`<img class="thumb" src="${esc(u)}" alt="" onerror="this.style.display='none'">`:'';
+  const okPreview = u && (/^https?:\/\//i.test(u) || u.charAt(0) === '/');
+  prevEl.innerHTML=okPreview?`<img class="thumb" src="${esc(u)}" alt="" onerror="this.style.display='none'">`:'';
 }
 function collectArticleFromEditor(){
   const a=editingArticle; if(!a)return null;
-  a.category=$('#aeCat').value; a.status=$('#aeStatus').value;
+  a.category=$('#aeCat').value; a.status=$('#aeStatus').value; a.longArticle=$('#aeLong').checked;
   a.scheduledAt=$('#aeSched').value?new Date($('#aeSched').value).toISOString():'';
   a.series=$('#aeSeries').value.trim();
   a.title=$('#aeTitle').value.trim(); a.excerpt=$('#aeExcerpt').value.trim(); a.link=$('#aeLink').value.trim();

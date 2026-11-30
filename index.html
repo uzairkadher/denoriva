@@ -353,7 +353,7 @@ function initShare(){const x=$('#shX');if(!x)return;x.href='https://twitter.com/
 function applyLogo(){const im=$('#logoImg');if(im)im.src=document.documentElement.dataset.theme==='light'?'assets/logo-light.png':'assets/logo-dark.png'}
 
 const pic=(u,alt)=>u?`<img src="${u}" alt="${escA(alt)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`:SVG;
-const card=(a,go='article')=>a[4]?`<a class="card s-${a[0]}" href="${a[4]}" target="_blank" rel="noopener"><div class="content"><div class="word"><div class="img">${pic(thumbForArticle(a),a[1])}</div></div><div class="word cb"><span class="badge">${nm(a[0])}</span>${a[6]?`<span class="badge series">${escA(a[6])}</span>`:``}<h3>${a[1]}</h3></div><div class="word cb"><p>${a[2]}</p><span class="m">${a[3]} read</span></div></div></a>`:`<div class="card s-${a[0]}" role="button" tabindex="0" data-go="${go}"><div class="content"><div class="word"><div class="img">${pic(thumbForArticle(a),a[1])}</div></div><div class="word cb"><span class="badge">${nm(a[0])}</span>${a[6]?`<span class="badge series">${escA(a[6])}</span>`:``}<h3>${a[1]}</h3></div><div class="word cb"><p>${a[2]}</p><span class="m">${a[3]} read</span></div></div></div>`;
+const card=(a,go='article')=>a[4]?`<a class="card s-${a[0]}" href="${a[4]}"${a[4].indexOf('http')===0?' target="_blank" rel="noopener"':''}><div class="content"><div class="word"><div class="img">${pic(thumbForArticle(a),a[1])}</div></div><div class="word cb"><span class="badge">${nm(a[0])}</span>${a[6]?`<span class="badge series">${escA(a[6])}</span>`:``}<h3>${a[1]}</h3></div><div class="word cb"><p>${a[2]}</p><span class="m">${a[3]} read</span></div></div></a>`:`<div class="card s-${a[0]}" role="button" tabindex="0" data-go="${go}"><div class="content"><div class="word"><div class="img">${pic(thumbForArticle(a),a[1])}</div></div><div class="word cb"><span class="badge">${nm(a[0])}</span>${a[6]?`<span class="badge series">${escA(a[6])}</span>`:``}<h3>${a[1]}</h3></div><div class="word cb"><p>${a[2]}</p><span class="m">${a[3]} read</span></div></div></div>`;
 const short=(v,wide,eager)=>{const img=thumbForVideo(v);return `<a class="card short s-${v[0]}" href="${v[2]}" target="_blank" rel="noopener"><div class="content"><div class="word"><div class="img">${img?`<img src="${img}" alt="${escA(v[1])}" loading="${eager?'eager':'lazy'}" style="width:100%;height:100%;object-fit:${wide?'contain':'cover'};display:block"><span class="play"></span>`:`<span class="play"></span>`}</div></div><div class="word cb"><span class="badge">${nm(v[0])}</span>${v[4]?`<span class="badge series">${escA(v[4])}</span>`:``}<h3>${v[1]}</h3></div></div></a>`};
 const LOGO={YouTube:'assets/logos/youtube.svg',TikTok:'assets/logos/tiktok.svg',Instagram:'assets/logos/instagram.svg',Facebook:'assets/logos/facebook.svg',Threads:'assets/logos/threads.svg',Pinterest:'assets/logos/pinterest.svg',Tumblr:'assets/logos/tumblr.svg',Spotify:'assets/logos/spotify.svg',WordPress:'assets/logos/wordpress.svg'};
 const plink=s=>`<a href="${s[1]}" target="_blank" rel="noopener">${LOGO[s[0]]?`<img class="plogo" src="${LOGO[s[0]]}" alt="${s[0]} logo" loading="lazy">`:''}${s[0]}</a>`;
@@ -376,7 +376,7 @@ renderArchive();
 }
 renderAll();
 fetch('/api/content').then(r=>{if(!r.ok)throw new Error('no content');return r.json()}).then(c=>{
-if(c.articles&&c.articles.length)ARTS=c.articles.map(a=>[mapTag(a.category),a.title,a.excerpt,a.read||'',a.link,a.image||'',a.series||'']);
+if(c.articles&&c.articles.length)ARTS=c.articles.map(a=>[mapTag(a.category),a.title,a.excerpt,a.read||'',(a.longArticle&&a.seo&&a.seo.slug?'/articles/'+a.seo.slug+'/':a.link),a.image||'',a.series||'']);
 if(c.picks&&c.picks.length)PICKS=c.picks;
 if(c.platforms&&c.platforms.length)SOC=c.platforms.map(p=>[p.name,p.url]);
 if(c.todayFact){TODAYFACT=c.todayFact;const t=$('#todayFact');if(t)t.innerHTML=`<span class="badge s-${mapTag(c.todayFact.category||'space')}">Today\u2019s fact \u00b7 ${nm(mapTag(c.todayFact.category||'space'))}</span>${c.todayFact.series?`<span class="badge series">${escA(c.todayFact.series)}</span>`:''}<b>${c.todayFact.title}</b><small>${c.todayFact.text||''}</small>`;}
@@ -422,7 +422,7 @@ function search(t,scroll){
 }
 let suggIdx=-1,suggItems=[];
 function paintSugg(){[...document.querySelectorAll('.sugg-item')].forEach((el,i)=>{el.classList.toggle('active',i===suggIdx);el.setAttribute('aria-selected',i===suggIdx?'true':'false')})}
-function activateSugg(i){const it=suggItems[i];if(!it)return;const box=$('#sugg');box.style.display='none';$('#q').setAttribute('aria-expanded','false');suggIdx=-1;if(it.url){window.open(it.url,'_blank','noopener')}else if(it.go){go(it.go)}}
+function activateSugg(i){const it=suggItems[i];if(!it)return;const box=$('#sugg');box.style.display='none';$('#q').setAttribute('aria-expanded','false');suggIdx=-1;if(it.url){if(it.url.charAt(0)==='/'){location.href=it.url}else{window.open(it.url,'_blank','noopener')}}else if(it.go){go(it.go)}}
 function updateSugg(){
  const q=$('#q').value.trim().toLowerCase();const box=$('#sugg');
  if(!q){box.style.display='none';box.innerHTML='';suggItems=[];$('#q').setAttribute('aria-expanded','false');return}
