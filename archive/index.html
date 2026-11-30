@@ -59,6 +59,7 @@ main{max-width:1120px;margin:0 auto;padding:24px 16px 64px;position:relative}
 .card{background:var(--card);border:1px solid var(--edge);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s}
 .card:hover{transform:translateY(-3px);border-color:var(--edge-h);box-shadow:var(--glow),var(--shadow)}
 .card .thumb{aspect-ratio:16/9;width:100%;object-fit:cover;display:block;background:#0B1026}
+.card .thumb.short{aspect-ratio:9/16}
 .card .thumb.grad{display:grid;place-items:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.1rem;color:#fff;text-align:center;padding:12px}
 .card .body{padding:14px 16px 16px}
 .chip.series{background:#7C3AED}
@@ -154,7 +155,7 @@ function dnRelFor(item,others,isVideo){
 }
 function dnCard(a,isVideo,rel){
   var img=dnImg(a);
-  var media=img?'<img class="thumb" src="'+img+'" alt="'+String(a.title||'').replace(/"/g,'&quot;')+'" loading="lazy">':'';
+  var cls=isVideo&&(a.link||'').indexOf('/shorts/')!==-1?'thumb short':'thumb';var media=img?'<img class="'+cls+'" src="'+img+'" alt="'+String(a.title||'').replace(/"/g,'&quot;')+'" loading="lazy">':'';
   var dur=a.duration?' &middot; '+a.duration:'';
   var read=a.read?' &middot; '+a.read+' read':'';
   var ex=a.excerpt?'<p>'+a.excerpt+'</p>':'';
