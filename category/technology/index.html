@@ -123,7 +123,6 @@ document.addEventListener('DOMContentLoaded',dnLogos);
 <section><h2>Videos</h2><div class="grid" id="dn-videos">
 <!-- static snapshot (generated from /api/content; live fetch re-renders) -->
 <article class="card"><img class="thumb" src="https://denoriva.uzairkadher.tech/api/img/imgmx33t727kd8q" alt="You Are 24. The Computer Just Said 1202 — and the Moon Landing Hangs on You" loading="lazy"><div class="body"><span class="chip tech">tech</span><h3><a href="https://youtu.be/ibceGJ1mXoc">You Are 24. The Computer Just Said 1202 — and the Moon Landing Hangs on You</a></h3><p class="meta">Video &middot; 9:45</p></div></article>
-</div></article>
 </div></section>
 <p style="margin-top:32px"><a href="/category/astronomy/">Astronomy</a> · <a href="/category/biology/">Biology</a> · <a href="/category/physics/">Physics</a> · <a href="/category/technology/">Technology</a> · <a href="/category/earth-science/">Earth Science</a> · <a href="/category/history/">History</a></p>
 
@@ -157,7 +156,7 @@ function dnRelFor(item,others,isVideo){
 }
 function dnCard(a,isVideo,rel){
   var img=dnImg(a);
-  var media=img?'<img class="thumb" src="'+img+'" alt="'+String(a.title||'').replace(/"/g,'&quot;')+'" loading="lazy">':'<div class="thumb grad" style="background:linear-gradient(135deg,#22D3EE,#8B5CF6)">'+a.title+'</div>';
+  var media=img?'<img class="thumb" src="'+img+'" alt="'+String(a.title||'').replace(/"/g,'&quot;')+'" loading="lazy">':'';
   var dur=a.duration?' &middot; '+a.duration:'';
   var read=a.read?' &middot; '+a.read+' read':'';
   var ex=a.excerpt?'<p>'+a.excerpt+'</p>':'';
