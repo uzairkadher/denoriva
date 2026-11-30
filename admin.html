@@ -571,7 +571,6 @@ const DEFAULT_CATS=[
   {id:'history',name:'History',slug:'history',description:'Science through history.',image:'',order:5}
 ];
 const OLD_TO_NEW={space:'astronomy',earth:'earth-science',animals:'biology',body:'biology',tech:'technology',ocean:'earth-science'};
-const KNOWN_BROKEN_IMG='imgmx32awlcc6cd'; // 67-byte broken upload found 30 Nov 2026
 const CHECK_ITEMS=[['sources','Sources checked'],['spelling','Spelling checked'],['thumbnail','Custom thumbnail set'],['seo','SEO fields filled'],['mobilePreview','Mobile preview checked'],['approved','Approved']];
 let content=null, token=sessionStorage.getItem('dn-admin-token')||'', pw='';
 let totpChallenge=null, mediaIndex=null, activityLog=[], linkReport=null, healthData=null, secData=null, loadedAuthed=false, subsTotal=null;
@@ -1051,7 +1050,6 @@ function fallbackMedia(){
   const add=(url)=>{const mm=String(url||'').match(/\/api\/img\/([A-Za-z0-9_-]+)/);if(mm)m[mm[1]]={id:mm[1],name:mm[1],bytes:null,mime:null,width:null,height:null,usedBy:mediaUsedBy(mm[1])};};
   content.articles.forEach(a=>add(a.image));
   allVideos().forEach(o=>add(o.v.image));
-  if(!m[KNOWN_BROKEN_IMG])m[KNOWN_BROKEN_IMG]={id:KNOWN_BROKEN_IMG,name:KNOWN_BROKEN_IMG,bytes:67,mime:null,width:null,height:null,usedBy:[]};
   return m;
 }
 async function loadMedia(){
@@ -1066,7 +1064,7 @@ function renderMedia(){
   const items=Object.values(mediaIndex||{}).filter(m=>!q||((m.name||m.id||'')+' '+m.id).toLowerCase().indexOf(q)>=0);
   $('#mediaNote').textContent=mediaIndex?Object.keys(mediaIndex).length+' images. ':'Media index not available from the server — showing images referenced by content.';
   $('#mediaGrid').innerHTML=items.map(m=>{
-    const broken=(m.bytes!=null&&m.bytes<1000)||m.id===KNOWN_BROKEN_IMG;
+    const broken=(m.bytes!=null&&m.bytes<1000);
     const used=m.usedBy&&m.usedBy.length?m.usedBy:mediaUsedBy(m.id);
     return `<div class="media-item">
       <img src="/api/img/${esc(m.id)}" alt="" onerror="this.style.display='none'">
@@ -1382,7 +1380,7 @@ function renderDigestPreview(){
   const dg=content.digest||{};
   const sel=$$('#dgItems input[data-dg-id]:checked').map(x=>x.dataset.dgId);
   const items=digestItems().filter(it=>sel.includes(it.id));
-  $('#dgPreview').innerHTML='<b>'+esc($('#dgSubject').value||'(no subject)')+'</b><br>'+esc($('#dgIntro').value||'')
+  $('#dgPreview').innerHTML='<b>'+esc($('#dgSubject').value||'This week in science — Denoriva')+'</b><br>'+esc($('#dgIntro').value||'')
     +(items.length?'<ul>'+items.map(it=>`<li><a href="${esc(it.link)}">${esc(it.title)}</a></li>`).join('')+'</ul>':'<p>No items selected.</p>');
 }
 function collectDigest(){
@@ -1553,7 +1551,7 @@ async function loadHealth(){
 }
 function renderHealth(){
   const el=$('#healthOut');
-  if(!healthData){el.innerHTML='Health check not available yet (requires the v2 Worker). <br>Known issue: image <b>imgmx32awlcc6cd</b> is a 67-byte broken upload — replace or delete it in Media Library.';return;}
+  if(!healthData){el.innerHTML='Health check not available yet (requires the v2 Worker).';return;}
   const c=healthData.checks||{};
   const chk=(label,obj)=>{if(!obj)return '<li>'+label+': not available</li>';return '<li>'+label+': '+(obj.ok?'OK':'FAIL')+(obj.status!=null?' ('+esc(String(obj.status))+')':'')+'</li>';};
   const img=c.images||{};
@@ -1568,8 +1566,7 @@ function renderHealth(){
     +'<li>Worker version: '+esc(healthData.workerVersion||'not available')+'</li>'
     +'<li>Last check: '+esc(healthData.at?fmtPKT(healthData.at):'not available')+'</li>'
     +'</ul>'
-    +(linkReport&&linkReport.results?'<h3>Broken pages (last link check)</h3>'+linkReport.results.filter(r=>!r.ok).map(r=>`<div class="small"><span class="bad">FAIL</span> ${esc(r.url)} (${esc(r.status||'')})</div>`).join(''):'')
-    +'<p class="small">Broken image on record: imgmx32awlcc6cd (67 bytes).</p>';
+    +(linkReport&&linkReport.results?'<h3>Broken pages (last link check)</h3>'+linkReport.results.filter(r=>!r.ok).map(r=>`<div class="small"><span class="bad">FAIL</span> ${esc(r.url)} (${esc(r.status||'')})</div>`).join(''):'');
 }
 $('#healthRun').addEventListener('click',async()=>{
   $('#healthOut').textContent='Running health check…';
