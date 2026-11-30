@@ -67,6 +67,13 @@ nav button:hover,nav button[aria-current="page"]{color:var(--text);background:co
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;max-width:1120px;margin:0 auto;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 .tabs button{flex:none;border:1px solid var(--edge);background:var(--card);padding:6px 14px;border-radius:999px;font-size:.9rem;color:var(--muted)}
 .tabs button[aria-current="page"]{color:var(--on-a);background:var(--a);border-color:var(--a);box-shadow:var(--glow)}
+.burger{display:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--edge);background:var(--card);place-items:center;flex:none;cursor:pointer;padding:0}
+.burger span{display:block;width:18px;height:2px;background:var(--text);border-radius:2px;margin:2.5px auto;transition:transform .2s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+#mnav{display:none}
+@media(max-width:959px){.tabs{display:none!important}.burger{display:grid}#mnav.open{display:flex;flex-direction:column;background:var(--card);border-top:1px solid var(--edge);padding:6px 16px 12px;gap:2px}#mnav.open button{display:block;width:100%;text-align:left;background:none;border:0;padding:12px 8px;font-size:1rem;color:var(--text);cursor:pointer;border-radius:10px}#mnav.open button:hover,#mnav.open button[aria-current="page"]{background:rgba(34,211,238,.14)}}
 main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 16px 40px}
 .view{display:none}.view.on{display:block;animation:in .35s ease}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -215,8 +222,10 @@ footer .logo img{width:auto;height:34px;max-width:190px;object-fit:contain;box-s
 <div class="tools">
 <button class="ib" id="srch" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
 <button class="ib" id="tg" aria-label="Switch between dark and light theme"><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+<button class="ib burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
 </div></div>
 <div class="tabs" id="tabs"></div>
+<nav id="mnav" class="mnav" aria-label="Menu"></nav>
 </header>
 <main>
 <div id="sr"><input id="q" type="search" placeholder="Search facts and articles" aria-label="Search facts, articles and videos" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list"><div id="sugg" role="listbox" aria-label="Search suggestions"></div><div class="chips" id="schips" role="group" aria-label="Filter search results"><button class="chip" type="button" data-type="all" aria-pressed="true">All</button><button class="chip" type="button" data-type="articles" aria-pressed="false">Articles</button><button class="chip" type="button" data-type="shorts" aria-pressed="false">Shorts</button><button class="chip" type="button" data-type="long" aria-pressed="false">Long-form</button><span class="chip-sep" aria-hidden="true"></span><button class="chip" type="button" data-cat="" aria-pressed="true">All topics</button><button class="chip" type="button" data-cat="space" aria-pressed="false">Space</button><button class="chip" type="button" data-cat="ocean" aria-pressed="false">Ocean</button><button class="chip" type="button" data-cat="body" aria-pressed="false">Body</button><button class="chip" type="button" data-cat="animals" aria-pressed="false">Animals</button><button class="chip" type="button" data-cat="earth" aria-pressed="false">Earth</button><button class="chip" type="button" data-cat="tech" aria-pressed="false">Tech</button></div><div class="grid" id="res" style="margin-top:12px"></div></div>
@@ -358,6 +367,7 @@ $('#fl').innerHTML=SOC.map(plink).join('');
 $('#ff').innerHTML=SOC.map(plink).join('');
 $('#nav').innerHTML=PAGES.map(p=>`<button data-go="${p[0]}" aria-label="Go to ${p[1]}">${p[1]}</button>`).join('');
 $('#tabs').innerHTML=PAGES.map(p=>`<button data-go="${p[0]}" aria-label="Go to ${p[1]}">${p[1]}</button>`).join('');
+$('#mnav').innerHTML=PAGES.map(p=>`<button data-go="${p[0]}" aria-label="Go to ${p[1]}">${p[1]}</button>`).join('');
 renderArchive();
 }
 renderAll();
@@ -372,7 +382,7 @@ renderAll();
 function go(id){
  if(!PAGES.some(p=>p[0]===id))id='home';
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));
- document.querySelectorAll('[data-go]').forEach(b=>{if(b.closest('#nav,#tabs')){b.toggleAttribute('aria-current',b.dataset.go===id);if(b.dataset.go===id)b.setAttribute('aria-current','page')}});
+ document.querySelectorAll('[data-go]').forEach(b=>{if(b.closest('#nav,#tabs,#mnav')){b.toggleAttribute('aria-current',b.dataset.go===id);if(b.dataset.go===id)b.setAttribute('aria-current','page')}});
  $('#sr').style.display='none';scrollTo({top:0,left:0,behavior:'instant'});
  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
  updProg();
@@ -382,6 +392,7 @@ document.addEventListener('click',e=>{
  const c=e.target.closest('[data-q]');if(c){if(c.dataset.cat){searchCat=c.dataset.cat;document.querySelectorAll('#schips .chip[data-cat]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cat===searchCat?'true':'false'))}search(c.dataset.q)}
 });
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+(function(){var b=document.getElementById('burger'),m=document.getElementById('mnav');if(!b||!m)return;function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');}b.addEventListener('click',function(e){e.stopPropagation();set(!m.classList.contains('open'));});m.addEventListener('click',function(e){if(e.target.closest('[data-go]'))set(false);});document.addEventListener('click',function(e){if(!m.contains(e.target)&&e.target!==b)set(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
 let searchType='all',searchCat='';
 function populateSeriesFilter(){
   const el=$('#seriesFilter');if(!el)return;
