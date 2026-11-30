@@ -41,6 +41,9 @@ button:disabled{opacity:.5;cursor:default}
 ul.clean{list-style:none;padding:0;margin:0}
 ul.clean li{padding:6px 0;border-bottom:1px solid var(--edge);font-size:13px;word-break:break-all}
 .hidden{display:none!important}
+#confirmOverlay{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:999}
+#confirmOverlay .confirm-box{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:20px;max-width:420px;width:92%}
+#confirmOverlay .confirm-box .row{margin-top:16px}
 .thumb{max-width:120px;border-radius:8px;margin-top:6px;display:block}
 .badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;border:1px solid var(--edge);color:var(--muted)}
 .badge.published{color:var(--good);border-color:var(--good)}
@@ -148,6 +151,7 @@ ul.clean li{padding:6px 0;border-bottom:1px solid var(--edge);font-size:13px;wor
         <button class="navbtn" data-sec="backup">Backup &amp; Restore</button>
         <button class="navbtn" data-sec="health">Health</button>
         <button class="navbtn" data-sec="subscribers">Subscribers</button>
+        <button class="navbtn" data-sec="digest">Digest</button>
       </div>
     </div>
     <div class="main">
@@ -232,6 +236,7 @@ ul.clean li{padding:6px 0;border-bottom:1px solid var(--edge);font-size:13px;wor
             <div><label>Category</label><select id="aeCat"></select></div>
             <div><label>Status</label><select id="aeStatus"><option value="draft">Draft</option><option value="scheduled">Scheduled</option><option value="published">Published</option><option value="archived">Archived</option></select></div>
             <div><label>Schedule (datetime)</label><input id="aeSched" type="datetime-local"></div>
+            <div><label>Series (optional)</label><input id="aeSeries" placeholder="e.g. What If YOU Were There?"></div>
           </div>
           <div class="row">
             <div style="flex:3"><label>Title</label><input id="aeTitle"></div>
@@ -304,6 +309,7 @@ ul.clean li{padding:6px 0;border-bottom:1px solid var(--edge);font-size:13px;wor
             <div><label>Duration</label><input id="veDuration" placeholder="9:28"></div>
           </div>
           <label>Description</label><textarea id="veDesc"></textarea>
+          <div><label>Series (optional)</label><input id="veSeries" placeholder="e.g. What If YOU Were There?"></div>
           <label>Thumbnail URL</label>
           <input id="veImage" placeholder="Auto-filled from the YouTube link">
           <p class="warn hidden" id="veImageWarn"></p>
@@ -424,7 +430,7 @@ ul.clean li{padding:6px 0;border-bottom:1px solid var(--edge);font-size:13px;wor
           <h3>Most-viewed articles</h3><div id="anTopArticles"></div>
           <h3>Most-viewed videos</h3><div id="anTopVideos"></div>
           <h3>Subscribers</h3><div id="anSubs" class="small"></div>
-          <p class="small" id="anNote">Cloudflare Web Analytics is not connected yet.</p>
+          <p class="small" id="anNote">Cloudflare Web Analytics is not connected yet. Returning visitors: not available — no API source the panel can read; check the Cloudflare dashboard.</p>
         </div>
       </div>
 
@@ -522,7 +528,25 @@ ul.clean li{padding:6px 0;border-bottom:1px solid var(--edge);font-size:13px;wor
         <div class="card">
           <h2>Email subscribers <span class="small" id="subCount"></span></h2>
           <button class="ghost sm" id="subsExport">Export subscribers (CSV)</button>
+          <p class="small" id="subsGrowth">Growth: not available yet.</p>
           <ul class="clean" id="subs" style="margin-top:10px"><li class="small">Loading…</li></ul>
+        </div>
+      </div>
+
+      <div class="section" id="sec-digest">
+        <div class="card">
+          <h2>Weekly science digest</h2>
+          <p class="small">Composed from this week's published articles and videos. The viral engine drafts it each week; it is stored here and sent when the email sender is configured.</p>
+          <p class="small" id="digestStatus">Sending: not configured — needs Cloudflare Email Sending (see the audit report). No email is sent from this panel yet.</p>
+          <div><label>Subject</label><input id="dgSubject" placeholder="This week in science — Denoriva"></div>
+          <div><label>Introduction</label><textarea id="dgIntro" rows="3" placeholder="A short intro for this week's digest."></textarea></div>
+          <div><label>Items (this week's published articles and videos are pre-checked)</label><div id="dgItems"></div></div>
+          <div><label>Send day</label><select id="dgDay"><option>Sunday</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select></div>
+          <div><label>Send time (PKT)</label><input id="dgTime" type="time" value="09:00"></div>
+          <div><label>Status</label><select id="dgStatus"><option value="draft">Draft</option><option value="scheduled">Scheduled</option></select></div>
+          <button class="btn" id="dgSave">Save digest</button>
+          <h3>Preview</h3>
+          <div id="dgPreview" class="small"></div>
         </div>
       </div>
 
@@ -534,8 +558,9 @@ ul.clean li{padding:6px 0;border-bottom:1px solid var(--edge);font-size:13px;wor
 <script>
 'use strict';
 /* denoriva admin v2 — single file, no external libs.
-   Auth: session token (Bearer) in sessionStorage, legacy X-Admin-Password
-   header fallback. Password is never stored in sessionStorage. */
+   Auth: session token (Bearer) in sessionStorage only. The legacy
+   X-Admin-Password header fallback was removed (30 Nov audit fix).
+   Password is never stored in sessionStorage. */
 const OLD_CATS=[['space','Space'],['ocean','Ocean'],['body','Body'],['animals','Animals'],['earth','Earth'],['tech','Tech']];
 const DEFAULT_CATS=[
   {id:'astronomy',name:'Astronomy',slug:'astronomy',description:'Space, stars, planets and the universe.',image:'',order:0},
@@ -549,7 +574,7 @@ const OLD_TO_NEW={space:'astronomy',earth:'earth-science',animals:'biology',body
 const KNOWN_BROKEN_IMG='imgmx32awlcc6cd'; // 67-byte broken upload found 30 Nov 2026
 const CHECK_ITEMS=[['sources','Sources checked'],['spelling','Spelling checked'],['thumbnail','Custom thumbnail set'],['seo','SEO fields filled'],['mobilePreview','Mobile preview checked'],['approved','Approved']];
 let content=null, token=sessionStorage.getItem('dn-admin-token')||'', pw='';
-let totpChallenge=null, mediaIndex=null, activityLog=[], linkReport=null, healthData=null, secData=null;
+let totpChallenge=null, mediaIndex=null, activityLog=[], linkReport=null, healthData=null, secData=null, loadedAuthed=false, subsTotal=null;
 let editingArticle=null, editingVideo=null, editingFact=null, calCursor=new Date(), pendingRestore=null, autosaveTimer=null;
 const $=s=>document.querySelector(s);
 const $$=s=>Array.from(document.querySelectorAll(s));
@@ -572,7 +597,6 @@ async function api(path,opts){
   opts=opts||{};
   const headers=Object.assign({},opts.headers||{});
   if(token)headers['Authorization']='Bearer '+token;
-  else if(pw)headers['X-Admin-Password']=pw;
   const r=await fetch(path,Object.assign({},opts,{headers}));
   const j=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error(j.error||('Request failed ('+r.status+')'));
@@ -586,6 +610,22 @@ async function saveContent(){
   return j;
 }
 
+
+/* ---------- PKT time helpers (display only; storage stays UTC) ---------- */
+function fmtPKT(iso){if(!iso)return '';try{return new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Karachi',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(iso))+' PKT';}catch(e){return String(iso);}}
+function fmtPKTDate(iso){if(!iso)return '';if(/^\d{4}-\d{2}-\d{2}$/.test(iso))return iso;try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Karachi',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(iso));}catch(e){return String(iso).slice(0,10);}}
+/* ---------- Auto-save after local mutations (only when the authed content loaded) ---------- */
+async function autoSave(){if(!loadedAuthed)return;try{await saveContent();}catch(e){showMsg('Auto-save failed: '+e.message,false);}}
+/* ---------- Custom confirm modal (native confirm() is suppressed in the cloud browser) ---------- */
+function confirmDlg(msg){
+  return new Promise(res=>{
+    const ov=$('#confirmOverlay'); $('#confirmMsg').textContent=msg; ov.classList.remove('hidden');
+    const done=v=>{ov.classList.add('hidden');$('#confirmOk').onclick=null;$('#confirmCancel').onclick=null;res(v);};
+    $('#confirmOk').onclick=()=>done(true);
+    $('#confirmCancel').onclick=()=>done(false);
+  });
+}
+
 /* ---------- Migration (additive, client-side; Worker also migrates) ---------- */
 function migrate(c){
   c=c||{};
@@ -595,6 +635,7 @@ function migrate(c){
   if(!c.articles)c.articles=[];
   if(!c.platforms)c.platforms=[];
   if(!c.todayFact)c.todayFact={category:'astronomy',title:'',text:''};
+  if(!c.digest)c.digest={subject:'',intro:'',items:[],day:'Sunday',time:'09:00',status:'draft'};
   c.articles.forEach((a,i)=>{if(!a.id)a.id='a'+(i+1);if(!a.status)a.status='published';a.category=mapCat(a.category);if(!a.seo)a.seo={};if(!a.sources)a.sources=[];if(!a.related)a.related=[];if(!a.checklist)a.checklist={};if(a.views===undefined)a.views=null;});
   c.videos.shorts.forEach((v,i)=>{if(!v.id)v.id='v'+(i+1);if(!v.status)v.status='published';v.category=mapCat(v.category);if(v.views===undefined)v.views=null;});
   c.videos.long.forEach((v,i)=>{if(!v.id)v.id='vl'+(i+1);if(!v.status)v.status='published';v.category=mapCat(v.category);if(v.views===undefined)v.views=null;});
@@ -626,13 +667,14 @@ async function load(){
   if(authed&&authed.content)c=authed.content;
   else if(authed&&authed.articles)c=authed;
   if(!c){const r=await fetch('/api/content');if(!r.ok)throw new Error('Could not load site content');c=await r.json();}
+  loadedAuthed=!!(authed&&(authed.content||authed.articles));
   content=migrate(c);
   renderAll();
   loadHistory(); loadSubs(); loadActivity(); loadMedia(); loadAnalytics(); loadHealth(); loadSecurity(); loadSessions(); loadCalendarData();
 }
 function renderAll(){
   $('#contentCatFilter').innerHTML='<option value="">All categories</option>'+catOptions('');
-  renderDashboard(); renderContentLists(); renderFactArchive(); renderMedia(); renderCategories(); renderHomepage(); renderCalendar(); renderPlatforms(); renderSeo(); renderSubsCount();
+  renderDashboard(); renderContentLists(); renderFactArchive(); renderMedia(); renderCategories(); renderHomepage(); renderCalendar(); renderPlatforms(); renderSeo(); renderSubsCount(); renderDigest();
 }
 function showSection(id){
   $$('.section').forEach(s=>s.classList.remove('active'));
@@ -653,7 +695,7 @@ $$('.tabbtn').forEach(b=>b.addEventListener('click',()=>{
 /* ---------- Dashboard ---------- */
 function renderDashboard(){
   const shorts=content.videos.shorts.length, longs=content.videos.long.length;
-  const counts=[['Articles',content.articles.length],['Shorts',shorts],['Long-form',longs],['Platforms',content.platforms.length],['Subscribers','—'],['Images',mediaIndex?Object.keys(mediaIndex).length:'—'],['Facts archived',(content.factsArchive||[]).length]];
+  const counts=[['Articles',content.articles.length],['Shorts',shorts],['Long-form',longs],['Platforms',content.platforms.length],['Subscribers',subsTotal===null?'—':subsTotal],['Images',mediaIndex?Object.keys(mediaIndex).length:'—'],['Facts archived',(content.factsArchive||[]).length]];
   $('#dashCounts').innerHTML=counts.map(c=>`<div class="stat"><b>${esc(c[1])}</b><span>${esc(c[0])}</span></div>`).join('');
   const withViews=allVideos().concat(content.articles.map(a=>({v:a,kind:'article'}))).filter(o=>o.v.views!=null&&o.v.views!=='').sort((a,b)=>b.v.views-a.v.views).slice(0,5);
   $('#dashTop').innerHTML=withViews.length?withViews.map(o=>`<div class="small" style="padding:4px 0"><b>${esc(o.v.title||'Untitled')}</b> — ${fmtViews(o.v.views)} views</div>`).join(''):'<p class="small">Views: not available — no view counts recorded yet.</p>';
@@ -661,8 +703,8 @@ function renderDashboard(){
   const today=new Date(); today.setHours(0,0,0,0);
   const hasFactSoon=allFacts().some(f=>{if(f.isToday)return true;const d=new Date(f.date||f.scheduledAt||'');if(isNaN(d))return false;const diff=(d-today)/86400000;return diff>=0&&diff<=3;});
   $('#dashGaps').innerHTML=hasFactSoon?'':'<p class="warn">Publishing gap: no fact scheduled for the next 3 days.</p>';
-  $('#dashHealth').textContent=healthData?(healthData.ok===false?'Health check reports a problem — see Health.':('Health: '+(healthData.summary||'last check ok'))):'Health check not run yet — open Health to run it.';
-  $('#dashActivity').innerHTML=activityLog.length?activityLog.slice(0,8).map(a=>`<li>${esc(a.at||'')} — ${esc(a.action||'')} ${esc(a.detail||'')}</li>`).join(''):'<li class="small">No activity yet.</li>';
+  $('#dashHealth').textContent=(()=>{if(!healthData)return 'Health check not run yet — open Health to run it.';const bad=Object.values(healthData.checks||{}).some(c=>c&&c.ok===false);return bad?'Health check reports a problem — see Health.':('Health: last check ok'+(healthData.at?' ('+fmtPKT(healthData.at)+')':''));})();
+  $('#dashActivity').innerHTML=activityLog.length?activityLog.slice(0,8).map(a=>`<li>${esc(a.at?fmtPKT(a.at):'')} — ${esc(a.action||'')} ${esc(a.detail||'')}</li>`).join(''):'<li class="small">No activity yet.</li>';
 }
 
 /* ---------- Content lists ---------- */
@@ -779,6 +821,7 @@ function openArticleEditor(id){
   $('#aeCat').innerHTML=catOptions(mapCat(a.category));
   $('#aeStatus').value=a.status||'draft';
   $('#aeSched').value=(a.scheduledAt||'').slice(0,16);
+  $('#aeSeries').value=a.series||'';
   $('#aeTitle').value=a.title||''; $('#aeExcerpt').value=a.excerpt||''; $('#aeLink').value=a.link||'';
   $('#aeRead').value=a.read||'';
   $('#aeBody').innerHTML=a.body||'';
@@ -822,6 +865,7 @@ function collectArticleFromEditor(){
   const a=editingArticle; if(!a)return null;
   a.category=$('#aeCat').value; a.status=$('#aeStatus').value;
   a.scheduledAt=$('#aeSched').value?new Date($('#aeSched').value).toISOString():'';
+  a.series=$('#aeSeries').value.trim();
   a.title=$('#aeTitle').value.trim(); a.excerpt=$('#aeExcerpt').value.trim(); a.link=$('#aeLink').value.trim();
   a.read=$('#aeRead').value.trim(); a.body=$('#aeBody').innerHTML; a.image=$('#aeImage').value.trim();
   a.notes=$('#aeNotes').value.trim();
@@ -885,7 +929,7 @@ async function loadVersions(entry){
   const list=j&&(j.versions||j.entries||[]);
   $('#aeVersions').innerHTML=list.length?list.map(v=>`<li>${esc(v.at||'')} — ${esc(v.label||v.actor||'')} <button class="ghost sm" data-restore-ver="${esc(v.at||'')}">Restore</button></li>`).join(''):'<li class="small">No per-entry versions yet (requires the v2 Worker).</li>';
   $$('#aeVersions [data-restore-ver]').forEach(b=>b.addEventListener('click',async()=>{
-    if(!confirm('Restore this version? The current version is snapshotted first.'))return;
+    if(!await confirmDlg('Restore this version? The current version is snapshotted first.'))return;
     try{await api('/api/admin/versions/restore',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({entry,at:b.dataset.restoreVer})});await load();showMsg('Version restored.',true);}
     catch(e){showMsg('Restore failed: '+e.message,false);}
   }));
@@ -913,6 +957,7 @@ function openVideoEditor(id){
   $('#vePublishedAt').value=(v.publishedAt||'').slice(0,10);
   $('#veSched').value=(v.scheduledAt||'').slice(0,16);
   $('#veNotes').value=v.notes||'';
+  $('#veSeries').value=v.series||'';
   updateImageWarn($('#veImage'),$('#veImageWarn'),$('#veImagePreview'));
   $('#videoEditor').classList.remove('hidden');
   $('#videoEditor').scrollIntoView({behavior:'smooth'});
@@ -926,7 +971,7 @@ $('#veSave').addEventListener('click',async()=>{
   v.duration=$('#veDuration').value.trim(); v.description=$('#veDesc').value.trim(); v.image=$('#veImage').value.trim();
   const vw=$('#veViews').value.trim(); v.views=vw===''?null:Math.max(0,Math.floor(Number(vw)||0));
   v.publishedAt=$('#vePublishedAt').value||''; v.scheduledAt=$('#veSched').value?new Date($('#veSched').value).toISOString():'';
-  v.status=$('#veStatus').value; v.notes=$('#veNotes').value.trim();
+  v.status=$('#veStatus').value; v.notes=$('#veNotes').value.trim(); v.series=$('#veSeries').value.trim();
   if(newKind!==oldKind){
     const arr=oldKind==='long'?content.videos.long:content.videos.shorts;
     const i=arr.indexOf(v); if(i>=0)arr.splice(i,1);
@@ -941,24 +986,24 @@ $('#addVideo').addEventListener('click',()=>{
 });
 
 /* ---------- Content item actions (delegated) ---------- */
-document.addEventListener('click',e=>{
+document.addEventListener('click',async e=>{
   const t=e.target.closest('[data-edit-fact],[data-dup-fact],[data-del-fact],[data-edit-article],[data-dup-article],[data-arch-article],[data-del-article],[data-edit-video],[data-dup-video],[data-arch-video],[data-del-video],[data-edit-archfact],[data-dup-archfact],[data-del-archfact]');
   if(!t)return;
   const k=Object.keys(t.dataset)[0], id=t.dataset[k];
   if(k==='editFact')openFactEditor(id);
-  if(k==='dupFact'){const f=id==='today'?content.todayFact:(content.factsScheduled||[]).find(x=>(x.date||x.id)===id);if(f){const c=JSON.parse(JSON.stringify(f));c.id=newId('f');c.date=new Date().toISOString().slice(0,10);c.status='draft';content.factsScheduled.push(c);renderAll();openFactEditor(c.date);}}
-  if(k==='delFact'){if(!confirm('Delete this fact?'))return;if(id==='today'){content.todayFact={category:'astronomy',title:'',text:'',status:'published',sources:[]};}else{content.factsScheduled=(content.factsScheduled||[]).filter(x=>(x.date||x.id)!==id);}renderAll();}
+  if(k==='dupFact'){const f=id==='today'?content.todayFact:(content.factsScheduled||[]).find(x=>(x.date||x.id)===id);if(f){const c=JSON.parse(JSON.stringify(f));c.id=newId('f');c.date=new Date().toISOString().slice(0,10);c.status='draft';content.factsScheduled.push(c);renderAll();autoSave();openFactEditor(c.date);}}
+  if(k==='delFact'){if(!await confirmDlg('Delete this fact?'))return;if(id==='today'){content.todayFact={category:'astronomy',title:'',text:'',status:'published',sources:[]};}else{content.factsScheduled=(content.factsScheduled||[]).filter(x=>(x.date||x.id)!==id);}renderAll();autoSave();}
   if(k==='editArticle')openArticleEditor(id);
-  if(k==='dupArticle'){const a=content.articles.find(x=>x.id===id);if(a){const c=JSON.parse(JSON.stringify(a));c.id=newId('a');c.title=(c.title||'')+' (copy)';c.status='draft';content.articles.unshift(c);renderAll();openArticleEditor(c.id);}}
-  if(k==='archArticle'){const a=content.articles.find(x=>x.id===id);if(a){a.status=a.status==='archived'?'published':'archived';renderAll();}}
-  if(k==='delArticle'){if(!confirm('Delete this article?'))return;content.articles=content.articles.filter(x=>x.id!==id);renderAll();}
+  if(k==='dupArticle'){const a=content.articles.find(x=>x.id===id);if(a){const c=JSON.parse(JSON.stringify(a));c.id=newId('a');c.title=(c.title||'')+' (copy)';c.status='draft';content.articles.unshift(c);renderAll();autoSave();openArticleEditor(c.id);}}
+  if(k==='archArticle'){const a=content.articles.find(x=>x.id===id);if(a){a.status=a.status==='archived'?'published':'archived';renderAll();autoSave();}}
+  if(k==='delArticle'){if(!await confirmDlg('Delete this article?'))return;content.articles=content.articles.filter(x=>x.id!==id);renderAll();autoSave();}
   if(k==='editVideo')openVideoEditor(id);
-  if(k==='dupVideo'){const f=findVideo(id);if(f){const c=JSON.parse(JSON.stringify(f.v));c.id=newId('v');c.title=(c.title||'')+' (copy)';c.status='draft';(f.kind==='long'?content.videos.long:content.videos.shorts).unshift(c);renderAll();openVideoEditor(c.id);}}
-  if(k==='archVideo'){const f=findVideo(id);if(f){f.v.status=f.v.status==='archived'?'published':'archived';renderAll();}}
-  if(k==='delVideo'){if(!confirm('Delete this video?'))return;const f=findVideo(id);if(f){const arr=f.kind==='long'?content.videos.long:content.videos.shorts;const i=arr.indexOf(f.v);if(i>=0)arr.splice(i,1);}renderAll();}
+  if(k==='dupVideo'){const f=findVideo(id);if(f){const c=JSON.parse(JSON.stringify(f.v));c.id=newId('v');c.title=(c.title||'')+' (copy)';c.status='draft';(f.kind==='long'?content.videos.long:content.videos.shorts).unshift(c);renderAll();autoSave();openVideoEditor(c.id);}}
+  if(k==='archVideo'){const f=findVideo(id);if(f){f.v.status=f.v.status==='archived'?'published':'archived';renderAll();autoSave();}}
+  if(k==='delVideo'){if(!await confirmDlg('Delete this video?'))return;const f=findVideo(id);if(f){const arr=f.kind==='long'?content.videos.long:content.videos.shorts;const i=arr.indexOf(f.v);if(i>=0)arr.splice(i,1);}renderAll();autoSave();}
   if(k==='editArchfact'){const f=(content.factsArchive||[]).find(x=>(x.date||x.id)===id);if(f){editingFact=f;$('#feHeading').textContent='Edit archived fact';$('#feCat').innerHTML=catOptions(mapCat(f.category));$('#feTitle').value=f.title||'';$('#feText').value=f.text||'';$('#feStatus').value='archived';$('#feSched').value=(f.date||'').slice(0,10);$('#feNote').value=f.note||'';$('#feVerified').checked=!!f.verified;renderSourcesEditor($('#feSources'),f.sources||(f.sources=[]));$('#factEditor').classList.remove('hidden');}}
-  if(k==='dupArchfact'){const f=(content.factsArchive||[]).find(x=>(x.date||x.id)===id);if(f){const c=JSON.parse(JSON.stringify(f));c.id=newId('f');c.date=new Date().toISOString().slice(0,10);c.status='draft';content.factsScheduled.push(c);renderAll();openFactEditor(c.date);}}
-  if(k==='delArchfact'){if(!confirm('Delete this archived fact?'))return;content.factsArchive=(content.factsArchive||[]).filter(x=>(x.date||x.id)!==id);renderAll();}
+  if(k==='dupArchfact'){const f=(content.factsArchive||[]).find(x=>(x.date||x.id)===id);if(f){const c=JSON.parse(JSON.stringify(f));c.id=newId('f');c.date=new Date().toISOString().slice(0,10);c.status='draft';content.factsScheduled.push(c);renderAll();autoSave();openFactEditor(c.date);}}
+  if(k==='delArchfact'){if(!await confirmDlg('Delete this archived fact?'))return;content.factsArchive=(content.factsArchive||[]).filter(x=>(x.date||x.id)!==id);renderAll();autoSave();}
 });
 
 /* ---------- Uploads + YouTube auto-fill (never overwrite a custom /api/img/ thumbnail) ---------- */
@@ -1042,8 +1087,8 @@ function renderMedia(){
   }));
   $$('#mediaGrid [data-media-del]').forEach(b=>b.addEventListener('click',async()=>{
     const id=b.dataset.mediaDel, used=mediaUsedBy(id);
-    if(used.length&&!confirm('This image is used by: '+used.join(', ')+'. Delete anyway?'))return;
-    if(!used.length&&!confirm('Delete image '+id+'?'))return;
+    if(used.length&&!await confirmDlg('This image is used by: '+used.join(', ')+'. Delete anyway?'))return;
+    if(!used.length&&!await confirmDlg('Delete image '+id+'?'))return;
     try{await api('/api/admin/media/delete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id})});showMsg('Image deleted.',true);await loadMedia();}
     catch(e){showMsg('Delete failed: '+e.message+' (requires the v2 Worker).',false);}
   }));
@@ -1090,12 +1135,12 @@ function renderCategories(){
     const desc=prompt('Description:',c.description||''); if(desc==null)return;
     c.name=name.trim(); c.description=desc.trim(); renderCategories();
   }));
-  $$('#catList [data-cat-del]').forEach(b=>b.addEventListener('click',()=>{
+  $$('#catList [data-cat-del]').forEach(b=>b.addEventListener('click',async ()=>{
     const c=content.categories.find(x=>x.id===b.dataset.catDel); if(!c)return;
     const inUse=content.articles.some(a=>mapCat(a.category)===c.id)||allVideos().some(o=>mapCat(o.v.category)===c.id);
     if(inUse){showMsg('Cannot delete "'+c.name+'" — it is in use by articles or videos.',false);return;}
-    if(!confirm('Delete category "'+c.name+'"?'))return;
-    content.categories=content.categories.filter(x=>x.id!==c.id); renderCategories();
+    if(!await confirmDlg('Delete category "'+c.name+'"?'))return;
+    content.categories=content.categories.filter(x=>x.id!==c.id); renderCategories(); autoSave();
   }));
 }
 function moveCat(id,dir){
@@ -1173,6 +1218,7 @@ async function loadCalendarData(){
     content.articles.forEach(a=>{const d=a.scheduledAt||a.publishedAt;if(d)calItems.push({date:d.slice(0,10),type:'article',title:a.title||'Article',status:a.status||'published'});});
     allVideos().forEach(o=>{const d=o.v.scheduledAt||o.v.publishedAt;if(d)calItems.push({date:d.slice(0,10),type:'video',title:o.v.title||'Video',status:o.v.status||'published'});});
   }
+  calItems=calItems.map(it=>({date:fmtPKTDate(it.date||it.scheduledAt||it.publishedAt||''),type:it.type||'fact',title:it.title||'',status:it.status||''})).filter(it=>it.date);
   renderCalendar();
 }
 function renderCalendar(){
@@ -1187,7 +1233,7 @@ function renderCalendar(){
   for(let d=1;d<=days;d++){
     const ds=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
     const items=byDate[ds]||[];
-    const isToday=ds===today.toISOString().slice(0,10);
+    const isToday=ds===fmtPKTDate(new Date().toISOString());
     const hasFact=items.some(it=>it.type==='fact');
     html+=`<div class="calday${isToday?' today':''}${items.length?' has':''}${!hasFact?' gap':''}" data-day="${ds}"><div class="n">${d}</div><div class="t">${items.map(it=>esc(it.type+': '+it.title)).slice(0,2).join('<br>')}${items.length>2?'<br>…':''}</div></div>`;
   }
@@ -1210,7 +1256,7 @@ function renderPlatforms(){
   $$('#platList .f-name').forEach(inp=>inp.addEventListener('input',()=>{content.platforms[+inp.dataset.i].name=inp.value;}));
   $$('#platList .f-url').forEach(inp=>inp.addEventListener('input',()=>{content.platforms[+inp.dataset.i].url=inp.value;}));
   $$('#platList .f-show').forEach(inp=>inp.addEventListener('change',()=>{content.platforms[+inp.dataset.i].showOnSite=inp.checked;}));
-  $$('#platList [data-del-plat]').forEach(b=>b.addEventListener('click',()=>{if(!confirm('Delete this platform link?'))return;content.platforms.splice(+b.dataset.delPlat,1);renderPlatforms();}));
+  $$('#platList [data-del-plat]').forEach(b=>b.addEventListener('click',async ()=>{if(!await confirmDlg('Delete this platform link?'))return;content.platforms.splice(+b.dataset.delPlat,1);renderPlatforms();autoSave();}));
   if(linkReport)showLinkReport();
 }
 $('#platAdd').addEventListener('click',()=>{
@@ -1275,29 +1321,93 @@ function renderActivity(){
   const list=activityLog.filter(a=>!q||((a.action||'')+' '+(a.actor||'')+' '+(a.detail||'')).toLowerCase().indexOf(q)>=0);
   $('#actList').innerHTML=list.length?list.map(a=>{
     const sec=/login|logout|mfa|session|auth|failed/i.test(a.action||'');
-    return `<li>${sec?'<b style="color:var(--warn)">[security]</b> ':''}${esc(a.at||'')} — ${esc(a.action||'')} ${esc(a.detail||'')} ${a.actor?'('+esc(a.actor)+')':''}</li>`;
+    return `<li>${sec?'<b style="color:var(--warn)">[security]</b> ':''}${esc(a.at?fmtPKT(a.at):'')} — ${esc(a.action||'')} ${esc(a.detail||'')} ${a.actor?'('+esc(a.actor)+')':''}</li>`;
   }).join(''):'<li class="small">No activity entries.</li>';
   const auth=activityLog.filter(a=>/login|logout|mfa|session|auth|failed/i.test(a.action||''));
-  $('#secAuthEvents').innerHTML=auth.length?auth.slice(0,20).map(a=>`<li>${esc(a.at||'')} — ${esc(a.action||'')} ${esc(a.detail||'')}</li>`).join(''):'<li class="small">No auth events recorded.</li>';
+  $('#secAuthEvents').innerHTML=auth.length?auth.slice(0,20).map(a=>`<li>${esc(a.at?fmtPKT(a.at):'')} — ${esc(a.action||'')} ${esc(a.detail||'')}</li>`).join(''):'<li class="small">No auth events recorded.</li>';
 }
 $('#actFilter').addEventListener('input',renderActivity);
 async function loadHistory(){
   const j=await apiSoft('/api/admin/history');
   const h=j&&j.history?j.history:[];
-  $('#history').innerHTML=h.length?h.map(x=>`<li>${esc(x.at)} — ${x.articles} articles</li>`).join(''):'<li class="small">No saves yet.</li>';
+  $('#history').innerHTML=h.length?h.map(x=>`<li>${esc(x.at?fmtPKT(x.at):'')} — ${x.articles} articles</li>`).join(''):'<li class="small">No saves yet.</li>';
 }
+function normSub(s){return typeof s==='string'?{email:s,at:''}:{email:s.email||'',at:s.at||''};}
 async function loadSubs(){
   const j=await apiSoft('/api/admin/subscribers');
   const list=j&&j.subscribers?j.subscribers:[];
-  $('#subCount').textContent='('+(j?j.count:list.length)+')';
-  $('#subs').innerHTML=list.length?list.map(s=>`<li>${esc(s)}</li>`).join(''):'<li class="small">No subscribers yet.</li>';
+  subsTotal=j&&j.count!=null?j.count:list.length;
+  const norm=list.map(normSub);
+  $('#subCount').textContent='('+subsTotal+')';
+  $('#subs').innerHTML=norm.length?norm.map(s=>`<li>${esc(s.email)}${s.at?' — '+esc(fmtPKT(s.at)):''}</li>`).join(''):'<li class="small">No subscribers yet.</li>';
+  const g=$('#subsGrowth');
+  if(g){
+    const withDates=norm.filter(s=>s.at);
+    if(!withDates.length){g.textContent='Growth: not available — subscribe dates are not recorded yet (recording starts after the Worker update).';}
+    else{
+      const now=Date.now();
+      const d7=withDates.filter(s=>now-new Date(s.at).getTime()<=7*864e5).length;
+      const d30=withDates.filter(s=>now-new Date(s.at).getTime()<=30*864e5).length;
+      g.textContent='Growth: +'+d7+' in the last 7 days · +'+d30+' in the last 30 days · '+subsTotal+' total.';
+    }
+  }
   renderSubsCount();
 }
-function renderSubsCount(){/* subscriber count also shown on dashboard after loadSubs */}
+function renderSubsCount(){renderDashboard();}
+/* ---------- Weekly digest (draft/compose/schedule; sending is a separate Worker step) ---------- */
+function digestItems(){
+  const items=[];
+  (content.articles||[]).forEach(a=>items.push({id:a.id,kind:'Article',title:a.title||'Untitled',link:a.link||'',date:a.publishedAt||a.scheduledAt||''}));
+  allVideos().forEach(o=>items.push({id:o.v.id,kind:o.kind==='long'?'Long-form':'Short',title:o.v.title||'Untitled',link:o.v.link||'',date:o.v.publishedAt||o.v.scheduledAt||''}));
+  return items;
+}
+function renderDigest(){
+  if(!content||!content.digest)return;
+  const dg=content.digest;
+  $('#dgSubject').value=dg.subject||'';
+  $('#dgIntro').value=dg.intro||'';
+  $('#dgDay').value=dg.day||'Sunday';
+  $('#dgTime').value=dg.time||'09:00';
+  $('#dgStatus').value=dg.status||'draft';
+  const now=Date.now();
+  const saved=new Set(dg.items||[]);
+  $('#dgItems').innerHTML=digestItems().map(it=>{
+    const thisWeek=it.date&&now-new Date(it.date).getTime()<=7*864e5;
+    const checked=saved.size?saved.has(it.id):!!thisWeek;
+    return `<label class="small" style="display:block;padding:3px 0"><input type="checkbox" data-dg-id="${esc(it.id)}"${checked?' checked':''}> ${esc(it.kind)} — ${esc(it.title)}</label>`;
+  }).join('')||'<p class="small">No articles or videos yet.</p>';
+  renderDigestPreview();
+}
+function renderDigestPreview(){
+  const dg=content.digest||{};
+  const sel=$$('#dgItems input[data-dg-id]:checked').map(x=>x.dataset.dgId);
+  const items=digestItems().filter(it=>sel.includes(it.id));
+  $('#dgPreview').innerHTML='<b>'+esc($('#dgSubject').value||'(no subject)')+'</b><br>'+esc($('#dgIntro').value||'')
+    +(items.length?'<ul>'+items.map(it=>`<li><a href="${esc(it.link)}">${esc(it.title)}</a></li>`).join('')+'</ul>':'<p>No items selected.</p>');
+}
+function collectDigest(){
+  const dg=content.digest||(content.digest={});
+  dg.subject=$('#dgSubject').value.trim();
+  dg.intro=$('#dgIntro').value.trim();
+  dg.day=$('#dgDay').value;
+  dg.time=$('#dgTime').value||'09:00';
+  dg.status=$('#dgStatus').value;
+  dg.items=$$('#dgItems input[data-dg-id]:checked').map(x=>x.dataset.dgId);
+  dg.updatedAt=new Date().toISOString();
+  return dg;
+}
+$('#dgSave').addEventListener('click',async()=>{
+  try{collectDigest();await saveContent();renderAll();showMsg('Digest saved.',true);}
+  catch(e){showMsg('Digest save failed: '+e.message,false);}
+});
+$('#dgItems').addEventListener('change',renderDigestPreview);
+$('#dgSubject').addEventListener('input',renderDigestPreview);
+$('#dgIntro').addEventListener('input',renderDigestPreview);
+
 $('#subsExport').addEventListener('click',async()=>{
   const j=await apiSoft('/api/admin/subscribers');
   const list=j&&j.subscribers?j.subscribers:[];
-  download('denoriva-subscribers.csv','email\n'+list.map(s=>'"'+String(s).replace(/"/g,'""')+'"').join('\n'),'text/csv');
+  download('denoriva-subscribers.csv','email\n'+list.map(s=>{const em=typeof s==='string'?s:(s.email||'');return '"'+em.replace(/"/g,'""')+'"';}).join('\n'),'text/csv');
 });
 
 /* ---------- Security ---------- */
@@ -1307,7 +1417,7 @@ async function loadSecurity(){
   if(j){
     $('#mfaStatus').textContent='MFA: '+(j.mfa&&j.mfa.enabled?'enabled':'not enabled');
     if(j.security){$('#secMaxAttempts').value=j.security.maxAttempts!=null?j.security.maxAttempts:5;$('#secLockout').value=j.security.lockoutMinutes!=null?j.security.lockoutMinutes:15;$('#secSessionHours').value=j.security.sessionHours!=null?j.security.sessionHours:12;}
-    if(j.recentAuth)$('#secAuthEvents').innerHTML=j.recentAuth.length?j.recentAuth.map(a=>`<li>${esc(a.at||'')} — ${esc(a.action||'')} ${esc(a.detail||'')}</li>`).join(''):'<li class="small">No auth events recorded.</li>';
+    if(j.recentAuth)$('#secAuthEvents').innerHTML=j.recentAuth.length?j.recentAuth.map(a=>`<li>${esc(a.at?fmtPKT(a.at):'')} — ${esc(a.action||'')} ${esc(a.detail||'')}</li>`).join(''):'<li class="small">No auth events recorded.</li>';
   }else{
     $('#mfaStatus').textContent='MFA status: not available (requires the v2 Worker).';
   }
@@ -1322,7 +1432,7 @@ async function loadSessions(){
   }));
 }
 $('#revokeAllBtn').addEventListener('click',async()=>{
-  if(!confirm('Revoke ALL sessions, including this one? You will be logged out.'))return;
+  if(!await confirmDlg('Revoke ALL sessions, including this one? You will be logged out.'))return;
   try{await api('/api/admin/sessions/revoke-all',{method:'POST'});logout();}
   catch(e){showMsg('Revoke-all failed: '+e.message,false);}
 });
@@ -1399,7 +1509,7 @@ $('#restoreFile').addEventListener('change',async e=>{
 });
 $('#restoreConfirm').addEventListener('click',async()=>{
   if(!pendingRestore)return;
-  if(!confirm('Restore this backup? The current content is snapshotted first.'))return;
+  if(!await confirmDlg('Restore this backup? The current content is snapshotted first.'))return;
   try{
     const j=await api('/api/admin/restore',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({backup:pendingRestore,dryRun:false})});
     $('#restoreResult').textContent='Restore applied.';
@@ -1437,7 +1547,7 @@ $('#importFile').addEventListener('change',async e=>{
 /* ---------- Health ---------- */
 async function loadHealth(){
   const j=await apiSoft('/api/admin/health');
-  healthData=j;
+  healthData=(j&&j.health)?j.health:(j&&j.checks?j:null);
   renderHealth();
   renderDashboard();
 }
@@ -1445,15 +1555,18 @@ function renderHealth(){
   const el=$('#healthOut');
   if(!healthData){el.innerHTML='Health check not available yet (requires the v2 Worker). <br>Known issue: image <b>imgmx32awlcc6cd</b> is a 67-byte broken upload — replace or delete it in Media Library.';return;}
   const c=healthData.checks||{};
-  const broken=healthData.brokenImages||[];
+  const chk=(label,obj)=>{if(!obj)return '<li>'+label+': not available</li>';return '<li>'+label+': '+(obj.ok?'OK':'FAIL')+(obj.status!=null?' ('+esc(String(obj.status))+')':'')+'</li>';};
+  const img=c.images||{};
+  const broken=Array.isArray(img.broken)?img.broken:[];
+  const cont=c.content||{};
   el.innerHTML='<ul class="clean">'
-    +'<li>Homepage: '+esc(c.homepage!=null?String(c.homepage):'not available')+'</li>'
-    +'<li>/api/content: '+esc(c.content!=null?String(c.content):'not available')+'</li>'
-    +'<li>/sitemap.xml: '+esc(c.sitemap!=null?String(c.sitemap):'not available')+'</li>'
-    +'<li>Images: '+esc(c.images!=null?String(c.images):'not available')+(broken.length?' — broken: '+esc(broken.join(', ')):'')+'</li>'
+    +chk('Homepage',c.homepage)
+    +chk('/api/content',c.apiContent)
+    +chk('/sitemap.xml',c.sitemap)
+    +'<li>Images: '+(img.count!=null?esc(String(img.count))+' checked':'not available')+(broken.length?' — broken: '+esc(broken.join(', ')):'')+'</li>'
+    +'<li>Content: '+(cont.articles!=null?esc(String(cont.articles))+' articles':'—')+' · '+(cont.shorts!=null?esc(String(cont.shorts))+' Shorts':'—')+' · '+(cont.long!=null?esc(String(cont.long))+' long-form':'—')+' · '+(cont.platforms!=null?esc(String(cont.platforms))+' platforms':'—')+' · '+(cont.subscribers!=null?esc(String(cont.subscribers))+' subscribers':'—')+'</li>'
     +'<li>Worker version: '+esc(healthData.workerVersion||'not available')+'</li>'
-    +'<li>Last check: '+esc(healthData.at||'not available')+'</li>'
-    +'<li>Last content save: '+esc(healthData.lastSave||'not available')+'</li>'
+    +'<li>Last check: '+esc(healthData.at?fmtPKT(healthData.at):'not available')+'</li>'
     +'</ul>'
     +(linkReport&&linkReport.results?'<h3>Broken pages (last link check)</h3>'+linkReport.results.filter(r=>!r.ok).map(r=>`<div class="small"><span class="bad">FAIL</span> ${esc(r.url)} (${esc(r.status||'')})</div>`).join(''):'')
     +'<p class="small">Broken image on record: imgmx32awlcc6cd (67 bytes).</p>';
@@ -1469,12 +1582,12 @@ $('#saveBtn').addEventListener('click',async()=>{
   $('#saveBtn').disabled=true;
   try{
     if(editingArticle)collectArticleFromEditor();
-    await saveContent(); await loadHistory(); await loadActivity(); showMsg('Saved — the live site is updated.',true);
+    await saveContent(); renderAll(); await loadHistory(); await loadActivity(); showMsg('Saved — the live site is updated.',true);
   }catch(e){showMsg('Save failed: '+e.message,false);}
   finally{$('#saveBtn').disabled=false;}
 });
 $('#undoBtn').addEventListener('click',async()=>{
-  if(!confirm('Undo the last save and restore the previous version?'))return;
+  if(!await confirmDlg('Undo the last save and restore the previous version?'))return;
   try{const j=await api('/api/admin/undo',{method:'POST'});await load();showMsg('Undone — restored the version from '+j.restored_at,true);}
   catch(e){showMsg('Undo failed: '+e.message,false);}
 });
@@ -1486,7 +1599,7 @@ function logout(){
 }
 $('#logoutBtn').addEventListener('click',logout);
 
-/* ---------- Login (password → TOTP → token; legacy password-header fallback) ---------- */
+/* ---------- Login (password → TOTP → token) ---------- */
 $('#loginBtn').addEventListener('click',async()=>{
   pw=$('#pw').value;
   if(!pw){$('#loginErr').textContent='Enter the admin password.';return;}
@@ -1498,15 +1611,8 @@ $('#loginBtn').addEventListener('click',async()=>{
     if(r.ok&&j.token){token=j.token;sessionStorage.setItem('dn-admin-token',token);pw='';enterPanel();return;}
     throw new Error(j.error||'login failed');
   }catch(err){
-    // Legacy fallback: password header against an existing endpoint
-    try{
-      await api('/api/admin/history');
-      enterPanel(); // token flow unavailable; password kept in memory only for this tab
-      showMsg('Logged in with the legacy password header (session tokens unavailable).',true);
-    }catch(e2){
-      $('#loginErr').textContent='Wrong password. Try again.';
-      pw='';
-    }
+    $('#loginErr').textContent='Wrong password. Try again.';
+    pw='';
   }finally{$('#loginBtn').disabled=false;}
 });
 $('#totpBtn').addEventListener('click',async()=>{
@@ -1535,5 +1641,6 @@ if(token){
   load().catch(e=>{showMsg('Session expired — please log in again.',false);token='';sessionStorage.removeItem('dn-admin-token');$('#login').classList.remove('hidden');$('#panel').classList.add('hidden');});
 }
 </script>
+<div id="confirmOverlay" class="hidden"><div class="confirm-box"><p id="confirmMsg"></p><div class="row"><button class="btn" id="confirmOk">Confirm</button> <button class="ghost" id="confirmCancel">Cancel</button></div></div></div>
 </body>
 </html>
