@@ -583,8 +583,8 @@ const fmtViews=v=>(v==null||v==='')?'not available':String(v);
 const isDefaultThumb=u=>/i\.ytimg\.com\/vi\/[^/]+\/(hqdefault|default|mqdefault|sddefault)\.jpg/i.test(String(u||''));
 const isCustomImg=u=>String(u||'').indexOf('/api/img/')===0;
 function showMsg(t,ok){const m=$('#msg');m.textContent=t;m.className=ok?'ok':'err';m.style.display='block';clearTimeout(m._t);m._t=setTimeout(()=>{m.style.display='none'},6000);}
-function ytThumb(url){const m=String(url||'').match(/(?:youtube\.com\/(?:shorts\/|watch\?v=)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);return m?'https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg':'';}
-function ytId(url){const m=String(url||'').match(/(?:youtube\.com\/(?:shorts\/|watch\?v=)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);return m?m[1]:'';}
+function ytThumb(url){const m=String(url||'').match(/(?:youtube\.com\/(?:shorts\/|watch\?v=)|youtu\.be\/)([A-Za-z0-9_-]{11})(?:[?&#/]|$)/);return m?'https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg':'';}
+function ytId(url){const m=String(url||'').match(/(?:youtube\.com\/(?:shorts\/|watch\?v=)|youtu\.be\/)([A-Za-z0-9_-]{11})(?:[?&#/]|$)/);return m?m[1]:'';}
 function mapCat(c){if(!c)return 'astronomy';return OLD_TO_NEW[c]||c;}
 function catName(id){const c=(content&&content.categories||[]).find(x=>x.id===id||x.slug===id);if(c)return c.name;const o=OLD_CATS.find(x=>x[0]===id);return o?o[1]:(id||'—');}
 function catOptions(sel){const cats=content&&content.categories&&content.categories.length?content.categories:DEFAULT_CATS;return cats.map(c=>`<option value="${esc(c.id)}"${c.id===sel?' selected':''}>${esc(c.name)}</option>`).join('');}
@@ -724,25 +724,31 @@ function renderContentLists(){
   }).join('')||'<p class="small">No facts match.</p>';
   // Articles
   const arts=contentFilter(content.articles);
-  $('#articlesList').innerHTML=arts.map(a=>{
+  $('#articlesList').innerHTML=arts.map((a,ai)=>{
     const missing=[]; if(!a.seo||!a.seo.title)missing.push('SEO title'); if(!a.seo||!a.seo.description)missing.push('meta description'); if(!a.seo||!a.seo.slug)missing.push('slug');
     return `<div class="item"><div class="head"><b>${esc(a.title||'Untitled')}</b><span>${esc(catName(a.category))} ${statusBadge(a.status)} · views: ${fmtViews(a.views)}</span></div>
     <p class="small">${esc(a.excerpt||'')}</p>
     ${isDefaultThumb(a.image)?'<p class="warn">default YouTube frame — replace with a custom thumbnail</p>':''}
     ${missing.length?'<p class="warn">SEO missing: '+esc(missing.join(', '))+'</p>':''}
-    <div class="row"><button class="ghost sm" data-edit-article="${esc(a.id)}">Edit</button>
+    <div class="row"><button class="ghost sm" data-move-article="${esc(a.id)}" data-dir="-1" title="Move up" ${ai===0?'disabled':''}>↑</button>
+    <button class="ghost sm" data-move-article="${esc(a.id)}" data-dir="1" title="Move down" ${ai===arts.length-1?'disabled':''}>↓</button>
+    <button class="ghost sm" data-edit-article="${esc(a.id)}">Edit</button>
     <button class="ghost sm" data-dup-article="${esc(a.id)}">Duplicate</button>
     <button class="ghost sm" data-arch-article="${esc(a.id)}">${a.status==='archived'?'Restore':'Archive'}</button>
     <button class="danger sm" data-del-article="${esc(a.id)}">Delete</button></div></div>`;
   }).join('')||'<p class="small">No articles match.</p>';
   // Videos
   const vids=contentFilter(allVideos().map(o=>o.v));
+  const isLong=v=>(content.videos.long||[]).indexOf(v)>=0;
   $('#videosList').innerHTML=vids.map(v=>{
-    const kind=(content.videos.long||[]).indexOf(v)>=0?'long':'short';
+    const kind=isLong(v)?'long':'short';
+    const sameKind=vids.filter(x=>isLong(x)===isLong(v)), pos=sameKind.indexOf(v);
     return `<div class="item"><div class="head"><b>${esc(v.title||'Untitled')}</b><span>${kind==='short'?'Short':'Long-form'} · ${esc(catName(v.category))} ${statusBadge(v.status)} · views: ${fmtViews(v.views)}</span></div>
     <p class="small">${esc(v.link||'')}</p>
     ${isDefaultThumb(v.image)?'<p class="warn">default YouTube frame — replace with a custom thumbnail</p>':''}
-    <div class="row"><button class="ghost sm" data-edit-video="${esc(v.id)}">Edit</button>
+    <div class="row"><button class="ghost sm" data-move-video="${esc(v.id)}" data-dir="-1" title="Move up" ${pos===0?'disabled':''}>↑</button>
+    <button class="ghost sm" data-move-video="${esc(v.id)}" data-dir="1" title="Move down" ${pos===sameKind.length-1?'disabled':''}>↓</button>
+    <button class="ghost sm" data-edit-video="${esc(v.id)}">Edit</button>
     <button class="ghost sm" data-dup-video="${esc(v.id)}">Duplicate</button>
     <button class="ghost sm" data-arch-video="${esc(v.id)}">${v.status==='archived'?'Restore':'Archive'}</button>
     <button class="danger sm" data-del-video="${esc(v.id)}">Delete</button></div></div>`;
@@ -985,8 +991,15 @@ $('#addVideo').addEventListener('click',()=>{
 });
 
 /* ---------- Content item actions (delegated) ---------- */
+function moveInVisible(arr,item,visible,dir){
+  const vi=visible.indexOf(item), tgt=visible[vi+dir];
+  if(vi<0||!tgt)return false;
+  const ai=arr.indexOf(item), bi=arr.indexOf(tgt);
+  if(ai<0||bi<0)return false;
+  arr[ai]=tgt; arr[bi]=item; return true;
+}
 document.addEventListener('click',async e=>{
-  const t=e.target.closest('[data-edit-fact],[data-dup-fact],[data-del-fact],[data-edit-article],[data-dup-article],[data-arch-article],[data-del-article],[data-edit-video],[data-dup-video],[data-arch-video],[data-del-video],[data-edit-archfact],[data-dup-archfact],[data-del-archfact]');
+  const t=e.target.closest('[data-edit-fact],[data-dup-fact],[data-del-fact],[data-edit-article],[data-dup-article],[data-arch-article],[data-del-article],[data-move-article],[data-edit-video],[data-dup-video],[data-arch-video],[data-del-video],[data-move-video],[data-edit-archfact],[data-dup-archfact],[data-del-archfact]');
   if(!t)return;
   const k=Object.keys(t.dataset)[0], id=t.dataset[k];
   if(k==='editFact')openFactEditor(id);
@@ -996,10 +1009,12 @@ document.addEventListener('click',async e=>{
   if(k==='dupArticle'){const a=content.articles.find(x=>x.id===id);if(a){const c=JSON.parse(JSON.stringify(a));c.id=newId('a');c.title=(c.title||'')+' (copy)';c.status='draft';content.articles.unshift(c);renderAll();autoSave();openArticleEditor(c.id);}}
   if(k==='archArticle'){const a=content.articles.find(x=>x.id===id);if(a){a.status=a.status==='archived'?'published':'archived';renderAll();autoSave();}}
   if(k==='delArticle'){if(!await confirmDlg('Delete this article?'))return;content.articles=content.articles.filter(x=>x.id!==id);renderAll();autoSave();}
+  if(k==='moveArticle'){const dir=+t.dataset.dir||0;const a=content.articles.find(x=>x.id===id);if(a&&moveInVisible(content.articles,a,contentFilter(content.articles),dir)){renderAll();autoSave();}}
   if(k==='editVideo')openVideoEditor(id);
   if(k==='dupVideo'){const f=findVideo(id);if(f){const c=JSON.parse(JSON.stringify(f.v));c.id=newId('v');c.title=(c.title||'')+' (copy)';c.status='draft';(f.kind==='long'?content.videos.long:content.videos.shorts).unshift(c);renderAll();autoSave();openVideoEditor(c.id);}}
   if(k==='archVideo'){const f=findVideo(id);if(f){f.v.status=f.v.status==='archived'?'published':'archived';renderAll();autoSave();}}
   if(k==='delVideo'){if(!await confirmDlg('Delete this video?'))return;const f=findVideo(id);if(f){const arr=f.kind==='long'?content.videos.long:content.videos.shorts;const i=arr.indexOf(f.v);if(i>=0)arr.splice(i,1);}renderAll();autoSave();}
+  if(k==='moveVideo'){const dir=+t.dataset.dir||0;const f=findVideo(id);if(f){const arr=f.kind==='long'?content.videos.long:content.videos.shorts;const vis=contentFilter(allVideos().map(o=>o.v)).filter(v=>(content.videos.long||[]).indexOf(v)>=0===(f.kind==='long'));if(moveInVisible(arr,f.v,vis,dir)){renderAll();autoSave();}}}
   if(k==='editArchfact'){const f=(content.factsArchive||[]).find(x=>(x.date||x.id)===id);if(f){editingFact=f;$('#feHeading').textContent='Edit archived fact';$('#feCat').innerHTML=catOptions(mapCat(f.category));$('#feTitle').value=f.title||'';$('#feText').value=f.text||'';$('#feStatus').value='archived';$('#feSched').value=(f.date||'').slice(0,10);$('#feNote').value=f.note||'';$('#feVerified').checked=!!f.verified;renderSourcesEditor($('#feSources'),f.sources||(f.sources=[]));$('#factEditor').classList.remove('hidden');}}
   if(k==='dupArchfact'){const f=(content.factsArchive||[]).find(x=>(x.date||x.id)===id);if(f){const c=JSON.parse(JSON.stringify(f));c.id=newId('f');c.date=new Date().toISOString().slice(0,10);c.status='draft';content.factsScheduled.push(c);renderAll();autoSave();openFactEditor(c.date);}}
   if(k==='delArchfact'){if(!await confirmDlg('Delete this archived fact?'))return;content.factsArchive=(content.factsArchive||[]).filter(x=>(x.date||x.id)!==id);renderAll();autoSave();}
@@ -1019,7 +1034,7 @@ document.addEventListener('input',e=>{
   }
   if(e.target.id==='veLink'){
     const t=ytThumb(e.target.value);
-    if(t){const img=$('#veImage');if(img&&!img.value){img.value=t;updateImageWarn(img,$('#veImageWarn'),$('#veImagePreview'));}}
+    if(t){const img=$('#veImage');if(img&&(!img.value||isDefaultThumb(img.value))){img.value=t;updateImageWarn(img,$('#veImageWarn'),$('#veImagePreview'));}}
   }
 });
 document.addEventListener('change',async e=>{
