@@ -139,6 +139,7 @@ ul.clean li{padding:6px 0;border-bottom:1px solid var(--edge);font-size:13px;wor
       <div class="card">
         <button class="navbtn active" data-sec="dashboard">Dashboard</button>
         <button class="navbtn" data-sec="content">Content</button>
+        <button class="navbtn" data-sec="lists">Lists</button>
         <button class="navbtn" data-sec="media">Media Library</button>
         <button class="navbtn" data-sec="categories">Categories</button>
         <button class="navbtn" data-sec="homepage">Homepage</button>
@@ -326,6 +327,50 @@ ul.clean li{padding:6px 0;border-bottom:1px solid var(--edge);font-size:13px;wor
           <div class="row" style="margin-top:10px">
             <button id="veSave">Save video</button>
             <button class="ghost" id="veClose">Close</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LISTS -->
+      <div class="section" id="sec-lists">
+        <div class="card">
+          <h2>Lists</h2>
+          <p class="small">Curated collections of articles and videos — e.g. a "best of 2026" list or a monthly "best facts" roundup. A published list with a slug gets its own page at /lists/&lt;slug&gt;/.</p>
+          <button class="ghost sm" id="addList">+ Add list</button>
+          <div id="listsList" style="margin-top:10px"></div>
+        </div>
+
+        <!-- List editor -->
+        <div class="card hidden" id="listEditor">
+          <h2 id="leHeading">Edit list</h2>
+          <div class="row">
+            <div style="flex:3"><label>Title</label><input id="leTitle"></div>
+            <div><label>Status</label><select id="leStatus"><option value="draft">Draft</option><option value="scheduled">Scheduled</option><option value="published">Published</option><option value="archived">Archived</option></select></div>
+            <div><label>Date</label><input id="leDate" type="date"></div>
+          </div>
+          <div class="row">
+            <div style="flex:2"><label>Slug (lowercase-hyphen, required for the page)</label><input id="leSlug" placeholder="best-of-2026"></div>
+            <div><label>Schedule (datetime)</label><input id="leSched" type="datetime-local"></div>
+          </div>
+          <label>Intro</label><textarea id="leIntro" placeholder="One or two sentences about this list…"></textarea>
+          <label>Image URL (custom 16:9 cover, optional)</label>
+          <input id="leImage" placeholder="https://… or /api/img/…">
+          <p class="warn hidden" id="leImageWarn"></p>
+          <div id="leImagePreview"></div>
+          <label>Or upload a cover image (under 1MB)</label>
+          <input type="file" accept="image/*" id="leUpload">
+          <h3>Items (in order)</h3>
+          <div id="leItems"></div>
+          <div class="row">
+            <div style="flex:3"><label>Add an article or video</label><select id="leAddSelect"></select></div>
+            <div><label>&nbsp;</label><button class="ghost" id="leAddItem" style="width:100%">+ Add item</button></div>
+          </div>
+          <label>Internal notes (never published)</label><textarea id="leNotes" placeholder="Notes for editors only…"></textarea>
+          <div class="row" style="margin-top:10px">
+            <button id="leSaveDraft">Save draft</button>
+            <button id="lePublish">Publish</button>
+            <button class="ghost" id="leUnpublish">Unpublish</button>
+            <button class="ghost" id="leClose">Close</button>
           </div>
         </div>
       </div>
@@ -575,7 +620,7 @@ const OLD_TO_NEW={space:'astronomy',earth:'earth-science',animals:'biology',body
 const CHECK_ITEMS=[['sources','Sources checked'],['spelling','Spelling checked'],['thumbnail','Custom thumbnail set'],['seo','SEO fields filled'],['mobilePreview','Mobile preview checked'],['approved','Approved']];
 let content=null, token=sessionStorage.getItem('dn-admin-token')||'', pw='';
 let totpChallenge=null, mediaIndex=null, activityLog=[], linkReport=null, healthData=null, secData=null, loadedAuthed=false, subsTotal=null;
-let editingArticle=null, editingVideo=null, editingFact=null, calCursor=new Date(), pendingRestore=null, autosaveTimer=null;
+let editingArticle=null, editingVideo=null, editingFact=null, editingList=null, calCursor=new Date(), pendingRestore=null, autosaveTimer=null;
 const $=s=>document.querySelector(s);
 const $$=s=>Array.from(document.querySelectorAll(s));
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -646,6 +691,8 @@ function migrate(c){
   if(!c.todayFact.status)c.todayFact.status='published';
   if(!c.todayFact.sources)c.todayFact.sources=[];
   if(!c.ideas)c.ideas=[];
+  if(!c.lists)c.lists=[];
+  c.lists.forEach((l,i)=>{if(!l.id)l.id='l'+(i+1);if(!l.status)l.status='published';if(!Array.isArray(l.items))l.items=[];if(typeof l.slug==='string')l.slug=l.slug.trim();});
   if(!c.siteSeo)c.siteSeo={title:'',description:'',ogImage:''};
   if(!c.settings)c.settings={requireApproval:false};
   if(!c.homepage)c.homepage={featuredArticles:[],featuredVideos:[],editorsPicks:[],sectionOrder:['todayFact','featured','articles','videos','categories','picks']};
@@ -674,7 +721,7 @@ async function load(){
 }
 function renderAll(){
   $('#contentCatFilter').innerHTML='<option value="">All categories</option>'+catOptions('');
-  renderDashboard(); renderContentLists(); renderFactArchive(); renderMedia(); renderCategories(); renderHomepage(); renderCalendar(); renderPlatforms(); renderSeo(); renderSubsCount(); renderDigest();
+  renderDashboard(); renderContentLists(); renderLists(); renderFactArchive(); renderMedia(); renderCategories(); renderHomepage(); renderCalendar(); renderPlatforms(); renderSeo(); renderSubsCount(); renderDigest();
 }
 function showSection(id){
   $$('.section').forEach(s=>s.classList.remove('active'));
@@ -695,7 +742,7 @@ $$('.tabbtn').forEach(b=>b.addEventListener('click',()=>{
 /* ---------- Dashboard ---------- */
 function renderDashboard(){
   const shorts=content.videos.shorts.length, longs=content.videos.long.length;
-  const counts=[['Articles',content.articles.length],['Shorts',shorts],['Long-form',longs],['Platforms',content.platforms.length],['Subscribers',subsTotal===null?'—':subsTotal],['Images',mediaIndex?Object.keys(mediaIndex).length:'—'],['Facts archived',(content.factsArchive||[]).length]];
+  const counts=[['Articles',content.articles.length],['Shorts',shorts],['Long-form',longs],['Platforms',content.platforms.length],['Subscribers',subsTotal===null?'—':subsTotal],['Images',mediaIndex?Object.keys(mediaIndex).length:'—'],['Facts archived',(content.factsArchive||[]).length],['Lists',(content.lists||[]).length]];
   $('#dashCounts').innerHTML=counts.map(c=>`<div class="stat"><b>${esc(c[1])}</b><span>${esc(c[0])}</span></div>`).join('');
   const withViews=allVideos().concat(content.articles.map(a=>({v:a,kind:'article'}))).filter(o=>o.v.views!=null&&o.v.views!=='').sort((a,b)=>b.v.views-a.v.views).slice(0,5);
   $('#dashTop').innerHTML=withViews.length?withViews.map(o=>`<div class="small" style="padding:4px 0"><b>${esc(o.v.title||'Untitled')}</b> — ${fmtViews(o.v.views)} views</div>`).join(''):'<p class="small">Views: not available — no view counts recorded yet.</p>';
@@ -994,6 +1041,125 @@ $('#addVideo').addEventListener('click',()=>{
   content.videos.shorts.unshift(v); renderContentLists(); openVideoEditor(v.id);
 });
 
+/* ---------- Lists ---------- */
+function findListItemTarget(type,id){
+  if(type==='video'){const f=findVideo(id);return f?{title:f.v.title,kind:f.kind==='long'?'Long-form':'Short'}:null;}
+  const a=content.articles.find(x=>x.id===id);
+  return a?{title:a.title,kind:'Article'}:null;
+}
+function renderLists(){
+  const lists=(content.lists||[]);
+  $('#listsList').innerHTML=lists.map((l,li)=>{
+    const n=(l.items||[]).length;
+    return `<div class="item"><div class="head"><b>${esc(l.title||'Untitled list')}</b><span>${esc(l.slug||'no slug')} · ${n} item${n===1?'':'s'} ${statusBadge(l.status)}</span></div>
+    <p class="small">${esc(l.intro||'')}</p>
+    ${l.status==='published'&&l.slug?`<p class="small"><a href="/lists/${esc(l.slug)}/" target="_blank">View on site: /lists/${esc(l.slug)}/</a></p>`:''}
+    ${l.status==='published'&&!l.slug?'<p class="warn">published list needs a slug for its on-site page</p>':''}
+    <div class="row"><button class="ghost sm" data-move-list="${esc(l.id)}" data-dir="-1" title="Move up" ${li===0?'disabled':''}>↑</button>
+    <button class="ghost sm" data-move-list="${esc(l.id)}" data-dir="1" title="Move down" ${li===lists.length-1?'disabled':''}>↓</button>
+    <button class="ghost sm" data-edit-list="${esc(l.id)}">Edit</button>
+    <button class="ghost sm" data-dup-list="${esc(l.id)}">Duplicate</button>
+    <button class="ghost sm" data-arch-list="${esc(l.id)}">${l.status==='archived'?'Restore':'Archive'}</button>
+    <button class="danger sm" data-del-list="${esc(l.id)}">Delete</button></div></div>`;
+  }).join('')||'<p class="small">No lists yet.</p>';
+}
+function renderListItemsEditor(){
+  const l=editingList; if(!l)return;
+  $('#leItems').innerHTML=(l.items||[]).map((it,i)=>{
+    const t=findListItemTarget(it.type,it.id);
+    return `<div class="item"><div class="head"><b>${i+1}. ${esc(t?t.title:'(missing — target deleted or a draft)')}</b><span>${esc(t?t.kind:'')} · ${esc(it.type||'')}</span></div>
+    <label>Note (optional — why this made the list)</label><input data-list-note="${i}" value="${esc(it.note||'')}" placeholder="e.g. Our most-loved fact of the year">
+    <div class="row"><button class="ghost sm" data-list-item-up="${i}" ${i===0?'disabled':''}>↑</button>
+    <button class="ghost sm" data-list-item-down="${i}" ${i===(l.items||[]).length-1?'disabled':''}>↓</button>
+    <button class="danger sm" data-list-item-del="${i}">Remove</button></div></div>`;
+  }).join('')||'<p class="small">No items yet — add articles or videos below.</p>';
+  const opts=[];
+  content.articles.forEach(a=>opts.push(`<option value="article:${esc(a.id)}">Article — ${esc(a.title||'Untitled')}</option>`));
+  allVideos().forEach(o=>opts.push(`<option value="video:${esc(o.v.id)}">${o.kind==='long'?'Long-form':'Short'} — ${esc(o.v.title||'Untitled')}</option>`));
+  $('#leAddSelect').innerHTML=opts.join('')||'<option value="">No articles or videos yet</option>';
+}
+function openListEditor(id){
+  const l=(content.lists||[]).find(x=>x.id===id); if(!l)return;
+  editingList=l;
+  $('#leHeading').textContent='Edit list';
+  $('#leTitle').value=l.title||''; $('#leSlug').value=l.slug||'';
+  $('#leStatus').value=l.status||'draft';
+  $('#leDate').value=(l.date||'').slice(0,10);
+  $('#leSched').value=(l.scheduledAt||'').slice(0,16);
+  $('#leIntro').value=l.intro||''; $('#leImage').value=l.image||'';
+  $('#leNotes').value=l.notes||'';
+  renderListItemsEditor();
+  updateImageWarn($('#leImage'),$('#leImageWarn'),$('#leImagePreview'));
+  $('#listEditor').classList.remove('hidden');
+  $('#listEditor').scrollIntoView({behavior:'smooth'});
+}
+function collectListFromEditor(){
+  const l=editingList; if(!l)return null;
+  l.title=$('#leTitle').value.trim();
+  l.slug=$('#leSlug').value.trim().toLowerCase();
+  l.status=$('#leStatus').value;
+  l.date=$('#leDate').value||'';
+  l.scheduledAt=$('#leSched').value?new Date($('#leSched').value).toISOString():'';
+  l.intro=$('#leIntro').value.trim();
+  l.image=$('#leImage').value.trim();
+  l.notes=$('#leNotes').value.trim();
+  return l;
+}
+function listSlugOk(s){return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s||'');}
+$('#addList').addEventListener('click',()=>{
+  const l={id:newId('l'),title:'',slug:'',intro:'',image:'',items:[],status:'draft',date:'',notes:''};
+  (content.lists||(content.lists=[])).unshift(l); renderLists(); openListEditor(l.id);
+});
+$('#leImage').addEventListener('input',()=>updateImageWarn($('#leImage'),$('#leImageWarn'),$('#leImagePreview')));
+$('#leAddItem').addEventListener('click',()=>{
+  if(!editingList)return;
+  const v=$('#leAddSelect').value||''; const parts=v.split(':');
+  if(parts.length<2)return;
+  const type=parts[0], id=parts.slice(1).join(':');
+  if((editingList.items||[]).some(it=>it.type===type&&it.id===id)){showMsg('That item is already in the list.',false);return;}
+  editingList.items.push({type,id,note:''});
+  renderListItemsEditor();
+});
+$('#leItems').addEventListener('input',e=>{
+  const inp=e.target.closest('[data-list-note]'); if(!inp||!editingList)return;
+  const it=editingList.items[+inp.dataset.listNote]; if(it)it.note=inp.value;
+});
+$('#leItems').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-list-item-up],[data-list-item-down],[data-list-item-del]'); if(!b||!editingList)return;
+  const items=editingList.items||[];
+  if(b.hasAttribute('data-list-item-del')){
+    if(!await confirmDlg('Remove this item from the list?'))return;
+    items.splice(+b.dataset.listItemDel,1);
+  } else {
+    const i=+(b.dataset.listItemUp||b.dataset.listItemDown);
+    const dir=b.hasAttribute('data-list-item-up')?-1:1;
+    const j=i+dir; if(j<0||j>=items.length)return;
+    const t=items[i]; items[i]=items[j]; items[j]=t;
+  }
+  renderListItemsEditor();
+});
+$('#leSaveDraft').addEventListener('click',async()=>{
+  const l=collectListFromEditor(); if(!l)return;
+  l.status='draft'; $('#leStatus').value='draft';
+  try{await saveContent();showMsg('List draft saved.',true);renderLists();}
+  catch(e){showMsg('Save failed: '+e.message,false);}
+});
+$('#lePublish').addEventListener('click',async()=>{
+  const l=collectListFromEditor(); if(!l)return;
+  if(!l.title){showMsg('A list needs a title before publishing.',false);return;}
+  if(!listSlugOk(l.slug)){showMsg('Publish needs a valid slug (lowercase letters, numbers and hyphens, e.g. best-of-2026).',false);return;}
+  l.status='published'; $('#leStatus').value='published';
+  try{await saveContent();showMsg('List published.',true);renderLists();}
+  catch(e){showMsg('Save failed: '+e.message,false);}
+});
+$('#leUnpublish').addEventListener('click',async()=>{
+  const l=collectListFromEditor(); if(!l)return;
+  l.status='draft'; $('#leStatus').value='draft';
+  try{await saveContent();showMsg('List unpublished (now a draft).',true);renderLists();}
+  catch(e){showMsg('Save failed: '+e.message,false);}
+});
+$('#leClose').addEventListener('click',()=>{$('#listEditor').classList.add('hidden');editingList=null;});
+
 /* ---------- Content item actions (delegated) ---------- */
 function moveInVisible(arr,item,visible,dir){
   const vi=visible.indexOf(item), tgt=visible[vi+dir];
@@ -1003,7 +1169,7 @@ function moveInVisible(arr,item,visible,dir){
   arr[ai]=tgt; arr[bi]=item; return true;
 }
 document.addEventListener('click',async e=>{
-  const t=e.target.closest('[data-edit-fact],[data-dup-fact],[data-del-fact],[data-edit-article],[data-dup-article],[data-arch-article],[data-del-article],[data-move-article],[data-edit-video],[data-dup-video],[data-arch-video],[data-del-video],[data-move-video],[data-edit-archfact],[data-dup-archfact],[data-del-archfact]');
+  const t=e.target.closest('[data-edit-fact],[data-dup-fact],[data-del-fact],[data-edit-article],[data-dup-article],[data-arch-article],[data-del-article],[data-move-article],[data-edit-video],[data-dup-video],[data-arch-video],[data-del-video],[data-move-video],[data-edit-archfact],[data-dup-archfact],[data-del-archfact],[data-edit-list],[data-dup-list],[data-arch-list],[data-del-list],[data-move-list]');
   if(!t)return;
   const k=Object.keys(t.dataset)[0], id=t.dataset[k];
   if(k==='editFact')openFactEditor(id);
@@ -1019,6 +1185,11 @@ document.addEventListener('click',async e=>{
   if(k==='archVideo'){const f=findVideo(id);if(f){f.v.status=f.v.status==='archived'?'published':'archived';renderAll();autoSave();}}
   if(k==='delVideo'){if(!await confirmDlg('Delete this video?'))return;const f=findVideo(id);if(f){const arr=f.kind==='long'?content.videos.long:content.videos.shorts;const i=arr.indexOf(f.v);if(i>=0)arr.splice(i,1);}renderAll();autoSave();}
   if(k==='moveVideo'){const dir=+t.dataset.dir||0;const f=findVideo(id);if(f){const arr=f.kind==='long'?content.videos.long:content.videos.shorts;const vis=contentFilter(allVideos().map(o=>o.v)).filter(v=>(content.videos.long||[]).indexOf(v)>=0===(f.kind==='long'));if(moveInVisible(arr,f.v,vis,dir)){renderAll();autoSave();}}}
+  if(k==='editList')openListEditor(id);
+  if(k==='dupList'){const l=(content.lists||[]).find(x=>x.id===id);if(l){const c=JSON.parse(JSON.stringify(l));c.id=newId('l');c.title=(c.title||'')+' (copy)';c.slug='';c.status='draft';content.lists.unshift(c);renderLists();autoSave();openListEditor(c.id);}}
+  if(k==='archList'){const l=(content.lists||[]).find(x=>x.id===id);if(l){l.status=l.status==='archived'?'published':'archived';renderLists();autoSave();}}
+  if(k==='delList'){if(!await confirmDlg('Delete this list?'))return;content.lists=(content.lists||[]).filter(x=>x.id!==id);renderLists();autoSave();}
+  if(k==='moveList'){const dir=+t.dataset.dir||0;const l=(content.lists||[]).find(x=>x.id===id);if(l&&moveInVisible(content.lists,l,content.lists,dir)){renderLists();autoSave();}}
   if(k==='editArchfact'){const f=(content.factsArchive||[]).find(x=>(x.date||x.id)===id);if(f){editingFact=f;$('#feHeading').textContent='Edit archived fact';$('#feCat').innerHTML=catOptions(mapCat(f.category));$('#feTitle').value=f.title||'';$('#feText').value=f.text||'';$('#feStatus').value='archived';$('#feSched').value=(f.date||'').slice(0,10);$('#feNote').value=f.note||'';$('#feVerified').checked=!!f.verified;renderSourcesEditor($('#feSources'),f.sources||(f.sources=[]));$('#factEditor').classList.remove('hidden');}}
   if(k==='dupArchfact'){const f=(content.factsArchive||[]).find(x=>(x.date||x.id)===id);if(f){const c=JSON.parse(JSON.stringify(f));c.id=newId('f');c.date=new Date().toISOString().slice(0,10);c.status='draft';content.factsScheduled.push(c);renderAll();autoSave();openFactEditor(c.date);}}
   if(k==='delArchfact'){if(!await confirmDlg('Delete this archived fact?'))return;content.factsArchive=(content.factsArchive||[]).filter(x=>(x.date||x.id)!==id);renderAll();autoSave();}
@@ -1043,11 +1214,12 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',async e=>{
   const el=e.target;
-  if(el.id==='aeUpload'||el.id==='veUpload'||el.id==='mediaUpload'){
+  if(el.id==='aeUpload'||el.id==='veUpload'||el.id==='mediaUpload'||el.id==='leUpload'){
     const file=el.files[0]; if(!file)return;
     try{
       const url=await uploadImage(file);
       if(el.id==='aeUpload'){$('#aeImage').value=url;updateImageWarn($('#aeImage'),$('#aeImageWarn'),$('#aeImagePreview'));}
+      if(el.id==='leUpload'){$('#leImage').value=url;updateImageWarn($('#leImage'),$('#leImageWarn'),$('#leImagePreview'));}
       if(el.id==='veUpload'){$('#veImage').value=url;updateImageWarn($('#veImage'),$('#veImageWarn'),$('#veImagePreview'));}
       if(el.id==='mediaUpload'){await loadMedia();}
       showMsg('Image uploaded: '+url,true);
