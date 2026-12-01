@@ -244,9 +244,10 @@ footer .logo img{width:auto;height:34px;max-width:190px;object-fit:contain;box-s
 <h2>Latest articles</h2><div class="grid g3" id="arts"></div>
 <div class="news subform"><h2 style="margin-top:0">Get the daily fact by email</h2><p style="color:var(--muted);margin:6px 0 0">One short email each morning. No spam.</p><div class="inl"><input type="email" placeholder="you@example.com" aria-label="Email address"><div class="btn clk" role="button" tabindex="0" data-sub-btn>Subscribe</div></div><div class="toast" data-sub-msg></div></div>
 <h2 id="picks-h">Editor's Picks</h2><p class="picks-note">Selected by the Denoriva editors — the facts readers keep coming back to.</p><div class="grid g3" id="picks"></div>
+<h2 id="lists-h">Lists</h2><p class="picks-note" id="lists-note">Curated collections — the best facts of the month and the year.</p><div class="grid g3" id="lists"></div>
 <h2>Most-viewed videos</h2><div class="shorts" id="hs"></div>
 <h2>Categories</h2><div class="cats" id="cats"></div>
-<h2>Explore</h2><div class="explore"><a href="/category/astronomy/">Astronomy</a><a href="/category/biology/">Biology</a><a href="/category/physics/">Physics</a><a href="/category/technology/">Technology</a><a href="/category/earth-science/">Earth Science</a><a href="/category/history/">History</a><a href="/quiz/">Science quizzes</a><a href="/timeline/">Discovery timelines</a><a href="/glossary/">Science glossary</a><a href="/archive/">Fact archive</a><a href="/picks/">Editor's Picks</a></div>
+<h2>Explore</h2><div class="explore"><a href="/category/astronomy/">Astronomy</a><a href="/category/biology/">Biology</a><a href="/category/physics/">Physics</a><a href="/category/technology/">Technology</a><a href="/category/earth-science/">Earth Science</a><a href="/category/history/">History</a><a href="/quiz/">Science quizzes</a><a href="/timeline/">Discovery timelines</a><a href="/glossary/">Science glossary</a><a href="/archive/">Fact archive</a><a href="/picks/">Editor's Picks</a><a href="/lists/">Lists</a></div>
 <div class="news subform"><h2 style="margin-top:0">Get the daily fact by email</h2><p style="color:var(--muted);margin:6px 0 0">One short email each morning. No spam.</p>
 <div class="inl"><input id="em" type="email" placeholder="you@example.com" aria-label="Email address"><div class="btn clk" role="button" tabindex="0" id="sub" data-sub-btn>Subscribe</div></div><div class="toast" id="subm" data-sub-msg></div></div>
 </section>
@@ -306,7 +307,7 @@ footer .logo img{width:auto;height:34px;max-width:190px;object-fit:contain;box-s
 <div class="links" id="ff"></div>
 <div class="subform" style="max-width:520px;margin:16px auto 0"><div style="font-weight:600;margin-bottom:6px">Get the daily fact by email</div><div class="inl" style="margin-top:0"><input type="email" placeholder="you@example.com" aria-label="Email address"><div class="btn clk" role="button" tabindex="0" data-sub-btn>Subscribe</div></div><div class="toast" data-sub-msg></div></div>
 <div>denoriva.uzairkadher.tech · denoriva@uzairkadher.tech</div>
-<div><a href="/sitemap.xml" style="color:inherit">Sitemap</a> · <a href="/privacy/" style="color:inherit">Privacy</a> · <a href="/terms/" style="color:inherit">Terms</a> · <a href="/editorial-standards/" style="color:inherit">Editorial Standards</a> · <a href="/sources/" style="color:inherit">Sources</a> · <a href="/robots.txt" style="color:inherit">Robots</a></div>
+<div><a href="/sitemap.xml" style="color:inherit">Sitemap</a> · <a href="/privacy/" style="color:inherit">Privacy</a> · <a href="/terms/" style="color:inherit">Terms</a> · <a href="/editorial-standards/" style="color:inherit">Editorial Standards</a> · <a href="/sources/" style="color:inherit">Sources</a> · <a href="/lists/" style="color:inherit">Lists</a> · <a href="/robots.txt" style="color:inherit">Robots</a></div>
 </footer>
 <script>
 const $=s=>document.querySelector(s);
@@ -325,7 +326,7 @@ const SVG='<svg viewBox="0 0 100 56"><circle cx="75" cy="20" r="10" fill="none" 
 const nm=c=>(CAT.find(x=>x[0]===c)||[c,c])[1];
 const mapTag=c=>({'astronomy':'space','biology':'animals','earth-science':'earth','technology':'tech','history':'earth','physics':'space'}[c]||c);
 /* one-phase batch helpers */
-let TODAYFACT=null;let PICKS=[];
+let TODAYFACT=null;let PICKS=[];let LISTS=[];
 const VIEWS={'8ikBg9KCmQQ':360,'rGebhk9upLg':316,'tvGKj8WY8qU':121,'9Mw-BNuMh3Q':84,'BeoIxMvaasU':21,'vSB9x61_wLA':17,'SiY--CktIDQ':11,'ZOqLyxH8pSA':5,'ibceGJ1mXoc':5,'6T4rN4BQTYU':4,'-lqpd0rNhb8':3};
 const THUMBS={'8ikBg9KCmQQ':'assets/thumbs/tiny-dragon-16x9.jpg','tvGKj8WY8qU':'assets/thumbs/glass-frog-16x9.jpg','9Mw-BNuMh3Q':'assets/thumbs/dust-kuiper-16x9.jpg','rGebhk9upLg':'assets/thumbs/rubber-hand-16x9.jpg','BeoIxMvaasU':'assets/thumbs/quasar-16x9.jpg','SiY--CktIDQ':'assets/thumbs/mantis-shrimp-16x9.jpg','ZOqLyxH8pSA':'assets/thumbs/pompeii-longform-16x9.jpg','ibceGJ1mXoc':'assets/thumbs/apollo-11-16x9.jpg','vSB9x61_wLA':'assets/thumbs/kitty-hawk-16x9.jpg','-lqpd0rNhb8':'assets/thumbs/ad-536-16x9.jpg','6T4rN4BQTYU':'assets/thumbs/tooth-16x9.jpg','3IQxf6YPANE':'assets/thumbs/ad-536-16x9.jpg','MInxv4yTSiY':'assets/thumbs/tiny-voyager-16x9.jpg','aDJYqdCgyaA':'assets/thumbs/tiny-kitten-16x9.jpg','kp2D_1a9OUw':'assets/thumbs/tiny-fox-16x9.jpg','V0QOA02diEo':'assets/thumbs/deep-sea-volcano-16x9.jpg'};
 const ARCHIVE=[
@@ -342,6 +343,7 @@ const thumbForLong=v=>{const u=v[4]||'';return isDefaultThumb(u)?(THUMBS[ytId(v[
 const thumbForArticle=a=>{const u=a[5]||'';if(!isDefaultThumb(u))return u;const id=ytId(a[4]);if(!id)return u;const v=VID.find(x=>ytId(x[2])===id),l=LONG.find(x=>ytId(x[3])===id);const img=v?thumbForVideo(v):(l?thumbForLong(l):'');return img||THUMBS[id]||'assets/article-share-default.jpg'};
 const longCard=(v,eager)=>{const img=thumbForLong(v);return `<a class="card s-${v[0]}" href="${v[3]}" target="_blank" rel="noopener"><div class="content"><div class="word"><div class="img">${img?`<img src="${img}" alt="${escA(v[1])}" loading="${eager?'eager':'lazy'}" style="width:100%;height:100%;object-fit:cover;display:block"><span class="play"></span>`:`<span class="play"></span>`}</div></div><div class="word cb"><span class="badge">${nm(v[0])}</span>${v[5]?`<span class="badge series">${escA(v[5])}</span>`:``}<h3>${v[1]}</h3><span class="m">${v[2]?v[2]+' min':''}</span></div></div></a>`};
 function mostViewed(){const items=VID.map(v=>({k:'s',v})).concat(LONG.map(v=>({k:'l',v})));const rank=x=>{const id=ytId(x.k==='s'?x.v[2]:x.v[3]);return VIEWS[id]!=null?VIEWS[id]:-1};return items.map((x,i)=>({x,i})).sort((a,b)=>rank(b.x)-rank(a.x)||a.i-b.i).map(o=>o.x)}
+const listCard=l=>{const n=(l.itemCount!=null?l.itemCount:(l.items||[]).length);return `<a class="card" href="/lists/${l.slug}/"><div class="content"><div class="word"><div class="img">${pic(l.image||'',l.title)}</div></div><div class="word cb"><h3>${l.title}</h3></div><div class="word cb"><p>${l.intro||''}</p><span class="m">${n} item${n===1?'':'s'}${l.date?' · '+l.date.slice(0,10):''}</span></div></div></a>`};
 function picksList(){if(PICKS.length){const got=PICKS.map(t=>ARTS.find(a=>a[1].toLowerCase()===String(t).toLowerCase())).filter(Boolean);if(got.length)return got}const keys=['Tiny Dragon','Fake Hand','See-Through','Specks of Dust','Venus'];return keys.map(k=>ARTS.find(a=>a[1].includes(k))).filter(Boolean)}
 function renderRelated(){const cur=ARTS[0];if(!cur)return;const others=ARTS.slice(1);const same=others.filter(a=>a[0]===cur[0]),rest=others.filter(a=>a[0]!==cur[0]);$('#rel').innerHTML=same.concat(rest).slice(0,3).map(a=>card(a)).join('');const rv=$('#relVid');if(rv)rv.innerHTML=VID.filter(v=>v[0]===cur[0]).map(v=>short(v)).join('')+LONG.filter(v=>v[0]===cur[0]).map(v=>longCard(v)).join('')||'<p style="color:var(--muted)">No videos in this category yet.</p>'}
 function renderArchive(){const el=$('#archList');if(!el)return;const q=($('#aq')?$('#aq').value:'').toLowerCase().trim();const list=ARCHIVE.filter(f=>!q||(f[0]+' '+f[2]+' '+f[3]).toLowerCase().includes(q));el.innerHTML=list.map(f=>`<div class="arch-item"><span class="badge s-${f[1]}">${nm(f[1])}</span><b>${f[2]}</b><small>${f[0]}</small><p>${f[3]}</p></div>`).join('')||'<p style="color:var(--muted)">No past facts match.</p>'}
@@ -362,6 +364,11 @@ function renderAll(){
 $('#arts').innerHTML=ARTS.map(a=>card(a)).join('');
 renderRelated();
 $('#picks').innerHTML=picksList().map(a=>card(a)).join('');
+const hasLists=LISTS.length>0;
+$('#lists-h').style.display=hasLists?'':'none';
+$('#lists-note').style.display=hasLists?'':'none';
+$('#lists').style.display=hasLists?'':'none';
+if(hasLists)$('#lists').innerHTML=LISTS.map(l=>listCard(l)).join('');
 populateSeriesFilter();
 $('#sh').innerHTML=VID.filter(v=>!seriesFilter||v[4]===seriesFilter).map(v=>short(v)).join('');
 $('#hs').innerHTML=mostViewed().map(x=>x.k==='s'?short(x.v,false,true):longCard(x.v,true)).join('');
@@ -378,6 +385,7 @@ renderAll();
 fetch('/api/content').then(r=>{if(!r.ok)throw new Error('no content');return r.json()}).then(c=>{
 if(c.articles&&c.articles.length)ARTS=c.articles.map(a=>[mapTag(a.category),a.title,a.excerpt,a.read||'',(a.longArticle&&a.seo&&a.seo.slug?'/articles/'+a.seo.slug+'/':a.link),a.image||'',a.series||'']);
 if(c.picks&&c.picks.length)PICKS=c.picks;
+if(c.lists&&c.lists.length)LISTS=c.lists;
 if(c.platforms&&c.platforms.length)SOC=c.platforms.map(p=>[p.name,p.url]);
 if(c.todayFact){TODAYFACT=c.todayFact;const t=$('#todayFact');if(t)t.innerHTML=`<span class="badge s-${mapTag(c.todayFact.category||'space')}">Today\u2019s fact \u00b7 ${nm(mapTag(c.todayFact.category||'space'))}</span>${c.todayFact.series?`<span class="badge series">${escA(c.todayFact.series)}</span>`:''}<b>${c.todayFact.title}</b><small>${c.todayFact.text||''}</small>`;}
 if(c.videos){if(c.videos.shorts&&c.videos.shorts.length)VID=c.videos.shorts.map(v=>[mapTag(v.category),v.title,v.link,v.image||'',v.series||'']);if(c.videos.long&&c.videos.long.length){const sd={};LONG.forEach(v=>{const id=ytId(v[3]);if(id)sd[id]=v[2]});LONG=c.videos.long.map(v=>[mapTag(v.category),v.title,v.duration||sd[ytId(v.link)]||'',v.link,v.image||'',v.series||'']);}}
