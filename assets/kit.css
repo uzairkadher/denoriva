@@ -97,13 +97,13 @@ header.stuck{box-shadow:0 8px 30px rgba(0,0,0,.18)}
 html.kmenu .kscrim{opacity:1;visibility:visible}
 .kdx{display:none}
 @media(max-width:959px){
-  #mnav,nav.mainnav{position:fixed;top:0;right:0;bottom:0;z-index:80;width:min(84vw,340px);background:var(--card);border-left:1px solid var(--edge);padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 24px);overflow-y:auto;overscroll-behavior:contain;transform:translateX(104%);visibility:hidden;transition:transform .45s cubic-bezier(.7,0,.2,1),visibility 0s .45s;display:flex;flex-direction:column;gap:2px;animation:none}
-  #mnav.open,nav.mainnav.open{position:fixed;top:0;right:0;bottom:0;z-index:80;transform:none;visibility:visible;transition:transform .45s cubic-bezier(.7,0,.2,1);animation:none}
-  #mnav button:not(.kdx),nav.mainnav a{opacity:0;transform:translateX(26px);transition:opacity .4s calc(var(--i,0)*.04s + .12s),transform .4s calc(var(--i,0)*.04s + .12s),background .2s,color .2s}
+  #mnav,nav.mainnav{position:fixed;top:0;right:0;bottom:0;z-index:80;width:min(84vw,340px);background:var(--card);border-left:1px solid var(--edge);padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 24px);overflow-y:auto;overscroll-behavior:contain;transform:translateX(104%);visibility:hidden;transition:transform .35s cubic-bezier(.2,0,0,1),visibility 0s .35s;display:flex;flex-direction:column;gap:2px;animation:none}
+  #mnav.open,nav.mainnav.open{position:fixed;top:0;right:0;bottom:0;z-index:80;transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,0,0,1);animation:none}
+  #mnav button:not(.kdx),nav.mainnav a{opacity:0;transform:translateX(26px);transition:opacity .3s calc(var(--i,0)*.03s),transform .3s calc(var(--i,0)*.03s),background .2s,color .2s}
   #mnav.open button:not(.kdx),nav.mainnav.open a{opacity:1;transform:none}
   /* High-specificity close button: the site's own "#mnav.open button{width:100%}"
      rule would otherwise stretch the 40px circle into a 280px bar. */
-  #mnav.open .kdx,nav.mainnav.open .kdx{display:grid;align-self:flex-end;width:40px!important;height:40px;flex:none;border-radius:50%;border:1px solid var(--edge);background:var(--card);color:var(--text);font-size:1.1rem;place-items:center;cursor:pointer;padding:0!important;margin-bottom:6px;text-align:center}
+  #mnav.open .kdx,nav.mainnav.open .kdx{display:grid;align-self:flex-end;width:44px!important;height:44px;flex:none;border-radius:50%;border:1px solid var(--edge);background:var(--card);color:var(--text);font-size:1.1rem;place-items:center;cursor:pointer;padding:0!important;margin-bottom:6px;text-align:center}
 }
 
 /* --- 12. Bento grid for Editor's Picks (kit .xbn, adapted to the site's .card).
@@ -131,7 +131,7 @@ html.kmenu .kscrim{opacity:1;visibility:visible}
 html.xov-open,html.xov-open body{overflow:hidden}
 .xov #sr{display:block;margin:0 auto;max-width:1120px}
 .xov #q{width:100%;font-size:1.4rem;padding:14px 18px}
-.xov-close{position:fixed;top:16px;right:16px;z-index:1001;width:40px;height:40px;border-radius:50%;border:1px solid var(--edge);background:var(--card);color:var(--text);font-size:1.1rem;cursor:pointer;padding:0}
+.xov-close{position:fixed;top:16px;right:16px;z-index:1001;width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);background:var(--card);color:var(--text);font-size:1.1rem;cursor:pointer;padding:0}
 
 /* --- 14. Toast (kit .toast, namespaced to .ktoast — the site's .toast is the subscribe
    message area). Fixed bottom-centre; shown by kit.js window.__dnToast(msg). --- */
@@ -146,3 +146,51 @@ html.xov-open,html.xov-open body{overflow:hidden}
   .aurora::before,.aurora::after{animation:none}
   .xai>div{transition:none}
 }
+
+/* --- 16. Accessibility (2 Dec 2026: audit M2/M3/C3/M9). No visual redesign: only
+   target sizes, a skip link, keyboard-focus reveals, and drawer scroll lock. --- */
+
+/* Skip link: first focusable element on every static page; visually hidden until
+   focused, then pinned top-left. The target is <main id="main" tabindex="-1">;
+   kit.js moves focus to it on activation. #main:focus keeps no ring: the skip
+   link itself was the visible focus indicator. */
+.skip-link{position:fixed;left:16px;top:-64px;z-index:2000;background:var(--a);color:var(--on-a);font-weight:600;padding:10px 16px;border-radius:10px;text-decoration:none;transition:top .2s}
+.skip-link:focus{top:12px}
+#main:focus{outline:none}
+
+/* Keyboard focus reveals: a card reached by Tab must become visible even when the
+   scroll-linked view() animation has not run for it yet. Placed after the @supports
+   block so it beats the animation rule; :focus-within covers the link inside the
+   card. scroll-margin-top keeps the revealed card clear of the sticky header.
+   Mouse/scroll behaviour is unchanged: the view() animation still drives reveals. */
+.reveal{scroll-margin-top:84px}
+.reveal:focus-within{opacity:1;transform:none;animation:none}
+
+/* Tap targets (M2): footer platform + legal links >=24px tall with >=8px gaps.
+   The pages' inline <style> sets 6px gaps and no min-height; this later sheet wins. */
+.foot .links{gap:8px 16px}
+.foot .links a{min-height:24px;padding:2px 0}
+.foot .navlinks{gap:8px 16px}
+.foot .navlinks a{display:inline-flex;align-items:center;min-height:24px;padding:2px 0}
+
+/* Icon buttons to 44px (M2): burger + theme toggle are sized 40px in each page's
+   inline <style>; this later sheet wins. .kdx (44px, !important width) and
+   .xov-close (44px) are updated above; the circle shape and the !important guard
+   against the stretched-button defect are unchanged. */
+.burger{width:44px;height:44px}
+.ib{width:44px;height:44px}
+
+/* Filter chips + accordions + selects to >=44px tall (M2). .ktabs .chip and
+   .xai button already measure ~46px; min-height locks that in. .btn locks in the
+   quiz answer buttons (37px) and any other short button without touching the
+   taller CTAs. */
+.ktabs .chip{min-height:44px}
+.xai button{min-height:44px}
+.btn{min-height:44px}
+#dn-series-select{min-height:44px;padding:8px 12px}
+
+/* Drawer scroll lock (M9): while the drawer is open, html.kmenu (already synced
+   by kit.js) locks the background page; removing the class on close restores it.
+   The drawer itself is position:fixed with its own overflow-y:auto, so it still
+   scrolls. Mirrors the existing html.xov-open lock. */
+html.kmenu,html.kmenu body{overflow:hidden}

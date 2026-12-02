@@ -101,7 +101,11 @@ if(nav&&burger){
   };
   var syncDrawer=function(){
     var open=nav.classList.contains('open');
-    document.documentElement.classList.toggle('kmenu',open);
+    /* Scroll lock (M9): html.kmenu shows the scrim AND locks the background page
+       (kit.css §16). Gated to mobile: on desktop the nav is an inline row, so an
+       .open class there must never lock scrolling or show a scrim. */
+    var mobile=window.matchMedia('(max-width:959px)').matches;
+    document.documentElement.classList.toggle('kmenu',open&&mobile);
     if(open)ensureClose();
   };
   if(window.MutationObserver){
@@ -110,7 +114,34 @@ if(nav&&burger){
   }
   syncDrawer();
   scrim.addEventListener('click',function(){burger.click();});
+  /* Re-sync on viewport change: an open drawer carried across the 959px break
+     must release the scroll lock (and scrim) on desktop, and re-apply on mobile. */
+  if(window.matchMedia){
+    var lockMq=window.matchMedia('(max-width:959px)');
+    if(lockMq.addEventListener) lockMq.addEventListener('change',syncDrawer);
+    else if(lockMq.addListener) lockMq.addListener(syncDrawer);
+  }
 }
+
+/* --- Skip link + keyboard focus reveals (M3/C3). The skip link is the first
+   focusable element on every static page and targets <main id="main" tabindex="-1">.
+   Clicking it moves focus to main (the anchor itself handles the scroll). Tabbing
+   onto a link inside a .reveal card reveals the card and scrolls it into view —
+   but only for keyboard focus (:focus-visible), so mouse users keep the existing
+   scroll-linked reveal behaviour untouched. --- */
+var skipLink=document.querySelector('.skip-link');
+var mainEl=document.getElementById('main');
+if(skipLink&&mainEl){
+  skipLink.addEventListener('click',function(){mainEl.focus({preventScroll:true});});
+}
+document.addEventListener('focusin',function(e){
+  var t=e.target;
+  if(!t||!t.closest||!t.matches||!t.matches(':focus-visible'))return;
+  var card=t.closest('.reveal');
+  if(!card)return;
+  card.classList.add('in');
+  try{card.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});}catch(err){}
+});
 
 /* --- Search overlay (.xov): open via [data-xov-open], close via [data-xov-close] or
    Escape. On open, runs the page's own search('') if it exists and focuses the input. --- */
