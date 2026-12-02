@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F8FAFC">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#030712">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GFE98VE566"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -103,6 +105,7 @@ button.btn.ghost{background:transparent;color:var(--text);border:1px solid var(-
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://denoriva.uzairkadher.tech/"},{"@type":"ListItem","position":2,"name":"Editorial Standards","item":"https://denoriva.uzairkadher.tech/editorial-standards/"}]}]}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <script>
 (function(){try{var s=localStorage.getItem('dn-theme');if(s==='light'||s==='dark')document.documentElement.dataset.theme=s;}catch(e){}})();
@@ -121,7 +124,7 @@ document.addEventListener('DOMContentLoaded',dnLogos);
 <button class="ib" type="button" onclick="dnToggleTheme()" aria-label="Toggle dark and light theme"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 </div></header>
 
-<main>
+<main id="main" tabindex="-1">
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / Editorial Standards</nav>
 <article class="prose"><h1>Editorial Standards</h1>
 <p>Denoriva publishes one science fact a day. A fact is only worth publishing if it is true — so every piece of content on this site passes the same checks before it goes out.</p>
