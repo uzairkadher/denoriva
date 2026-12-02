@@ -1,0 +1,54 @@
+# Denoriva
+
+> Denoriva is made by Uzair Ahmad. One science fact a day — a short video, a long-form video, and a written article — checked against a named reliable source before it is published. Questions or corrections: denoriva@uzairkadher.tech.
+
+## Main pages
+
+- [Denoriva — One science fact a day](https://denoriva.uzairkadher.tech/): One science fact every day. A short video, a long video and an article on the same topic, published together each morning.
+- [About Denoriva](https://denoriva.uzairkadher.tech/about/): What Denoriva is: one science idea a day, as a short video, a long-form video and an article — published together every morning.
+- [Contact Denoriva](https://denoriva.uzairkadher.tech/contact/): Contact Denoriva by email at denoriva@uzairkadher.tech — send questions, corrections, or a science story idea.
+
+## Browse by category
+
+- [Browse Science by Category](https://denoriva.uzairkadher.tech/category/): Browse Denoriva by category: Astronomy, Biology, Physics, Technology, Earth Science and History — one science fact a day, in every category.
+- [Astronomy Facts, Videos & Articles](https://denoriva.uzairkadher.tech/category/astronomy/): Space, planets, and everything beyond Earth — from Venus spinning backwards to dust beyond Neptune, plus the stars above.
+- [Biology Facts, Videos & Articles](https://denoriva.uzairkadher.tech/category/biology/): Living things, from see-through frogs to the brain that claims a rubber hand as its own — biology facts, videos and articles from Denoriva.
+- [Physics Facts, Videos & Articles](https://denoriva.uzairkadher.tech/category/physics/): How the universe works: motion, light, gravity, and the strange rules behind space and technology — physics stories from Denoriva.
+- [Technology Facts, Videos & Articles](https://denoriva.uzairkadher.tech/category/technology/): The machines and ideas that change what humans can do — from the first computer on the Moon landing to today.
+- [Earth Science Facts, Videos & Articles](https://denoriva.uzairkadher.tech/category/earth-science/): Our own planet: volcanoes, oceans, mountains, and the deep history written into its rocks — earth science facts, videos and articles.
+- [History Facts, Videos & Articles](https://denoriva.uzairkadher.tech/category/history/): Step into the past: Pompeii in 79 AD, the first flight at Kitty Hawk in 1903, the year the sun went out in AD 536, and the Moon landing.
+
+## Long articles
+
+- [A Giant Star Swallowed Its Companion — and Astronomers Watched It Happen](https://denoriva.uzairkadher.tech/articles/giant-star-swallows-companion/): For the first time ever, astronomers watched a giant star swallow another star whole — and the survivor may have been born again.
+- [The Gut Bacteria of People Who Live to 100](https://denoriva.uzairkadher.tech/articles/gut-bacteria-centenarians/): People who live to 100 carry a chemical fingerprint in their gut — and scientists just used it to make old mice healthier.
+
+## Explore
+
+- [Fact of the Day Archive](https://denoriva.uzairkadher.tech/archive/): Every past Denoriva daily fact, with dates — the archive grows by one fact every day. Browse back through every fact so far.
+- [Denoriva Lists](https://denoriva.uzairkadher.tech/lists/): Curated Denoriva lists: the best science facts of the month and the year, chosen from the stories readers loved most.
+- [Editor's Picks](https://denoriva.uzairkadher.tech/picks/): The Denoriva editors' picks: the best stories on the site, chosen by the editors — the facts and videos most worth your time.
+- [Science Discovery Timelines](https://denoriva.uzairkadher.tech/timeline/): A chronology of verified dated events behind Denoriva's stories, from Pompeii in 79 AD to November 2026.
+- [Science Glossary](https://denoriva.uzairkadher.tech/glossary/): Simple explanations of the science words behind Denoriva's stories, from the Kuiper Belt to retrograde rotation.
+- [Can You Answer These 5 Science Questions?](https://denoriva.uzairkadher.tech/quiz/): A 5-question science quiz from Denoriva: Venus, the Kuiper Belt, a 156-million-year-old tiny dragon, and a very old black hole.
+- [Sources Behind Denoriva's Facts](https://denoriva.uzairkadher.tech/sources/): The real sources behind Denoriva's published facts, each linked to the article or video it supports.
+
+## How Denoriva works
+
+- [How Denoriva Checks Every Fact](https://denoriva.uzairkadher.tech/editorial-standards/): How Denoriva checks every fact before publishing, and how we correct errors — sources named, claims verified, mistakes fixed.
+- [Privacy Policy](https://denoriva.uzairkadher.tech/privacy/): Denoriva's privacy policy: what this site collects, and what it does not — your email is only used for the daily fact.
+- [Terms of Use](https://denoriva.uzairkadher.tech/terms/): Denoriva's terms of use: read and share freely with attribution; do not re-upload our work as your own.
+
+## Optional
+
+- [Denoriva on YouTube](https://www.youtube.com/@denoriva): Denoriva's YouTube channel — one short video and one long-form video every day.
+- [Denoriva on TikTok](https://www.tiktok.com/@denoriva): Denoriva's TikTok channel — daily science shorts.
+- [Denoriva on Instagram](https://www.instagram.com/denoriva): Denoriva's Instagram — daily science reels and carousels.
+- [Denoriva on Facebook](https://www.facebook.com/profile.php?id=61596904143504): Denoriva's Facebook Page — daily science posts.
+- [Denoriva on Threads](https://www.threads.com/@denoriva): Denoriva's Threads — daily science posts.
+- [Denoriva on Pinterest](https://www.pinterest.com/thedenoriva/): Denoriva's Pinterest — science shorts and pins.
+- [Denoriva on Tumblr](https://www.tumblr.com/denoriva): Denoriva's Tumblr — daily science posts.
+- [Denoriva on Spotify](https://open.spotify.com/show/5OhVMDofXF4TQWLPyNq3Qa): Denoriva's Spotify show — the daily science facts as audio episodes.
+- [Denoriva on WordPress](https://denoriva.wordpress.com/): Denoriva's WordPress — the daily science facts as written posts.
+- [Denoriva on SoundCloud](https://soundcloud.com/denoriva): Denoriva's SoundCloud — short audio versions of the daily science facts.
+- [Denoriva on Castbox](https://castbox.fm/channel/id7514851?country=us): Denoriva's Castbox channel — the daily science facts as audio episodes.
