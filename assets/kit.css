@@ -1,0 +1,148 @@
+/* Denoriva UI kit — extracted from Uzair's Motion UI Kit (workspace/user/files/Motion_UI_Kit__4.html),
+   remapped to denoriva's own brand variables. The kit's violet #5b4bff and teal #00b8a0 are NOT
+   used anywhere here: --a is denoriva cyan (#22D3EE dark / #0891B2 light), --b is denoriva
+   violet (#8B5CF6 dark / #4F46E5 light). No new fonts, no new dependencies, no AI wording.
+   Site variables used: --bg --text --muted --card --edge --edge-h --a --b --glow --on-a --shadow.
+   Namespaced where the site already owns a name: .ktabs/.kbar (site has .tabs), .ktoast (site
+   has .toast for subscribe messages), #dn-prog (site has #readProg), .kscrim/.kdx/.kmenu. */
+
+/* --- 1. Primary button shine (kit .btn.shine, adapted to the site's existing .btn).
+   Apply class "shine" to primary CTAs only, never to .ghost. --- */
+.btn.shine{position:relative;overflow:hidden}
+.btn.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s;pointer-events:none}
+.btn.shine:hover::after{transform:translateX(120%)}
+
+/* --- 2. Lift on cards (kit .lift; transform only — the site's .card:hover keeps its own
+   shadow and border colour). --- */
+.lift{transition:transform .25s,box-shadow .25s}
+.card.lift:hover{transform:translateY(-6px)}
+.lift:hover{transform:translateY(-6px)}
+
+/* --- 3. Spotlight on cards (kit .spot; glow follows the cursor via --x/--y set by kit.js).
+   z-index lifts the glow above the card thumbnail; pointer-events keeps links working. --- */
+.spot{position:relative}
+.spot::before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--a) 28%,transparent),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:1}
+.spot:hover::before{opacity:1}
+
+/* --- 4. Reveal on scroll (kit .reveal). NATIVE CSS FIRST: scroll-driven view() timeline,
+   gated by @supports; kit.js IntersectionObserver is the fallback for browsers without it
+   (Firefox still behind a flag in some reports). Stagger is natural: each card animates
+   as it enters view. --- */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@supports (animation-timeline: view()){
+  .reveal{opacity:1;transform:none;transition:none;animation:dn-reveal .6s ease both;animation-timeline:view();animation-range:entry 0% cover 25%}
+}
+@keyframes dn-reveal{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* --- 5. Reading progress bar. NATIVE CSS FIRST: scroll(root) timeline, gated by
+   @supports; kit.js sets transform as the fallback. Injected as #dn-prog by kit.js. --- */
+#dn-prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:linear-gradient(90deg,var(--a),var(--b));transform:scaleX(0);transform-origin:0 50%}
+@supports (animation-timeline: scroll()){
+  #dn-prog{transform:none;animation:dn-prog linear both;animation-timeline:scroll(root)}
+}
+@keyframes dn-prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* --- 6. Sticky shrinking header (kit .site-h.stuck, adapted to the site's sticky header).
+   The header is already sticky site-wide; .stuck (set by kit.js at scrollY > 30) shrinks
+   the inner bar padding and deepens the shadow. --- */
+header .bar{transition:padding .3s}
+header.stuck .bar{padding-top:6px;padding-bottom:6px}
+header.stuck{box-shadow:0 8px 30px rgba(0,0,0,.18)}
+
+/* --- 7. Floating label email input (kit .fl, adapted). NOTE: kit set outline:0 on focus —
+   deliberately NOT copied: the site's :focus-visible ring stays, per the taste audit's
+   invisible-focus finding. Markup: <div class="fl"><input placeholder=" " ...><label>…</label></div>
+   with the label immediately after the input. --- */
+.fl{position:relative;flex:1 1 220px}
+.fl input{width:100%;padding:20px 14px 8px;border:1.5px solid var(--edge);border-radius:12px;background:var(--card);color:var(--text);font:inherit;transition:border-color .2s}
+.fl label{position:absolute;left:15px;top:14px;color:var(--muted);pointer-events:none;transition:.2s;transform-origin:left}
+.fl input:focus{border-color:var(--a)}
+.fl input:focus+label,.fl input:not(:placeholder-shown)+label{transform:translateY(-9px) scale(.75);color:var(--a)}
+
+/* --- 8. Aurora hero background (kit .aurora, remapped to --a/--b). DORMANT until the
+   contrast check passes: add class "aurora" to the hero only then. Content must sit above
+   the blobs (the z-index rule below); blobs are pointer-transparent. --- */
+.aurora{position:relative;overflow:hidden}
+.aurora::before,.aurora::after{content:"";position:absolute;width:70%;height:90%;border-radius:50%;filter:blur(40px);opacity:.75;animation:dn-drift 9s ease-in-out infinite alternate;pointer-events:none;z-index:0}
+.aurora::before{background:var(--a);left:-10%;top:-20%}
+.aurora::after{background:var(--b);right:-10%;bottom:-30%;animation-delay:-4s}
+.aurora>.planet,.aurora>h1,.aurora>p,.aurora>.row{position:relative;z-index:1}
+@keyframes dn-drift{to{transform:translate(6%,4%) scale(1.06)}}
+
+/* --- 9. Tabs with sliding bar (kit .tabs, namespaced to .ktabs/.kbar — the site already
+   owns .tabs for its header nav). Bar follows the [aria-pressed="true"] button; kit.js
+   places it (call window.__dnPlaceBars() after the tabs become visible). --- */
+.ktabs{display:flex;gap:4px;position:relative;border-bottom:1px solid var(--edge);width:100%}
+.ktabs .chip{background:none;border:0;border-radius:0;color:var(--muted);padding:10px 16px;position:relative;z-index:1;cursor:pointer}
+.ktabs .chip[aria-pressed="true"]{background:none;color:var(--text);font-weight:600;border-color:transparent}
+.ktabs .kbar{position:absolute;bottom:-1px;height:3px;background:var(--a);border-radius:3px;transition:left .3s cubic-bezier(.6,.1,.2,1),width .3s}
+
+/* --- 10. Accordion (kit .xai). Markup: <div class="xai"><button type="button"
+   aria-expanded="false">Question</button><div><p>Answer</p></div></div>. Toggle is a
+   delegated click handler in kit.js. --- */
+.xai{border-bottom:1px solid var(--edge)}
+.xai button{width:100%;text-align:left;background:none;border:0;color:var(--text);font-weight:600;padding:10px 0;display:flex;justify-content:space-between;cursor:pointer;font:inherit}
+.xai button::after{content:"+";transition:transform .3s;flex:none;margin-left:12px}
+.xai button[aria-expanded="true"]::after{transform:rotate(45deg)}
+.xai>div{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}
+.xai.open>div{grid-template-rows:1fr}
+.xai>div>*{overflow:hidden;min-height:0}
+.xai p{overflow:hidden;margin:0;color:var(--muted);font-size:.9rem}
+
+/* --- 11. Drawer menu + scrim (kit .drawer/.scrim, adapted to the site's existing hooks).
+   The site's burger + nav markup and toggle JS are UNCHANGED: #mnav (home, JS-generated
+   buttons) and nav.mainnav#mainnav (sub-pages, links) still toggle .open. Below 960px the
+   open panel renders as a right-side drawer with staggered links; kit.js injects the close
+   button (.kdx) and the scrim (.kscrim), and syncs html.kmenu via MutationObserver. --- */
+.kscrim{position:fixed;inset:0;z-index:70;background:rgba(8,10,25,.55);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+html.kmenu .kscrim{opacity:1;visibility:visible}
+.kdx{display:none}
+@media(max-width:959px){
+  #mnav,nav.mainnav{position:fixed;top:0;right:0;bottom:0;z-index:80;width:min(84vw,340px);background:var(--card);border-left:1px solid var(--edge);padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 24px);overflow-y:auto;overscroll-behavior:contain;transform:translateX(104%);visibility:hidden;transition:transform .45s cubic-bezier(.7,0,.2,1),visibility 0s .45s;display:flex;flex-direction:column;gap:2px;animation:none}
+  #mnav.open,nav.mainnav.open{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.7,0,.2,1);animation:none}
+  #mnav button:not(.kdx),nav.mainnav a{opacity:0;transform:translateX(26px);transition:opacity .4s calc(var(--i,0)*.04s + .12s),transform .4s calc(var(--i,0)*.04s + .12s),background .2s,color .2s}
+  #mnav.open button:not(.kdx),nav.mainnav.open a{opacity:1;transform:none}
+  .kdx{display:grid;align-self:flex-end;width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--edge);background:var(--card);color:var(--text);font-size:1.1rem;place-items:center;cursor:pointer;padding:0;margin-bottom:6px}
+}
+
+/* --- 12. Bento grid for Editor's Picks (kit .xbn, adapted to the site's .card).
+   Same content, mixed-size tiles. Applied to #picks on the home page (5 items). --- */
+#picks.xbn,#dn-picks.xbn{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+#picks.xbn .card:nth-child(1),#dn-picks.xbn .card:nth-child(1){grid-column:span 2;grid-row:span 2}
+#picks.xbn .card:nth-child(2),#dn-picks.xbn .card:nth-child(2){grid-column:span 2}
+#picks.xbn .card:nth-child(5),#dn-picks.xbn .card:nth-child(5){grid-column:span 2}
+@media(max-width:959px){
+  #picks.xbn,#dn-picks.xbn{grid-template-columns:repeat(2,1fr)}
+  #picks.xbn .card:nth-child(1),#dn-picks.xbn .card:nth-child(1){grid-column:span 2;grid-row:span 2}
+  #picks.xbn .card:nth-child(2),#picks.xbn .card:nth-child(5),#dn-picks.xbn .card:nth-child(2),#dn-picks.xbn .card:nth-child(5){grid-column:span 1}
+}
+@media(max-width:480px){
+  #picks.xbn,#dn-picks.xbn{grid-template-columns:1fr}
+  #picks.xbn .card,#dn-picks.xbn .card{grid-column:auto!important;grid-row:auto!important}
+}
+
+/* --- 13. Full-screen search overlay (kit .xov, adapted to wrap the EXISTING #sr panel).
+   The overlay is a wrapper div: <div class="xov" hidden><button data-xov-close …>✕</button>
+   <div id="sr">…existing search…</div></div>. kit.js wires [data-xov-open]/[data-xov-close]
+   and Escape. The site's search(), suggestions and chips are untouched. --- */
+.xov{position:fixed;inset:0;z-index:1000;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow-y:auto;overscroll-behavior:contain;padding:12vh 20px 20px}
+.xov[hidden]{display:none}
+html.xov-open,html.xov-open body{overflow:hidden}
+.xov #sr{display:block;margin:0 auto;max-width:1120px}
+.xov #q{width:100%;font-size:1.4rem;padding:14px 18px}
+.xov-close{position:fixed;top:16px;right:16px;z-index:1001;width:40px;height:40px;border-radius:50%;border:1px solid var(--edge);background:var(--card);color:var(--text);font-size:1.1rem;cursor:pointer;padding:0}
+
+/* --- 14. Toast (kit .toast, namespaced to .ktoast — the site's .toast is the subscribe
+   message area). Fixed bottom-centre; shown by kit.js window.__dnToast(msg). --- */
+.ktoast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--text);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:600;opacity:0;transform:translateY(20px);transition:.35s cubic-bezier(.3,1.5,.5,1);z-index:1001;white-space:nowrap;pointer-events:none}
+.ktoast.show{opacity:1;transform:none}
+
+/* --- 15. Reduced motion (kit). The progress bar keeps tracking scroll (it is a status
+   indicator, not decoration); entrance/drift/drawer motion rests. --- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none;animation:none}
+  .aurora::before,.aurora::after{animation:none}
+  .xai>div{transition:none}
+}
