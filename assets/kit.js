@@ -1,0 +1,154 @@
+/* Denoriva UI kit JS — extracted/adapted from Uzair's Motion UI Kit. No new dependencies.
+   Every feature is guarded by element existence; nothing here throws on pages that lack
+   the markup. Progress bar + reveal prefer native CSS scroll-driven animations
+   (animation-timeline) — the JS below is only the fallback for browsers without them. */
+(function(){
+'use strict';
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function $(s,c){return (c||document).querySelector(s);}
+function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));}
+function supportsTimeline(v){try{return !!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: '+v));}catch(e){return false;}}
+var nativeProg=supportsTimeline('scroll()');
+var nativeReveal=supportsTimeline('view()');
+
+/* --- Reading progress bar: inject #dn-prog (CSS scroll() timeline drives it natively;
+   JS fallback only when unsupported). Header shrink (.stuck at scrollY > 30) is always JS. --- */
+var prog=document.getElementById('dn-prog');
+if(!prog){prog=document.createElement('div');prog.id='dn-prog';prog.setAttribute('aria-hidden','true');document.body.insertBefore(prog,document.body.firstChild);}
+var header=document.querySelector('header');
+var tk=0;
+function onScroll(){
+  var y=window.scrollY||0;
+  if(header)header.classList.toggle('stuck',y>30);
+  if(!nativeProg){
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    var p=max>0?Math.min(1,Math.max(0,y/max)):0;
+    prog.style.transform='scaleX('+p+')';
+  }
+}
+function onScrollRaf(){if(!tk){tk=1;requestAnimationFrame(function(){onScroll();tk=0;});}}
+window.addEventListener('scroll',onScrollRaf,{passive:true});
+window.addEventListener('resize',onScroll);
+onScroll();
+
+/* --- Reveal fallback: only when native view() is unsupported and motion is allowed.
+   MutationObserver covers cards rendered later by the page's own JS. --- */
+if(!nativeReveal&&!RM){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15});
+  var observeReveals=function(){$$('.reveal:not(.in)').forEach(function(el){io.observe(el);});};
+  observeReveals();
+  if(window.MutationObserver){
+    var mo=new MutationObserver(function(){observeReveals();});
+    mo.observe(document.body,{childList:true,subtree:true});
+  }
+}
+
+/* --- Spotlight: delegated pointermove so dynamically rendered .spot cards work too. --- */
+document.addEventListener('pointermove',function(e){
+  var c=e.target&&e.target.closest?e.target.closest('.spot'):null;
+  if(!c)return;
+  var r=c.getBoundingClientRect();
+  c.style.setProperty('--x',(e.clientX-r.left)+'px');
+  c.style.setProperty('--y',(e.clientY-r.top)+'px');
+},{passive:true});
+
+/* --- Tabs sliding bar (.ktabs): bar follows the [aria-pressed="true"] button.
+   Call window.__dnPlaceBars() after the tabs become visible (e.g. when the search
+   overlay opens — offsets are 0 while hidden). --- */
+function placeBar(tabs){
+  var bar=tabs.querySelector('.kbar');if(!bar)return;
+  var b=tabs.querySelector('[aria-pressed="true"]')||tabs.querySelector('button');
+  if(!b)return;
+  bar.style.left=b.offsetLeft+'px';bar.style.width=b.offsetWidth+'px';
+}
+function placeBars(){$$('.ktabs').forEach(placeBar);}
+window.__dnPlaceBars=placeBars;
+$$('.ktabs').forEach(function(tabs){
+  tabs.addEventListener('click',function(){setTimeout(function(){placeBar(tabs);},0);});
+  window.addEventListener('resize',function(){placeBar(tabs);});
+  window.addEventListener('load',function(){placeBar(tabs);});
+  placeBar(tabs);
+});
+
+/* --- Drawer menu: scrim + close button, synced to the EXISTING burger/nav toggle.
+   The site's own JS still owns .open on #mnav / nav.mainnav; this only mirrors it onto
+   html.kmenu (which shows .kscrim) and injects the close button. --- */
+var nav=document.getElementById('mnav')||document.getElementById('mainnav');
+var burger=document.querySelector('.burger');
+if(nav&&burger){
+  var scrim=document.createElement('div');
+  scrim.className='kscrim';scrim.setAttribute('aria-hidden','true');
+  document.body.appendChild(scrim);
+  var ensureClose=function(){
+    if(nav.querySelector('.kdx'))return;
+    var b=document.createElement('button');
+    b.type='button';b.className='kdx';b.setAttribute('aria-label','Close menu');b.textContent='\u2715';
+    b.addEventListener('click',function(){burger.click();});
+    nav.insertBefore(b,nav.firstChild);
+  };
+  var syncDrawer=function(){
+    var open=nav.classList.contains('open');
+    document.documentElement.classList.toggle('kmenu',open);
+    if(open)ensureClose();
+  };
+  if(window.MutationObserver){
+    var nmo=new MutationObserver(syncDrawer);
+    nmo.observe(nav,{attributes:true,attributeFilter:['class']});
+  }
+  syncDrawer();
+  scrim.addEventListener('click',function(){burger.click();});
+}
+
+/* --- Search overlay (.xov): open via [data-xov-open], close via [data-xov-close] or
+   Escape. On open, runs the page's own search('') if it exists and focuses the input. --- */
+var xov=document.querySelector('.xov');
+if(xov){
+  var xovInput=xov.querySelector('input');
+  var openXov=function(){
+    xov.hidden=false;
+    document.documentElement.classList.add('xov-open');
+    if(typeof window.search==='function'){try{window.search('');}catch(e){}}
+    if(xovInput)xovInput.focus();
+    placeBars();
+  };
+  var closeXov=function(){
+    xov.hidden=true;
+    document.documentElement.classList.remove('xov-open');
+    var opener=document.querySelector('[data-xov-open]');
+    if(opener)opener.focus();
+  };
+  document.addEventListener('click',function(e){
+    if(e.target.closest&&e.target.closest('[data-xov-open]')){e.preventDefault();openXov();}
+    else if(e.target.closest&&e.target.closest('[data-xov-close]')){closeXov();}
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&!xov.hidden){closeXov();}
+  });
+  window.__dnXov={open:openXov,close:closeXov};
+}
+
+/* --- Accordion (.xai): delegated toggle; works for Worker FAQ/sources and the
+   static Sources page alike. --- */
+document.addEventListener('click',function(e){
+  var b=e.target&&e.target.closest?e.target.closest('.xai>button'):null;
+  if(!b)return;
+  var open=b.parentElement.classList.toggle('open');
+  b.setAttribute('aria-expanded',open?'true':'false');
+});
+
+/* --- Toast (.ktoast) + copy-link feedback: the page's own copy handler still does the
+   copying; this only shows the "Link copied" toast. --- */
+var ktoast=null,ktimer=0;
+function dnToast(msg){
+  if(!ktoast){ktoast=document.createElement('div');ktoast.className='ktoast';ktoast.setAttribute('role','status');document.body.appendChild(ktoast);}
+  ktoast.textContent=msg;ktoast.classList.add('show');
+  clearTimeout(ktimer);
+  ktimer=setTimeout(function(){ktoast.classList.remove('show');},2000);
+}
+window.__dnToast=dnToast;
+document.addEventListener('click',function(e){
+  var b=e.target&&e.target.closest?e.target.closest('[data-copy-link]'):null;
+  if(!b)return;
+  setTimeout(function(){dnToast('Link copied');},50);
+});
+})();
