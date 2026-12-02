@@ -150,3 +150,27 @@ html.xov-open,html.xov-open body{overflow:hidden}
   .aurora::before,.aurora::after{animation:none}
   .xai>div{transition:none}
 }
+
+/* --- 16. Sticky stacking cards (kit .stack/.sc: the Plan/Build/Ship demo). Each article
+   card sticks under the header as you scroll; the next card slides up and covers the
+   last, with a small offset so the previous card peeks out. Scrolling back unstacks
+   them in reverse. Pure CSS position:sticky, no JS. ONLY where the list is a single
+   column — below 700px (.grid is 1fr there); in a multi-column grid a card cannot
+   stick past its own row, so desktop keeps the scroll-linked reveal only. The bento
+   #picks is 2-column until 480px, so it stacks only below 480px. --t cycles 0..3 via
+   nth-child so the stack depth stays bounded. Base top 64px clears the stuck header
+   (~53px) with room; the header (z-index 20) stays above the cards, as do the
+   progress bar (60), scrim (70) and drawer (80). Cards are opaque (var(--bg2)) while
+   stacked: the normal --card is translucent in dark mode (rgba .62), so a covered
+   card would ghost through the one on top of it. --- */
+@media (max-width:699px){
+  .card.kstack{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px + var(--t,0)*16px);box-shadow:0 -12px 30px -14px rgba(0,0,0,.4);background:var(--bg2);backdrop-filter:none}
+  :root[data-theme="light"] .card.kstack{background:var(--card)}
+  .card.kstack:nth-child(4n+1){--t:0}
+  .card.kstack:nth-child(4n+2){--t:1}
+  .card.kstack:nth-child(4n+3){--t:2}
+  .card.kstack:nth-child(4n+4){--t:3}
+}
+@media (min-width:481px) and (max-width:699px){
+  #picks .card.kstack{position:static;top:auto;box-shadow:none}
+}
