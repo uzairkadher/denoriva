@@ -116,6 +116,10 @@ if(nav&&burger){
    Escape. On open, runs the page's own search('') if it exists and focuses the input. --- */
 var xov=document.querySelector('.xov');
 if(xov){
+  /* Relocate the overlay to <body>: inside <main> (position:relative;z-index:1)
+     its z-index:1000 is trapped below the header (z-index:20), so the close
+     button sits under the burger and tapping it opens the drawer instead. */
+  if(xov.parentElement!==document.body) document.body.appendChild(xov);
   var xovInput=xov.querySelector('input');
   var openXov=function(){
     xov.hidden=false;
