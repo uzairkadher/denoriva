@@ -99,6 +99,7 @@ button.btn.ghost{background:transparent;color:var(--text);border:1px solid var(-
 .empty{color:var(--muted)}
 @media(max-width:640px){nav.mainnav a{padding:8px 8px;font-size:.88rem}.logo{font-size:1.2rem}}
 </style>
+<link rel="stylesheet" href="/assets/kit.css">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://denoriva.uzairkadher.tech/"},{"@type":"ListItem","position":2,"name":"Fact of the Day Archive","item":"https://denoriva.uzairkadher.tech/archive/"}]}]}</script>
 </head>
@@ -218,5 +219,6 @@ dnLoadContent(function(d){
 (function(){var b=document.querySelector('.burger'),n=document.getElementById('mainnav');if(!b||!n)return;function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');}b.addEventListener('click',function(e){e.stopPropagation();set(!n.classList.contains('open'));});n.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});document.addEventListener('click',function(e){if(!n.contains(e.target)&&e.target!==b)set(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
 </script>
 <script>function trackEvent(n,p){if(typeof gtag==='function'){gtag('event',n,p||{});}}document.addEventListener('click',function(e){var a=e.target.closest('.card a[href*="youtube.com"],.card a[href*="youtu.be"]');if(!a)return;trackEvent('video_click',{video_title:a.textContent||'',video_type:a.href.indexOf('/shorts/')!==-1?'short':'long_form'});});</script>
+<script src="/assets/kit.js" defer></script>
 </body>
 </html>
