@@ -98,7 +98,7 @@ html.kmenu .kscrim{opacity:1;visibility:visible}
 .kdx{display:none}
 @media(max-width:959px){
   #mnav,nav.mainnav{position:fixed;top:0;right:0;bottom:0;z-index:80;width:min(84vw,340px);background:var(--card);border-left:1px solid var(--edge);padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 24px);overflow-y:auto;overscroll-behavior:contain;transform:translateX(104%);visibility:hidden;transition:transform .45s cubic-bezier(.7,0,.2,1),visibility 0s .45s;display:flex;flex-direction:column;gap:2px;animation:none}
-  #mnav.open,nav.mainnav.open{position:fixed;top:0;right:0;bottom:0;transform:none;visibility:visible;transition:transform .45s cubic-bezier(.7,0,.2,1);animation:none}
+  #mnav.open,nav.mainnav.open{position:fixed;top:0;right:0;bottom:0;z-index:80;transform:none;visibility:visible;transition:transform .45s cubic-bezier(.7,0,.2,1);animation:none}
   #mnav button:not(.kdx),nav.mainnav a{opacity:0;transform:translateX(26px);transition:opacity .4s calc(var(--i,0)*.04s + .12s),transform .4s calc(var(--i,0)*.04s + .12s),background .2s,color .2s}
   #mnav.open button:not(.kdx),nav.mainnav.open a{opacity:1;transform:none}
   /* High-specificity close button: the site's own "#mnav.open button{width:100%}"
