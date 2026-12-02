@@ -67,6 +67,28 @@ $$('.ktabs').forEach(function(tabs){
 var nav=document.getElementById('mnav')||document.getElementById('mainnav');
 var burger=document.querySelector('.burger');
 if(nav&&burger){
+  /* Relocate the nav to <body> on mobile only. The nav lives inside <header>,
+     whose backdrop-filter makes the header the containing block for fixed
+     descendants: the drawer then sizes to the 60px header (not the viewport),
+     its buttons clip, and it paints under the body-level scrim (the header's
+     stacking context sits below it). As a body child, position:fixed is
+     viewport-relative and the drawer (z-index 80) sits above the scrim (70).
+     Restored into the header on desktop, where the nav is an inline flex row. */
+  var navParent=nav.parentElement, navNext=nav.nextSibling;
+  var placeNav=function(){
+    var mobile=window.matchMedia('(max-width:959px)').matches;
+    if(mobile){ if(nav.parentElement!==document.body) document.body.appendChild(nav); }
+    else if(nav.parentElement===document.body){
+      if(navNext&&navNext.parentElement===navParent) navParent.insertBefore(nav,navNext);
+      else navParent.appendChild(nav);
+    }
+  };
+  placeNav();
+  if(window.matchMedia){
+    var navMq=window.matchMedia('(max-width:959px)');
+    if(navMq.addEventListener) navMq.addEventListener('change',placeNav);
+    else if(navMq.addListener) navMq.addListener(placeNav);
+  }
   var scrim=document.createElement('div');
   scrim.className='kscrim';scrim.setAttribute('aria-hidden','true');
   document.body.appendChild(scrim);
