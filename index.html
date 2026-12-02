@@ -223,6 +223,8 @@ input::selection,textarea::selection{background:rgba(34,211,238,.35)}
 .logo img#logoImg{width:auto;height:38px;max-width:200px;border-radius:8px;object-fit:contain;box-shadow:none}
 footer .logo img{width:auto;height:34px;max-width:190px;object-fit:contain;box-shadow:none}
 </style>
+<link rel="stylesheet" href="assets/kit.css">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 <canvas id="vbg" aria-hidden="true"></canvas><div id="vshade"></div>
@@ -232,7 +234,7 @@ footer .logo img{width:auto;height:34px;max-width:190px;object-fit:contain;box-s
 <button class="logo" data-go="home" aria-label="Denoriva home"><img id="logoImg" src="assets/logo-horizontal.png" alt="Denoriva logo"></button>
 <nav id="nav"></nav>
 <div class="tools">
-<button class="ib" id="srch" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+<button class="ib" id="srch" data-xov-open aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
 <button class="ib" id="tg" aria-label="Switch between dark and light theme"><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
 <button class="ib burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
 </div></div>
@@ -240,24 +242,24 @@ footer .logo img{width:auto;height:34px;max-width:190px;object-fit:contain;box-s
 <nav id="mnav" class="mnav" aria-label="Menu"></nav>
 </header>
 <main>
-<div id="sr"><input id="q" type="search" placeholder="Search facts and articles" aria-label="Search facts, articles and videos" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list"><div id="sugg" role="listbox" aria-label="Search suggestions"></div><div class="chips" id="schips" role="group" aria-label="Filter search results"><button class="chip" type="button" data-type="all" aria-pressed="true">All</button><button class="chip" type="button" data-type="articles" aria-pressed="false">Articles</button><button class="chip" type="button" data-type="shorts" aria-pressed="false">Shorts</button><button class="chip" type="button" data-type="long" aria-pressed="false">Long-form</button><span class="chip-sep" aria-hidden="true"></span><button class="chip" type="button" data-cat="" aria-pressed="true">All topics</button><button class="chip" type="button" data-cat="space" aria-pressed="false">Space</button><button class="chip" type="button" data-cat="ocean" aria-pressed="false">Ocean</button><button class="chip" type="button" data-cat="body" aria-pressed="false">Body</button><button class="chip" type="button" data-cat="animals" aria-pressed="false">Animals</button><button class="chip" type="button" data-cat="earth" aria-pressed="false">Earth</button><button class="chip" type="button" data-cat="tech" aria-pressed="false">Tech</button></div><div class="grid" id="res" style="margin-top:12px"></div></div>
+<div class="xov" hidden><button type="button" class="xov-close" data-xov-close aria-label="Close search">✕</button><div id="sr"><input id="q" type="search" placeholder="Search facts and articles" aria-label="Search facts, articles and videos" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list"><div id="sugg" role="listbox" aria-label="Search suggestions"></div><div class="chips" id="schips" role="group" aria-label="Filter search results"><div class="ktabs" role="group" aria-label="Filter by type"><button class="chip" type="button" data-type="all" aria-pressed="true">All</button><button class="chip" type="button" data-type="articles" aria-pressed="false">Articles</button><button class="chip" type="button" data-type="shorts" aria-pressed="false">Shorts</button><button class="chip" type="button" data-type="long" aria-pressed="false">Long-form</button><span class="kbar" aria-hidden="true"></span></div><span class="chip-sep" aria-hidden="true"></span><button class="chip" type="button" data-cat="" aria-pressed="true">All topics</button><button class="chip" type="button" data-cat="space" aria-pressed="false">Space</button><button class="chip" type="button" data-cat="ocean" aria-pressed="false">Ocean</button><button class="chip" type="button" data-cat="body" aria-pressed="false">Body</button><button class="chip" type="button" data-cat="animals" aria-pressed="false">Animals</button><button class="chip" type="button" data-cat="earth" aria-pressed="false">Earth</button><button class="chip" type="button" data-cat="tech" aria-pressed="false">Tech</button></div><div class="grid" id="res" style="margin-top:12px"></div></div></div>
 
 <section class="view on" id="home">
 <div class="hero"><div class="planet"></div>
 <h1>One science fact. Every day.</h1>
 <p>A short video, a long video and an article on the same topic, published together each morning.</p>
-<div class="row"><div class="btn clk" role="button" tabindex="0" data-go="article">Read today’s article</div><div class="btn ghost clk" role="button" tabindex="0" data-go="videos">Watch the videos</div></div></div>
+<div class="row"><div class="btn shine clk" role="button" tabindex="0" data-go="article">Read today’s article</div><div class="btn ghost clk" role="button" tabindex="0" data-go="videos">Watch the videos</div></div></div>
 <div class="fact" id="todayFact"><span class="badge s-animals">Today’s fact · Animals</span><b>Scientists found a tiny dragon — 156 million years old.</b><small>A newly described choristodere fossil, a dragon no bigger than a cat, from the Jurassic period, 156 million years ago.</small></div>
 <div class="row"><a class="btn ghost clk" href="#archive" data-go="archive">Browse past facts</a></div>
 <h2>Latest articles</h2><div class="grid g3" id="arts"></div>
-<div class="news subform" data-form-location="home-after-articles"><h2 style="margin-top:0">Get the daily fact by email</h2><p style="color:var(--muted);margin:6px 0 0">One short email each morning. No spam.</p><div class="inl"><input type="email" placeholder="you@example.com" aria-label="Email address"><div class="btn clk" role="button" tabindex="0" data-sub-btn>Subscribe</div></div><div class="toast" data-sub-msg></div></div>
-<h2 id="picks-h">Editor's Picks</h2><p class="picks-note">Selected by the Denoriva editors — the facts readers keep coming back to.</p><div class="grid g3" id="picks"></div>
+<div class="news subform" data-form-location="home-after-articles"><h2 style="margin-top:0">Get the daily fact by email</h2><p style="color:var(--muted);margin:6px 0 0">One short email each morning. No spam.</p><div class="inl"><div class="fl"><input type="email" placeholder=" " aria-label="Email address" autocomplete="email"><label>Email address</label></div><div class="btn shine clk" role="button" tabindex="0" data-sub-btn>Subscribe</div></div><div class="toast" data-sub-msg></div></div>
+<h2 id="picks-h">Editor's Picks</h2><p class="picks-note">Selected by the Denoriva editors — the facts readers keep coming back to.</p><div class="grid g3 xbn" id="picks"></div>
 <h2 id="lists-h">Lists</h2><p class="picks-note" id="lists-note">Curated collections — the best facts of the month and the year.</p><div class="grid g3" id="lists"></div>
 <h2>Most-viewed videos</h2><div class="shorts" id="hs"></div>
 <h2>Categories</h2><div class="cats" id="cats"></div>
 <h2>Explore</h2><div class="explore"><a href="/category/">All categories</a><a href="/category/astronomy/">Astronomy</a><a href="/category/biology/">Biology</a><a href="/category/physics/">Physics</a><a href="/category/technology/">Technology</a><a href="/category/earth-science/">Earth Science</a><a href="/category/history/">History</a><a href="/quiz/">Science quizzes</a><a href="/timeline/">Discovery timelines</a><a href="/glossary/">Science glossary</a><a href="/archive/">Fact archive</a><a href="/picks/">Editor's Picks</a><a href="/lists/">Lists</a><a href="/about/">About</a><a href="/contact/">Contact</a></div>
 <div class="news subform" data-form-location="home-bottom"><h2 style="margin-top:0">Get the daily fact by email</h2><p style="color:var(--muted);margin:6px 0 0">One short email each morning. No spam.</p>
-<div class="inl"><input id="em" type="email" placeholder="you@example.com" aria-label="Email address"><div class="btn clk" role="button" tabindex="0" id="sub" data-sub-btn>Subscribe</div></div><div class="toast" id="subm" data-sub-msg></div></div>
+<div class="inl"><div class="fl"><input id="em" type="email" placeholder=" " aria-label="Email address" autocomplete="email"><label for="em">Email address</label></div><div class="btn shine clk" role="button" tabindex="0" id="sub" data-sub-btn>Subscribe</div></div><div class="toast" id="subm" data-sub-msg></div></div>
 </section>
 
 <section class="view" id="article"><div class="art">
@@ -313,7 +315,7 @@ footer .logo img{width:auto;height:34px;max-width:190px;object-fit:contain;box-s
 <button class="logo" data-go="home" style="margin-inline:auto"><img src="assets/logo-footer.png" alt="Denoriva logo"></button>
 <div>Daily science facts in short video, long video and article.</div>
 <div class="links" id="ff"></div>
-<div class="subform" data-form-location="footer" style="max-width:520px;margin:16px auto 0"><div style="font-weight:600;margin-bottom:6px">Get the daily fact by email</div><div class="inl" style="margin-top:0"><input type="email" placeholder="you@example.com" aria-label="Email address"><div class="btn clk" role="button" tabindex="0" data-sub-btn>Subscribe</div></div><div class="toast" data-sub-msg></div></div>
+<div class="subform" data-form-location="footer" style="max-width:520px;margin:16px auto 0"><div style="font-weight:600;margin-bottom:6px">Get the daily fact by email</div><div class="inl" style="margin-top:0"><div class="fl"><input type="email" placeholder=" " aria-label="Email address" autocomplete="email"><label>Email address</label></div><div class="btn shine clk" role="button" tabindex="0" data-sub-btn>Subscribe</div></div><div class="toast" data-sub-msg></div></div>
 <div>denoriva.uzairkadher.tech · denoriva@uzairkadher.tech</div>
 <div><a href="/sitemap.xml" style="color:inherit">Sitemap</a> · <a href="/privacy/" style="color:inherit">Privacy</a> · <a href="/terms/" style="color:inherit">Terms</a> · <a href="/editorial-standards/" style="color:inherit">Editorial Standards</a> · <a href="/sources/" style="color:inherit">Sources</a> · <a href="/lists/" style="color:inherit">Lists</a> · <a href="/robots.txt" style="color:inherit">Robots</a></div>
 </footer>
@@ -349,9 +351,9 @@ const escA=t=>String(t||'').replace(/"/g,'');
 const thumbForVideo=v=>{const u=v[3]||'';return isDefaultThumb(u)?(THUMBS[ytId(v[2])]||'assets/article-share-default.jpg'):u};
 const thumbForLong=v=>{const u=v[4]||'';return isDefaultThumb(u)?(THUMBS[ytId(v[3])]||'assets/article-share-default.jpg'):u};
 const thumbForArticle=a=>{const u=a[5]||'';if(!isDefaultThumb(u))return u;const id=ytId(a[4]);if(!id)return u;const v=VID.find(x=>ytId(x[2])===id),l=LONG.find(x=>ytId(x[3])===id);const img=v?thumbForVideo(v):(l?thumbForLong(l):'');return img||THUMBS[id]||'assets/article-share-default.jpg'};
-const longCard=(v,eager)=>{const img=thumbForLong(v);return `<a class="card s-${v[0]}" href="${v[3]}" target="_blank" rel="noopener"><div class="content"><div class="word"><div class="img">${img?`<img src="${img}" alt="${escA(v[1])}" loading="${eager?'eager':'lazy'}" style="width:100%;height:100%;object-fit:cover;display:block"><span class="play"></span>`:`<span class="play"></span>`}</div></div><div class="word cb"><span class="badge">${nm(v[0])}</span>${v[5]?`<span class="badge series">${escA(v[5])}</span>`:``}<h3>${v[1]}</h3><span class="m">${v[2]?v[2]+' min':''}${v[6]?' &middot; '+v[6].slice(0,10):''}</span></div></div></a>`};
+const longCard=(v,eager,rv)=>{const img=thumbForLong(v);return `<a class="card spot lift s-${v[0]}${rv?' reveal':''}" href="${v[3]}" target="_blank" rel="noopener"><div class="content"><div class="word"><div class="img">${img?`<img src="${img}" alt="${escA(v[1])}" loading="${eager?'eager':'lazy'}" style="width:100%;height:100%;object-fit:cover;display:block"><span class="play"></span>`:`<span class="play"></span>`}</div></div><div class="word cb"><span class="badge">${nm(v[0])}</span>${v[5]?`<span class="badge series">${escA(v[5])}</span>`:``}<h3>${v[1]}</h3><span class="m">${v[2]?v[2]+' min':''}${v[6]?' &middot; '+v[6].slice(0,10):''}</span></div></div></a>`};
 function mostViewed(){const items=VID.map(v=>({k:'s',v})).concat(LONG.map(v=>({k:'l',v})));const rank=x=>{const id=ytId(x.k==='s'?x.v[2]:x.v[3]);return VIEWS[id]!=null?VIEWS[id]:-1};return items.map((x,i)=>({x,i})).sort((a,b)=>rank(b.x)-rank(a.x)||a.i-b.i).map(o=>o.x)}
-const listCard=l=>{const n=(l.itemCount!=null?l.itemCount:(l.items||[]).length);return `<a class="card" href="/lists/${l.slug}/"><div class="content"><div class="word"><div class="img">${pic(l.image||'',l.title)}</div></div><div class="word cb"><h3>${l.title}</h3></div><div class="word cb"><p>${l.intro||''}</p><span class="m">${n} item${n===1?'':'s'}${l.date?' · '+l.date.slice(0,10):''}</span></div></div></a>`};
+const listCard=(l,rv)=>{const n=(l.itemCount!=null?l.itemCount:(l.items||[]).length);return `<a class="card${rv?' reveal':''}" href="/lists/${l.slug}/"><div class="content"><div class="word"><div class="img">${pic(l.image||'',l.title)}</div></div><div class="word cb"><h3>${l.title}</h3></div><div class="word cb"><p>${l.intro||''}</p><span class="m">${n} item${n===1?'':'s'}${l.date?' · '+l.date.slice(0,10):''}</span></div></div></a>`};
 function picksList(){if(PICKS.length){const got=PICKS.map(t=>ARTS.find(a=>a[1].toLowerCase()===String(t).toLowerCase())).filter(Boolean);if(got.length)return got}const keys=['Tiny Dragon','Fake Hand','See-Through','Specks of Dust','Venus'];return keys.map(k=>ARTS.find(a=>a[1].includes(k))).filter(Boolean)}
 function renderRelated(){const cur=ARTS[0];if(!cur)return;const others=ARTS.slice(1);const same=others.filter(a=>a[0]===cur[0]),rest=others.filter(a=>a[0]!==cur[0]);$('#rel').innerHTML=same.concat(rest).slice(0,3).map(a=>card(a)).join('');const rv=$('#relVid');if(rv)rv.innerHTML=VID.filter(v=>v[0]===cur[0]).map(v=>short(v)).join('')+LONG.filter(v=>v[0]===cur[0]).map(v=>longCard(v)).join('')||'<p style="color:var(--muted)">No videos in this category yet.</p>'}
 function renderArchive(){const el=$('#archList');if(!el)return;const q=($('#aq')?$('#aq').value:'').toLowerCase().trim();const list=ARCHIVE.filter(f=>!q||(f[0]+' '+f[2]+' '+f[3]).toLowerCase().includes(q));el.innerHTML=list.map(f=>`<div class="arch-item"><span class="badge s-${f[1]}">${nm(f[1])}</span><b>${f[2]}</b><small>${f[0]}</small><p>${f[3]}</p></div>`).join('')||'<p style="color:var(--muted)">No past facts match.</p>'}
@@ -363,23 +365,23 @@ function initShare(){const x=$('#shX');if(!x)return;x.href='https://twitter.com/
 function applyLogo(){const im=$('#logoImg');if(im)im.src=document.documentElement.dataset.theme==='light'?'assets/logo-light.png':'assets/logo-dark.png'}
 
 const pic=(u,alt)=>u?`<img src="${u}" alt="${escA(alt)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`:SVG;
-const card=(a,go='article')=>a[4]?`<a class="card s-${a[0]}" href="${a[4]}"${a[4].indexOf('http')===0?' target="_blank" rel="noopener"':''}><div class="content"><div class="word"><div class="img">${pic(thumbForArticle(a),a[1])}</div></div><div class="word cb"><span class="badge">${nm(a[0])}</span>${a[6]?`<span class="badge series">${escA(a[6])}</span>`:``}<h3>${a[1]}</h3></div><div class="word cb"><p>${a[2]}</p><span class="m">By Denoriva &middot; ${a[3]} read${a[7]?' &middot; '+a[7].slice(0,10):''}</span></div></div></a>`:`<div class="card s-${a[0]}" role="button" tabindex="0" data-go="${go}"><div class="content"><div class="word"><div class="img">${pic(thumbForArticle(a),a[1])}</div></div><div class="word cb"><span class="badge">${nm(a[0])}</span>${a[6]?`<span class="badge series">${escA(a[6])}</span>`:``}<h3>${a[1]}</h3></div><div class="word cb"><p>${a[2]}</p><span class="m">By Denoriva &middot; ${a[3]} read${a[7]?' &middot; '+a[7].slice(0,10):''}</span></div></div></div>`;
-const short=(v,wide,eager)=>{const img=thumbForVideo(v);return `<a class="card short s-${v[0]}" href="${v[2]}" target="_blank" rel="noopener"><div class="content"><div class="word"><div class="img">${img?`<img src="${img}" alt="${escA(v[1])}" loading="${eager?'eager':'lazy'}" style="width:100%;height:100%;object-fit:${wide?'contain':'cover'};display:block"><span class="play"></span>`:`<span class="play"></span>`}</div></div><div class="word cb"><span class="badge">${nm(v[0])}</span>${v[4]?`<span class="badge series">${escA(v[4])}</span>`:``}<h3>${v[1]}</h3>${v[5]?`<span class="m">${v[5].slice(0,10)}</span>`:``}</div></div></a>`};
+const card=(a,go='article',rv)=>a[4]?`<a class="card spot lift s-${a[0]}${rv?' reveal':''}" href="${a[4]}"${a[4].indexOf('http')===0?' target="_blank" rel="noopener"':''}><div class="content"><div class="word"><div class="img">${pic(thumbForArticle(a),a[1])}</div></div><div class="word cb"><span class="badge">${nm(a[0])}</span>${a[6]?`<span class="badge series">${escA(a[6])}</span>`:``}<h3>${a[1]}</h3></div><div class="word cb"><p>${a[2]}</p><span class="m">By Denoriva &middot; ${a[3]} read${a[7]?' &middot; '+a[7].slice(0,10):''}</span></div></div></a>`:`<div class="card spot lift s-${a[0]}${rv?' reveal':''}" role="button" tabindex="0" data-go="${go}"><div class="content"><div class="word"><div class="img">${pic(thumbForArticle(a),a[1])}</div></div><div class="word cb"><span class="badge">${nm(a[0])}</span>${a[6]?`<span class="badge series">${escA(a[6])}</span>`:``}<h3>${a[1]}</h3></div><div class="word cb"><p>${a[2]}</p><span class="m">By Denoriva &middot; ${a[3]} read${a[7]?' &middot; '+a[7].slice(0,10):''}</span></div></div></div>`;
+const short=(v,wide,eager,rv)=>{const img=thumbForVideo(v);return `<a class="card spot lift short s-${v[0]}${rv?' reveal':''}" href="${v[2]}" target="_blank" rel="noopener"><div class="content"><div class="word"><div class="img">${img?`<img src="${img}" alt="${escA(v[1])}" loading="${eager?'eager':'lazy'}" style="width:100%;height:100%;object-fit:${wide?'contain':'cover'};display:block"><span class="play"></span>`:`<span class="play"></span>`}</div></div><div class="word cb"><span class="badge">${nm(v[0])}</span>${v[4]?`<span class="badge series">${escA(v[4])}</span>`:``}<h3>${v[1]}</h3>${v[5]?`<span class="m">${v[5].slice(0,10)}</span>`:``}</div></div></a>`};
 const LOGO={YouTube:'assets/logos/youtube.svg',TikTok:'assets/logos/tiktok.svg',Instagram:'assets/logos/instagram.svg',Facebook:'assets/logos/facebook.svg',Threads:'assets/logos/threads.svg',Pinterest:'assets/logos/pinterest.svg',Tumblr:'assets/logos/tumblr.svg',Spotify:'assets/logos/spotify.svg',WordPress:'assets/logos/wordpress.svg',SoundCloud:'assets/logos/soundcloud.svg',Castbox:'assets/logos/castbox.svg'};
 const plink=s=>`<a href="${s[1]}" target="_blank" rel="noopener">${LOGO[s[0]]?`<img class="plogo" src="${LOGO[s[0]]}" alt="${s[0]} logo" loading="lazy">`:''}${s[0]}</a>`;
 let seriesFilter='';
 function renderAll(){
-$('#arts').innerHTML=ARTS.map(a=>card(a)).join('');
+$('#arts').innerHTML=ARTS.map(a=>card(a,'article',true)).join('');
 renderRelated();
-$('#picks').innerHTML=picksList().map(a=>card(a)).join('');
+$('#picks').innerHTML=picksList().map(a=>card(a,'article',true)).join('');
 const hasLists=LISTS.length>0;
 $('#lists-h').style.display=hasLists?'':'none';
 $('#lists-note').style.display=hasLists?'':'none';
 $('#lists').style.display=hasLists?'':'none';
-if(hasLists)$('#lists').innerHTML=LISTS.map(l=>listCard(l)).join('');
+if(hasLists)$('#lists').innerHTML=LISTS.map(l=>listCard(l,true)).join('');
 populateSeriesFilter();
 $('#sh').innerHTML=VID.filter(v=>!seriesFilter||v[4]===seriesFilter).map(v=>short(v)).join('');
-$('#hs').innerHTML=mostViewed().map(x=>x.k==='s'?short(x.v,false,true):longCard(x.v,true)).join('');
+$('#hs').innerHTML=mostViewed().map(x=>x.k==='s'?short(x.v,false,true,true):longCard(x.v,true,true)).join('');
 $('#lv').innerHTML=LONG.filter(v=>!seriesFilter||v[5]===seriesFilter).map(v=>longCard(v)).join('');
 $('#cats').innerHTML=CAT.map(c=>`<button class="badge s-${c[0]}" data-q="${c[1]}" data-cat="${c[0]}" aria-label="Search ${c[1]}">${c[1]}</button>`).join('');
 $('#fl').innerHTML=SOC.map(plink).join('');
@@ -453,7 +455,6 @@ function updateSugg(){
  box.innerHTML=suggItems.map((s2,i)=>`<div class="sugg-item" role="option" id="sugg-${i}" aria-selected="false" data-i="${i}"><span class="badge">${s2.t}</span><span>${s2.title}</span></div>`).join('');
  box.style.display='block';$('#q').setAttribute('aria-expanded','true');
 }
-$('#srch').onclick=()=>{const s=$('#sr');if(s.style.display==='block'){s.style.display='none'}else{search('');$('#q').focus()}};
 $('#q').addEventListener('input',e=>{search(e.target.value,false);updateSugg()});
 $('#q').addEventListener('keydown',e=>{
  if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!suggItems.length)return;e.preventDefault();suggIdx=e.key==='ArrowDown'?(suggIdx+1)%suggItems.length:(suggIdx-1+suggItems.length)%suggItems.length;paintSugg()}
@@ -574,9 +575,10 @@ addEventListener('resize',()=>{sizeV();upd()});
 addEventListener('scroll',upd,{passive:true});new ResizeObserver(measure).observe(document.body);loadV();
 buildToc();initShare();addEventListener('scroll',updProg,{passive:true});const aq=$('#aq');if(aq)aq.addEventListener('input',renderArchive);
 go(location.hash.slice(1)||'home');
-/* ?q= from the 404 page search form */
-try{const qp=new URLSearchParams(location.search).get('q');if(qp)search(qp)}catch(e){}
+/* ?q= from the 404 page search form — open the search overlay so results are visible */
+try{const qp=new URLSearchParams(location.search).get('q');if(qp){var xv=document.querySelector('.xov');if(xv){xv.hidden=false;document.documentElement.classList.add('xov-open');}search(qp);var qi=document.querySelector('.xov input');if(qi)qi.focus();}}catch(e){}
 </script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6a23f040efd34c7397905ee828d8fe38"}'></script>
+<script src="assets/kit.js" defer></script>
 </body>
 </html>
