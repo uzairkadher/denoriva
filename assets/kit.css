@@ -6,6 +6,12 @@
    Namespaced where the site already owns a name: .ktabs/.kbar (site has .tabs), .ktoast (site
    has .toast for subscribe messages), #dn-prog (site has #readProg), .kscrim/.kdx/.kmenu. */
 
+/* --- 0. Mobile overflow guard. An off-screen fixed panel (e.g. the closed drawer,
+   translated 104% right) otherwise widens the document (scrollWidth 716 at 390px)
+   so the page pans sideways on zoom. overflow-x:clip stops that without breaking
+   position:sticky (unlike hidden). --- */
+html,body{overflow-x:clip}
+
 /* --- 1. Primary button shine (kit .btn.shine, adapted to the site's existing .btn).
    Apply class "shine" to primary CTAs only, never to .ghost. --- */
 .btn.shine{position:relative;overflow:hidden}
@@ -92,10 +98,12 @@ html.kmenu .kscrim{opacity:1;visibility:visible}
 .kdx{display:none}
 @media(max-width:959px){
   #mnav,nav.mainnav{position:fixed;top:0;right:0;bottom:0;z-index:80;width:min(84vw,340px);background:var(--card);border-left:1px solid var(--edge);padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 24px);overflow-y:auto;overscroll-behavior:contain;transform:translateX(104%);visibility:hidden;transition:transform .45s cubic-bezier(.7,0,.2,1),visibility 0s .45s;display:flex;flex-direction:column;gap:2px;animation:none}
-  #mnav.open,nav.mainnav.open{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.7,0,.2,1);animation:none}
+  #mnav.open,nav.mainnav.open{position:fixed;top:0;right:0;bottom:0;transform:none;visibility:visible;transition:transform .45s cubic-bezier(.7,0,.2,1);animation:none}
   #mnav button:not(.kdx),nav.mainnav a{opacity:0;transform:translateX(26px);transition:opacity .4s calc(var(--i,0)*.04s + .12s),transform .4s calc(var(--i,0)*.04s + .12s),background .2s,color .2s}
   #mnav.open button:not(.kdx),nav.mainnav.open a{opacity:1;transform:none}
-  .kdx{display:grid;align-self:flex-end;width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--edge);background:var(--card);color:var(--text);font-size:1.1rem;place-items:center;cursor:pointer;padding:0;margin-bottom:6px}
+  /* High-specificity close button: the site's own "#mnav.open button{width:100%}"
+     rule would otherwise stretch the 40px circle into a 280px bar. */
+  #mnav.open .kdx,nav.mainnav.open .kdx{display:grid;align-self:flex-end;width:40px!important;height:40px;flex:none;border-radius:50%;border:1px solid var(--edge);background:var(--card);color:var(--text);font-size:1.1rem;place-items:center;cursor:pointer;padding:0!important;margin-bottom:6px;text-align:center}
 }
 
 /* --- 12. Bento grid for Editor's Picks (kit .xbn, adapted to the site's .card).
