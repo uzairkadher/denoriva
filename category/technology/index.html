@@ -175,7 +175,7 @@ function dnCard(a,isVideo,rel){
   var ex=a.excerpt?'<p>'+a.excerpt+'</p>':'';
   var series=a.series?'<span class="chip series">'+a.series+'</span>':'';
   var relHtml=rel?'<p><a href="'+rel.link+'">'+rel.label+' &rarr;</a></p>':'';
-  return '<article class="card reveal'+(isVideo?'':' kstack')+'">'+media+'<div class="body"><span class="chip '+a.category+'">'+a.category+'</span>'+series+'<h3><a href="'+dnArticleUrl(a)+'">'+a.title+'</a></h3>'+ex+relHtml+'<p class="meta">'+(isVideo?'Video':'Article')+(isVideo?'':' &middot; By Denoriva')+dur+read+dt+'</p></div></article>';
+  return '<article class="card reveal">'+media+'<div class="body"><span class="chip '+a.category+'">'+a.category+'</span>'+series+'<h3><a href="'+dnArticleUrl(a)+'">'+a.title+'</a></h3>'+ex+relHtml+'<p class="meta">'+(isVideo?'Video':'Article')+(isVideo?'':' &middot; By Denoriva')+dur+read+dt+'</p></div></article>';
 }
 function dnLoadContent(cb){
   fetch('/api/content').then(function(r){return r.json();}).then(function(d){
