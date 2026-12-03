@@ -1606,7 +1606,8 @@ function renderDigestPreview(){
   const sel=$$('#dgItems input[data-dg-id]:checked').map(x=>x.dataset.dgId);
   const items=digestItems().filter(it=>sel.includes(it.id));
   $('#dgPreview').innerHTML='<b>'+esc($('#dgSubject').value||'This week in science — Denoriva')+'</b><br>'+esc($('#dgIntro').value||'')
-    +(items.length?'<ul>'+items.map(it=>`<li><a href="${esc(it.link)}">${esc(it.title)}</a></li>`).join('')+'</ul>':'<p>No items selected.</p>');
+    +(items.length?'<ul>'+items.map(it=>`<li><a href="${esc(it.link)}">${esc(it.title)}</a></li>`).join('')+'</ul>':'<p>No items selected.</p>')
+    +'<hr><p class="small">Denoriva — one science fact every day.<br><a href="https://denoriva.uzairkadher.tech/">https://denoriva.uzairkadher.tech/</a><br>Unsubscribe (link added per recipient in the sent email)</p>';
 }
 function collectDigest(){
   const dg=content.digest||(content.digest={});
