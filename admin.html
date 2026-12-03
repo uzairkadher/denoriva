@@ -1594,7 +1594,7 @@ async function loadDigestStatus(){
 }
 $('#dgEnabled').addEventListener('change',async()=>{
   const on=$('#dgEnabled').checked;
-  try{const j=await api('/api/admin/digest/settings',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({enabled:on})});showMsg('Digest sending '+(j.enabled?'enabled':'disabled')+'.',true);loadDigestStatus();}
+  try{const j=await api('/api/admin/digest/settings',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({enabled:on})});if(content.digest)content.digest.enabled=on;showMsg('Digest sending '+(j.enabled?'enabled':'disabled')+'.',true);loadDigestStatus();}
   catch(e){$('#dgEnabled').checked=!on;showMsg('Digest setting failed: '+e.message,false);}
 });
 $('#dgDryRun').addEventListener('click',async()=>{
@@ -1615,6 +1615,7 @@ function collectDigest(){
   dg.day=$('#dgDay').value;
   dg.time=$('#dgTime').value||'09:00';
   dg.status=$('#dgStatus').value;
+  dg.enabled=$('#dgEnabled').checked;
   dg.items=$$('#dgItems input[data-dg-id]:checked').map(x=>x.dataset.dgId);
   dg.updatedAt=new Date().toISOString();
   return dg;
