@@ -588,7 +588,7 @@ ul.clean li{padding:6px 0;border-bottom:1px solid var(--edge);font-size:13px;wor
           <h2>Weekly science digest</h2>
           <p class="small">Composed from this week's published articles and videos. The viral engine drafts it each week; it is stored here and sent when the email sender is configured.</p>
           <p class="small" id="digestStatus">Sending: checking…</p>
-          <label class="small" style="display:block;padding:4px 0"><input type="checkbox" id="dgEnabled"> Sending enabled (weekly via Resend). Only enable after Uzair confirms — sending goes to all subscribers.</label>
+          <label class="small" style="display:block;padding:4px 0"><input type="checkbox" id="dgEnabled"> Sending enabled (weekly via Brevo). Only enable after Uzair confirms — sending goes to all subscribers.</label>
           <button class="btn" id="dgDryRun" type="button">Test send (dry run)</button>
           <div><label>Subject</label><input id="dgSubject" placeholder="This week in science — Denoriva"></div>
           <div><label>Introduction</label><textarea id="dgIntro" rows="3" placeholder="A short intro for this week's digest."></textarea></div>
@@ -1559,7 +1559,7 @@ async function loadSubs(){
   renderSubsCount();
 }
 function renderSubsCount(){renderDashboard();}
-/* ---------- Weekly digest (draft/compose/schedule; sending via Resend — enable only after Uzair confirms) ---------- */
+/* ---------- Weekly digest (draft/compose/schedule; sending via Brevo — enable only after Uzair confirms) ---------- */
 function digestItems(){
   const items=[];
   (content.articles||[]).forEach(a=>items.push({id:a.id,kind:'Article',title:a.title||'Untitled',link:a.link||'',date:a.publishedAt||a.scheduledAt||''}));
@@ -1589,7 +1589,7 @@ async function loadDigestStatus(){
   const st=await apiSoft('/api/admin/digest/status');
   if(!st){el.textContent='Sending: status unavailable (check connection).';return;}
   const last=st.lastSent&&st.lastSent.at?('Last sent: '+fmtPKT(st.lastSent.at)+' ('+(st.lastSent.sent||0)+' sent)'):'Never sent.';
-  el.textContent='Sending: '+(st.providerConfigured?'provider configured (Resend)':'provider NOT configured — set the RESEND_API_KEY Worker secret')+' · '+(st.enabled?'ENABLED':'disabled')+' · '+st.subscribers+' subscriber(s) · '+last+'.';
+  el.textContent='Sending: '+(st.providerConfigured?'provider configured (Brevo)':'provider NOT configured — set the BREVO_API_KEY Worker secret')+' · '+(st.enabled?'ENABLED':'disabled')+' · '+st.subscribers+' subscriber(s) · '+last+'.';
   const cb=$('#dgEnabled'); if(cb)cb.checked=!!st.enabled;
 }
 $('#dgEnabled').addEventListener('change',async()=>{
