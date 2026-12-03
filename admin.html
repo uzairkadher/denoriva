@@ -593,7 +593,7 @@ ul.clean li{padding:6px 0;border-bottom:1px solid var(--edge);font-size:13px;wor
           <div><label>Subject</label><input id="dgSubject" placeholder="This week in science — Denoriva"></div>
           <div><label>Introduction</label><textarea id="dgIntro" rows="3" placeholder="A short intro for this week's digest."></textarea></div>
           <div><label>Items (this week's published articles and videos are pre-checked)</label><div id="dgItems"></div></div>
-          <div><label>Send day</label><select id="dgDay"><option>Sunday</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select></div>
+          <div><label>Send day</label><select id="dgDay"><option>Daily</option><option>Sunday</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select></div>
           <div><label>Send time (PKT)</label><input id="dgTime" type="time" value="09:00"></div>
           <div><label>Status</label><select id="dgStatus"><option value="draft">Draft</option><option value="scheduled">Scheduled</option></select></div>
           <button class="btn" id="dgSave">Save digest</button>
@@ -686,7 +686,7 @@ function migrate(c){
   if(!c.articles)c.articles=[];
   if(!c.platforms)c.platforms=[];
   if(!c.todayFact)c.todayFact={category:'astronomy',title:'',text:''};
-  if(!c.digest)c.digest={subject:'',intro:'',items:[],day:'Sunday',time:'09:00',status:'draft'};
+  if(!c.digest)c.digest={subject:'',intro:'',items:[],day:'Daily',time:'09:00',status:'draft'};
   c.articles.forEach((a,i)=>{if(!a.id)a.id='a'+(i+1);if(!a.status)a.status='published';a.category=mapCat(a.category);if(!a.seo)a.seo={};if(!a.sources)a.sources=[];if(!a.related)a.related=[];if(!a.checklist)a.checklist={};if(a.views===undefined)a.views=null;});
   c.videos.shorts.forEach((v,i)=>{if(!v.id)v.id='v'+(i+1);if(!v.status)v.status='published';v.category=mapCat(v.category);if(v.views===undefined)v.views=null;});
   c.videos.long.forEach((v,i)=>{if(!v.id)v.id='vl'+(i+1);if(!v.status)v.status='published';v.category=mapCat(v.category);if(v.views===undefined)v.views=null;});
@@ -1571,7 +1571,7 @@ function renderDigest(){
   const dg=content.digest;
   $('#dgSubject').value=dg.subject||'';
   $('#dgIntro').value=dg.intro||'';
-  $('#dgDay').value=dg.day||'Sunday';
+  $('#dgDay').value=dg.day||'Daily';
   $('#dgTime').value=dg.time||'09:00';
   $('#dgStatus').value=dg.status||'draft';
   const now=Date.now();
