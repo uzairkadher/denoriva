@@ -774,6 +774,7 @@ function renderContentLists(){
     <p class="small">${esc(f.text||'')}</p>
     <div class="row"><button class="ghost sm" data-edit-fact="${esc(f.isToday?'today':(f.date||f.id||''))}">Edit</button>
     <button class="ghost sm" data-dup-fact="${esc(f.isToday?'today':(f.date||f.id||''))}">Duplicate</button>
+    ${f.isToday?'':`<button class="ghost sm" data-set-today-fact="${esc(f.date||f.id||'')}">Set as today's fact</button>`}
     <button class="danger sm" data-del-fact="${esc(f.isToday?'today':(f.date||f.id||''))}">Delete</button></div></div>`;
   }).join('')||'<p class="small">No facts match.</p>';
   // Articles
@@ -1185,12 +1186,13 @@ function moveInVisible(arr,item,visible,dir){
   arr[ai]=tgt; arr[bi]=item; return true;
 }
 document.addEventListener('click',async e=>{
-  const t=e.target.closest('[data-edit-fact],[data-dup-fact],[data-del-fact],[data-edit-article],[data-dup-article],[data-arch-article],[data-del-article],[data-move-article],[data-edit-video],[data-dup-video],[data-arch-video],[data-del-video],[data-move-video],[data-edit-archfact],[data-dup-archfact],[data-del-archfact],[data-edit-list],[data-dup-list],[data-arch-list],[data-del-list],[data-move-list]');
+  const t=e.target.closest('[data-edit-fact],[data-dup-fact],[data-set-today-fact],[data-del-fact],[data-edit-article],[data-dup-article],[data-arch-article],[data-del-article],[data-move-article],[data-edit-video],[data-dup-video],[data-arch-video],[data-del-video],[data-move-video],[data-edit-archfact],[data-dup-archfact],[data-del-archfact],[data-edit-list],[data-dup-list],[data-arch-list],[data-del-list],[data-move-list]');
   if(!t)return;
   const k=Object.keys(t.dataset)[0], id=t.dataset[k];
   if(k==='editFact')openFactEditor(id);
   if(k==='dupFact'){const f=id==='today'?content.todayFact:(content.factsScheduled||[]).find(x=>(x.date||x.id)===id);if(f){const c=JSON.parse(JSON.stringify(f));c.id=newId('f');c.date=new Date().toISOString().slice(0,10);c.status='draft';content.factsScheduled.push(c);renderAll();autoSave();openFactEditor(c.date);}}
   if(k==='delFact'){if(!await confirmDlg('Delete this fact?'))return;if(id==='today'){content.todayFact={category:'astronomy',title:'',text:'',status:'published',sources:[]};}else{content.factsScheduled=(content.factsScheduled||[]).filter(x=>(x.date||x.id)!==id);}renderAll();autoSave();}
+  if(k==='setTodayFact'){const f=(content.factsScheduled||[]).find(x=>(x.date||x.id)===id);if(!f)return;const arch=content.factsArchive||(content.factsArchive=[]);const already=x=>arch.some(a=>String(a.date||'')===String(x.date||'')&&String(a.title||'').trim().toLowerCase()===String(x.title||'').trim().toLowerCase());const cur=content.todayFact;if(cur&&cur.title&&!already(cur))arch.push(Object.assign({},cur,{status:'archived'}));(content.factsScheduled||[]).filter(x=>x.status==='archived').forEach(x=>{if(x!==f&&x.title&&!already(x))arch.push(Object.assign({},x,{status:'archived'}));});content.factsScheduled=(content.factsScheduled||[]).filter(x=>x!==f&&x.status!=='archived');content.todayFact=Object.assign({},f,{status:'published'});try{await saveContent();showMsg("Today's fact set to: "+(f.title||''),true);renderAll();}catch(e){showMsg('Save failed: '+e.message,false);}}
   if(k==='editArticle')openArticleEditor(id);
   if(k==='dupArticle'){const a=content.articles.find(x=>x.id===id);if(a){const c=JSON.parse(JSON.stringify(a));c.id=newId('a');c.title=(c.title||'')+' (copy)';c.status='draft';content.articles.unshift(c);renderAll();autoSave();openArticleEditor(c.id);}}
   if(k==='archArticle'){const a=content.articles.find(x=>x.id===id);if(a){a.status=a.status==='archived'?'published':'archived';renderAll();autoSave();}}
@@ -1404,11 +1406,11 @@ function moveHpVideo(i,dir){
   if(j<0||j>=list.length)return;
   const t=list[i]; list[i]=list[j]; list[j]=t;
   content.homepage.videoOrder=list.map(v=>v.id);
-  renderHpOrder();
+  renderHpOrder(); autoSave();
 }
 $('#hpAutoSort').addEventListener('click',()=>{
   content.homepage.videoOrder=null;
-  renderHpOrder(); showMsg('Video order reset to auto (by real views).',true);
+  renderHpOrder(); autoSave(); showMsg('Video order reset to auto (by real views).',true);
 });
 
 /* ---------- Calendar ---------- */
