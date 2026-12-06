@@ -1,0 +1,8 @@
+# Legacy category URLs (old tags) -> current categories. The Worker also
+# 301s these paths, but /category/* is served by Pages, so this file is
+# the live mechanism. 'space' and 'animals' hold no content; the panel
+# maps old tags space->Astronomy, animals->Biology.
+/category/space/ /category/astronomy/ 301
+/category/space /category/astronomy/ 301
+/category/animals/ /category/biology/ 301
+/category/animals /category/biology/ 301
