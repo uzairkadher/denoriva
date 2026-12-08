@@ -96,6 +96,10 @@ main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 16px 4
 .planet::after{content:"";position:absolute;left:-40%;right:-40%;top:46%;height:34px;border-radius:50%;border:3px solid rgba(34,211,238,.55);transform:rotate(-18deg);box-shadow:0 0 18px rgba(34,211,238,.5)}
 :root[data-theme="light"] .planet{background:radial-gradient(circle at 32% 30%,#e0e7ff,#a5b4fc 45%,#6366f1);box-shadow:none;opacity:.55}
 :root[data-theme="light"] .planet::after{border-color:rgba(8,145,178,.5);box-shadow:none}
+/* 8 Dec 2026 design apply: planet overlaps the headline below ~520px (measured
+   16,262 px² overlap at 390px, 2 Dec audit finding). Hide it on narrow screens;
+   the hero keeps the video background, nebula and stars. Planet stays on ≥521px. */
+@media(max-width:520px){.planet{display:none}}
 .hero h1{font-size:clamp(2.2rem,8vw,4.2rem);font-weight:800;letter-spacing:-.03em;max-width:13ch;position:relative;text-shadow:0 0 30px rgba(34,211,238,.35)}
 :root[data-theme="light"] .hero h1{text-shadow:none}
 .hero p{max-width:46ch;color:var(--text);font-size:1.08rem;position:relative}
@@ -121,7 +125,7 @@ h2{font-size:1.6rem;font-weight:700;margin:34px 0 14px;letter-spacing:-.02em}
 .cb .m{display:block;margin-top:10px;font-size:.8rem;color:var(--muted)}
 .badge{display:inline-block;padding:3px 11px;border-radius:999px;font-size:.78rem;font-weight:600;color:var(--c);border:1px solid var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);box-shadow:0 0 12px color-mix(in srgb,var(--c) 45%,transparent)}
 :root[data-theme="light"] .badge{box-shadow:none;background:var(--c);color:#fff}
-.badge.series{--c:#8B5CF6}
+.badge.series{--c:#A78BFA}
 .s-space{--c:var(--c-space);--g:linear-gradient(135deg,#1e1b4b,#7c3aed 60%,#22d3ee)}
 .s-ocean{--c:var(--c-ocean);--g:linear-gradient(135deg,#042f4a,#0891b2 60%,#a5f3fc)}
 .s-body{--c:var(--c-body);--g:linear-gradient(135deg,#4a0d2e,#db2777 60%,#fbcfe8)}
@@ -222,14 +226,12 @@ input::selection,textarea::selection{background:rgba(34,211,238,.35)}
 .picks-note{color:var(--muted);margin:-8px 0 14px}
 .logo img#logoImg{width:auto;height:38px;max-width:200px;border-radius:8px;object-fit:contain;box-shadow:none}
 footer .logo img{width:auto;height:34px;max-width:190px;object-fit:contain;box-shadow:none}
-.skip{position:absolute;left:12px;top:-64px;z-index:2000;background:var(--a);color:var(--on-a);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;transition:top .15s}
-.skip:focus{top:12px}
 </style>
 <link rel="stylesheet" href="assets/kit.css">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
-<a class="skip" href="#main">Skip to main content</a>
+<a class="skip-link" href="#main">Skip to main content</a>
 <canvas id="vbg" aria-hidden="true"></canvas><div id="vshade"></div>
 <div class="nebula"></div><div id="sky"><canvas></canvas></div>
 <header>
@@ -251,18 +253,18 @@ footer .logo img{width:auto;height:34px;max-width:190px;object-fit:contain;box-s
 <div class="hero"><div class="planet"></div>
 <h1>One science fact. Every day.</h1>
 <p>A short video, a long video and an article on the same topic, published together each morning.</p>
-<div class="row"><div class="btn shine clk" role="button" tabindex="0" data-go="article">Read today’s article</div><div class="btn ghost clk" role="button" tabindex="0" data-go="videos">Watch the videos</div></div></div>
+<div class="row"><button type="button" class="btn shine clk" data-go="article">Read today’s article</button><button type="button" class="btn ghost clk" data-go="videos">Watch the videos</button></div></div>
 <div class="fact" id="todayFact"><span class="badge s-space">Today’s fact · Space</span><b>NASA reveals the first images from the Roman Space Telescope tonight</b><small>NASA releases the first science-quality images from the Nancy Grace Roman Space Telescope at 01:30 PKT tonight — a Hubble-sized mirror with a view 100 times wider than Hubble's, able to survey the sky up to 1,000 times faster.</small></div>
 <div class="row"><a class="btn ghost clk" href="#archive" data-go="archive">Browse past facts</a></div>
 <h2>Latest articles</h2><div class="grid g3" id="arts"></div>
-<div class="news subform" data-form-location="home-after-articles"><h2 style="margin-top:0">Get the daily fact by email</h2><p style="color:var(--muted);margin:6px 0 0">One short email each morning. No spam.</p><div class="inl"><div class="fl"><input type="email" placeholder=" " aria-label="Email address" autocomplete="email"><label>Email address</label></div><div class="btn shine clk" role="button" tabindex="0" data-sub-btn>Subscribe</div></div><div class="toast" data-sub-msg></div></div>
+<div class="news subform" data-form-location="home-after-articles"><h2 style="margin-top:0">Get the daily fact by email</h2><p style="color:var(--muted);margin:6px 0 0">One short email each morning. No spam.</p><div class="inl"><div class="fl"><input type="email" placeholder=" " aria-label="Email address" autocomplete="email" spellcheck="false"><label>Email address</label></div><button type="button" class="btn shine clk" data-sub-btn>Subscribe</button></div><div class="toast" data-sub-msg></div></div>
 <h2 id="picks-h">Editor's Picks</h2><p class="picks-note">Selected by the Denoriva editors — the facts readers keep coming back to.</p><div class="grid g3 xbn" id="picks"></div>
 <h2 id="lists-h">Lists</h2><p class="picks-note" id="lists-note">Curated collections — the best facts of the month and the year.</p><div class="grid g3" id="lists"></div>
 <h2>Most-viewed videos</h2><div class="shorts" id="hs"></div>
 <h2>Categories</h2><div class="cats" id="cats"></div>
 <h2>Explore</h2><div class="explore"><a href="/category/">All categories</a><a href="/category/astronomy/">Astronomy</a><a href="/category/biology/">Biology</a><a href="/category/physics/">Physics</a><a href="/category/technology/">Technology</a><a href="/category/earth-science/">Earth Science</a><a href="/category/history/">History</a><a href="/quiz/">Science quizzes</a><a href="/timeline/">Discovery timelines</a><a href="/glossary/">Science glossary</a><a href="/archive/">Fact archive</a><a href="/picks/">Editor's Picks</a><a href="/lists/">Lists</a><a href="/about/">About</a><a href="/contact/">Contact</a></div>
 <div class="news subform" data-form-location="home-bottom"><h2 style="margin-top:0">Get the daily fact by email</h2><p style="color:var(--muted);margin:6px 0 0">One short email each morning. No spam.</p>
-<div class="inl"><div class="fl"><input id="em" type="email" placeholder=" " aria-label="Email address" autocomplete="email"><label for="em">Email address</label></div><div class="btn shine clk" role="button" tabindex="0" id="sub" data-sub-btn>Subscribe</div></div><div class="toast" id="subm" data-sub-msg></div></div>
+<div class="inl"><div class="fl"><input id="em" type="email" placeholder=" " aria-label="Email address" autocomplete="email" spellcheck="false"><label for="em">Email address</label></div><button type="button" class="btn shine clk" id="sub" data-sub-btn>Subscribe</button></div><div class="toast" id="subm" data-sub-msg></div></div>
 </section>
 
 <section class="view" id="article"><div class="art">
@@ -310,15 +312,15 @@ footer .logo img{width:auto;height:34px;max-width:190px;object-fit:contain;box-s
 <h2 style="font-size:clamp(2rem,7vw,3rem);margin-bottom:8px">Contact</h2>
 <p style="color:var(--muted);margin:0">Write to <a href="mailto:denoriva@uzairkadher.tech" style="color:var(--a);text-decoration:underline">denoriva@uzairkadher.tech</a> or use the form.</p><p style="color:var(--muted);margin:8px 0 0">This form is a preview only — nothing typed here is sent or stored. Email denoriva@uzairkadher.tech to reach us.</p>
 <label for="n">Name</label><input id="n" autocomplete="name">
-<label for="e2">Email</label><input id="e2" type="email" autocomplete="email">
+<label for="e2">Email</label><input id="e2" type="email" autocomplete="email" spellcheck="false">
 <label for="m">Message</label><textarea id="m" rows="5"></textarea>
-<div class="row"><div class="btn clk" role="button" tabindex="0" id="send">Send message</div></div><div class="toast" id="sm"></div></div></section>
+<div class="row"><button type="button" class="btn clk" id="send">Send message</button></div><div class="toast" id="sm"></div></div></section>
 </main>
 <footer>
 <button class="logo" data-go="home" style="margin-inline:auto"><img src="assets/logo-footer.png" alt="Denoriva logo" width="900" height="240"></button>
 <div>Daily science facts in short video, long video and article.</div>
 <div class="links" id="ff"></div>
-<div class="subform" data-form-location="footer" style="max-width:520px;margin:16px auto 0"><div style="font-weight:600;margin-bottom:6px">Get the daily fact by email</div><div class="inl" style="margin-top:0"><div class="fl"><input type="email" placeholder=" " aria-label="Email address" autocomplete="email"><label>Email address</label></div><div class="btn shine clk" role="button" tabindex="0" data-sub-btn>Subscribe</div></div><div class="toast" data-sub-msg></div></div>
+<div class="subform" data-form-location="footer" style="max-width:520px;margin:16px auto 0"><div style="font-weight:600;margin-bottom:6px">Get the daily fact by email</div><div class="inl" style="margin-top:0"><div class="fl"><input type="email" placeholder=" " aria-label="Email address" autocomplete="email" spellcheck="false"><label>Email address</label></div><button type="button" class="btn shine clk" data-sub-btn>Subscribe</button></div><div class="toast" data-sub-msg></div></div>
 <div>denoriva.uzairkadher.tech · denoriva@uzairkadher.tech · WhatsApp: <a href="https://wa.me/17869547940" style="color:inherit">+1 (786) 954-7940</a></div>
 <div><a href="/sitemap.xml" style="color:inherit">Sitemap</a> · <a href="/privacy/" style="color:inherit">Privacy</a> · <a href="/terms/" style="color:inherit">Terms</a> · <a href="/editorial-standards/" style="color:inherit">Editorial Standards</a> · <a href="/sources/" style="color:inherit">Sources</a> · <a href="/lists/" style="color:inherit">Lists</a> · <a href="/robots.txt" style="color:inherit">Robots</a></div>
 </footer>
