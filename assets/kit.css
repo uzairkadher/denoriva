@@ -194,3 +194,32 @@ html.xov-open,html.xov-open body{overflow:hidden}
    The drawer itself is position:fixed with its own overflow-y:auto, so it still
    scrolls. Mirrors the existing html.xov-open lock. */
 html.kmenu,html.kmenu body{overflow:hidden}
+
+/* --- 17. Design/UX apply (8 Dec 2026: impeccable, unslop, ui-ux-pro-max,
+   hallmark, frontend-design, web-design-guidelines, motion-design). kit.css
+   loads after every page's inline <style>, so the :root overrides below win
+   site-wide from this one file. Small changes only, no redesign, no new
+   dependencies, no SEO tags touched. --- */
+
+/* Contrast (ui-ux-pro-max P1, impeccable craft floor: text >=4.5:1). Dark Space
+   badge violet #8B5CF6 measured 4.42:1 on card bg; #A78BFA measures 6.88:1.
+   Light accent #0891B2 measured 3.52:1 as text and as white-on-accent (primary
+   buttons, active tabs, active chips, TOC links, floating labels, skip link);
+   #0E7490 measures 5.12:1 as text and 5.36:1 white-on-accent. The light
+   --edge-h border stays #0891B2 (borders need 3:1, it passes). */
+:root{--c-space:#A78BFA}
+:root[data-theme="light"]{--a:#0E7490}
+
+/* Balanced headings, tabular figures (Vercel web interface guidelines).
+   Wrapping only; no layout change. Unsupported browsers ignore both rules. */
+h1,h2,h3{text-wrap:balance}
+.m,.meta{font-variant-numeric:tabular-nums}
+
+/* Touch (Vercel guidelines): no double-tap zoom delay on taps. */
+button,a{touch-action:manipulation}
+
+/* Card rhythm (unslop: same thing, same size). Long titles/excerpts no longer
+   stretch one card in a row: titles max 3 lines, excerpts max 2, cut with an
+   ellipsis; the full text lives on the article page. */
+.cb h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cb p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
