@@ -126,7 +126,7 @@ ul.clean li{padding:6px 0;border-bottom:1px solid var(--edge);font-size:13px;wor
 
 <div id="panel" class="hidden">
   <h1>denoriva admin</h1>
-  <p class="sub">Changes go live on <a href="/" style="color:var(--acc)">denoriva.uzairkadher.tech</a> as soon as you save. <button class="ghost sm" id="logoutBtn">Log out</button></p>
+  <p class="sub">Changes go live on <a href="/" style="color:var(--acc)">denoriva.tech</a> as soon as you save. <button class="ghost sm" id="logoutBtn">Log out</button></p>
 
   <div class="row" style="margin-bottom:14px">
     <button id="saveBtn">Save all changes</button>
@@ -1609,7 +1609,7 @@ function renderDigestPreview(){
   const items=digestItems().filter(it=>sel.includes(it.id));
   $('#dgPreview').innerHTML='<b>'+esc($('#dgSubject').value||'This week in science — Denoriva')+'</b><br>'+esc($('#dgIntro').value||'')
     +(items.length?'<ul>'+items.map(it=>`<li><a href="${esc(it.link)}">${esc(it.title)}</a></li>`).join('')+'</ul>':'<p>No items selected.</p>')
-    +'<hr><p class="small">Denoriva — one science fact every day.<br><a href="https://denoriva.uzairkadher.tech/">https://denoriva.uzairkadher.tech/</a><br>Unsubscribe (link added per recipient in the sent email)</p>';
+    +'<hr><p class="small">Denoriva — one science fact every day.<br><a href="https://denoriva.tech/">https://denoriva.tech/</a><br>Unsubscribe (link added per recipient in the sent email)</p>';
 }
 function collectDigest(){
   const dg=content.digest||(content.digest={});
