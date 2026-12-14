@@ -1,12 +1,12 @@
 # Denoriva
 
-> Denoriva is made by Uzair Ahmad. One science fact a day — a short video, a long-form video, and a written article — checked against a named reliable source before it is published. Questions or corrections: denoriva@uzairkadher.tech.
+> Denoriva is made by Uzair Ahmad. One science fact a day — a short video, a long-form video, and a written article — checked against a named reliable source before it is published. Questions or corrections: contact@denoriva.tech.
 
 ## Main pages
 
 - [Denoriva — One science fact a day](https://denoriva.tech/): One science fact every day. A short video, a long video and an article on the same topic, published together each morning.
 - [About Denoriva](https://denoriva.tech/about/): What Denoriva is: one science idea a day, as a short video, a long-form video and an article — published together every morning.
-- [Contact Denoriva](https://denoriva.tech/contact/): Contact Denoriva by email at denoriva@uzairkadher.tech — send questions, corrections, or a science story idea.
+- [Contact Denoriva](https://denoriva.tech/contact/): Contact Denoriva by email at contact@denoriva.tech — send questions, corrections, or a science story idea.
 
 ## Browse by category
 
