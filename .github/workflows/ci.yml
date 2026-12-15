@@ -1,5 +1,8 @@
 name: denoriva checks
 on:
+  schedule:
+    - cron: '30 3 * * *'
+  workflow_dispatch:
   push:
     branches: [main]
   pull_request:
@@ -24,3 +27,22 @@ jobs:
             echo "Possible secret found"; exit 1
           fi
           echo OK
+
+  live:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Site, sitemap and todayFact current
+        run: |
+          curl -fsS -o /dev/null https://denoriva.tech/
+          curl -fsS -o /dev/null https://denoriva.tech/sitemap.xml
+          curl -fsS https://denoriva.tech/api/content -o /tmp/content.json
+          python3 - <<'PY'
+          import json, datetime
+          d=json.load(open('/tmp/content.json'))
+          fact=d.get('todayFact') or {}
+          date=fact.get('date','')
+          today=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5))).date().isoformat()
+          print('todayFact date', date, 'PKT today', today)
+          assert date==today, 'todayFact is stale'
+          PY
