@@ -1,0 +1,26 @@
+name: denoriva checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No old domain or email in public files
+        run: |
+          if grep -RInE 'uzairkadher\.tech|uzairkadher50@gmail|uzairkadher4@gmail' --include='*.html' --include='*.txt' --include='*.xml' --include='*.js' . ; then
+            echo "Old domain/email found"; exit 1
+          fi
+          echo OK
+      - name: Key files present
+        run: |
+          for f in index.html robots.txt sitemap.xml llms.txt; do test -f "$f" || { echo "missing $f"; exit 1; }; done
+          echo OK
+      - name: No secrets in repo
+        run: |
+          if grep -RInE 'sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}' --exclude-dir=.git . ; then
+            echo "Possible secret found"; exit 1
+          fi
+          echo OK
