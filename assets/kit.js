@@ -214,3 +214,11 @@ if(location.pathname.indexOf('/articles/')===0&&cat.indexOf('space')>-1)canvas(d
 if(location.pathname.indexOf('/articles/')===0&&(cat.indexOf('earth')>-1||cat.indexOf('planet')>-1))canvas(document.querySelector('article,main'),function(x,t){x.strokeStyle='rgba(52,211,153,.8)';x.lineWidth=2;x.beginPath();x.arc(150,150,78,0,7);x.stroke();for(var i=-2;i<3;i++){x.beginPath();x.ellipse(150,150,Math.abs(Math.cos(t+i*.5))*78,78,0,0,7);x.stroke();x.beginPath();x.ellipse(150,150,78,Math.abs(i)*28+8,0,0,7);x.stroke();}});
 if(location.pathname.indexOf('/lists/')===0){var cards=document.querySelectorAll('.card');cards.forEach(function(el,i){el.style.transform='perspective(900px) rotateY('+((i%3)-1)*4+'deg)';});}
 }catch(e){}})();
+
+/* Watermelon patterns lightweight: announcement, stats, FAQ accordion, breadcrumb */
+(function(){try{
+var bar=document.createElement('div');bar.style.cssText='background:#0ea5e9;color:#082f49;text-align:center;padding:8px 12px;font:600 14px system-ui';bar.innerHTML='New science fact daily — <a href="/lists/best-of-2026/" style="color:#082f49;text-decoration:underline">Best of 2026</a>';document.body.prepend(bar);
+if(location.pathname==='/'){fetch('/api/content').then(function(r){return r.json()}).then(function(c){var s=document.createElement('section');s.style.cssText='display:flex;gap:18px;flex-wrap:wrap;justify-content:center;padding:18px;font:700 15px system-ui';s.innerHTML='<span>'+(c.articles||[]).length+' articles</span><span>'+(c.videos||[]).length+' videos</span><span>1 fact daily</span>';var h=document.querySelector('.hero');if(h)h.after(s);}).catch(function(){});}
+document.querySelectorAll('details').forEach(function(d){d.style.margin='8px 0';});
+if(location.pathname.indexOf('/articles/')===0&&!document.querySelector('nav[aria-label="Breadcrumb"]')){var b=document.createElement('nav');b.setAttribute('aria-label','Breadcrumb');b.style.cssText='padding:12px 16px;font:14px system-ui';b.innerHTML='<a href="/">Home</a> / <a href="/articles/">Articles</a>';document.body.prepend(b);}
+}catch(e){}})();
