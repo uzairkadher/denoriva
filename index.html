@@ -116,8 +116,8 @@ h2{font-size:1.6rem;font-weight:700;margin:34px 0 14px;letter-spacing:-.02em}
 .grid{display:grid;gap:14px;grid-template-columns:1fr}
 .card{border-radius:18px;border:1px solid var(--edge);background:var(--card);overflow:hidden;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s;cursor:pointer;backdrop-filter:blur(8px);text-align:left;padding:0;display:block;width:100%}
 .card:hover{transform:translateY(-3px);border-color:var(--edge-h);box-shadow:var(--glow),var(--shadow)}
-.img{aspect-ratio:16/9;position:relative;background:var(--g)}
-.img::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,rgba(255,255,255,.45),transparent 38%),radial-gradient(circle at 20% 90%,rgba(0,0,0,.35),transparent 55%)}
+.img{aspect-ratio:16/9;position:relative;background-color:rgba(7,12,32,.72)}
+
 .img svg{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
 .cb{padding:14px 16px 16px}
 .cb h3{font-size:1.12rem;margin:8px 0 6px;font-weight:700}
@@ -126,12 +126,12 @@ h2{font-size:1.6rem;font-weight:700;margin:34px 0 14px;letter-spacing:-.02em}
 .badge{display:inline-block;padding:3px 11px;border-radius:999px;font-size:.78rem;font-weight:600;color:var(--c);border:1px solid var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);box-shadow:0 0 12px color-mix(in srgb,var(--c) 45%,transparent)}
 :root[data-theme="light"] .badge{box-shadow:none;background:var(--c);color:#fff}
 .badge.series{--c:#A78BFA}
-.s-space{--c:var(--c-space);--g:linear-gradient(135deg,#1e1b4b,#7c3aed 60%,#22d3ee)}
-.s-ocean{--c:var(--c-ocean);--g:linear-gradient(135deg,#042f4a,#0891b2 60%,#a5f3fc)}
-.s-body{--c:var(--c-body);--g:linear-gradient(135deg,#4a0d2e,#db2777 60%,#fbcfe8)}
-.s-animals{--c:var(--c-animals);--g:linear-gradient(135deg,#422006,#d97706 60%,#fde68a)}
-.s-earth{--c:var(--c-earth);--g:linear-gradient(135deg,#052e1c,#059669 60%,#a7f3d0)}
-.s-tech{--c:var(--c-tech);--g:linear-gradient(135deg,#0c1a3d,#2563eb 60%,#93c5fd)}
+.s-space{--c:var(--c-space)}
+.s-ocean{--c:var(--c-ocean)}
+.s-body{--c:var(--c-body)}
+.s-animals{--c:var(--c-animals)}
+.s-earth{--c:var(--c-earth)}
+.s-tech{--c:var(--c-tech)}
 .cats{display:flex;flex-wrap:wrap;gap:8px}
 .cats .badge{padding:8px 16px;font-size:.92rem;background-color:transparent}
 .shorts{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
@@ -270,7 +270,7 @@ footer .logo img{width:auto;height:34px;max-width:190px;object-fit:contain;box-s
 <section class="view" id="article"><div class="art">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="#home" data-go="home">Home</a><span aria-hidden="true"> / </span><a href="#article" data-go="article">Article</a><span aria-hidden="true"> / </span><span aria-current="page">On Venus, Your Birthday Comes Before Your Day Ends</span></nav>
 <div id="readProg" aria-hidden="true"><div id="readProgBar"></div></div>
-<div class="img s-space"><svg viewBox="0 0 100 56"><circle cx="72" cy="22" r="14" fill="none" stroke="#fff" stroke-width=".6"/><circle cx="72" cy="22" r="22" fill="none" stroke="#fff" stroke-width=".3"/><circle cx="20" cy="40" r="1.2" fill="#fff"/><circle cx="38" cy="12" r=".8" fill="#fff"/><circle cx="50" cy="46" r=".8" fill="#fff"/></svg></div>
+<div class="img s-space"><img class="dn-fallback" src="/assets/logo-placeholder.webp" alt="Denoriva" style="width:100%;height:100%;object-fit:contain;padding:4%;display:block"></div>
 <p class="meta" id="artMeta" style="margin:16px 0 0"><span class="badge s-space">Space</span> &nbsp; By Denoriva &middot; 29 November 2026 · <span id="readTime">1 min read</span></p>
 <h2 id="artTitle">On Venus, Your Birthday Comes Before Your Day Ends</h2>
 <nav id="toc" aria-label="In this article"></nav>
@@ -337,7 +337,7 @@ let ARTS=[
 ['space','12 Specks of Dust Found an Ocean Beyond Neptune','Tiny grains hold clues to ancient ice in the Kuiper Belt.','5 min','https://www.youtube.com/shorts/9Mw-BNuMh3Q','assets/thumbs/dust-kuiper-16x9.jpg']];
 let VID=[["space","Europa Clipper Flew Past Earth Last Night \u2014 While You Slept","https://youtube.com/shorts/c11xewoLqNE","/api/img/imgmx8jhhsujndr"],["space","23 New Black Holes Were Hiding in Our Galaxy \u2014 The Closest Is Only 650 Light-Years Away","https://youtube.com/shorts/MofDMSZpkjM","/api/img/imgmx6dzg2za11g"],["space","Venus Is at Its Brightest \u2014 You Won't See It This Bright Again Until 2028","https://youtube.com/shorts/nJ_z_RQ8YoQ","/api/img/imgmx5j8h4obks0"],["space","This Banana Is Radioactive","https://www.youtube.com/shorts/Lu1Gw9gkflY","/api/img/imgmx4jgn10dbcv"],["animals","Scientists Found a Tiny Dragon \u2014 156 Million Years Old","https://www.youtube.com/shorts/8ikBg9KCmQQ","/api/img/imgmx3cuy0q7o6e"],["animals","Your Brain Claims a Fake Hand Before You Feel It","https://www.youtube.com/shorts/rGebhk9upLg","/api/img/imgmx3cvefezv3n"],["animals","This Frog Is See-Through \u2014 You Can Watch Its Heart Beat","https://www.youtube.com/shorts/tvGKj8WY8qU","/api/img/imgmx3cvq14zbnh"],["space","12 Specks of Dust Found an Ocean Beyond Neptune","https://www.youtube.com/shorts/9Mw-BNuMh3Q","/api/img/imgmx3cw18qmpsu"],["space","This Black Hole Existed When the Universe Was 5% Its Age","https://www.youtube.com/shorts/BeoIxMvaasU","/api/img/imgmx3cweobo4qc"],["animals","This Shrimp Punches Faster Than a Bullet","https://www.youtube.com/shorts/SiY--CktIDQ","/api/img/imgmx3cwsdhyzi4"],["earth","You Are 17. The Mountain Just Grew a Tree Made of Smoke","https://www.youtube.com/shorts/3IQxf6YPANE","/api/img/imgmx3cx581qz0t"],["space","Tiny Voyager Is One Light-Day From Earth","https://youtube.com/shorts/MInxv4yTSiY","/api/img/imgmx3cyhzyreww"],["animals","Tiny Kitten Lights Up a Whole Christmas Village","https://youtube.com/shorts/aDJYqdCgyaA","/api/img/imgmx3cy590nggd"],["animals","Tiny Fox Lights Up the Northern Lights","https://youtube.com/shorts/kp2D_1a9OUw","/api/img/imgmx3cxrlxlmt4"],["earth","A Volcano Exploded 6 Kilometres Under the Sea \u2014 Where Science Said It Couldn't","https://www.youtube.com/shorts/V0QOA02diEo","/api/img/imgmx3cxgrvl1w1"]];
 let LONG=[["earth","What If YOU Were There? The Day the Dinosaurs Died","9:10","https://youtu.be/v6qZwnaUR9U","/api/img/imgmx8nri9hgwdo"],["earth","What If YOU Were There? Krakatoa, 27 August 1883","","https://www.youtube.com/watch?v=vrqjNVaLk6I","/api/img/imgmx5k2dm7iuns"],["earth","You Are Holding the Camera. The First Airplane Is About to Fly \u2014 and You Have Never Used a Camera Before","9:52","https://youtu.be/vSB9x61_wLA","/api/img/imgmx33vqbw8e5k"],["earth","What If YOU Were There? Pompeii, 79 AD \u2014 The Day the Sky Went Black","9:28","https://youtu.be/ZOqLyxH8pSA","/api/img/imgmx33twtaumjj"],["tech","You Are 24. The Computer Just Said 1202 \u2014 and the Moon Landing Hangs on You","9:45","https://youtu.be/ibceGJ1mXoc","/api/img/imgmx33t727kd8q"],["earth","What If YOU Were There? The Tooth That Belongs to No One","9:14","https://www.youtube.com/watch?v=6T4rN4BQTYU","/api/img/imgmx33sfq275nn"],["earth","What If YOU Were There? AD 536 - The Year the Sun Went Out","9:09","https://www.youtube.com/watch?v=-lqpd0rNhb8","/api/img/imgmx33rrmjyzf0"],["earth","What If YOU Were There? The Titanic, Minute by Minute","5:37","https://www.youtube.com/watch?v=z8sxnShDm4A","/api/img/imgmx3x6y4nrkr2"]];
-const SVG='<svg viewBox="0 0 100 56"><circle cx="75" cy="20" r="10" fill="none" stroke="#fff" stroke-width=".5"/><circle cx="18" cy="38" r="1" fill="#fff"/><circle cx="40" cy="14" r=".7" fill="#fff"/></svg>';
+const SVG='<img class="dn-fallback" src="/assets/logo-placeholder.webp" alt="Denoriva" loading="lazy" style="width:100%;height:100%;object-fit:contain;padding:6%;display:block">';
 const nm=c=>(CAT.find(x=>x[0]===c)||[c,c])[1];
 const mapTag=c=>({'astronomy':'space','biology':'animals','earth-science':'earth','technology':'tech','history':'earth','physics':'space'}[c]||c);
 /* one-phase batch helpers */

@@ -222,3 +222,6 @@ if(location.pathname==='/'){fetch('/api/content').then(function(r){return r.json
 document.querySelectorAll('details').forEach(function(d){d.style.margin='8px 0';});
 if(location.pathname.indexOf('/articles/')===0&&!document.querySelector('nav[aria-label="Breadcrumb"]')){var b=document.createElement('nav');b.setAttribute('aria-label','Breadcrumb');b.style.cssText='padding:12px 16px;font:14px system-ui';b.innerHTML='<a href="/">Home</a> / <a href="/articles/">Articles</a>';document.body.prepend(b);}
 }catch(e){}})();
+
+/* Logo placeholder: broken/missing card or hero images fall back to denoriva logo */
+document.addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='IMG')return;if(t.src.indexOf('logo-placeholder')>-1)return;if(t.closest('.logo')||t.classList.contains('plogo'))return;t.classList.add('dn-fallback');t.removeAttribute('srcset');t.src='/assets/logo-placeholder.webp';},true);
