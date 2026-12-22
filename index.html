@@ -326,7 +326,7 @@ footer .logo img{width:auto;height:34px;max-width:190px;object-fit:contain;box-s
 </footer>
 <script>
 const $=s=>document.querySelector(s);
-const PAGES=[['home','Home'],['article','Article'],['videos','Videos'],['archive','Archive'],['about','About'],['contact','Contact']];
+const PAGES=[['home','Home'],['article','Article'],['games','Games'],['videos','Videos'],['archive','Archive'],['about','About'],['contact','Contact']];
 let SOC=[['YouTube','https://www.youtube.com/@denoriva'],['TikTok','https://www.tiktok.com/@denoriva'],['Instagram','https://www.instagram.com/thedenoriva'],['Facebook','https://www.facebook.com/profile.php?id=61596904143504'],['Pinterest','https://www.pinterest.com/thedenoriva'],['Tumblr','https://www.tumblr.com/denoriva'],['Spotify','https://open.spotify.com/show/5OhVMDofXF4TQWLPyNq3Qa'],['SoundCloud','https://soundcloud.com/denoriva'],['Castbox','https://castbox.fm/channel/id7514851?country=us'],['WhatsApp','https://whatsapp.com/channel/0029Vb9chYf7DAWsoUQe2n0S']];
 const CAT=[['space','Space'],['ocean','Ocean'],['body','Body'],['animals','Animals'],['earth','Earth'],['tech','Tech']];
 let ARTS=[
@@ -411,6 +411,7 @@ if(c.homepage&&c.homepage.videoOrder)VIDEOORDER=c.homepage.videoOrder;
 renderAll();
 }).catch(()=>{});
 function go(id){
+ if(id==='games'){location.href='/games/';return}
  if(!PAGES.some(p=>p[0]===id))id='home';
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));
  document.querySelectorAll('[data-go]').forEach(b=>{if(b.closest('#nav,#tabs,#mnav')){b.toggleAttribute('aria-current',b.dataset.go===id);if(b.dataset.go===id)b.setAttribute('aria-current','page')}});
