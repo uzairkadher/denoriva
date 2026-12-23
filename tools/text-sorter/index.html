@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="en">
-  <head>
+  <head><script>/* DENORIVA site theme link: follow homepage day/night (dn-theme) */
+(function(){function apply(t){document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');var b=document.getElementById('dnThemeBtn');if(b)b.textContent=t==='light'?'Night':'Day';}
+try{apply(localStorage.getItem('dn-theme')||'dark')}catch(e){apply('dark')}
+window.addEventListener('storage',function(e){if(e.key==='dn-theme')apply(e.newValue||'dark')});
+document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('button');b.id='dnThemeBtn';b.type='button';b.setAttribute('aria-label','Toggle day and night theme');b.style.cssText='position:fixed;top:14px;right:14px;z-index:9999;padding:8px 14px;border-radius:999px;border:1px solid rgba(128,128,128,.4);background:rgba(128,128,128,.15);color:inherit;font:600 14px system-ui;cursor:pointer;backdrop-filter:blur(8px)';b.onclick=function(){var t=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';try{localStorage.setItem('dn-theme',t)}catch(e){}apply(t)};document.body.appendChild(b);apply(document.documentElement.getAttribute('data-theme'))});})();
+</script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content="Sort any list A to Z, Z to A, shortest first or longest first in one tap, with natural number order. Free and unlimited." />
