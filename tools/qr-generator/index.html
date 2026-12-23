@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="Make a QR code for Wi-Fi, WhatsApp, phone, link, text or location and download it as a PNG card. Free and unlimited." />
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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" />
+<title>QR Generator — Make a QR Code | DENORIVA</title>
+    <link rel="canonical" href="https://denoriva.tech/tools/qr-generator/" />
+<style>
+:root{
+  --gold:#d9b64a;--gold-bright:#f7e08e;--gold-deep:#b8862b;
+  --gold-gradient:linear-gradient(100deg,#c99b3f 0%,#f7e08e 45%,#d9b64a 75%,#b8862b 100%);
+  --on-gold:#1a1405;--radius:14px;color-scheme:dark;
+  --bg:#050505;--panel:#0d0d0b;--panel-soft:#171510;--text:#f5efe0;--muted:#a99f88;
+  --placeholder:#7d7460;--border:rgba(217,182,74,.42);--border-soft:rgba(217,182,74,.28);
+  --glow:rgba(217,182,74,.10);--shadow:0 14px 36px rgba(0,0,0,.55);
+  --gold-shadow:0 8px 22px rgba(217,182,74,.22);--toast-bg:#f7e08e;--toast-text:#1a1405;--gold-text:#d9b64a;
+}
+html[data-theme="day"],html[data-theme="light"]{color-scheme:light;--bg:#fff8ec;--panel:#fffdf7;--panel-soft:#fff3d9;--text:#221c10;--muted:#6f5c39;--placeholder:#77643f;--border:rgba(185,138,46,.45);--border-soft:rgba(185,138,46,.30);--glow:rgba(217,182,74,.16);--shadow:0 14px 36px rgba(160,120,40,.14);--toast-bg:#221c10;--toast-text:#fff8ec;--gold-text:#85600f}
+@media (prefers-color-scheme:light){html:not([data-theme]){color-scheme:light;--bg:#fff8ec;--panel:#fffdf7;--panel-soft:#fff3d9;--text:#221c10;--muted:#6f5c39;--placeholder:#77643f;--border:rgba(185,138,46,.45);--border-soft:rgba(185,138,46,.30);--glow:rgba(217,182,74,.16);--shadow:0 14px 36px rgba(160,120,40,.14);--toast-bg:#221c10;--toast-text:#fff8ec;--gold-text:#85600f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+body{margin:0;height:100dvh;overflow:hidden;overscroll-behavior:none;background:radial-gradient(560px 320px at 50% -90px,var(--glow),transparent 70%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tool{max-width:560px;height:100%;margin:0 auto;padding:max(10px,env(safe-area-inset-top,0px)) 14px 10px;display:flex;flex-direction:column;gap:6px}
+.head,.types,.fields,.details-row,.color-row,.swatches,.actions,.history{flex:0 0 auto}
+/* header */
+.head{display:flex;align-items:center;gap:10px}
+.crown-box{flex:0 0 auto;width:42px;height:42px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#01051e;box-shadow:var(--shadow)}
+.crown-box img{width:100%;height:100%;display:block;object-fit:cover}
+.title-wrap{flex:1 1 auto;min-width:0}
+h1{margin:0;font-size:clamp(22px,6.4vw,30px);line-height:1.05;font-weight:750;letter-spacing:-.02em;white-space:nowrap}
+.brand span{font-size:10px;font-weight:600;letter-spacing:.12em;white-space:nowrap;color:var(--gold-text)}
+.clear-btn{min-height:48px;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--border);border-radius:12px;background:var(--panel);color:var(--text);font-size:14px;font-weight:650}
+.clear-btn svg{width:17px;height:17px;color:var(--gold-text)}
+/* type chips */
+.types{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.type-chip{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 6px;border:1px solid var(--border);border-radius:12px;background:var(--panel);color:var(--text);font-size:14.5px;font-weight:650;white-space:nowrap}
+.type-chip svg{width:17px;height:17px;color:var(--gold-text);flex:0 0 auto}
+.type-chip[aria-pressed="true"]{border-color:transparent;background:var(--gold-gradient);color:var(--on-gold);box-shadow:var(--gold-shadow)}
+.type-chip[aria-pressed="true"] svg{color:var(--on-gold)}
+/* fields */
+.fields{display:grid;gap:6px}
+.fieldset{display:grid;gap:6px}
+.fieldset[hidden]{display:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.row-pass{display:grid;grid-template-columns:1.45fr 1fr;gap:6px}
+input[type="text"],input[type="tel"],input[type="url"],input[type="password"],select,textarea{width:100%;min-height:48px;border:1px solid var(--border);border-radius:12px;background:var(--panel);color:var(--text);font:inherit;font-size:16px;padding:10px 12px;box-shadow:var(--shadow);caret-color:var(--gold)}
+input::placeholder{color:var(--placeholder)}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b8862b' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+/* preview card */
+.preview{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center}
+.card{background:#fff;border:1.5px solid var(--gold-deep);border-radius:16px;box-shadow:0 0 0 1px rgba(26,20,5,.55),var(--shadow);padding:10px 12px;display:flex;flex-direction:column;align-items:center;gap:2px;max-width:100%}
+.qr-wrap{position:relative;line-height:0}
+.qr-wrap canvas{display:block}
+.qr-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#8a7a52;font-size:14px;font-weight:600;line-height:1.2}
+.qr-empty svg{width:46px;height:46px;color:#c9b478}
+.qr-empty[hidden]{display:none}
+.qr-label{min-height:20px;max-width:100%;color:#1a1405;font-size:16px;font-weight:750;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+.qr-details{max-width:100%;color:#5c5340;font-size:13px;font-weight:550;text-align:center;line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.qr-details[hidden]{display:none}
+/* color + size row */
+.color-row{display:flex;gap:6px;align-items:stretch}
+.color-pick{position:relative;flex:0 0 auto;width:52px;min-height:48px;border:1px solid var(--border);border-radius:12px;background:var(--panel);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
+.color-pick .dot{width:26px;height:26px;border-radius:50%;border:2px solid #1a1405;box-shadow:0 0 0 1.5px var(--gold);background:#141005;pointer-events:none}
+.color-pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.upload-btn{flex:1 1 auto;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 10px;border:1px solid var(--border);border-radius:12px;background:var(--panel);color:var(--text);font-size:14px;font-weight:650;white-space:nowrap}
+.upload-btn svg{width:17px;height:17px;color:var(--gold-text);flex:0 0 auto}
+.size-seg{display:flex;flex:0 0 auto;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--panel)}
+.size-seg button{min-height:48px;padding:8px 13px;border:0;background:transparent;color:var(--text);font-size:14px;font-weight:650}
+.size-seg button[aria-pressed="true"]{background:var(--gold-gradient);color:var(--on-gold)}
+.swatches{display:flex;gap:8px;align-items:center}
+.swatches[hidden]{display:none}
+.swatches span{font-size:13px;font-weight:600;color:var(--muted)}
+.swatch{width:48px;height:48px;border-radius:50%;border:2px solid var(--border-soft);padding:0;flex:0 0 auto}
+.swatch[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--gold)}
+/* actions */
+.actions{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:6px}
+.make-btn,.download-btn,.share-btn{min-height:52px;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:14px;font-size:15px;font-weight:680;padding:10px 6px;white-space:nowrap}
+.make-btn,.share-btn{border:1px solid var(--border);background:var(--panel);color:var(--text)}
+.download-btn{border:0;background:var(--gold-gradient);color:var(--on-gold);box-shadow:var(--gold-shadow)}
+.make-btn svg,.share-btn svg{width:18px;height:18px;color:var(--gold-text);flex:0 0 auto}
+.download-btn svg{width:18px;height:18px;flex:0 0 auto}
+.download-btn:active,.make-btn:active,.share-btn:active{filter:brightness(.96)}
+/* history */
+.history{display:flex;align-items:center;gap:6px}
+.history[hidden]{display:none}
+.history .h-label{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--muted);flex:0 0 auto}
+.h-scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;padding:1px}
+.h-scroll::-webkit-scrollbar{display:none}
+.h-chip{flex:0 0 auto;min-height:48px;display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border:1px solid var(--border-soft);border-radius:999px;background:var(--panel);color:var(--text);font-size:13px;font-weight:600;white-space:nowrap;max-width:190px}
+.h-chip b{color:var(--gold-text);font-weight:700}
+.h-chip span{overflow:hidden;text-overflow:ellipsis}
+.h-clear{flex:0 0 auto;width:48px;height:48px;min-width:48px;min-height:48px;border:1px solid var(--border-soft);border-radius:50%;background:var(--panel);color:var(--muted);font-size:15px;line-height:1}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);border:0;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);max-width:calc(100vw - 40px);padding:12px 18px;border-radius:999px;background:var(--toast-bg);color:var(--toast-text);font-size:15px;font-weight:600;text-align:center;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;z-index:10}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:400px){.tool{padding-left:12px;padding-right:12px}.upload-btn{min-width:0;font-size:13px;padding:8px 6px;overflow:hidden}.size-seg button{padding:8px 10px;font-size:13px}.color-pick{width:48px}}
+@media (max-height:700px){
+  .tool{gap:5px;padding-top:max(8px,env(safe-area-inset-top,0px));padding-bottom:8px}
+  .crown-box{width:38px;height:38px}
+  h1{font-size:22px}
+  .card{padding:8px 10px}
+  .qr-label{font-size:15px}
+}
+@media (max-height:460px){
+  html,body{overflow-y:auto}body{height:auto;min-height:100dvh}
+  .tool{height:auto;min-height:100dvh}.preview{flex:0 0 auto;height:230px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="tool">
+  <header class="head">
+    <div class="crown-box"><img src="data:image/webp;base64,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" alt="" /></div>
+    <div class="title-wrap">
+      <h1>QR Generator</h1>
+      <div class="brand"><span>Powered by DENORIVA</span></div>
+    </div>
+    <button class="clear-btn" id="clearBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M9.5 6V4.2A1.2 1.2 0 0 1 10.7 3h2.6a1.2 1.2 0 0 1 1.2 1.2V6M6.5 6.5l.8 12A2 2 0 0 0 9.3 20.4h5.4a2 2 0 0 0 2-1.9l.8-12M10 10.5v6M14 10.5v6"/></svg>
+      Clear
+    </button>
+  </header>
+
+  <div class="types" role="group" aria-label="QR type" id="typeChips"></div>
+
+  <div class="fields">
+    <div class="fieldset" data-fields="wifi" hidden>
+      <input type="text" id="wifiName" aria-label="Wi-Fi name" placeholder="Wi-Fi name" autocomplete="off" />
+      <div class="row-pass">
+        <input type="password" id="wifiPass" aria-label="Wi-Fi password" placeholder="Password" autocomplete="off" />
+        <select id="wifiSec" aria-label="Wi-Fi security">
+          <option value="WPA" selected>WPA</option>
+          <option value="WEP">WEP</option>
+          <option value="nopass">Open</option>
+        </select>
+      </div>
+    </div>
+    <div class="fieldset" data-fields="whatsapp" hidden>
+      <input type="tel" id="waNum" aria-label="WhatsApp number with country code" placeholder="WhatsApp number + country code" autocomplete="off" />
+      <input type="text" id="waMsg" aria-label="WhatsApp message (optional)" placeholder="Message (optional)" autocomplete="off" />
+    </div>
+    <div class="fieldset" data-fields="phone" hidden>
+      <input type="tel" id="phoneNum" aria-label="Phone number" placeholder="Phone number + country code" autocomplete="off" />
+    </div>
+    <div class="fieldset" data-fields="link">
+      <input type="url" id="linkUrl" aria-label="Link" placeholder="Paste your link here..." autocomplete="off" autocapitalize="off" spellcheck="false" />
+    </div>
+    <div class="fieldset" data-fields="text" hidden>
+      <textarea id="textVal" aria-label="Text" placeholder="Type your text here..." autocomplete="off" rows="2"></textarea>
+    </div>
+    <div class="fieldset" data-fields="location" hidden>
+      <div class="row2">
+        <input type="text" id="locLat" aria-label="Latitude" placeholder="Latitude" inputmode="decimal" autocomplete="off" />
+        <input type="text" id="locLng" aria-label="Longitude" placeholder="Longitude" inputmode="decimal" autocomplete="off" />
+      </div>
+      <input type="text" id="locPlace" aria-label="Place name (optional)" placeholder="Or place name / address" autocomplete="off" />
+    </div>
+  </div>
+
+  <div class="preview" id="preview">
+    <div class="card" id="card">
+      <div class="qr-wrap" id="qrWrap">
+        <canvas id="qrCanvas" width="720" height="720" role="img" aria-label="Your QR code"></canvas>
+        <div class="qr-empty" id="qrEmpty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M13.5 13.5h3v3h-3zM20.5 13.5v.01M13.5 20.5v.01M17.5 17.5h3v3h-3z"/></svg>
+          <span>Your QR code</span>
+        </div>
+      </div>
+      <div class="qr-label" id="qrLabel">Your QR code</div>
+      <div class="qr-details" id="qrDetails" hidden></div>
+    </div>
+  </div>
+
+  <div class="details-row">
+    <input type="text" id="detailsInput" aria-label="Card details (optional, shown on card only)" placeholder="Card details (optional) — e.g. Scan to join" autocomplete="off" maxlength="120" />
+  </div>
+
+  <div class="color-row">
+    <label class="color-pick" aria-label="QR color">
+      <span class="dot" id="colorDot"></span>
+      <input type="color" id="colorInput" value="#141005" aria-label="Pick QR color" />
+    </label>
+    <button class="upload-btn" id="uploadBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l4.5-4 3.5 3 3-2.5L20 17"/></svg>
+      Color from image
+    </button>
+    <input type="file" id="imageInput" accept="image/*" hidden aria-label="Upload image to pick colors" />
+    <div class="size-seg" role="group" aria-label="Download size">
+      <button type="button" id="sizeSmall" aria-pressed="false">Small</button>
+      <button type="button" id="sizeLarge" aria-pressed="true">Large</button>
+    </div>
+  </div>
+
+  <div class="swatches" id="swatches" hidden>
+    <span>Pick:</span>
+  </div>
+
+  <div class="actions">
+    <button class="make-btn" id="makeBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M13.5 13.5h3v3h-3zM20.5 13.5v.01M13.5 20.5v.01M17.5 17.5h3v3h-3z"/></svg>
+      Make QR
+    </button>
+    <button class="download-btn" id="downloadBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M4.5 19.5h15"/></svg>
+      Download
+    </button>
+    <button class="share-btn" id="shareBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.3 10.8l6.9-4M8.3 13.2l6.9 4"/></svg>
+      Share
+    </button>
+  </div>
+
+  <div class="history" id="historyRow" hidden>
+    <span class="h-label">HISTORY</span>
+    <div class="h-scroll" id="historyScroll"></div>
+    <button class="h-clear" id="historyClear" type="button" aria-label="Clear history">×</button>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sr-only" id="srStatus" role="status" aria-live="polite"></div>
+
+<script id="app-script">
+"use strict";
+/* ============ QR encoder: byte mode, UTF-8, level H (highest
+   error correction, so the center icon still scans), smallest
+   version 1-40 that fits. Reed-Solomon over GF(256), block
+   interleaving, all 8 masks scored by the standard rules. ============ */
+var ECC_PER_BLOCK_H=[-1,17,28,22,16,22,28,26,26,24,28,24,28,22,24,24,30,28,28,26,30,28,30,30,30,30,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30];
+var NUM_BLOCKS_H=[-1,1,1,2,4,4,4,5,6,8,8,11,11,16,16,18,16,19,21,25,25,25,34,30,32,35,38,40,42,45,48,51,54,57,60,63,66,70,74,77,81];
+function utf8Bytes(text){var bytes=[];for(var i=0;i<text.length;i++){var cp=text.codePointAt(i);if(cp>0xFFFF)i++;if(cp>=0xD800&&cp<=0xDFFF)cp=0xFFFD;if(cp<0x80)bytes.push(cp);else if(cp<0x800)bytes.push(0xC0|(cp>>6),0x80|(cp&0x3F));else if(cp<0x10000)bytes.push(0xE0|(cp>>12),0x80|((cp>>6)&0x3F),0x80|(cp&0x3F));else bytes.push(0xF0|(cp>>18),0x80|((cp>>12)&0x3F),0x80|((cp>>6)&0x3F),0x80|(cp&0x3F));}return bytes;}
+function numRawDataModules(ver){var r=(16*ver+128)*ver+64;if(ver>=2){var n=Math.floor(ver/7)+2;r-=(25*n-10)*n-55;if(ver>=7)r-=36;}return r;}
+function dataCapacityBits(ver){var total=Math.floor(numRawDataModules(ver)/8);return (total-ECC_PER_BLOCK_H[ver]*NUM_BLOCKS_H[ver])*8;}
+function gfMul(x,y){var z=0;for(var i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);if(((y>>>i)&1)!==0)z^=x;}return z;}
+function reedSolomonDivisor(degree){var result=[];for(var i=0;i<degree-1;i++)result.push(0);result.push(1);var root=1;for(var j=0;j<degree;j++){for(var k=0;k<result.length;k++){result[k]=gfMul(result[k],root);if(k+1<result.length)result[k]^=result[k+1];}root=gfMul(root,0x02);}return result;}
+function reedSolomonRemainder(data,divisor){var result=divisor.map(function(){return 0;});for(var i=0;i<data.length;i++){var factor=data[i]^result.shift();result.push(0);for(var j=0;j<result.length;j++)result[j]^=gfMul(divisor[j],factor);}return result;}
+function buildDataCodewords(bytes,ver){var capacity=dataCapacityBits(ver);var bits=[];function pushBits(v,len){for(var i=len-1;i>=0;i--)bits.push((v>>>i)&1);}pushBits(0x4,4);pushBits(bytes.length,ver<=9?8:16);for(var i=0;i<bytes.length;i++)pushBits(bytes[i],8);var term=Math.min(4,capacity-bits.length);for(var t=0;t<term;t++)bits.push(0);while(bits.length%8!==0)bits.push(0);for(var pad=0xEC;bits.length<capacity;pad^=0xEC^0x11)pushBits(pad,8);var cw=[];for(var b=0;b<bits.length;b+=8){var byte=0;for(var k=0;k<8;k++)byte=(byte<<1)|bits[b+k];cw.push(byte);}return cw;}
+function addEccAndInterleave(data,ver){var numBlocks=NUM_BLOCKS_H[ver];var eccLen=ECC_PER_BLOCK_H[ver];var total=Math.floor(numRawDataModules(ver)/8);var numShort=numBlocks-(total%numBlocks);var shortLen=Math.floor(total/numBlocks);var divisor=reedSolomonDivisor(eccLen);var blocks=[];var k=0;for(var i=0;i<numBlocks;i++){var datLen=shortLen-eccLen+(i>=numShort?1:0);var block=data.slice(k,k+datLen);k+=datLen;var ecc=reedSolomonRemainder(block,divisor);if(i<numShort)block.push(0);blocks.push(block.concat(ecc));}var result=[];for(var j=0;j<blocks[0].length;j++){for(var b=0;b<blocks.length;b++){if(j!==shortLen-eccLen||b>=numShort)result.push(blocks[b][j]);}}return result;}
+function alignmentPositions(ver,size){if(ver===1)return[];var num=Math.floor(ver/7)+2;var step=ver===32?26:Math.ceil((ver*4+4)/(num*2-2))*2;var result=[6];var pos=size-7;for(var i=0;i<num-1;i++){result.splice(1,0,pos);pos-=step;}return result;}
+function getBit(v,i){return ((v>>>i)&1)!==0;}
+function encodeQr(text){
+  var bytes=utf8Bytes(text);var ver=0;
+  for(var v=1;v<=40;v++){var need=4+(v<=9?8:16)+bytes.length*8;if(need<=dataCapacityBits(v)){ver=v;break;}}
+  if(!ver)return null;
+  var size=ver*4+17;var modules=new Array(size*size).fill(0);var isFunction=new Array(size*size).fill(false);
+  function setFunction(x,y,dark){if(0<=x&&x<size&&0<=y&&y<size){modules[y*size+x]=dark?1:0;isFunction[y*size+x]=true;}}
+  for(var i=0;i<size;i++){setFunction(6,i,i%2===0);setFunction(i,6,i%2===0);}
+  function finder(cx,cy){for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){var dist=Math.max(Math.abs(dx),Math.abs(dy));setFunction(cx+dx,cy+dy,dist!==2&&dist!==4);}}
+  finder(3,3);finder(size-4,3);finder(3,size-4);
+  var align=alignmentPositions(ver,size);
+  for(var a=0;a<align.length;a++)for(var b=0;b<align.length;b++){
+    if((a===0&&b===0)||(a===0&&b===align.length-1)||(a===align.length-1&&b===0))continue;
+    for(var dy2=-2;dy2<=2;dy2++)for(var dx2=-2;dx2<=2;dx2++)
+      setFunction(align[b]+dx2,align[a]+dy2,Math.max(Math.abs(dx2),Math.abs(dy2))!==1);
+  }
+  function drawFormatBits(mask){
+    var data=(2<<3)|mask; /* level H indicator 10 */
+    var rem=data;for(var i=0;i<10;i++)rem=(rem<<1)^((rem>>>9)*0x537);
+    var bits=((data<<10)|rem)^0x5412;var j;
+    for(j=0;j<=5;j++)setFunction(8,j,getBit(bits,j));
+    setFunction(8,7,getBit(bits,6));setFunction(8,8,getBit(bits,7));setFunction(7,8,getBit(bits,8));
+    for(j=9;j<15;j++)setFunction(14-j,8,getBit(bits,j));
+    for(j=0;j<8;j++)setFunction(size-1-j,8,getBit(bits,j));
+    for(j=8;j<15;j++)setFunction(8,size-15+j,getBit(bits,j));
+    setFunction(8,size-8,true);
+  }
+  function drawVersionBits(){
+    if(ver<7)return;var rem=ver;
+    for(var i=0;i<12;i++)rem=(rem<<1)^((rem>>>11)*0x1F25);
+    var bits=(ver<<12)|rem;
+    for(var j=0;j<18;j++){var bit=getBit(bits,j);setFunction(size-11+(j%3),Math.floor(j/3),bit);setFunction(Math.floor(j/3),size-11+(j%3),bit);}
+  }
+  drawFormatBits(0);drawVersionBits();
+  var codewords=addEccAndInterleave(buildDataCodewords(bytes,ver),ver);
+  var totalBits=codewords.length*8;var bitIndex=0;
+  for(var right=size-1;right>=1;right-=2){
+    if(right===6)right=5;
+    for(var vert=0;vert<size;vert++)for(var j2=0;j2<2;j2++){
+      var x=right-j2;var upward=((right+1)&2)===0;var y=upward?size-1-vert:vert;
+      if(!isFunction[y*size+x]){
+        modules[y*size+x]=bitIndex<totalBits?(codewords[bitIndex>>>3]>>>(7-(bitIndex&7)))&1:0;
+        bitIndex++;
+      }
+    }
+  }
+  function maskCondition(mask,x,y){
+    switch(mask){
+      case 0:return (x+y)%2===0;case 1:return y%2===0;case 2:return x%3===0;
+      case 3:return (x+y)%3===0;case 4:return (Math.floor(y/2)+Math.floor(x/3))%2===0;
+      case 5:return (x*y)%2+(x*y)%3===0;case 6:return ((x*y)%2+(x*y)%3)%2===0;
+      default:return ((x+y)%2+(x*y)%3)%2===0;
+    }
+  }
+  function applyMask(mask){for(var y=0;y<size;y++)for(var x=0;x<size;x++)if(!isFunction[y*size+x]&&maskCondition(mask,x,y))modules[y*size+x]^=1;}
+  function penaltyScore(){
+    var result=0,x,y,runColor,runLen,dark=0;
+    for(y=0;y<size;y++){runColor=-1;runLen=0;for(x=0;x<size;x++){var c=modules[y*size+x];if(c===runColor)runLen++;else{if(runLen>=5)result+=3+(runLen-5);runColor=c;runLen=1;}dark+=c;}if(runLen>=5)result+=3+(runLen-5);}
+    for(x=0;x<size;x++){runColor=-1;runLen=0;for(y=0;y<size;y++){var c2=modules[y*size+x];if(c2===runColor)runLen++;else{if(runLen>=5)result+=3+(runLen-5);runColor=c2;runLen=1;}}if(runLen>=5)result+=3+(runLen-5);}
+    for(y=0;y<size-1;y++)for(x=0;x<size-1;x++){var c3=modules[y*size+x];if(c3===modules[y*size+x+1]&&c3===modules[(y+1)*size+x]&&c3===modules[(y+1)*size+x+1])result+=3;}
+    function finderLike(line){var score=0;for(var i=0;i+7<=size;i++){if(line[i]===1&&line[i+1]===0&&line[i+2]===1&&line[i+3]===1&&line[i+4]===1&&line[i+5]===0&&line[i+6]===1){var before=i>=4&&line[i-1]===0&&line[i-2]===0&&line[i-3]===0&&line[i-4]===0;var after=i+11<=size&&line[i+7]===0&&line[i+8]===0&&line[i+9]===0&&line[i+10]===0;if(before||after)score+=40;}}return score;}
+    for(y=0;y<size;y++)result+=finderLike(modules.slice(y*size,(y+1)*size));
+    for(x=0;x<size;x++){var col=[];for(y=0;y<size;y++)col.push(modules[y*size+x]);result+=finderLike(col);}
+    var total=size*size;var k=Math.ceil(Math.abs(dark*20-total*10)/total)-1;
+    if(k>0)result+=k*10;
+    return result;
+  }
+  var bestMask=0,bestPenalty=Infinity,bestModules=null;
+  for(var mask=0;mask<8;mask++){
+    applyMask(mask);drawFormatBits(mask);
+    var score=penaltyScore();
+    if(score<bestPenalty){bestPenalty=score;bestMask=mask;bestModules=modules.slice();}
+    applyMask(mask);
+  }
+  return {version:ver,size:size,mask:bestMask,modules:bestModules};
+}
+
+/* ============ Payload builders (pure) ============ */
+function escapeWifi(s){return s.replace(/([\\;,:"])/g,"\\$1");}
+function digitsOnly(s){return (s||"").replace(/\D/g,"");}
+function buildPayload(type,f){
+  f=f||{};
+  function trim(v){return (v||"").trim();}
+  if(type==="wifi"){
+    var name=f.wifiName||"";
+    if(!name.trim())return {error:"Enter Wi-Fi name"};
+    var sec=f.wifiSec||"WPA";
+    var pass=f.wifiPass||"";
+    if(sec!=="nopass"&&!pass)return {error:"Enter Wi-Fi password"};
+    if(sec==="WPA"&&(pass.length<8||pass.length>63))
+      return {error:"Wi-Fi password must be 8 to 63 characters"};
+    if(sec==="WEP"&&[5,13,10,26].indexOf(pass.length)<0)
+      return {error:"WEP password must be 5, 13, 10 or 26 characters"};
+    var p="WIFI:T:"+sec+";S:"+escapeWifi(name)+";";
+    if(sec!=="nopass")p+="P:"+escapeWifi(pass)+";";
+    p+=";";
+    return {payload:p,label:name}; /* label: name only, never password */
+  }
+  if(type==="whatsapp"){
+    var rawWa=trim(f.waNum);
+    if(!/^\+/.test(rawWa)&&!/^00/.test(rawWa))
+      return {error:"Enter WhatsApp number with country code, starting with +"};
+    var num=digitsOnly(rawWa);
+    if(num.indexOf("00")===0)num=num.slice(2);
+    if(num.length<8||num.length>15)
+      return {error:"Enter WhatsApp number with country code"};
+    var msg=trim(f.waMsg);
+    return {payload:"https://wa.me/"+num+(msg?"?text="+encodeURIComponent(msg):""),label:"+"+num};
+  }
+  if(type==="phone"){
+    var raw=trim(f.phoneNum);
+    if(!/^\+/.test(raw)&&!/^00/.test(raw))
+      return {error:"Enter phone number with country code, starting with +"};
+    var d=digitsOnly(raw);
+    if(d.indexOf("00")===0)d=d.slice(2);
+    if(d.length<8||d.length>15)return {error:"Enter phone number with country code"};
+    var intl="+"+d;
+    return {payload:"tel:"+intl,label:intl};
+  }
+  if(type==="link"){
+    var url=trim(f.linkUrl);
+    if(!url)return {error:"Paste your link"};
+    if(/^\/\//.test(url))url="https:"+url;
+    else if(!/^https?:\/\//i.test(url)){
+      if(/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(url)&&!/^[^/:]+:\d+(\/|$)/.test(url))
+        return {error:"Only http or https links work"};
+      url="https://"+url;
+    }
+    var parsed;
+    try{parsed=new URL(url);}catch(e){return {error:"That link does not look right"};}
+    if(parsed.protocol!=="http:"&&parsed.protocol!=="https:")
+      return {error:"Only http or https links work"};
+    if(!parsed.hostname||(parsed.hostname.indexOf(".")<0&&parsed.hostname!=="localhost"))
+      return {error:"That link does not look right"};
+    url=parsed.href;
+    return {payload:url,label:parsed.hostname.replace(/^www\./,"")};
+  }
+  if(type==="text"){
+    var t=f.textVal||"";
+    if(!t.trim())return {error:"Type your text"};
+    var chars=Array.from(t.trim());
+    return {payload:t,label:chars.length>42?chars.slice(0,42).join("")+"…":t.trim()};
+  }
+  if(type==="location"){
+    var lat=trim(f.locLat),lng=trim(f.locLng),place=trim(f.locPlace);
+    if(lat||lng){
+      var numRe=/^-?\d+([.,]\d+)?$/;
+      if(!numRe.test(lat)||!numRe.test(lng))
+        return {error:"Enter valid latitude and longitude"};
+      var la=parseFloat(lat.replace(",",".")),lo=parseFloat(lng.replace(",","."));
+      if(!lat||!lng||isNaN(la)||isNaN(lo)||la<-90||la>90||lo<-180||lo>180)
+        return {error:"Enter valid latitude and longitude"};
+      return {payload:"geo:"+la+","+lo+(place?"?q="+encodeURIComponent(place):""),
+              label:place||(la+", "+lo)};
+    }
+    if(place)return {payload:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(place),label:place};
+    return {error:"Enter latitude/longitude or a place"};
+  }
+  return {error:"Pick a type"};
+}
+
+/* ============ Color helpers (pure) ============ */
+function hexToRgb(hex){var n=parseInt(hex.slice(1),16);return [(n>>16)&255,(n>>8)&255,n&255];}
+function rgbToHex(r,g,b){function h(v){return Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0");}return "#"+h(r)+h(g)+h(b);}
+function luminance(r,g,b){
+  function lin(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);}
+  return 0.2126*lin(r)+0.7152*lin(g)+0.0722*lin(b);
+}
+/* Darken until contrast vs white is at least 4.5:1 (scannable). */
+function darkenForScanning(hex){
+  var rgb=hexToRgb(hex);var r=rgb[0],g=rgb[1],b=rgb[2];var changed=false;
+  while(luminance(r,g,b)>0.183&&(r>0||g>0||b>0)){r*=0.85;g*=0.85;b*=0.85;changed=true;}
+  return {hex:rgbToHex(r,g,b),darkened:changed};
+}
+function extractColors(pixels){
+  var buckets={};
+  for(var i=0;i<pixels.length;i+=4){
+    var r=pixels[i],g=pixels[i+1],b=pixels[i+2],a=pixels[i+3];
+    if(a<200)continue;
+    if(r>242&&g>242&&b>242)continue; /* skip near-white */
+    var key=(r>>5)+","+(g>>5)+","+(b>>5);
+    if(!buckets[key])buckets[key]={count:0,r:0,g:0,b:0};
+    var bk=buckets[key];bk.count++;bk.r+=r;bk.g+=g;bk.b+=b;
+  }
+  var list=Object.keys(buckets).map(function(k){
+    var bk=buckets[k];
+    return {count:bk.count,r:bk.r/bk.count,g:bk.g/bk.count,b:bk.b/bk.count};
+  }).sort(function(x,y){return y.count-x.count;});
+  var picked=[];
+  for(var j=0;j<list.length&&picked.length<4;j++){
+    var c=list[j];var distinct=true;
+    for(var m=0;m<picked.length;m++){
+      var p=picked[m];
+      var dist=Math.sqrt(Math.pow(c.r-p.r,2)+Math.pow(c.g-p.g,2)+Math.pow(c.b-p.b,2));
+      if(dist<64){distinct=false;break;}
+    }
+    if(distinct)picked.push(c);
+  }
+  return picked.map(function(c){return rgbToHex(c.r,c.g,c.b);});
+}
+
+if(typeof module!=="undefined"&&module.exports){
+  module.exports={encodeQr:encodeQr,buildPayload:buildPayload,darkenForScanning:darkenForScanning,
+    extractColors:extractColors,utf8Bytes:utf8Bytes,dataCapacityBits:dataCapacityBits};
+}
+
+/* ============ Page wiring ============ */
+var inputProbe=typeof document!=="undefined"?document.getElementById("linkUrl"):null;
+if(inputProbe){
+  var TYPES=[
+    {id:"wifi",name:"WiFi",icon:'<path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10.5 10.5 0 0 1 13 0M8.6 16a6 6 0 0 1 6.8 0"/><circle cx="12" cy="19.4" r="1.15" fill="currentColor" stroke="none"/>'},
+    {id:"whatsapp",name:"WhatsApp",icon:'<path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9 8.8c.2 2.4 1.8 4.3 4.2 5l1-1.4 2.3.9c-.3 1.2-1.1 1.8-2.4 1.6C10.5 14.3 8.2 12 7.6 8.4 7.4 7.2 8 6.4 9.2 6.2l.8 2.2z" fill="currentColor" stroke="none"/>'},
+    {id:"phone",name:"Phone",icon:'<path d="M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 6.2 2 2 0 0 1 5 4z"/>'},
+    {id:"link",name:"Link",icon:'<path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/>'},
+    {id:"text",name:"Text",icon:'<path d="M5 6V4.5h14V6M12 4.5v15M9 19.5h6"/>'},
+    {id:"location",name:"Location",icon:'<path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.3"/>'}
+  ];
+  var FIELD_IDS=["wifiName","wifiPass","wifiSec","waNum","waMsg","phoneNum","linkUrl","textVal","locLat","locLng","locPlace"];
+  var els={};
+  FIELD_IDS.concat(["detailsInput","toast","srStatus","preview","card","qrWrap","qrCanvas","qrEmpty","qrLabel","qrDetails","colorInput","colorDot","imageInput","swatches","historyRow","historyScroll"]).forEach(function(id){els[id]=document.getElementById(id);});
+  var state={type:"link",color:"#141005",pickedColor:"#141005",size:"large",qr:null,label:"",payload:""};
+  var toastTimer=null;
+  var darkenMakeToastFor=null; /* picked color already reminded about on Make QR */
+
+  function showToast(msg){
+    /* same toast already up: just keep it up longer, never stack/repeat it */
+    clearTimeout(toastTimer);
+    els.toast.textContent=msg;els.toast.classList.add("show");
+    toastTimer=setTimeout(function(){els.toast.classList.remove("show");},2400);
+  }
+  function hideToastIf(msg){
+    if(els.toast.textContent===msg&&els.toast.classList.contains("show")){
+      clearTimeout(toastTimer);els.toast.classList.remove("show");
+    }
+  }
+  function announce(msg){
+    els.srStatus.textContent="";
+    requestAnimationFrame(function(){els.srStatus.textContent=msg;});
+  }
+  function readFields(){
+    var f={};
+    FIELD_IDS.forEach(function(id){f[id]=els[id].value;});
+    return f;
+  }
+
+  /* type chips */
+  var chipsWrap=document.getElementById("typeChips");
+  TYPES.forEach(function(t){
+    var btn=document.createElement("button");
+    btn.type="button";btn.className="type-chip";btn.dataset.type=t.id;
+    btn.setAttribute("aria-pressed",t.id===state.type?"true":"false");
+    btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+t.icon+"</svg>"+t.name;
+    btn.addEventListener("click",function(){setType(t.id);});
+    chipsWrap.appendChild(btn);
+  });
+  function setType(id){
+    state.type=id;
+    Array.prototype.forEach.call(chipsWrap.children,function(chip){
+      chip.setAttribute("aria-pressed",chip.dataset.type===id?"true":"false");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".fieldset"),function(fs){
+      fs.hidden=fs.dataset.fields!==id;
+    });
+    makeQr(false);fitPreview();
+  }
+
+  /* center icon drawn on canvas, in a 24-unit box */
+  function drawCenterIcon(ctx,cx,cy,side,type,color){
+    var box=side*0.21;
+    ctx.save();
+    ctx.fillStyle="#ffffff";
+    var r=box*0.22,x=cx-box/2,y=cy-box/2;
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);ctx.arcTo(x+box,y,x+box,y+box,r);ctx.arcTo(x+box,y+box,x,y+box,r);
+    ctx.arcTo(x,y+box,x,y,r);ctx.arcTo(x,y,x+box,y,r);ctx.closePath();ctx.fill();
+    ctx.translate(cx-box*0.34,cy-box*0.34);
+    ctx.scale(box*0.68/24,box*0.68/24);
+    ctx.strokeStyle=color;ctx.fillStyle=color;
+    ctx.lineWidth=2.1;ctx.lineCap="round";ctx.lineJoin="round";
+    function path(d,fill){var p=new Path2D(d);if(fill)ctx.fill(p);else ctx.stroke(p);}
+    if(type==="wifi"){
+      path("M2.5 9a15 15 0 0 1 19 0");path("M5.5 12.5a10.5 10.5 0 0 1 13 0");path("M8.6 16a6 6 0 0 1 6.8 0");
+      ctx.beginPath();ctx.arc(12,19.4,1.5,0,7);ctx.fill();
+    }else if(type==="whatsapp"){
+      path("M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z");
+      path("M9 8.8c.2 2.4 1.8 4.3 4.2 5l1-1.4 2.3.9c-.3 1.2-1.1 1.8-2.4 1.6C10.5 14.3 8.2 12 7.6 8.4 7.4 7.2 8 6.4 9.2 6.2l.8 2.2z",true);
+    }else if(type==="phone"){
+      path("M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 6.2 2 2 0 0 1 5 4z");
+    }else if(type==="link"){
+      path("M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9");
+      path("M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1");
+    }else if(type==="text"){
+      ctx.font="750 17px -apple-system,'Segoe UI',Roboto,Arial,sans-serif";
+      ctx.textAlign="center";ctx.textBaseline="middle";
+      ctx.fillText("T",12,12.5);
+    }else if(type==="location"){
+      path("M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21z");
+      ctx.beginPath();ctx.arc(12,10.6,2.3,0,7);ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  /* QR with 4-module quiet zone, whole-pixel module edges */
+  function drawQrRect(ctx,x,y,side,qr,color,type){
+    var cells=qr.size+8;
+    ctx.fillStyle="#ffffff";ctx.fillRect(x,y,side,side);
+    ctx.fillStyle=color;
+    for(var my=0;my<qr.size;my++)for(var mx=0;mx<qr.size;mx++){
+      if(qr.modules[my*qr.size+mx]){
+        var x0=x+Math.round((mx+4)*side/cells),x1=x+Math.round((mx+5)*side/cells);
+        var y0=y+Math.round((my+4)*side/cells),y1=y+Math.round((my+5)*side/cells);
+        ctx.fillRect(x0,y0,x1-x0,y1-y0);
+      }
+    }
+    drawCenterIcon(ctx,x+side/2,y+side/2,side,type,color);
+  }
+
+  function fitPreview(){
+    var labelH=els.qrLabel.offsetHeight||20;
+    var detailsH=els.qrDetails.hidden?0:(els.qrDetails.offsetHeight||0);
+    var availH=els.preview.clientHeight-labelH-detailsH-26;
+    var availW=els.preview.clientWidth-24;
+    var side=Math.max(60,Math.min(availW,availH,340));
+    els.qrCanvas.style.width=side+"px";
+    els.qrCanvas.style.height=side+"px";
+    els.qrLabel.style.maxWidth=side+"px";
+    els.qrDetails.style.maxWidth=side+"px";
+  }
+  window.addEventListener("resize",fitPreview);
+
+  function updateCardText(){
+    els.qrLabel.textContent=state.qr?state.label:"";els.qrLabel.style.visibility=state.qr?"visible":"hidden";
+    var details=els.detailsInput.value.trim();
+    /* details live on the card only — never encoded, no space when empty */
+    els.qrDetails.textContent=details;
+    els.qrDetails.hidden=!details||!state.qr;
+    fitPreview();
+  }
+  function clearPreview(){
+    state.qr=null;state.label="";state.payload="";
+    var ctx=els.qrCanvas.getContext("2d");
+    ctx.fillStyle="#ffffff";ctx.fillRect(0,0,els.qrCanvas.width,els.qrCanvas.height);
+    els.qrEmpty.hidden=false;
+    updateCardText();
+  }
+  function makeQr(showError){
+    var built=buildPayload(state.type,readFields());
+    if(built.error){
+      clearPreview();
+      if(showError)showToast(built.error);
+      return false;
+    }
+    var qr=encodeQr(built.payload);
+    if(!qr){clearPreview();if(showError)showToast("Text too long");return false;}
+    state.qr=qr;state.label=built.label;state.payload=built.payload;
+    var ctx=els.qrCanvas.getContext("2d");
+    drawQrRect(ctx,0,0,els.qrCanvas.width,qr,state.color,state.type);
+    els.qrEmpty.hidden=true;
+    updateCardText();
+    return true;
+  }
+
+  /* full card: QR + label + details (details only if present) */
+  function renderCardCanvas(){
+    var W=state.size==="large"?1800:900;
+    var pad=Math.round(W*0.07);
+    var qrSide=W-pad*2;
+    var labelSize=Math.round(W*0.047);
+    var details=els.detailsInput.value.trim();
+    var detailsSize=Math.round(W*0.034);
+    var measure=document.createElement("canvas").getContext("2d");
+    var detailLines=[];
+    if(details){
+      measure.font="550 "+detailsSize+"px -apple-system,'Segoe UI',Roboto,Arial,sans-serif";
+      var words=details.split(/\s+/);var line="";
+      function pushWord(w){
+        while(measure.measureText(w).width>qrSide&&w.length>1){
+          var cut=w.length-1;
+          while(cut>1&&measure.measureText(w.slice(0,cut)).width>qrSide)cut--;
+          detailLines.push(w.slice(0,cut));w=w.slice(cut);
+        }
+        return w;
+      }
+      words.forEach(function(w){
+        var test=line?line+" "+w:w;
+        if(measure.measureText(test).width>qrSide&&line){
+          detailLines.push(line);line=pushWord(w);
+        } else line=pushWord(test);
+      });
+      if(line)detailLines.push(line);
+    }
+    var H=pad+qrSide+Math.round(labelSize*0.55)+labelSize+
+      (detailLines.length?Math.round(detailsSize*0.5)+detailLines.length*Math.round(detailsSize*1.3):0)+pad;
+    var canvas=document.createElement("canvas");
+    canvas.width=W;canvas.height=H;
+    var ctx=canvas.getContext("2d");
+    ctx.fillStyle="#ffffff";ctx.fillRect(0,0,W,H);
+    drawQrRect(ctx,pad,pad,qrSide,state.qr,state.color,state.type);
+    ctx.textAlign="center";ctx.textBaseline="top";
+    ctx.fillStyle="#1a1405";
+    var label=state.label;
+    ctx.font="750 "+labelSize+"px -apple-system,'Segoe UI',Roboto,Arial,sans-serif";
+    while(ctx.measureText(label).width>qrSide&&Array.from(label).length>4){
+      label=Array.from(label.replace(/…$/,"")).slice(0,-2).join("").trim()+"…";
+      if(Array.from(label).length<=5)break;
+    }
+    var y=pad+qrSide+Math.round(labelSize*0.55);
+    ctx.fillText(label,W/2,y);
+    if(detailLines.length){
+      ctx.fillStyle="#5c5340";
+      ctx.font="550 "+detailsSize+"px -apple-system,'Segoe UI',Roboto,Arial,sans-serif";
+      var dy=y+labelSize+Math.round(detailsSize*0.5);
+      detailLines.forEach(function(l){ctx.fillText(l,W/2,dy);dy+=Math.round(detailsSize*1.3);});
+    }
+    return canvas;
+  }
+  /* filename from type + label only (Wi-Fi label is the network name,
+     never the password), sanitized to safe filename characters */
+  function cardFilename(){
+    var slug=String(state.label||"").toLowerCase()
+      .normalize("NFKD").replace(/[\u0300-\u036f]/g,"")
+      .replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40).replace(/-+$/,"");
+    return "qr-"+state.type+(slug?"-"+slug:"")+".png";
+  }
+  function downloadCard(){
+    var canvas=renderCardCanvas();
+    function save(url){
+      var a=document.createElement("a");
+      a.href=url;a.download=cardFilename();
+      document.body.appendChild(a);a.click();document.body.removeChild(a);
+    }
+    if(canvas.toBlob){
+      canvas.toBlob(function(blob){
+        if(!blob){save(canvas.toDataURL("image/png"));return;}
+        var url=URL.createObjectURL(blob);save(url);
+        setTimeout(function(){URL.revokeObjectURL(url);},4000);
+      },"image/png");
+    }else save(canvas.toDataURL("image/png"));
+  }
+
+  /* history: this phone only (localStorage), tap to reuse */
+  var HISTORY_KEY="denoriva-qr-history-v1";
+  /* History never stores the payload or the Wi-Fi password: a Wi-Fi
+     payload embeds the password (P:...;), so entries keep type, fields
+     (password blanked) and label only. Reusing a Wi-Fi entry asks for
+     the password again. Old entries that still carry a payload are
+     scrubbed on load and the cleaned list is written back. */
+  function scrubHistoryEntry(entry){
+    if(!entry||typeof entry!=="object")return null;
+    var clean={type:entry.type,fields:{},details:entry.details||"",
+      color:entry.color,label:entry.label||"",ts:entry.ts||0};
+    FIELD_IDS.forEach(function(id){
+      clean.fields[id]=id==="wifiPass"?"":((entry.fields&&entry.fields[id])||"");
+    });
+    return clean;
+  }
+  function loadHistory(){
+    try{
+      var raw=localStorage.getItem(HISTORY_KEY);
+      var list=raw?JSON.parse(raw):[];
+      if(!Array.isArray(list))return [];
+      var scrubbed=list.map(scrubHistoryEntry).filter(Boolean);
+      if(JSON.stringify(scrubbed)!==raw){
+        try{localStorage.setItem(HISTORY_KEY,JSON.stringify(scrubbed));}catch(e){}
+      }
+      return scrubbed;
+    }catch(e){return[];}
+  }
+  function historyKey(entry){
+    return JSON.stringify([entry.type,entry.fields]);
+  }
+  function saveHistoryEntry(){
+    if(!state.qr)return;
+    var fields=readFields();fields.wifiPass="";
+    var entry={type:state.type,fields:fields,details:els.detailsInput.value,
+      color:state.color,label:state.label,ts:Date.now()};
+    var key=historyKey(entry);
+    var list=loadHistory().filter(function(e){return historyKey(e)!==key;});
+    list.unshift(entry);list=list.slice(0,12);
+    try{localStorage.setItem(HISTORY_KEY,JSON.stringify(list));}catch(e){}
+    renderHistory();
+  }
+  function renderHistory(){
+    var list=loadHistory();
+    els.historyRow.hidden=!list.length;
+    els.historyScroll.innerHTML="";
+    list.forEach(function(entry){
+      var typeName=(TYPES.filter(function(t){return t.id===entry.type;})[0]||{}).name||entry.type;
+      var chip=document.createElement("button");
+      chip.type="button";chip.className="h-chip";
+      chip.title=typeName+": "+entry.label;
+      var b=document.createElement("b");b.textContent=typeName;
+      var s=document.createElement("span");s.textContent=entry.label;
+      chip.appendChild(b);chip.appendChild(s);
+      chip.addEventListener("click",function(){
+        cancelUndo();
+        FIELD_IDS.forEach(function(id){els[id].value=id==="wifiPass"?"":((entry.fields&&entry.fields[id])||"");});
+        els.detailsInput.value=(entry.details||"").slice(0,120);
+        if(entry.color&&/^#[0-9a-fA-F]{6}$/.test(entry.color))applyColor(entry.color,false);
+        var valid=TYPES.some(function(t){return t.id===entry.type;});
+        setType(valid?entry.type:"link");
+        if(state.qr)announce("QR code restored.");
+        else if(entry.type==="wifi"){showToast("Enter Wi-Fi password again");els.wifiPass.focus();}
+        fitPreview();
+      });
+      els.historyScroll.appendChild(chip);
+    });
+    fitPreview();
+  }
+  document.getElementById("historyClear").addEventListener("click",function(){
+    try{localStorage.removeItem(HISTORY_KEY);}catch(e){}
+    renderHistory();
+  });
+
+  /* color: manual picker + image extraction, auto-darken light colors.
+     Remember the color the user actually picked: applyColor rewrites the
+     picker value to the darkened shade, so checking the picker value later
+     (on change / Make QR) would wrongly look "not darkened" and stay silent. */
+  function applyColor(hex,tellUser,isCommit){
+    if(!/^#[0-9a-fA-F]{6}$/.test(hex||""))hex="#141005";
+    hex=hex.toLowerCase();
+    var result=darkenForScanning(hex);
+    if(state.pickedColor!==hex||isCommit)darkenMakeToastFor=null;
+    state.pickedColor=hex;
+    state.color=result.hex;
+    els.colorInput.value=result.hex;
+    els.colorDot.style.background=result.hex;
+    Array.prototype.forEach.call(els.swatches.querySelectorAll(".swatch"),function(sw){
+      /* strict: pressed only when the swatch is exactly the applied color */
+      sw.setAttribute("aria-pressed",sw.dataset.color===state.color?"true":"false");
+    });
+    if(tellUser){
+      if(result.darkened)showToast("Color darkened for scanning");
+      else hideToastIf("Color darkened for scanning");
+    }
+    if(state.qr)makeQr(false);
+    return result;
+  }
+  /* toast on input too (deduped while visible, so dragging in the picker
+     shows one steady toast), then again on change: the picker dialog can
+     cover the input toast until it closes, and by then it may have expired */
+  els.colorInput.addEventListener("input",function(){applyColor(els.colorInput.value,true);});
+  els.colorInput.addEventListener("change",function(){
+    var v=els.colorInput.value;
+    if(v!==state.color){applyColor(v,true,true);return;}
+    darkenMakeToastFor=null; /* new commit: Make QR may remind once */
+    if(darkenForScanning(state.pickedColor).darkened)
+      showToast("Color darkened for scanning");
+  });
+  /* Make QR reminds once per picked color, not on every tap */
+  function notifyDarkenedOnMake(){
+    if(darkenMakeToastFor!==state.pickedColor&&
+       darkenForScanning(state.pickedColor).darkened){
+      darkenMakeToastFor=state.pickedColor;
+      showToast("Color darkened for scanning");
+    }
+  }
+  document.getElementById("uploadBtn").addEventListener("click",function(){els.imageInput.click();});
+  els.imageInput.addEventListener("change",function(){
+    var file=els.imageInput.files&&els.imageInput.files[0];
+    els.imageInput.value="";
+    if(!file)return;
+    var url=URL.createObjectURL(file);
+    var img=new Image();
+    img.onload=function(){
+      URL.revokeObjectURL(url);
+      var side=72;
+      var c=document.createElement("canvas");c.width=side;c.height=side;
+      var ctx=c.getContext("2d");
+      var s=Math.min(img.naturalWidth,img.naturalHeight);
+      ctx.drawImage(img,(img.naturalWidth-s)/2,(img.naturalHeight-s)/2,s,s,0,0,side,side);
+      var colors=[];
+      try{colors=extractColors(ctx.getImageData(0,0,side,side).data);}catch(e){}
+      if(!colors.length){
+        /* no colors: clear any stale swatches so they cannot be picked */
+        Array.prototype.forEach.call(els.swatches.querySelectorAll(".swatch"),function(sw){sw.remove();});
+        els.swatches.hidden=true;fitPreview();
+        showToast("No colors found in image");return;
+      }
+      Array.prototype.forEach.call(els.swatches.querySelectorAll(".swatch"),function(sw){sw.remove();});
+      colors.forEach(function(hex){
+        var sw=document.createElement("button");
+        sw.type="button";sw.className="swatch";sw.dataset.color=hex;
+        sw.style.background=hex;
+        sw.setAttribute("aria-pressed",hex===state.color?"true":"false");
+        sw.setAttribute("aria-label","Use color "+hex);
+        sw.addEventListener("click",function(){applyColor(hex,true,true);});
+        els.swatches.appendChild(sw);
+      });
+      els.swatches.hidden=false;
+      fitPreview();
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);showToast("Could not read that image");};
+    img.src=url;
+  });
+
+  /* size Small / Large (print sharp) */
+  var sizeSmall=document.getElementById("sizeSmall"),sizeLarge=document.getElementById("sizeLarge");
+  function setSize(size){
+    state.size=size;
+    sizeSmall.setAttribute("aria-pressed",size==="small"?"true":"false");
+    sizeLarge.setAttribute("aria-pressed",size==="large"?"true":"false");
+  }
+  sizeSmall.addEventListener("click",function(){setSize("small");});
+  sizeLarge.addEventListener("click",function(){setSize("large");});
+
+  /* actions */
+  document.getElementById("makeBtn").addEventListener("click",function(){
+    if(makeQr(true)){saveHistoryEntry();announce("QR code ready.");notifyDarkenedOnMake();}
+  });
+  document.getElementById("downloadBtn").addEventListener("click",function(){
+    if(!makeQr(true))return;
+    saveHistoryEntry();downloadCard();announce("QR card downloaded.");
+  });
+  document.getElementById("shareBtn").addEventListener("click",function(){
+    if(!makeQr(true))return;
+    var canvas=renderCardCanvas();
+    function fallback(){saveHistoryEntry();downloadCard();showToast("Downloaded — share not available");}
+    if(!navigator.share||!canvas.toBlob){fallback();return;}
+    canvas.toBlob(function(blob){
+      if(!blob){fallback();return;}
+      var file=null;
+      try{file=new File([blob],cardFilename(),{type:"image/png"});}catch(e){}
+      if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+        navigator.share({files:[file],title:state.label}).then(function(){saveHistoryEntry();}).catch(function(err){
+          if(!err||err.name!=="AbortError")fallback();
+        });
+      }else fallback();
+    },"image/png");
+  });
+  var clearBtnEl=document.getElementById("clearBtn");
+  var clearBtnHtml=clearBtnEl.innerHTML;
+  var undoSnapshot=null,undoTimer=null;
+  function cancelUndo(){
+    if(!undoSnapshot)return;
+    undoSnapshot=null;clearTimeout(undoTimer);clearBtnEl.innerHTML=clearBtnHtml;
+  }
+  clearBtnEl.addEventListener("click",function(){
+    if(undoSnapshot){
+      var snap=undoSnapshot;cancelUndo();
+      FIELD_IDS.forEach(function(id){els[id].value=snap.fields[id]||"";});
+      els.detailsInput.value=snap.details;
+      applyColor(snap.color,false);setSize(snap.size);setType(snap.type);
+      announce("Restored.");
+      return;
+    }
+    undoSnapshot={fields:readFields(),details:els.detailsInput.value,
+      type:state.type,color:state.color,size:state.size};
+    FIELD_IDS.forEach(function(id){if(id!=="wifiSec")els[id].value="";});
+    els.detailsInput.value="";
+    clearPreview();
+    announce("Cleared.");
+    clearBtnEl.textContent="Undo";
+    clearTimeout(undoTimer);undoTimer=setTimeout(cancelUndo,5000);
+  });
+
+  /* live preview while typing; details only touch the card text */
+  var typeTimer=null;
+  FIELD_IDS.forEach(function(id){
+    els[id].addEventListener("input",function(){
+      cancelUndo();
+      clearTimeout(typeTimer);
+      typeTimer=setTimeout(function(){makeQr(false);},180);
+    });
+    els[id].addEventListener("change",function(){makeQr(false);});
+  });
+  els.detailsInput.addEventListener("input",function(){cancelUndo();updateCardText();});
+
+  clearPreview();
+  renderHistory();
+  fitPreview();
+}
+</script>
+</body>
+</html>

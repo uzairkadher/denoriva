@@ -254,7 +254,7 @@ footer .logo img{width:auto;height:34px;max-width:190px;object-fit:contain;box-s
 <h1>One science fact. Every day.</h1>
 <p>A short video, a long video and an article on the same topic, published together each morning.</p>
 <div class="row"><button type="button" class="btn shine clk" data-go="article">Read today’s article</button><button type="button" class="btn ghost clk" data-go="videos">Watch the videos</button></div></div>
-<div class="fact" id="todayFact"><span class="badge s-space">Today’s fact · Space</span><b>Webb Found Evidence of the First Stars</b><small>Webb found Hebe, a galaxy from 440 million years after the Big Bang. Its light suggests Population III stars over 100 times the Sun mass. Inference from spectra, not a photo of one star.</small></div>
+<div class="fact" id="todayFact"><span class="badge s-space">Today’s fact · Space</span><b>The Wow Signal May Not Be a Message</b><small>In 1977, Big Ear caught a strong 72-second burst near hydrogen's 1,420-megahertz line, and it never repeated. A new paper proposes a magnetar flare made a cold hydrogen cloud flash together. That fits its strength and rarity, but it is not proof.</small></div>
 <div class="row"><a class="btn ghost clk" href="#archive" data-go="archive">Browse past facts</a></div>
 <h2>Latest articles</h2><div class="grid g3" id="arts"></div>
 <div class="news subform" data-form-location="home-after-articles"><h2 style="margin-top:0">Get the daily fact by email</h2><p style="color:var(--muted);margin:6px 0 0">One short email each morning. No spam.</p><div class="inl"><div class="fl"><input type="email" placeholder=" " aria-label="Email address" autocomplete="email" spellcheck="false"><label>Email address</label></div><button type="button" class="btn shine clk" data-sub-btn>Subscribe</button></div><div class="toast" data-sub-msg></div></div>
@@ -279,7 +279,7 @@ footer .logo img{width:auto;height:34px;max-width:190px;object-fit:contain;box-s
 <p>The planet also turns backwards compared with most of the Solar System, so the Sun rises in the west. Astronomers think a giant impact or the pull of its thick atmosphere may have flipped or slowed its spin long ago.</p>
 <blockquote>On Venus, your birthday comes before your day ends.</blockquote>
 <h3>Why it matters</h3>
-<p>Venus is almost the same size as Earth, yet it ended up with crushing pressure and surface heat above 460 °C. Understanding how its rotation and thick carbon-dioxide atmosphere locked together helps scientists judge which planets around other stars could stay habitable. Read the full article on WordPress and watch the video on YouTube.</p>
+<p>Venus is almost the same size as Earth, yet it ended up with crushing pressure and surface heat above 460 °C. Understanding how its rotation and thick carbon-dioxide atmosphere locked together helps scientists judge which planets around other stars could stay habitable. Watch the video on YouTube.</p>
 </div>
 <div class="share" aria-label="Share this article"><span>Share:</span><a id="shX" href="https://twitter.com/intent/tweet?text=On%20Venus%2C%20Your%20Birthday%20Comes%20Before%20Your%20Day%20Ends&amp;url=https%3A%2F%2Fdenoriva.tech%2F" target="_blank" rel="noopener">X</a><a id="shFb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdenoriva.tech%2F" target="_blank" rel="noopener">Facebook</a><a id="shWa" href="https://wa.me/?text=On%20Venus%2C%20Your%20Birthday%20Comes%20Before%20Your%20Day%20Ends%20https%3A%2F%2Fdenoriva.tech%2F" target="_blank" rel="noopener">WhatsApp</a><button id="shCopy" type="button">Copy link</button><span class="toast" id="copyToast" role="status"></span></div>
 <h2>Related articles</h2><div class="grid" id="rel"></div>
@@ -326,7 +326,7 @@ footer .logo img{width:auto;height:34px;max-width:190px;object-fit:contain;box-s
 </footer>
 <script>
 const $=s=>document.querySelector(s);
-const PAGES=[['home','Home'],['article','Article'],['games','Games'],['videos','Videos'],['archive','Archive'],['about','About'],['contact','Contact']];
+const PAGES=[['home','Home'],['article','Article'],['games','Games'],['tools','Tools'],['shop','Shop'],['videos','Videos'],['archive','Archive'],['about','About'],['contact','Contact']];
 let SOC=[['YouTube','https://www.youtube.com/@denoriva'],['TikTok','https://www.tiktok.com/@denoriva'],['Instagram','https://www.instagram.com/thedenoriva'],['Facebook','https://www.facebook.com/profile.php?id=61596904143504'],['Pinterest','https://www.pinterest.com/thedenoriva'],['Tumblr','https://www.tumblr.com/denoriva'],['Spotify','https://open.spotify.com/show/5OhVMDofXF4TQWLPyNq3Qa'],['SoundCloud','https://soundcloud.com/denoriva'],['Castbox','https://castbox.fm/channel/id7514851?country=us'],['WhatsApp','https://whatsapp.com/channel/0029Vb9chYf7DAWsoUQe2n0S']];
 const CAT=[['space','Space'],['ocean','Ocean'],['body','Body'],['animals','Animals'],['earth','Earth'],['tech','Tech']];
 let ARTS=[
@@ -412,6 +412,8 @@ renderAll();
 }).catch(()=>{});
 function go(id){
  if(id==='games'){location.href='/games/';return}
+ if(id==='tools'){location.href='/tools/';return}
+ if(id==='shop'){location.href='https://denoriva.threadless.com/';return}
  if(!PAGES.some(p=>p[0]===id))id='home';
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));
  document.querySelectorAll('[data-go]').forEach(b=>{if(b.closest('#nav,#tabs,#mnav')){b.toggleAttribute('aria-current',b.dataset.go===id);if(b.dataset.go===id)b.setAttribute('aria-current','page')}});

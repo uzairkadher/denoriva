@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Sort any list A to Z, Z to A, shortest first or longest first in one tap, with natural number order. Free and unlimited." />
+    <link rel="icon" type="image/webp" href="data:image/webp;base64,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" />
+    <title>Text Sorter | DENORIVA</title>
+    <link rel="canonical" href="https://denoriva.tech/tools/text-sorter/" />
+    <style>
+      /* ============================================================
+         DENORIVA tool design system — shared by every tool page.
+         Dark default, warm cream day theme, one gold accent.
+         ============================================================ */
+      :root {
+        --gold: #d9b64a;
+        --gold-bright: #f7e08e;
+        --gold-deep: #b8862b;
+        --gold-gradient: linear-gradient(100deg, #c99b3f 0%, #f7e08e 45%, #d9b64a 75%, #b8862b 100%);
+        --on-gold: #1a1405;
+        --radius: 16px;
+        --radius-sm: 14px;
+        color-scheme: dark;
+        --bg: #050505;
+        --panel: #0d0d0b;
+        --panel-soft: #141310;
+        --text: #f5efe0;
+        --muted: #a99f88;
+        --placeholder: #7d7460;
+        --border: rgba(217, 182, 74, 0.42);
+        --border-soft: rgba(217, 182, 74, 0.28);
+        --glow: rgba(217, 182, 74, 0.10);
+        --shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+        --gold-shadow: 0 10px 28px rgba(217, 182, 74, 0.22);
+        --toast-bg: #f7e08e;
+        --toast-text: #1a1405;
+        --gold-text: #d9b64a;
+      }
+      /* Day theme: website sets data-theme="day"/"light" on <html>;
+         standalone file follows the phone light/dark setting. */
+      html[data-theme="day"], html[data-theme="light"] {
+        color-scheme: light;
+        --bg: #fff8ec;
+        --panel: #fffdf7;
+        --panel-soft: #fffaf0;
+        --text: #221c10;
+        --muted: #6f5c39;
+        --placeholder: #77643f;
+        --border: rgba(185, 138, 46, 0.45);
+        --border-soft: rgba(185, 138, 46, 0.30);
+        --glow: rgba(217, 182, 74, 0.16);
+        --shadow: 0 18px 44px rgba(160, 120, 40, 0.14);
+        --gold-shadow: 0 10px 28px rgba(185, 138, 46, 0.28);
+        --toast-bg: #221c10;
+        --toast-text: #fff8ec;
+        --gold-text: #85600f;
+      }
+      @media (prefers-color-scheme: light) {
+        html:not([data-theme]) {
+          color-scheme: light;
+          --bg: #fff8ec;
+          --panel: #fffdf7;
+          --panel-soft: #fffaf0;
+          --text: #221c10;
+          --muted: #6f5c39;
+          --placeholder: #77643f;
+          --border: rgba(185, 138, 46, 0.45);
+          --border-soft: rgba(185, 138, 46, 0.30);
+          --glow: rgba(217, 182, 74, 0.16);
+          --shadow: 0 18px 44px rgba(160, 120, 40, 0.14);
+          --gold-shadow: 0 10px 28px rgba(185, 138, 46, 0.28);
+          --toast-bg: #221c10;
+          --toast-text: #fff8ec;
+          --gold-text: #85600f;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html {
+        -webkit-text-size-adjust: 100%;
+        height: 100%;
+        overflow: hidden;
+        overscroll-behavior: none;
+      }
+      body {
+        margin: 0;
+        height: 100dvh;
+        overflow: hidden;
+        overscroll-behavior: none;
+        background:
+          radial-gradient(560px 340px at 50% -90px, var(--glow), transparent 70%),
+          var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        transition: background-color 0.25s ease, color 0.25s ease;
+      }
+      button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      button:focus-visible, textarea:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
+      }
+
+      /* One screen, never scrolls: fixed rows keep their size,
+         the two text boxes grow/shrink to fill what is left. */
+      .tool {
+        max-width: 580px;
+        height: 100%;
+        margin: 0 auto;
+        padding: max(14px, env(safe-area-inset-top, 0px)) 18px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .head, .chips, .sort-grid, .output-head, .stats, .actions { flex: 0 0 auto; }
+
+      /* Header */
+      .head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .crown-box {
+        flex: 0 0 auto;
+        width: 48px;
+        height: 48px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        background: #01051e;
+        box-shadow: var(--shadow);
+      }
+      .crown-box img { width: 100%; height: 100%; display: block; object-fit: cover; }
+      .title-wrap { flex: 1 1 auto; min-width: 0; }
+      h1 {
+        margin: 0;
+        font-size: clamp(21px, 6.4vw, 34px);
+        line-height: 1.08;
+        font-weight: 750;
+        letter-spacing: -0.02em;
+      }
+      .brand {
+        margin-top: 3px;
+      }
+      .brand span {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        white-space: nowrap;
+        color: var(--gold-text);
+      }
+
+      /* Text areas: the only flexible rows. Long lists scroll
+         inside the box, never the page. */
+      .input-wrap {
+        position: relative;
+        flex: 1 1 0;
+        min-height: 44px;
+      }
+      textarea {
+        display: block;
+        width: 100%;
+        margin: 0;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--panel);
+        color: var(--text);
+        font: inherit;
+        font-size: 17px;
+        line-height: 1.5;
+        padding: 14px 16px;
+        resize: none;
+        min-height: 0;
+        overflow-y: auto;
+        caret-color: var(--gold);
+        box-shadow: var(--shadow);
+        transition: background-color 0.25s ease, border-color 0.25s ease;
+      }
+      textarea::placeholder { color: var(--placeholder); }
+      /* Bottom padding reserves room for the Paste button, so the
+         last line never runs under it. */
+      #input { height: 100%; min-height: 0; padding-bottom: 56px; scroll-padding-bottom: 56px; }
+      #output { flex: 1.12 1 0; min-height: 44px; }
+      .paste-btn {
+        position: absolute;
+        right: 6px;
+        bottom: 2px;
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 12px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--panel);
+        color: var(--gold-text);
+        font-size: 15px;
+        font-weight: 550;
+      }
+      .paste-btn svg { width: 18px; height: 18px; display: block; }
+      .paste-btn:active { background: var(--panel-soft); }
+
+      /* Option chips: gold when on. */
+      .chips {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+      }
+      .chip {
+        min-height: 48px;
+        padding: 8px 6px;
+        border: 1px solid var(--border-soft);
+        border-radius: var(--radius-sm);
+        background: var(--panel);
+        color: var(--muted);
+        font-size: 14.5px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+      }
+      .chip[aria-pressed="true"] {
+        border-color: transparent;
+        background: var(--gold-gradient);
+        color: var(--on-gold);
+        box-shadow: var(--gold-shadow);
+      }
+
+      /* Sort buttons: outline, gold when active. */
+      .sort-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+      }
+      .sort-btn {
+        min-height: 52px;
+        padding: 10px 6px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: var(--panel);
+        color: var(--text);
+        font-size: 16px;
+        font-weight: 650;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+      }
+      .sort-btn[aria-pressed="true"] {
+        border-color: transparent;
+        background: var(--gold-gradient);
+        color: var(--on-gold);
+        box-shadow: var(--gold-shadow);
+      }
+      .copy-btn:active { filter: brightness(0.96); }
+
+      /* Output */
+      .output-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 2px 2px 0;
+      }
+      .output-head h2 {
+        margin: 0;
+        font-size: 17px;
+        line-height: 1.2;
+        font-weight: 650;
+      }
+      .output-head svg {
+        width: 21px;
+        height: 21px;
+        display: block;
+        color: var(--gold-text);
+      }
+
+      /* Stats */
+      .stats {
+        min-height: 42px;
+        display: flex;
+        align-items: center;
+        font-size: 14.5px;
+        /* inner wrapper keeps the sentence wrapping as one text */
+        line-height: 1.35;
+        color: var(--muted);
+      }
+      .stats .gold { color: var(--gold-text); font-weight: 700; }
+      .praise {
+        display: block;
+        color: var(--gold-text);
+        font-weight: 700;
+      }
+
+      /* Bottom actions */
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .copy-btn, .clear-btn {
+        min-height: 54px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--radius);
+        font-size: 16px;
+        font-weight: 680;
+        padding: 10px 4px;
+        white-space: nowrap;
+      }
+      .copy-btn {
+        border: 0;
+        background: var(--gold-gradient);
+        color: var(--on-gold);
+        box-shadow: var(--gold-shadow);
+      }
+      .clear-btn {
+        border: 1px solid var(--border);
+        background: var(--panel);
+        color: var(--text);
+      }
+
+      /* Screen-reader-only live region: announced, never shown. */
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        clip-path: inset(50%);
+        border: 0;
+        white-space: nowrap;
+      }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translate(-50%, 16px);
+        max-width: calc(100vw - 40px);
+        padding: 12px 18px;
+        border-radius: 999px;
+        background: var(--toast-bg);
+        color: var(--toast-text);
+        font-size: 15px;
+        font-weight: 600;
+        text-align: center;
+        box-shadow: var(--shadow);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.22s ease, transform 0.22s ease;
+        z-index: 10;
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+      @media (max-width: 400px) {
+        .tool { padding-left: 16px; padding-right: 16px; gap: 9px; }
+        .head { gap: 11px; }
+      }
+      /* Short viewport (small phone, or keyboard open): tighten
+         every fixed row so both boxes stay usable and the bottom
+         buttons never leave the screen. Buttons stay 48px min. */
+      @media (max-height: 580px) {
+        .tool {
+          padding-top: max(8px, env(safe-area-inset-top, 0px));
+          padding-bottom: 8px;
+          gap: 6px;
+        }
+        h1 { font-size: clamp(19px, 5.8vw, 28px); }
+        .brand { margin-top: 1px; }
+        .brand span { font-size: 10px; }
+        .sort-btn { min-height: 48px; }
+        .output-head h2 { font-size: 16px; }
+        .output-head svg { width: 18px; height: 18px; }
+        .stats { min-height: 38px; font-size: 13px; }
+        .copy-btn, .clear-btn { min-height: 48px; font-size: 15px; padding: 8px 4px; }
+        textarea { padding: 11px 14px; }
+        /* Keep the full 56px reserve: the Paste button sits in
+           that space, so the last line never runs under it. */
+        #input { padding-bottom: 56px; }
+      }
+      /* Extremely short screens: 48px buttons plus usable boxes
+         cannot fit, so the page scrolls instead of clipping.
+         Normal phones (360x640 and up) stay scroll-free. */
+      @media (max-height: 460px) {
+        html, body { overflow-y: auto; }
+        body { height: auto; min-height: 100dvh; }
+        .tool { height: auto; min-height: 100dvh; }
+        .input-wrap { flex: 0 0 auto; height: 96px; }
+        #output { flex: 0 0 auto; height: 96px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; }
+      }
+        </style>
+  </head>
+  <body>
+    <main class="tool">
+      <header class="head">
+        <div class="crown-box">
+          <img src="data:image/webp;base64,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" alt="DENORIVA crown logo" width="48" height="48" />
+        </div>
+        <div class="title-wrap">
+          <h1>Text Sorter</h1>
+          <div class="brand"><span>Powered by DENORIVA</span></div>
+        </div>
+      </header>
+
+      <div class="input-wrap">
+        <textarea id="input" aria-label="Your list" placeholder="Paste your list here..." autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+        <button class="paste-btn" id="pasteBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5.5" y="4.5" width="13" height="16.5" rx="2" />
+            <path d="M9.5 4.5a2.5 2.5 0 0 1 5 0M9.5 11h5M9.5 14.5h5" />
+          </svg>
+          Paste
+        </button>
+      </div>
+
+      <div class="chips" role="group" aria-label="Options">
+        <button class="chip" id="ignoreCaseChip" type="button" aria-pressed="true">Ignore capital/small</button>
+        <button class="chip" id="removeEmptyChip" type="button" aria-pressed="true">Remove empty lines</button>
+      </div>
+
+      <div class="sort-grid" role="group" aria-label="Sort order">
+        <button class="sort-btn" type="button" data-mode="az" aria-pressed="false">A to Z</button>
+        <button class="sort-btn" type="button" data-mode="za" aria-pressed="false">Z to A</button>
+        <button class="sort-btn" type="button" data-mode="shortest" aria-pressed="false">Shortest first</button>
+        <button class="sort-btn" type="button" data-mode="longest" aria-pressed="false">Longest first</button>
+      </div>
+
+      <div class="output-head">
+        <h2 id="outputLabel">Output</h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 3.5h8L19 8.5v12H6v-17Z" />
+          <path d="M13.8 3.5v5.2H19M9 13h6M9 16.5h6" />
+        </svg>
+      </div>
+      <textarea id="output" aria-labelledby="outputLabel" aria-describedby="stats" readonly autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="actions">
+        <button class="copy-btn" id="copyBtn" type="button"><span id="copyLabel">Copy List</span></button>
+        <button class="clear-btn" id="clearBtn" type="button"><span id="clearLabel">Clear</span></button>
+      </div>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="sr-only" id="srStatus" role="status" aria-live="polite"></div>
+
+    <script id="app-script">
+      "use strict";
+
+      /* ================= Engine (pure, reusable) ================= */
+
+      /* Split a line into number runs and text runs once, so sort
+         comparisons stay cheap on huge lists. Number runs compare
+         by value (item2 before item10, 2 before 10) using the
+         zero-stripped digits, so any size number works. Text runs
+         compare lower-cased when ignoreCase is on; when off, raw
+         order puts capital letters before small ones. */
+      function tokenize(line, ignoreCase) {
+        var tokens = [];
+        var re = /[0-9]+|[^0-9]+/g;
+        var match;
+        while ((match = re.exec(line)) !== null) {
+          var part = match[0];
+          var first = part.charCodeAt(0);
+          if (first >= 48 && first <= 57) {
+            tokens.push({ num: part.replace(/^0+/, ""), first: first });
+          } else {
+            var text = ignoreCase ? part.toLowerCase() : part;
+            tokens.push({ text: text, first: text.codePointAt(0) });
+          }
+        }
+        return tokens;
+      }
+
+      /* Natural A-Z order. An empty line has no tokens, so it
+         sorts first here, last in Z to A, first in Shortest
+         first and last in Longest first. */
+      function compareTokens(a, b) {
+        var shared = Math.min(a.length, b.length);
+        for (var i = 0; i < shared; i++) {
+          var x = a[i];
+          var y = b[i];
+          if (x.num !== undefined && y.num !== undefined) {
+            if (x.num.length !== y.num.length) {
+              return x.num.length < y.num.length ? -1 : 1;
+            }
+            if (x.num !== y.num) return x.num < y.num ? -1 : 1;
+          } else if (x.text !== undefined && y.text !== undefined) {
+            if (x.text !== y.text) return x.text < y.text ? -1 : 1;
+          } else if (x.first !== y.first) {
+            return x.first < y.first ? -1 : 1;
+          }
+        }
+        if (a.length === b.length) return 0;
+        return a.length < b.length ? -1 : 1;
+      }
+
+      /* Character count means graphemes: one emoji or one
+         accented letter counts as one character. */
+      var segmenter = typeof Intl !== "undefined" && Intl.Segmenter
+        ? new Intl.Segmenter(undefined, { granularity: "grapheme" })
+        : null;
+      function graphemeCount(line) {
+        /* Plain ASCII has one grapheme per character. */
+        if (!/[^\x00-\x7F]/.test(line)) return line.length;
+        if (!segmenter) return Array.from(line).length;
+        var count = 0;
+        var parts = segmenter.segment(line);
+        for (var part of parts) count++;
+        return count;
+      }
+
+      /* Lines split on line breaks (CRLF counts as one). A
+         trailing final newline does not create an extra line.
+         Every line is trimmed. Empty lines drop when removeEmpty
+         is on and stay in place in the order above when off.
+         Shortest/longest ties fall back to natural A-Z. The sort
+         is stable: equal lines keep their original order. */
+      function sortLines(text, mode, ignoreCase, removeEmpty) {
+        var normalized = text.replace(/\r\n?/g, "\n");
+        if (!normalized.length) {
+          return { output: "", count: 0, already: false };
+        }
+        var raw = normalized.split("\n");
+        if (normalized.charAt(normalized.length - 1) === "\n") raw.pop();
+        var lines = [];
+        for (var i = 0; i < raw.length; i++) {
+          var trimmed = raw[i].trim();
+          if (!trimmed.length && removeEmpty) continue;
+          lines.push(trimmed);
+        }
+        if (!lines.length) {
+          return { output: "", count: 0, already: false };
+        }
+        var byLength = mode === "shortest" || mode === "longest";
+        var items = lines.map(function (line, index) {
+          return {
+            line: line,
+            index: index,
+            tokens: tokenize(line, ignoreCase),
+            length: byLength ? graphemeCount(line) : 0
+          };
+        });
+        items.sort(function (a, b) {
+          var order = 0;
+          if (mode === "az") {
+            order = compareTokens(a.tokens, b.tokens);
+          } else if (mode === "za") {
+            order = compareTokens(b.tokens, a.tokens);
+          } else if (mode === "shortest") {
+            order = (a.length - b.length) ||
+              compareTokens(a.tokens, b.tokens);
+          } else {
+            order = (b.length - a.length) ||
+              compareTokens(a.tokens, b.tokens);
+          }
+          return order || (a.index - b.index);
+        });
+        var sorted = items.map(function (item) { return item.line; });
+        var already = lines.length > 1 && sorted.every(function (line, i) {
+          return line === lines[i];
+        });
+        return {
+          output: sorted.join("\n"),
+          count: sorted.length,
+          already: already
+        };
+      }
+
+      var PRAISE = [
+        "Already in order. Genius level.",
+        "Already sorted. Genius.",
+        "In order already. Genius work.",
+        "Nothing to move. Genius mind.",
+        "Already in order. Pure genius.",
+        "Sorted before sorting. Genius.",
+        "Every line in place. Genius level.",
+        "Already in order. Genius mind."
+      ];
+
+      if (typeof module !== "undefined" && module.exports) {
+        module.exports = { sortLines: sortLines };
+      }
+
+      /* ================= Page wiring ================= */
+
+      var inputEl = typeof document !== "undefined"
+        ? document.getElementById("input") : null;
+      if (inputEl) {
+        var outputEl = document.getElementById("output");
+        var statsEl = document.getElementById("stats");
+        var toastEl = document.getElementById("toast");
+        var srStatus = document.getElementById("srStatus");
+        var copyLabel = document.getElementById("copyLabel");
+        var clearBtn = document.getElementById("clearBtn");
+        var clearLabel = document.getElementById("clearLabel");
+        var ignoreCaseChip = document.getElementById("ignoreCaseChip");
+        var removeEmptyChip = document.getElementById("removeEmptyChip");
+        var sortBtns = Array.prototype.slice.call(
+          document.querySelectorAll(".sort-btn")
+        );
+
+        var ignoreCase = true;
+        var removeEmpty = true;
+        var activeMode = null;
+        var currentStats = { count: 0, praise: null };
+        var toastTimer = null;
+        var copyTimer = null;
+        var copyGeneration = 0;
+        var undoTimer = null;
+        var undoSnapshot = null;
+
+        function showToast(message) {
+          toastEl.textContent = message;
+          toastEl.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toastEl.classList.remove("show");
+          }, 2400);
+        }
+
+        function announce(message) {
+          srStatus.textContent = "";
+          requestAnimationFrame(function () {
+            srStatus.textContent = message;
+          });
+        }
+
+        function renderStats(count, praise) {
+          currentStats = { count: count, praise: praise };
+          var wrap = document.createElement("div");
+          if (praise) {
+            var praiseEl = document.createElement("span");
+            praiseEl.className = "praise";
+            praiseEl.textContent = praise;
+            wrap.appendChild(praiseEl);
+          }
+          wrap.appendChild(document.createTextNode("Lines sorted: "));
+          var countEl = document.createElement("span");
+          countEl.className = "gold";
+          countEl.textContent = String(count);
+          wrap.appendChild(countEl);
+          statsEl.replaceChildren(wrap);
+        }
+
+        function resetCopyLabel() {
+          /* Any edit retires a pending copy: its late reply must
+             not relabel the button for a list it never copied. */
+          copyGeneration++;
+          clearTimeout(copyTimer);
+          copyLabel.textContent = "Copy List";
+        }
+
+        function cancelUndo() {
+          if (undoSnapshot === null) return;
+          clearTimeout(undoTimer);
+          undoSnapshot = null;
+          clearLabel.textContent = "Clear";
+        }
+
+        function setActive(mode) {
+          activeMode = mode;
+          sortBtns.forEach(function (btn) {
+            btn.setAttribute(
+              "aria-pressed",
+              String(btn.getAttribute("data-mode") === mode)
+            );
+          });
+        }
+
+        /* Typing or an option change makes any output stale:
+           clear output, active sort and stats, cancel Undo
+           and Copied. */
+        function invalidate() {
+          cancelUndo();
+          resetCopyLabel();
+          setActive(null);
+          outputEl.value = "";
+          renderStats(0, null);
+        }
+
+        function setOptions(nextIgnoreCase, nextRemoveEmpty) {
+          ignoreCase = nextIgnoreCase;
+          removeEmpty = nextRemoveEmpty;
+          ignoreCaseChip.setAttribute("aria-pressed", String(ignoreCase));
+          removeEmptyChip.setAttribute("aria-pressed", String(removeEmpty));
+        }
+
+        ignoreCaseChip.addEventListener("click", function () {
+          setOptions(!ignoreCase, removeEmpty);
+          invalidate();
+        });
+        removeEmptyChip.addEventListener("click", function () {
+          setOptions(ignoreCase, !removeEmpty);
+          invalidate();
+        });
+
+        document.getElementById("pasteBtn").addEventListener("click", function () {
+          function fallback() {
+            inputEl.focus();
+            showToast("Tap box and paste");
+          }
+          if (!navigator.clipboard || !navigator.clipboard.readText) {
+            fallback();
+            return;
+          }
+          navigator.clipboard.readText().then(function (clip) {
+            if (!clip) { fallback(); return; }
+            var start = inputEl.selectionStart || 0;
+            var end = inputEl.selectionEnd || 0;
+            inputEl.value = inputEl.value.slice(0, start) + clip + inputEl.value.slice(end);
+            inputEl.focus();
+            var pos = start + clip.length;
+            try { inputEl.setSelectionRange(pos, pos); } catch (e) { /* older browser */ }
+            invalidate();
+          }).catch(fallback);
+        });
+
+        sortBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (!inputEl.value.length) return;
+            var mode = btn.getAttribute("data-mode");
+            var result = sortLines(
+              inputEl.value, mode, ignoreCase, removeEmpty
+            );
+            if (!result.count) return;
+            outputEl.value = result.output;
+            setActive(mode);
+            resetCopyLabel();
+            var praise = result.already
+              ? PRAISE[Math.floor(Math.random() * PRAISE.length)]
+              : null;
+            renderStats(result.count, praise);
+            announce("Lines sorted: " + result.count + ".");
+          });
+        });
+
+        document.getElementById("copyBtn").addEventListener("click", function () {
+          if (!outputEl.value.length) return;
+          var generation = ++copyGeneration;
+          var list = outputEl.value;
+          function done() {
+            if (generation !== copyGeneration) return;
+            copyLabel.textContent = "Copied";
+            announce("List copied.");
+            clearTimeout(copyTimer);
+            copyTimer = setTimeout(function () {
+              copyLabel.textContent = "Copy List";
+            }, 2000);
+          }
+          function fallbackCopy() {
+            if (generation !== copyGeneration) return;
+            var helper = document.createElement("textarea");
+            helper.value = list;
+            helper.setAttribute("readonly", "");
+            helper.style.position = "fixed";
+            helper.style.opacity = "0";
+            document.body.appendChild(helper);
+            helper.focus();
+            helper.select();
+            var ok = false;
+            try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+            document.body.removeChild(helper);
+            if (ok) {
+              done();
+            } else {
+              resetCopyLabel();
+              showToast("Select output and copy");
+            }
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(list).then(done).catch(fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
+        });
+
+        clearBtn.addEventListener("click", function () {
+          if (undoSnapshot !== null) {
+            var snap = undoSnapshot;
+            cancelUndo();
+            inputEl.value = snap.input;
+            outputEl.value = snap.output;
+            setOptions(snap.ignoreCase, snap.removeEmpty);
+            setActive(snap.activeMode);
+            renderStats(snap.stats.count, snap.stats.praise);
+            resetCopyLabel();
+            announce("List restored.");
+            inputEl.focus();
+            return;
+          }
+          var isDefault = ignoreCase && removeEmpty;
+          if (!inputEl.value.length && !outputEl.value.length && isDefault) return;
+          undoSnapshot = {
+            input: inputEl.value,
+            output: outputEl.value,
+            ignoreCase: ignoreCase,
+            removeEmpty: removeEmpty,
+            activeMode: activeMode,
+            stats: {
+              count: currentStats.count,
+              praise: currentStats.praise
+            }
+          };
+          inputEl.value = "";
+          outputEl.value = "";
+          setOptions(true, true);
+          setActive(null);
+          renderStats(0, null);
+          resetCopyLabel();
+          clearLabel.textContent = "Undo";
+          announce("Cleared. Undo is available.");
+          clearTimeout(undoTimer);
+          undoTimer = setTimeout(cancelUndo, 5000);
+          inputEl.focus();
+        });
+
+        inputEl.addEventListener("input", invalidate);
+
+        renderStats(0, null);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Make a long prompt shorter with the same meaning. Code, quotes, links and numbers stay untouched. Free and unlimited." />
+    <link rel="icon" type="image/webp" href="data:image/webp;base64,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" />
+    <title>PromptShrink | DENORIVA</title>
+    <link rel="canonical" href="https://denoriva.tech/tools/promptshrink/" />
+    <style>
+      /* DENORIVA tool design system — shared by every tool page.
+         Dark default, warm cream day theme, one gold accent. */
+      :root {
+        --gold: #d9b64a;
+        --gold-bright: #f7e08e;
+        --gold-deep: #b8862b;
+        --gold-gradient: linear-gradient(100deg, #c99b3f 0%, #f7e08e 45%, #d9b64a 75%, #b8862b 100%);
+        --on-gold: #1a1405;
+        --radius: 16px;
+        --radius-sm: 14px;
+        color-scheme: dark;
+        --bg: #050505;
+        --panel: #0d0d0b;
+        --panel-soft: #141310;
+        --text: #f5efe0;
+        --muted: #a99f88;
+        --placeholder: #7d7460;
+        --border: rgba(217, 182, 74, 0.42);
+        --border-soft: rgba(217, 182, 74, 0.28);
+        --glow: rgba(217, 182, 74, 0.10);
+        --shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+        --gold-shadow: 0 10px 28px rgba(217, 182, 74, 0.22);
+        --toast-bg: #f7e08e;
+        --toast-text: #1a1405;
+        --gold-text: #d9b64a;
+      }
+      /* Day theme: website sets data-theme="day"/"light" on <html>;
+         standalone file follows the phone light/dark setting. */
+      html[data-theme="day"], html[data-theme="light"] {
+        color-scheme: light;
+        --bg: #fff8ec;
+        --panel: #fffdf7;
+        --panel-soft: #fffaf0;
+        --text: #221c10;
+        --muted: #6f5c39;
+        --placeholder: #77643f;
+        --border: rgba(185, 138, 46, 0.45);
+        --border-soft: rgba(185, 138, 46, 0.30);
+        --glow: rgba(217, 182, 74, 0.16);
+        --shadow: 0 18px 44px rgba(160, 120, 40, 0.14);
+        --gold-shadow: 0 10px 28px rgba(185, 138, 46, 0.28);
+        --toast-bg: #221c10;
+        --toast-text: #fff8ec;
+        --gold-text: #85600f;
+      }
+      @media (prefers-color-scheme: light) {
+        html:not([data-theme]) {
+          color-scheme: light;
+          --bg: #fff8ec;
+          --panel: #fffdf7;
+          --panel-soft: #fffaf0;
+          --text: #221c10;
+          --muted: #6f5c39;
+          --placeholder: #77643f;
+          --border: rgba(185, 138, 46, 0.45);
+          --border-soft: rgba(185, 138, 46, 0.30);
+          --glow: rgba(217, 182, 74, 0.16);
+          --shadow: 0 18px 44px rgba(160, 120, 40, 0.14);
+          --gold-shadow: 0 10px 28px rgba(185, 138, 46, 0.28);
+          --toast-bg: #221c10;
+          --toast-text: #fff8ec;
+          --gold-text: #85600f;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html {
+        -webkit-text-size-adjust: 100%;
+        height: 100%;
+        overflow: hidden;
+        overscroll-behavior: none;
+      }
+      body {
+        margin: 0;
+        height: 100dvh;
+        overflow: hidden;
+        overscroll-behavior: none;
+        background:
+          radial-gradient(560px 340px at 50% -90px, var(--glow), transparent 70%),
+          var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        transition: background-color 0.25s ease, color 0.25s ease;
+      }
+      button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      button:focus-visible, textarea:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
+      }
+
+      /* One screen, never scrolls: fixed rows keep their size,
+         input and output share what is left. Long text scrolls
+         inside its own box, never the page. */
+      .tool {
+        max-width: 580px;
+        height: 100%;
+        margin: 0 auto;
+        padding: max(14px, env(safe-area-inset-top, 0px)) 18px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .head, .mode-row, .main-btn, .stats, .actions { flex: 0 0 auto; }
+
+      .head { display: flex; align-items: center; gap: 12px; }
+      .crown-box {
+        flex: 0 0 auto;
+        width: 48px;
+        height: 48px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        background: #01051e;
+        box-shadow: var(--shadow);
+      }
+      .crown-box img { width: 100%; height: 100%; display: block; object-fit: cover; }
+      .title-wrap { flex: 1 1 auto; min-width: 0; }
+      h1 {
+        margin: 0;
+        font-size: clamp(21px, 6.4vw, 34px);
+        line-height: 1.08;
+        font-weight: 750;
+        letter-spacing: -0.02em;
+      }
+      .brand { margin-top: 3px; }
+      .brand span {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        white-space: nowrap;
+        color: var(--gold-text);
+      }
+
+      .input-wrap { position: relative; flex: 1 1 0; min-height: 64px; }
+      .output-wrap { flex: 1.2 1 0; min-height: 64px; }
+      textarea {
+        display: block;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--panel);
+        color: var(--text);
+        font: inherit;
+        font-size: 17px;
+        line-height: 1.5;
+        padding: 14px 16px;
+        resize: none;
+        min-height: 0;
+        overflow-y: auto;
+        caret-color: var(--gold);
+        box-shadow: var(--shadow);
+        transition: background-color 0.25s ease, border-color 0.25s ease;
+      }
+      textarea::placeholder { color: var(--placeholder); }
+      /* Bottom padding reserves room for the Paste button, so the
+         last line never runs under it. */
+      #input { padding-bottom: 52px; scroll-padding-bottom: 52px; }
+      .paste-btn {
+        position: absolute;
+        right: 6px;
+        bottom: 2px;
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 12px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--panel);
+        color: var(--gold-text);
+        font-size: 15px;
+        font-weight: 550;
+      }
+      .paste-btn svg { width: 18px; height: 18px; display: block; }
+      .paste-btn:active { background: var(--panel-soft); }
+
+      .mode-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+      .chip {
+        min-height: 48px;
+        min-width: 0;
+        padding: 8px 2px;
+        border: 1px solid var(--border-soft);
+        border-radius: var(--radius-sm);
+        background: var(--panel);
+        color: var(--muted);
+        font-size: 15.5px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+      }
+      .chip[aria-pressed="true"] {
+        border-color: transparent;
+        background: var(--gold-gradient);
+        color: var(--on-gold);
+        box-shadow: var(--gold-shadow);
+      }
+
+      .main-btn {
+        min-height: 52px;
+        border: 0;
+        border-radius: var(--radius);
+        background: var(--gold-gradient);
+        color: var(--on-gold);
+        box-shadow: var(--gold-shadow);
+        font-size: 16px;
+        font-weight: 680;
+        padding: 10px 4px;
+        white-space: nowrap;
+      }
+      .main-btn:active, .copy-btn:active { filter: brightness(0.96); }
+
+      .stats {
+        min-height: 42px;
+        display: flex;
+        align-items: center;
+        font-size: 14.5px;
+        line-height: 1.35;
+        color: var(--muted);
+      }
+      .stats .gold { color: var(--gold-text); font-weight: 700; }
+
+      .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .copy-btn, .clear-btn {
+        min-height: 54px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--radius);
+        font-size: 16px;
+        font-weight: 680;
+        padding: 10px 4px;
+        white-space: nowrap;
+      }
+      .copy-btn {
+        border: 0;
+        background: var(--gold-gradient);
+        color: var(--on-gold);
+        box-shadow: var(--gold-shadow);
+      }
+      .clear-btn {
+        border: 1px solid var(--border);
+        background: var(--panel);
+        color: var(--text);
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        clip-path: inset(50%);
+        border: 0;
+        white-space: nowrap;
+      }
+
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translate(-50%, 16px);
+        max-width: calc(100vw - 40px);
+        padding: 12px 18px;
+        border-radius: 999px;
+        background: var(--toast-bg);
+        color: var(--toast-text);
+        font-size: 15px;
+        font-weight: 600;
+        text-align: center;
+        box-shadow: var(--shadow);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.22s ease, transform 0.22s ease;
+        z-index: 10;
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+      @media (max-width: 400px) {
+        .tool { padding-left: 16px; padding-right: 16px; gap: 9px; }
+        .head { gap: 11px; }
+      }
+      @media (max-height: 580px) {
+        .tool {
+          padding-top: max(8px, env(safe-area-inset-top, 0px));
+          padding-bottom: 8px;
+          gap: 6px;
+        }
+        h1 { font-size: clamp(19px, 5.8vw, 28px); }
+        .brand { margin-top: 1px; }
+        .brand span { font-size: 10px; }
+        .main-btn { min-height: 48px; }
+        .stats { min-height: 38px; font-size: 13px; }
+        .copy-btn, .clear-btn { min-height: 48px; font-size: 15px; padding: 8px 4px; }
+        textarea { padding: 11px 14px; }
+        #input { padding-bottom: 52px; }
+      }
+      @media (max-height: 460px) {
+        html, body { overflow-y: auto; }
+        body { height: auto; min-height: 100dvh; }
+        .tool { height: auto; min-height: 100dvh; }
+        .input-wrap { flex: 0 0 auto; height: 96px; }
+        .output-wrap { flex: 0 0 auto; height: 120px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="tool">
+      <header class="head">
+        <div class="crown-box">
+          <img src="data:image/webp;base64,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" alt="DENORIVA crown logo" width="48" height="48" />
+        </div>
+        <div class="title-wrap">
+          <h1>PromptShrink</h1>
+          <div class="brand"><span>Powered by DENORIVA</span></div>
+        </div>
+      </header>
+
+      <div class="input-wrap">
+        <textarea id="input" aria-label="Your prompt" placeholder="Paste your prompt here..." autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+        <button class="paste-btn" id="pasteBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5.5" y="4.5" width="13" height="16.5" rx="2" />
+            <path d="M9.5 4.5a2.5 2.5 0 0 1 5 0M9.5 11h5M9.5 14.5h5" />
+          </svg>
+          Paste
+        </button>
+      </div>
+
+      <div class="mode-row" role="group" aria-label="Shrink strength">
+        <button class="chip" type="button" data-mode="light" aria-pressed="true">Light</button>
+        <button class="chip" type="button" data-mode="strong" aria-pressed="false">Strong</button>
+      </div>
+
+      <button class="main-btn" id="shrinkBtn" type="button">Shrink Prompt</button>
+
+      <div class="output-wrap">
+        <textarea id="output" aria-label="Shorter prompt" placeholder="Your shorter prompt will appear here." readonly autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="actions">
+        <button class="copy-btn" id="copyBtn" type="button"><span id="copyLabel">Copy</span></button>
+        <button class="clear-btn" id="clearBtn" type="button"><span id="clearLabel">Clear</span></button>
+      </div>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="sr-only" id="srStatus" role="status" aria-live="polite"></div>
+
+    <script id="app-script">
+      "use strict";
+
+      /* ================= Engine (pure, reusable) ================= */
+
+      /* Protected spans are swapped for placeholders before any
+         rule runs, then restored word for word: fenced and
+         inline code, quoted text, links, emails, file names,
+         dates, numbers with units, and plain numbers. Rules
+         only ever see the plain words around them, so a rule
+         can never bend a rule the user locked in. */
+      /* Placeholder index is coded in private-use letters,
+         never digits, so number protection cannot eat it. */
+      var PLACEHOLDER = /\uE000([\uE100-\uE1C7]{3})\uE001/g;
+      function placeholderFor(index) {
+        var code = "";
+        var n = index;
+        for (var i = 0; i < 3; i++) {
+          code = String.fromCharCode(0xE100 + (n % 200)) + code;
+          n = Math.floor(n / 200);
+        }
+        return "\uE000" + code + "\uE001";
+      }
+      function placeholderIndex(code) {
+        var n = 0;
+        for (var i = 0; i < code.length; i++) {
+          n = n * 200 + (code.charCodeAt(i) - 0xE100);
+        }
+        return n;
+      }
+
+      function protect(text, store) {
+        function keep(match) {
+          store.push(match);
+          return placeholderFor(store.length - 1);
+        }
+        var out = text;
+        out = out.replace(/```[\s\S]*?```/g, keep);
+        out = out.replace(/`[^`\n]+`/g, keep);
+        /* Trailing sentence punctuation stays outside the link
+           or email, so "see https://x.com/a. Write" keeps its
+           full stop where rules and tidy can see it. */
+        out = out.replace(/\b(?:https?:\/\/|www\.)[^\s<>"']+/gi, function (m) {
+          var tail = m.match(/[.,;:!?)\]]+$/);
+          if (!tail) return keep(m);
+          return keep(m.slice(0, -tail[0].length)) + tail[0];
+        });
+        out = out.replace(/\b[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+/g, function (m) {
+          var tail = m.match(/[.,;:!?)\]]+$/);
+          if (!tail) return keep(m);
+          return keep(m.slice(0, -tail[0].length)) + tail[0];
+        });
+        out = out.replace(/"[^"\n]*"|“[^”\n]*”/g, keep);
+        out = out.replace(/(^|[\s(])'([^'\n]{2,}?)'(?=[\s.,;:!?)]|$)/g,
+          function (m, pre, inner) { return pre + keep("'" + inner + "'"); });
+        out = out.replace(/(^|[\s(])‘([^’\n]+)’/g,
+          function (m, pre, inner) { return pre + keep("‘" + inner + "’"); });
+        out = out.replace(/\b[\w-]+\.(?:html?|css|m?js|json|png|jpe?g|webp|svg|gif|pdf|txt|md|mp4|mp3|wav|zip|py|csv|docx?|xlsx?|pptx?)\b/gi, keep);
+        out = out.replace(/\b(?:e\.g\.|i\.e\.|mr\.|mrs\.|ms\.|dr\.|u\.s\.a\.|u\.s\.|u\.k\.|a\.m\.|p\.m\.)/gi, keep);
+        out = out.replace(/\b\d{1,4}[-/]\d{1,2}[-/]\d{1,4}\b/g, keep);
+        out = out.replace(/\b\d[\d,]*(?:\.\d+)?%/g, keep);
+        out = out.replace(/\b\d[\d,]*(?:\.\d+)?\s?(?:px|kg|g|mg|km|cm|mm|m|mi|ft|in|lb|oz|ml|l|kb|mb|gb|tb|hz|khz|mhz|ghz|w|kw|v|a|°c|°f|am|pm|seconds?|minutes?|hours?|days?|weeks?|months?|years?|words?|characters?|chars?|times?|items?|pages?|lines?|dollars?|rupees?|euros?)\b/gi, keep);
+        out = out.replace(/[$€£]\s?\d[\d,]*(?:\.\d+)?/g, keep);
+        out = out.replace(/\b\d[\d,]*(?:\.\d+)?\b/g, keep);
+        return out;
+      }
+
+      function restore(text, store) {
+        return text.replace(PLACEHOLDER, function (m, code) {
+          /* A literal placeholder-shaped sequence typed by the
+             user was never stored; leave it exactly as written
+             instead of restoring undefined. */
+          var index = placeholderIndex(code);
+          return index < store.length ? store[index] : m;
+        });
+      }
+
+      /* Swap a phrase, keeping a capital first letter when the
+         matched phrase had one. */
+      function swap(text, pattern, replacement) {
+        return text.replace(pattern, function (match) {
+          if (replacement && /^[A-Z]/.test(match)) {
+            return replacement.charAt(0).toUpperCase() + replacement.slice(1);
+          }
+          return replacement;
+        });
+      }
+
+      var PHRASES = [
+        [/\bin spite of the fact that\b/gi, "although"],
+        [/\bdue to the fact that\b/gi, "because"],
+        [/\bat this point in time\b/gi, "now"],
+        [/\bfor the purpose of\b/gi, "for"],
+        [/\bin the event that\b/gi, "if"],
+        [/\bhas the ability to\b/gi, "can"],
+        [/\bwith regard to\b/gi, "about"],
+        [/\bin addition to\b/gi, "besides"],
+        [/\bin order to\b/gi, "to"],
+        [/\bis able to\b/gi, "can"],
+        [/\bare able to\b/gi, "can"],
+        [/\ba lot of\b/gi, "many"],
+        [/\bas well as\b/gi, "and"]
+      ];
+
+      var OPENERS = [
+        /\bI would like you to\b/gi,
+        /\bI'?d like you to\b/gi,
+        /\bI want you to\b/gi,
+        /\bI need you to\b/gi,
+        /\bmake sure to\b/gi,
+        /\bcould you\b/gi,
+        /\bwould you\b/gi,
+        /\bcan you\b/gi,
+        /\bplease\b/gi,
+        /\bkindly\b/gi
+      ];
+
+      function lightRules(text) {
+        var out = text;
+        /* Whole thank-you sentences and trailing thanks go. */
+        out = out.replace(/(^|[.!?]\s*|\n\s*)(?:thank you(?: very much)?|thanks(?: a lot)?)\s*[.!?]?\s*/gi, "$1");
+        out = out.replace(/,\s*(?:thank you(?: very much)?|thanks(?: a lot)?)\s*(?=[.!?]|$)/gi, "");
+        /* Two passes: "I want you to please write" needs both. */
+        for (var pass = 0; pass < 2; pass++) {
+          OPENERS.forEach(function (pattern) { out = out.replace(pattern, ""); });
+        }
+        PHRASES.forEach(function (pair) { out = swap(out, pair[0], pair[1]); });
+        return out;
+      }
+
+      function strongRules(text) {
+        var out = text;
+        out = swap(out, /\bfor example\b/gi, "e.g.");
+        out = swap(out, /\band so on\.?(?=\s|$)/gi, "etc.");
+        out = out.replace(/\b(?:leads to|results in)\b/gi, "->");
+        out = out.replace(/\b(?:very|really|just|actually|basically)\b/gi, "");
+        out = out.replace(/\b(?:a|an|the)\b/gi, "");
+        return out;
+      }
+
+      /* Split a line into sentences without breaking on
+         abbreviations (e.g., i.e., Mr., Dr.) or decimals
+         (3.5). Most are already placeholders by this point;
+         this keeps deduping correct for any that slip past. */
+      function splitSentences(line, store) {
+        var parts = [];
+        var start = 0;
+        for (var i = 0; i < line.length; i++) {
+          var ch = line.charAt(i);
+          /* A protected abbreviation that can end a sentence
+             ("U.S.A.", "a.m.") carries its full stop inside the
+             placeholder; followed by more text it is the
+             sentence end, so repeats still dedupe. "Mr." and
+             "e.g." never end a sentence this way. */
+          if (ch === "\uE001" && store) {
+            var held = store[placeholderIndex(line.slice(i - 3, i))];
+            if (held && /(?:^|\s)(?:u\.s\.a|u\.s|u\.k|a\.m|p\.m)\.$/i.test(held) &&
+                /^\s+\S/.test(line.slice(i + 1))) {
+              parts.push(line.slice(start, i + 1));
+              start = i + 1;
+            }
+            continue;
+          }
+          if (ch !== "." && ch !== "!" && ch !== "?") continue;
+          if (ch === ".") {
+            var before = line.slice(start, i);
+            var after = line.slice(i + 1);
+            if (/\d$/.test(before) && /^\d/.test(after)) continue;
+            /* First (and middle) dots of a multi-dot abbreviation
+               that reached here unprotected: "e.g.", "i.e.",
+               "U.S.A.", spaced "e. g." / "U. S. A.". At the first
+               dot, before ends in a lone letter ("Use e") and the
+               next letter carries its own dot ("g. cats"), so the
+               complete-form check below can never match there.
+               A lone-letter chain followed by letter+dot is an
+               abbreviation or initials, never a sentence end. */
+            if (/(?:^|\s)[A-Za-z](?:\.\s?[A-Za-z])*$/.test(before) &&
+                /^\s?[A-Za-z]\./.test(after)) continue;
+            /* Spaced initialism before a lowercase word is
+               mid-sentence: "U. S. A. now" never splits. */
+            if (/(?:^|\s)[A-Za-z](?:\.\s?[A-Za-z]){2,}$/.test(before) &&
+                /^\s+[a-z]/.test(after)) continue;
+            /* Unprotected "U.S.A." / "a.m." before a capital is a
+               real sentence end; other abbreviations are not. */
+            if (/\b(?:u\.s\.a|u\.s|u\.k|a\.m|p\.m)$/i.test(before) &&
+                /^\s+[A-Z]/.test(after)) {
+              /* fall through to the split below */
+            } else if (/\b(?:e\.g|i\.e|mr|mrs|ms|dr|prof|sr|jr|st|vs|approx|fig|no|u\.s\.a|u\.s|u\.k|a\.m|p\.m)$/i.test(before)) continue;
+            if (/(?:^|\s)[A-Z]$/.test(before) && /^\s+[A-Z]/.test(after)) continue;
+            if (/^\./.test(after)) continue;
+          }
+          var end = i + 1;
+          while (end < line.length && /[.!?"'”’)\]]/.test(line.charAt(end))) end++;
+          parts.push(line.slice(start, end));
+          start = end;
+          i = end - 1;
+        }
+        if (start < line.length) parts.push(line.slice(start));
+        return parts.length ? parts : [line];
+      }
+
+      /* A repeated sentence is kept once, first time only.
+         Lines and bullets keep their shape; only exact repeats
+         of a full sentence (case aside) are dropped. The key
+         resolves placeholders back to their original text, so
+         "Use e.g. cats." twice dedupes even though each copy
+         carries a different placeholder, while "3.5 kg" and
+         "4.5 kg" stay distinct. Null-prototype map: a sentence
+         like "Constructor" can never collide with Object
+         members such as constructor or toString. */
+      function dropRepeatedSentences(text, store) {
+        var seen = Object.create(null);
+        return text.split("\n").map(function (line) {
+          var kept = [];
+          splitSentences(line, store).forEach(function (part) {
+            var key = restore(part, store).trim().toLowerCase()
+              .replace(/\s+/g, " ")
+              .replace(/\s+([.,;:!?])/g, "$1")
+              .replace(/[,;:]+([.!?])/g, "$1");
+            if (!key) return;
+            if (seen[key]) return;
+            seen[key] = 1;
+            kept.push(part.trim());
+          });
+          return kept.join(" ");
+        }).join("\n");
+      }
+
+      function tidy(text) {
+        var out = text;
+        out = out.replace(/[ \t]+/g, " ");
+        out = out.replace(/ +([.,;:!?])/g, "$1");
+        /* Removing a word can strand punctuation against a
+           placeholder or sentence end: "exactly,." -> "exactly." */
+        out = out.replace(/[,;:]+([.!?])/g, "$1");
+        out = out.replace(/([.!?])[,;:]+(?=\s|$)/g, "$1");
+        out = out.replace(/([(\[]) +/g, "$1");
+        out = out.replace(/ +([)\]])/g, "$1");
+        out = out.replace(/^[ \t]+/gm, function (m, offset, whole) {
+          /* Keep bullet and number markers readable. */
+          return "";
+        });
+        out = out.replace(/\n{3,}/g, "\n\n");
+        out = out.replace(/[ \t]+\n/g, "\n");
+        out = out.trim();
+        /* Capital first letter at the start and after . ! ?
+           and at each new line. Protected spans start with a
+           placeholder, so their case is never touched. */
+        out = out.replace(/(^\s*(?:[-*•]\s*)?|[.!?]\s+|\n\s*(?:[-*•]\s*)?)([a-z])/g,
+          function (m, pre, letter, offset, whole) {
+            var head = whole.slice(0, offset);
+            if (/\b[a-z]\.\s?[a-z]$/i.test(head)) return m;
+            /* Spaced abbreviation "e. g." / "i. e." / "U. S.":
+               the letter after the dot stays as written. */
+            if (/\be$/i.test(head) && letter.toLowerCase() === "g") return m;
+            if (/\bi$/i.test(head) && letter.toLowerCase() === "e") return m;
+            if (/\bu$/i.test(head) && /[sk]/i.test(letter)) return m;
+            if (/\bs$/i.test(head) && letter.toLowerCase() === "a") return m;
+            return pre + letter.toUpperCase();
+          });
+        return out;
+      }
+
+      function charCount(text) { return Array.from(text).length; }
+
+      /* Shrink one prompt. Mode is "light" or "strong".
+         Returns the shorter text plus character counts. When
+         nothing can be cut, the text comes back as written
+         (trimmed) and changed is false. */
+      function shrinkPrompt(text, mode) {
+        var before = charCount(text);
+        if (!text.trim()) {
+          return { text: "", before: before, after: 0, saved: 0, changed: false };
+        }
+        var store = [];
+        var work = protect(text, store);
+        work = lightRules(work);
+        work = dropRepeatedSentences(work, store);
+        if (mode === "strong") work = strongRules(work);
+        work = tidy(work);
+        var result = restore(work, store);
+        if (!result) result = text.trim();
+        var after = charCount(result);
+        var saved = before > 0
+          ? Math.max(0, Math.round((before - after) / before * 100))
+          : 0;
+        return {
+          text: result,
+          before: before,
+          after: after,
+          saved: saved,
+          changed: result !== text.trim()
+        };
+      }
+
+      if (typeof module !== "undefined" && module.exports) {
+        module.exports = { shrinkPrompt: shrinkPrompt, charCount: charCount };
+      }
+
+      /* ================= Page wiring ================= */
+
+      var inputEl = typeof document !== "undefined"
+        ? document.getElementById("input") : null;
+      if (inputEl) {
+        var outputEl = document.getElementById("output");
+        var statsEl = document.getElementById("stats");
+        var toastEl = document.getElementById("toast");
+        var srStatus = document.getElementById("srStatus");
+        var copyLabel = document.getElementById("copyLabel");
+        var clearBtn = document.getElementById("clearBtn");
+        var clearLabel = document.getElementById("clearLabel");
+        var chips = Array.prototype.slice.call(
+          document.querySelectorAll(".chip[data-mode]"));
+
+        var mode = "light";
+        var currentStats = null;
+        var toastTimer = null;
+        var copyTimer = null;
+        var copyGeneration = 0;
+        var undoTimer = null;
+        var undoSnapshot = null;
+
+        function showToast(message) {
+          toastEl.textContent = message;
+          toastEl.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toastEl.classList.remove("show");
+          }, 2400);
+        }
+
+        function announce(message) {
+          srStatus.textContent = "";
+          requestAnimationFrame(function () {
+            srStatus.textContent = message;
+          });
+        }
+
+        function renderStats() {
+          statsEl.textContent = "";
+          if (!currentStats) return;
+          var line = document.createElement("div");
+          function gold(value) {
+            var span = document.createElement("span");
+            span.className = "gold";
+            span.textContent = value;
+            return span;
+          }
+          line.appendChild(document.createTextNode("Before: "));
+          line.appendChild(gold(currentStats.before));
+          line.appendChild(document.createTextNode(" · After: "));
+          line.appendChild(gold(currentStats.after));
+          line.appendChild(document.createTextNode(" · Saved: "));
+          line.appendChild(gold(currentStats.saved + "%"));
+          if (!currentStats.changed) {
+            line.appendChild(document.createTextNode(
+              " · Already tight. Genius level."));
+          }
+          statsEl.appendChild(line);
+        }
+
+        function renderChips() {
+          chips.forEach(function (chip) {
+            chip.setAttribute("aria-pressed",
+              String(chip.getAttribute("data-mode") === mode));
+          });
+        }
+
+        function resetCopyLabel() {
+          copyGeneration++;
+          clearTimeout(copyTimer);
+          copyLabel.textContent = "Copy";
+        }
+
+        function cancelUndo() {
+          if (undoSnapshot === null) return;
+          clearTimeout(undoTimer);
+          undoSnapshot = null;
+          clearLabel.textContent = "Clear";
+        }
+
+        /* Typing or a mode change makes any output stale:
+           clear output and stats, cancel Undo and Copied. */
+        function invalidate() {
+          cancelUndo();
+          resetCopyLabel();
+          outputEl.value = "";
+          currentStats = null;
+          renderStats();
+        }
+
+        chips.forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            mode = chip.getAttribute("data-mode");
+            renderChips();
+            invalidate();
+          });
+        });
+
+        document.getElementById("pasteBtn").addEventListener("click", function () {
+          function fallback() {
+            inputEl.focus();
+            showToast("Tap box and paste");
+          }
+          if (!navigator.clipboard || !navigator.clipboard.readText) {
+            fallback();
+            return;
+          }
+          navigator.clipboard.readText().then(function (clip) {
+            if (!clip) { fallback(); return; }
+            var start = inputEl.selectionStart || 0;
+            var end = inputEl.selectionEnd || 0;
+            inputEl.value = inputEl.value.slice(0, start) + clip + inputEl.value.slice(end);
+            inputEl.focus();
+            var pos = start + clip.length;
+            try { inputEl.setSelectionRange(pos, pos); } catch (e) { /* older browser */ }
+            invalidate();
+          }).catch(fallback);
+        });
+
+        document.getElementById("shrinkBtn").addEventListener("click", function () {
+          if (!inputEl.value.trim()) return;
+          var result = shrinkPrompt(inputEl.value, mode);
+          outputEl.value = result.text;
+          outputEl.scrollTop = 0;
+          currentStats = result;
+          resetCopyLabel();
+          renderStats();
+          announce(result.changed
+            ? "Saved " + result.saved + " percent."
+            : "Already tight. Genius level.");
+        });
+
+        document.getElementById("copyBtn").addEventListener("click", function () {
+          var text = outputEl.value;
+          if (!text.length) return;
+          var generation = ++copyGeneration;
+          function done() {
+            if (generation !== copyGeneration) return;
+            copyLabel.textContent = "Copied";
+            announce("Text copied.");
+            clearTimeout(copyTimer);
+            copyTimer = setTimeout(function () {
+              copyLabel.textContent = "Copy";
+            }, 2000);
+          }
+          function fail() {
+            if (generation !== copyGeneration) return;
+            copyLabel.textContent = "Copy";
+            try {
+              outputEl.focus();
+              outputEl.select();
+            } catch (e) { /* selection unavailable; toast still guides */ }
+            showToast("Select output and copy");
+          }
+          function fallbackCopy() {
+            if (generation !== copyGeneration) return;
+            var helper = document.createElement("textarea");
+            helper.value = text;
+            helper.setAttribute("readonly", "");
+            helper.style.position = "fixed";
+            helper.style.opacity = "0";
+            document.body.appendChild(helper);
+            helper.focus();
+            helper.select();
+            var ok = false;
+            try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+            document.body.removeChild(helper);
+            if (ok) done(); else fail();
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
+        });
+
+        clearBtn.addEventListener("click", function () {
+          if (undoSnapshot !== null) {
+            var snap = undoSnapshot;
+            cancelUndo();
+            inputEl.value = snap.input;
+            mode = snap.mode;
+            outputEl.value = snap.output;
+            currentStats = snap.stats;
+            renderChips();
+            renderStats();
+            resetCopyLabel();
+            announce("Text restored.");
+            inputEl.focus();
+            return;
+          }
+          if (!inputEl.value.length && !outputEl.value.length &&
+              mode === "light") return;
+          undoSnapshot = {
+            input: inputEl.value,
+            mode: mode,
+            output: outputEl.value,
+            stats: currentStats
+          };
+          inputEl.value = "";
+          mode = "light";
+          outputEl.value = "";
+          currentStats = null;
+          renderChips();
+          renderStats();
+          resetCopyLabel();
+          clearLabel.textContent = "Undo";
+          announce("Cleared. Undo is available.");
+          clearTimeout(undoTimer);
+          undoTimer = setTimeout(cancelUndo, 5000);
+          inputEl.focus();
+        });
+
+        inputEl.addEventListener("input", invalidate);
+
+        renderChips();
+        renderStats();
+      }
+    </script>
+  </body>
+</html>

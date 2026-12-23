@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Find a word in your text and replace every match in one tap. Plain text search, whole word option, free and unlimited." />
+    <link rel="icon" type="image/webp" href="data:image/webp;base64,UklGRm4NAABXRUJQVlA4IGINAABwNQCdASqQAJAAPmEskUYkIqGhKZQK8IAMCWYAz5gFUTybbE/kP6nxUpie7LJ16z/0n7Af6z+eB60/Mh+5vrS+lX/M+oR/dP851k3oAeW97JX9p/59Df6LfZqg13R/vvODwp4AX47/POAVAF9Yv9v4cutIrK0AP0Z6JGhX6g9hH+a/3L/p9jg3p3VlOR3hSA85iMX0d+0YtvaBVHlQXg7JZRRPYj5ISdqYZzRuy7ft9ZbCbFgKKx8+jn/cNXPbMqY5o4acRWcw2I+BQH96G/mLFBaKP5zyMmy8VoXJi9E/iaiZ+DJeOwYfzbN/kflvhk6ClgZ/4x1aQsrQ6FlSJf1zQxCOu6PFKMl+x9K35JMXJGOejMyi+GS82wWmg9iIqofk4wFj7cs3JG1GbqplJ9v/4tEjh/123RB63liQ2If+/2eKD6c7FK/P/8otU1pFUH8k1xL3P+/kPkxP/dmWlniG9rG98m/0L07xQE7PaqoIToB12cLPVgT63FrHcHAdg3eLujetn/9VydecRcd6ZQMRb9P3e1hY0+t6Zo2WO7RHXuVVQtNyMh7tggg9fGQZY9gz1TEAAP79MERWfvjR/GZkkPNxaABzfDO2TYQuYLuPxrxMImg8WpnU2CkkNpyC3BfS749XfFFqTT4AItI6N/H3ex2qe5/5EoUe4UzBLx7Fldeosl543w5/crxdMVpXe1vP/Wqj+Noism0atpE2Ml2rgtQ7SCazId1GpFUjgGv2dFs0j91PAkICXW6MNC+PT0iQHDfK35LqKHy5ZhFAnkC9NZcEqpaLOSCFM6vHCKUMdE6YzkP5cE1uk8Q7aB+O2sCDRxW5wHIqrR3YXn9HTVCAejiicnkxWlWrNyJ3D3Pytcbg37ejEB/8HqZDwsbMpPMiX2VqYMe0BEOQBSqAxBKUpq2+a+XF25+jyD38tJKT3ZlZ1AbXCNmC4dzn5qfqNC4tVV02pjaSj6bghbm9g7rYcbrCMkI4z6HI4uvLHQOpiMbcwp1pTJVYlZ76WWsj4TZgeMo4Jnz/OuOq+4gSoULTRSKkiwLb8oZurvi2gNQA/2gjc+t8RKMRZTVhcyEaJ48NQcajNhbLL+AphDQ109DBD8JWlJHgnnryjKsD1E31nub8Xvq4uzyn97VUFXQeWTWfGOELUmBsH9fPJ9mnAQBGTgXJT5D+frD/0rAa9CYE6qzLedEjG2PoCl15TGSv8Zrtj+LDu9/28ZL2AycW4gK3GMHUSt7UIVr5enZpOE/4WCR/IRZdkTAGSHFjNn71yDM3/KcvV7ASLxuNbwcPKdL0LfHyYeosTNu79qxPDMFRXm1BaxW3flctzr34lfoZRKsk1dep5RQkWQ5HssV/KZJKzfgFcRksgYDH5AaPXWVzTnls+YbEHwk9nKP6s3lYxcRMuvMRpggzlypX0fcLOWNpspcnmPKu0KaO7rscDp/5zRblcBTIT36W3/t8Z8y5EHPQvJ+QPo++0ojVqmoW6QT5gr//igEMA9RZlrMjHjYIrJvFPbPElFgT6mNxfOaCs+adNz4EpVD+dhRJ+IFcRIsaPpRZyuyW/1ukpPy169V6VORTf8m/he+WbppEcBb4b5mkn7W+SSu60F+NIkFRRNDkbgg94qSmfH8bDQJC4pBlo84BC82+Od2nbDjzU0D/vuy+8CF/d3idocV6O8VLv0UM6jU23vY8zmI47b8qQ58us2AO2kEryUVSbNBcPCUd7GMhPqAXv85zWACB/BJQ3FRFLXo56UxgnfVMaDxVqPTX91EkmvxzPilNEjTxkxpWeab7swNH8KASWWWrDmFkqePwCwXNp2ctVH8vKso2pK6VPMke2PEiVpgi1k8Pu2V9p6pUAl6Ffos+mErHn7oaEFNEtsHD1ODkI84nJ3qQlJa7ljWDaGqJS5OZaLFWC/PNUhmSomylYVjovlYEfkrqc8yryfEzExHcZhhs5ii5P/AETFIe3NCpcEo7P8VPt6obA1cTZJKv1i8NHeyDkWbiUItMdyRceRupU9WVk2Rj2y1yOw/0OWxVnKA3c97vPG1x69xk93sw1q+33KRziIzrdxN9xPNwCOOFVCDgsfbbwEUmtJ/htTVsLbEYG9n9XDzi9p2tpW0blEAg3iu5QZbrtSQ95XbizLNb+TbOpXDqYrrHgwDSrEioY95DSoROQ4iYxxSMlmXrWwbNplK2ZuBV3sthGbZ4W2AV2dVywFtyRdXh0zxEqdUrnRtZ2xGYTkYuvD9Zo2dwp2AJQq3okkkAG/uIp7X7PE8X+9rEXsydikTdN5/BVgqcsa6BOeHBJ+8eCMZ14emjl0+ZTlfZlLcSDDjcV0Rg4OzXWmFrX2bqk9+FpG1dwk0/urTOu8o0JzH51sT/YUxEEcqVxMxYQuBnm4Dex80ftT9rBlweU4Wk3gD/wrRhoBKv/b7PiqD2wvd7DvP6vQ9jYG2GU1VuSh1tqk231KkPWWk3NQJIp+RK9Z/twk926lhVdjNk2XrvxID48LBxN8tVxWISJqv9S8e/RGRO+vhB2M2ruoYyPcdkVnoofTnZvUf7TloMzTbq/FWGVq72mHiDmIox7B3/tjr1RB3bk2oqhVP7rTc5/eFgRs6YJTZ/4PsQOKhg2/al0F7OorKhRvmTpVjylxTSX3FIHfE/zO/EZdCsblhGk/eMWlibMs1IWk/IbEyBAUc6txhFD+sgTktz5JGPy6OlFwsibbj4kx0bGEnsIF6cqsDnq1bZ+z9a2MXA+cbGcb+UbGElOY/M8KklvQLFHmXQ1zTY9eBa1jRPHhD+kMRgySzXaMLyVHZxaKv1gA792j4E3UcKmrvRYHfPhx9cbDzz0lgPT+xCUj7ZBLrhrGRA7ibqC5LD4Fg3hEUIjXAiZbQuANs6YisA5TWtR2WZ6PE9WkwegL+8c0vRn7PMv9WlmhEV1H+xLNN+RqXxluLy0HG1I8U6ejH3fZKIchuLRQh6SYhyPG/OicTHjYWi+lRoTyr3QcRaotG1sEpB13TirP+oxi6g5YcCgbIbJNHhbQYHtLZmEV4CnZzULBzuax5kAuxOrTHnx10ZVhKB+1lroxYuKl9ff2/L5/H5/4PH0R45y8mrAccTS8uTqSBQG5Y3OgdmtH3SOKdTvlPsf8TJfeqt+0wFxD8Akq0ky3vuAe9MhBifjgoSNhkF/bFEmrhorhY7260bjvtf4iSmuYRDhFjm0DQvkPtfI1IDwNRd/SuhdtGUy6QY5vmQaRtBM9dkYey9G9zOFjq3+um1NXnOCZw+Uv7YZUbrLC2GZiXi08l7P9qvVBvKPAyI0g7Jjy79nd74rmz3CVBs/ufhEjCLGFGQuM4XmltZO97tz2I7yOOSP0I8iu0ggn/N2aEHnm8yCrdJFT2ldvKRVZmeksZqM5RvgM8pnc+dbPB19Hj6kIDVpvq2kLdUmDUzhYLBdC+giBEFRbVI+mLTZ3tirk9MHDGuejkq+7aCkGfjFWvRarn0ZxwlBTcD32RPEZ6zJUm66iUkLNIA7v3uPIyVQjd4kwC3WyozWvW97gp0TvrMIpuQmf5uFjDXF8ScxHGaOdYmucTE6QR3/YAqaqZ0+SCbMD69b0YlwaUWYw3Nbq/1VZXuw29ZJ4zcbK8YgKc92ccNjMGMQ4INif51nsq5RRaJWST7bz9+Cgq+i9lBdy3BKf24btKBAczjJwB2+q/k/MU3jhlgpOCwJc5AWETRCC3zcVvT13AhUtZp2V/l3qdFessTMMkf35EV9EEIg0Js5SSPsx/SXLOayLu83GWQ4WO/2szhzbIOCWiwFuwQRREb1S7QJW7/eno62+0rqJ3f4ge8omJ4jKiSKxEhx4pY/XeIPJxFvFQGiNlGf2w4uHy20PftYzI5bcvtYqW4xxXOZpoF8DiStAA1Hoe2BVkQiL2XeL8DXpvVh7JMU1FlkWgpuTNM90Jq9rNK43Mw+SEm3EklXxfem0fIknPularHPS4dAfHLA5xboXGwLv7Jc1Dmxisf6SCFvPmQJJYzFGOC6dvSKJLzR8LLdEG+QDVtT43mSdBtOqI8AEj845Ao3p9W9jKprC051N4aV4lHBOmfYgAxAE3Ylh1MDr/k54ixlPetYeLyw0JaQ6k23CC6YjtrAOrbo+zWjqYLBeIP0F9a/ITAIDYXCbnP6JitoHWHN0/X/wmdKL9aPuAZNDIzy+lAWw/q3AwVF2rPSQSLSJzfPUWrgCfj+FrS5TlfFNVncZxtcrwvjzw3OtStttMduTu37vDvFsHVqLrgH9OJSlh3ySLZ/hioJl7X8eWadA123S4I1N+eP9PTfWDTyNjkUSCTHZ8vNWFG45OzNsyrl37WWOZ0Uje+Rg7R7Fb9UtoK3pxPD8Vbm0xq4k/I+3ZpJWsJq/nHwOvYImA8Hsedva8gxPk/dboOfZK9A21B/53lyrBBfkzw8ckdVqXfzmFCB8FabbDkUQHiZwDaD3qqkEJlRAiK1hO8EY+GwIj43/dZS5tUwl9HH37QFvTpZt8TUIHShr/cGQqX0IqXoOJiHbEmZK8+MoQz3JaAAcStHNq1LOgjIH8Dz1UEwWnIovncZb+UzMM2vdmrXMAAAAA=" />
+    <title>Find and Replace | DENORIVA</title>
+    <link rel="canonical" href="https://denoriva.tech/tools/find-and-replace/" />
+    <style>
+      /* ============================================================
+         DENORIVA tool design system — shared by every tool page.
+         Dark default, warm cream day theme, one gold accent.
+         ============================================================ */
+      :root {
+        --gold: #d9b64a;
+        --gold-bright: #f7e08e;
+        --gold-deep: #b8862b;
+        --gold-gradient: linear-gradient(100deg, #c99b3f 0%, #f7e08e 45%, #d9b64a 75%, #b8862b 100%);
+        --on-gold: #1a1405;
+        --radius: 16px;
+        --radius-sm: 14px;
+        color-scheme: dark;
+        --bg: #050505;
+        --panel: #0d0d0b;
+        --panel-soft: #141310;
+        --text: #f5efe0;
+        --muted: #a99f88;
+        --placeholder: #7d7460;
+        --border: rgba(217, 182, 74, 0.42);
+        --border-soft: rgba(217, 182, 74, 0.28);
+        --glow: rgba(217, 182, 74, 0.10);
+        --shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+        --gold-shadow: 0 10px 28px rgba(217, 182, 74, 0.22);
+        --toast-bg: #f7e08e;
+        --toast-text: #1a1405;
+        --gold-text: #d9b64a;
+      }
+      /* Day theme: website sets data-theme="day"/"light" on <html>;
+         standalone file follows the phone light/dark setting. */
+      html[data-theme="day"], html[data-theme="light"] {
+        color-scheme: light;
+        --bg: #fff8ec;
+        --panel: #fffdf7;
+        --panel-soft: #fffaf0;
+        --text: #221c10;
+        --muted: #6f5c39;
+        --placeholder: #77643f;
+        --border: rgba(185, 138, 46, 0.45);
+        --border-soft: rgba(185, 138, 46, 0.30);
+        --glow: rgba(217, 182, 74, 0.16);
+        --shadow: 0 18px 44px rgba(160, 120, 40, 0.14);
+        --gold-shadow: 0 10px 28px rgba(185, 138, 46, 0.28);
+        --toast-bg: #221c10;
+        --toast-text: #fff8ec;
+        --gold-text: #85600f;
+      }
+      @media (prefers-color-scheme: light) {
+        html:not([data-theme]) {
+          color-scheme: light;
+          --bg: #fff8ec;
+          --panel: #fffdf7;
+          --panel-soft: #fffaf0;
+          --text: #221c10;
+          --muted: #6f5c39;
+          --placeholder: #77643f;
+          --border: rgba(185, 138, 46, 0.45);
+          --border-soft: rgba(185, 138, 46, 0.30);
+          --glow: rgba(217, 182, 74, 0.16);
+          --shadow: 0 18px 44px rgba(160, 120, 40, 0.14);
+          --gold-shadow: 0 10px 28px rgba(185, 138, 46, 0.28);
+          --toast-bg: #221c10;
+          --toast-text: #fff8ec;
+          --gold-text: #85600f;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html {
+        -webkit-text-size-adjust: 100%;
+        height: 100%;
+        overflow: hidden;
+        overscroll-behavior: none;
+      }
+      body {
+        margin: 0;
+        height: 100dvh;
+        overflow: hidden;
+        overscroll-behavior: none;
+        background:
+          radial-gradient(560px 340px at 50% -90px, var(--glow), transparent 70%),
+          var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        transition: background-color 0.25s ease, color 0.25s ease;
+      }
+      button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      button:focus-visible, textarea:focus-visible, input:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
+      }
+
+      /* One screen, never scrolls: fixed rows keep their size,
+         the two text boxes grow/shrink to fill what is left. */
+      .tool {
+        max-width: 580px;
+        height: 100%;
+        margin: 0 auto;
+        padding: max(14px, env(safe-area-inset-top, 0px)) 18px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .head, .fields, .chips, .main-btn, .output-head, .stats, .actions { flex: 0 0 auto; }
+
+      /* Header */
+      .head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .crown-box {
+        flex: 0 0 auto;
+        width: 48px;
+        height: 48px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        background: #01051e;
+        box-shadow: var(--shadow);
+      }
+      .crown-box img { width: 100%; height: 100%; display: block; object-fit: cover; }
+      .title-wrap { flex: 1 1 auto; min-width: 0; }
+      h1 {
+        margin: 0;
+        font-size: clamp(21px, 6.4vw, 34px);
+        line-height: 1.08;
+        font-weight: 750;
+        letter-spacing: -0.02em;
+      }
+      .brand {
+        margin-top: 3px;
+      }
+      .brand span {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        white-space: nowrap;
+        color: var(--gold-text);
+      }
+
+      /* Text areas: the only flexible rows. Long text scrolls
+         inside the box, never the page. */
+      .input-wrap {
+        position: relative;
+        flex: 1 1 0;
+        min-height: 44px;
+      }
+      textarea {
+        display: block;
+        width: 100%;
+        margin: 0;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--panel);
+        color: var(--text);
+        font: inherit;
+        font-size: 17px;
+        line-height: 1.5;
+        padding: 14px 16px;
+        resize: none;
+        min-height: 0;
+        overflow-y: auto;
+        caret-color: var(--gold);
+        box-shadow: var(--shadow);
+        transition: background-color 0.25s ease, border-color 0.25s ease;
+      }
+      textarea::placeholder, input::placeholder { color: var(--placeholder); }
+      /* Bottom padding reserves room for the Paste button, so the
+         last line never runs under it. */
+      #input { height: 100%; min-height: 0; padding-bottom: 52px; scroll-padding-bottom: 52px; }
+      #output { flex: 1.12 1 0; min-height: 44px; }
+      .paste-btn {
+        position: absolute;
+        right: 6px;
+        bottom: 2px;
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 12px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--panel);
+        color: var(--gold-text);
+        font-size: 15px;
+        font-weight: 550;
+      }
+      .paste-btn svg { width: 18px; height: 18px; display: block; }
+      .paste-btn:active { background: var(--panel-soft); }
+
+      /* Find / Replace fields, side by side. */
+      .fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+      }
+      .fields input {
+        width: 100%;
+        min-width: 0;
+        min-height: 48px;
+        margin: 0;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: var(--panel);
+        color: var(--text);
+        font: inherit;
+        font-size: 16px;
+        padding: 10px 14px;
+        caret-color: var(--gold);
+        box-shadow: var(--shadow);
+        transition: background-color 0.25s ease, border-color 0.25s ease;
+      }
+
+      /* Option chips: gold when on. */
+      .chips {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+      }
+      .chip {
+        min-height: 48px;
+        padding: 8px 6px;
+        border: 1px solid var(--border-soft);
+        border-radius: var(--radius-sm);
+        background: var(--panel);
+        color: var(--muted);
+        font-size: 14.5px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+      }
+      .chip[aria-pressed="true"] {
+        border-color: transparent;
+        background: var(--gold-gradient);
+        color: var(--on-gold);
+        box-shadow: var(--gold-shadow);
+      }
+
+      /* Main action */
+      .main-btn {
+        min-height: 52px;
+        border: 0;
+        border-radius: var(--radius);
+        background: var(--gold-gradient);
+        color: var(--on-gold);
+        box-shadow: var(--gold-shadow);
+        font-size: 16px;
+        font-weight: 680;
+        padding: 10px 4px;
+        white-space: nowrap;
+      }
+      .main-btn:active, .copy-btn:active { filter: brightness(0.96); }
+
+      /* Output */
+      .output-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 2px 2px 0;
+      }
+      .output-head h2 {
+        margin: 0;
+        font-size: 17px;
+        line-height: 1.2;
+        font-weight: 650;
+      }
+      .output-head svg {
+        width: 21px;
+        height: 21px;
+        display: block;
+        color: var(--gold-text);
+      }
+
+      /* Stats */
+      .stats {
+        min-height: 42px;
+        display: flex;
+        align-items: center;
+        font-size: 14.5px;
+        line-height: 1.35;
+        color: var(--muted);
+      }
+      .stats .gold { color: var(--gold-text); font-weight: 700; }
+
+      /* Bottom actions */
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .copy-btn, .clear-btn {
+        min-height: 54px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--radius);
+        font-size: 16px;
+        font-weight: 680;
+        padding: 10px 4px;
+        white-space: nowrap;
+      }
+      .copy-btn {
+        border: 0;
+        background: var(--gold-gradient);
+        color: var(--on-gold);
+        box-shadow: var(--gold-shadow);
+      }
+      .clear-btn {
+        border: 1px solid var(--border);
+        background: var(--panel);
+        color: var(--text);
+      }
+
+      /* Screen-reader-only live region: announced, never shown. */
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        clip-path: inset(50%);
+        border: 0;
+        white-space: nowrap;
+      }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translate(-50%, 16px);
+        max-width: calc(100vw - 40px);
+        padding: 12px 18px;
+        border-radius: 999px;
+        background: var(--toast-bg);
+        color: var(--toast-text);
+        font-size: 15px;
+        font-weight: 600;
+        text-align: center;
+        box-shadow: var(--shadow);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.22s ease, transform 0.22s ease;
+        z-index: 10;
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+      @media (max-width: 400px) {
+        .tool { padding-left: 16px; padding-right: 16px; gap: 9px; }
+        .head { gap: 11px; }
+      }
+      /* Short viewport (small phone, or keyboard open): tighten
+         every fixed row so both boxes stay usable and the bottom
+         buttons never leave the screen. Buttons stay 48px min. */
+      @media (max-height: 580px) {
+        .tool {
+          padding-top: max(8px, env(safe-area-inset-top, 0px));
+          padding-bottom: 8px;
+          gap: 6px;
+        }
+        h1 { font-size: clamp(19px, 5.8vw, 28px); }
+        .brand { margin-top: 1px; }
+        .brand span { font-size: 10px; }
+        .main-btn { min-height: 48px; }
+        .output-head h2 { font-size: 16px; }
+        .output-head svg { width: 18px; height: 18px; }
+        .stats { min-height: 38px; font-size: 13px; }
+        .copy-btn, .clear-btn { min-height: 48px; font-size: 15px; padding: 8px 4px; }
+        textarea { padding: 11px 14px; }
+        /* Keep the full 52px reserve: the Paste button sits in
+           that space, so the last line never runs under it. */
+        #input { padding-bottom: 52px; }
+      }
+      /* Extremely short screens: 48px buttons plus usable boxes
+         cannot fit, so the page scrolls instead of clipping.
+         Normal phones (360x640 and up) stay scroll-free. */
+      @media (max-height: 460px) {
+        html, body { overflow-y: auto; }
+        body { height: auto; min-height: 100dvh; }
+        .tool { height: auto; min-height: 100dvh; }
+        .input-wrap { flex: 0 0 auto; height: 96px; }
+        #output { flex: 0 0 auto; height: 96px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="tool">
+      <header class="head">
+        <div class="crown-box">
+          <img src="data:image/webp;base64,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" alt="DENORIVA crown logo" width="48" height="48" />
+        </div>
+        <div class="title-wrap">
+          <h1>Find and Replace</h1>
+          <div class="brand"><span>Powered by DENORIVA</span></div>
+        </div>
+      </header>
+
+      <div class="input-wrap">
+        <textarea id="input" aria-label="Your text" placeholder="Paste your text here..." autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+        <button class="paste-btn" id="pasteBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5.5" y="4.5" width="13" height="16.5" rx="2" />
+            <path d="M9.5 4.5a2.5 2.5 0 0 1 5 0M9.5 11h5M9.5 14.5h5" />
+          </svg>
+          Paste
+        </button>
+      </div>
+
+      <div class="fields">
+        <input id="find" type="text" aria-label="Find word" placeholder="Find word" autocomplete="off" autocapitalize="off" spellcheck="false" />
+        <input id="replace" type="text" aria-label="Replace with" placeholder="Replace with" autocomplete="off" autocapitalize="off" spellcheck="false" />
+      </div>
+
+      <div class="chips" role="group" aria-label="Options">
+        <button class="chip" id="matchCaseChip" type="button" aria-pressed="false">Match capital/small</button>
+        <button class="chip" id="wholeWordChip" type="button" aria-pressed="false">Whole word only</button>
+      </div>
+
+      <button class="main-btn" id="replaceAllBtn" type="button">Replace All</button>
+
+      <div class="output-head">
+        <h2 id="outputLabel">Output</h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 3.5h8L19 8.5v12H6v-17Z" />
+          <path d="M13.8 3.5v5.2H19M9 13h6M9 16.5h6" />
+        </svg>
+      </div>
+      <textarea id="output" aria-labelledby="outputLabel" aria-describedby="stats" readonly autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="actions">
+        <button class="copy-btn" id="copyBtn" type="button"><span id="copyLabel">Copy</span></button>
+        <button class="clear-btn" id="clearBtn" type="button"><span id="clearLabel">Clear</span></button>
+      </div>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="sr-only" id="srStatus" role="status" aria-live="polite"></div>
+
+    <script id="app-script">
+      "use strict";
+
+      /* ================= Engine (pure, reusable) ================= */
+
+      /* A word character is a letter, a number or underscore,
+         in any language. Checked by code point so emoji and
+         other pairs outside the basic set read correctly. */
+      var WORD_CHAR = /[\p{L}\p{N}_]/u;
+      /* The character at an index, or "" when there is none.
+         An unpaired surrogate half (broken pasted text) reads
+         as itself, never a RangeError: fromCodePoint only
+         ever receives a validated in-range code point. */
+      function charAt(text, index) {
+        if (index < 0 || index >= text.length) return "";
+        var code = text.codePointAt(index);
+        if (code === undefined || code < 0 || code > 0x10ffff) return "";
+        if (code >= 0xd800 && code <= 0xdfff) return text.charAt(index);
+        return String.fromCodePoint(code);
+      }
+      function isWordCharBefore(text, index) {
+        if (index <= 0) return false;
+        var start = index - 1;
+        var code = text.charCodeAt(start);
+        /* Low half of a pair: step back to the pair start,
+           unless that high half is itself unpaired. */
+        if (code >= 0xdc00 && code <= 0xdfff && start > 0) {
+          var high = text.charCodeAt(start - 1);
+          if (high >= 0xd800 && high <= 0xdbff) start--;
+        }
+        return WORD_CHAR.test(charAt(text, start));
+      }
+      function isWordCharAt(text, index) {
+        if (index >= text.length) return false;
+        return WORD_CHAR.test(charAt(text, index));
+      }
+
+      /* Plain text find and replace, never a pattern: the find
+         text matches itself only ("a.b" never matches "aXb")
+         and the replacement goes in exactly as typed ("$5"
+         stays "$5"). Matches never overlap and run left to
+         right, so "aaa" with find "aa" replaces once.
+         matchCase off ignores capital/small. wholeWord on
+         needs a non-word character (or the text edge) on both
+         sides, so "cat" skips "cats" and "cat1" but matches
+         in "cat," and "(cat)". An empty replacement deletes
+         the matches. Line breaks and emoji pass through. */
+      function findReplace(text, find, replacement, matchCase, wholeWord) {
+        if (!text.length || !find.length) {
+          return { output: text, count: 0 };
+        }
+        var haystack = text;
+        var needle = find;
+        if (!matchCase) {
+          var lowerText = text.toLowerCase();
+          var lowerFind = find.toLowerCase();
+          /* Lower-casing keeps the length for nearly every
+             character, so positions line up one to one. The
+             rare characters that grow when lowered (like the
+             dotted capital I) take the slow exact path below,
+             comparing each spot on its own. */
+          if (lowerText.length === text.length &&
+              lowerFind.length === find.length) {
+            haystack = lowerText;
+            needle = lowerFind;
+          } else {
+            return findReplaceSlow(text, find, replacement, wholeWord);
+          }
+        }
+        var parts = [];
+        var count = 0;
+        var pos = 0;
+        var last = 0;
+        while (pos <= haystack.length - needle.length) {
+          var at = haystack.indexOf(needle, pos);
+          if (at === -1) break;
+          if (wholeWord &&
+              (isWordCharBefore(text, at) ||
+               isWordCharAt(text, at + needle.length))) {
+            pos = at + 1;
+            continue;
+          }
+          parts.push(text.slice(last, at), replacement);
+          count++;
+          pos = at + needle.length;
+          last = pos;
+        }
+        if (!count) return { output: text, count: 0 };
+        parts.push(text.slice(last));
+        return { output: parts.join(""), count: count };
+      }
+
+      /* Exact path for text whose lower-case form changes
+         length: lower-case character by character and keep a
+         map back to the original positions, so a match in the
+         lowered text lands on whole original characters. Only
+         reached with those rare characters, never plain text. */
+      function findReplaceSlow(text, find, replacement, wholeWord) {
+        var lowerFind = find.toLowerCase();
+        var lowered = "";
+        var startOf = []; /* lowered index -> original index */
+        var boundary = {}; /* lowered indexes at character edges */
+        for (var i = 0; i < text.length;) {
+          var ch = charAt(text, i);
+          var low = ch.toLowerCase();
+          boundary[lowered.length] = true;
+          for (var j = 0; j < low.length; j++) startOf.push(i);
+          lowered += low;
+          i += ch.length;
+        }
+        boundary[lowered.length] = true;
+        startOf.push(text.length);
+        var parts = [];
+        var count = 0;
+        var pos = 0;
+        var last = 0;
+        while (pos <= lowered.length - lowerFind.length) {
+          var at = lowered.indexOf(lowerFind, pos);
+          if (at === -1) break;
+          var end = at + lowerFind.length;
+          var origStart = startOf[at];
+          var origEnd = startOf[end];
+          if (!boundary[at] || !boundary[end] ||
+              (wholeWord &&
+               (isWordCharBefore(text, origStart) ||
+                isWordCharAt(text, origEnd)))) {
+            pos = at + 1;
+            continue;
+          }
+          parts.push(text.slice(last, origStart), replacement);
+          count++;
+          pos = end;
+          last = origEnd;
+        }
+        if (!count) return { output: text, count: 0 };
+        parts.push(text.slice(last));
+        return { output: parts.join(""), count: count };
+      }
+
+      if (typeof module !== "undefined" && module.exports) {
+        module.exports = { findReplace: findReplace };
+      }
+
+      /* ================= Page wiring ================= */
+
+      var inputEl = typeof document !== "undefined"
+        ? document.getElementById("input") : null;
+      if (inputEl) {
+        var outputEl = document.getElementById("output");
+        var findEl = document.getElementById("find");
+        var replaceEl = document.getElementById("replace");
+        var statsEl = document.getElementById("stats");
+        var toastEl = document.getElementById("toast");
+        var srStatus = document.getElementById("srStatus");
+        var copyLabel = document.getElementById("copyLabel");
+        var clearBtn = document.getElementById("clearBtn");
+        var clearLabel = document.getElementById("clearLabel");
+        var matchCaseChip = document.getElementById("matchCaseChip");
+        var wholeWordChip = document.getElementById("wholeWordChip");
+
+        var matchCase = false;
+        var wholeWord = false;
+        var currentStats = { count: 0, noMatches: false };
+        var toastTimer = null;
+        var copyTimer = null;
+        var copyGeneration = 0;
+        var undoTimer = null;
+        var undoSnapshot = null;
+
+        function showToast(message) {
+          toastEl.textContent = message;
+          toastEl.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toastEl.classList.remove("show");
+          }, 2400);
+        }
+
+        function announce(message) {
+          srStatus.textContent = "";
+          requestAnimationFrame(function () {
+            srStatus.textContent = message;
+          });
+        }
+
+        function renderStats(count, noMatches) {
+          currentStats = { count: count, noMatches: noMatches };
+          var line = document.createElement("div");
+          if (noMatches) {
+            line.textContent = "No matches found";
+          } else {
+            var gold = document.createElement("span");
+            gold.className = "gold";
+            gold.textContent = String(count);
+            line.appendChild(document.createTextNode("Replacements: "));
+            line.appendChild(gold);
+          }
+          statsEl.textContent = "";
+          statsEl.appendChild(line);
+        }
+
+        function resetCopyLabel() {
+          /* Any edit retires a pending copy: its late reply must
+             not relabel the button for text it never copied. */
+          copyGeneration++;
+          clearTimeout(copyTimer);
+          copyLabel.textContent = "Copy";
+        }
+
+        function cancelUndo() {
+          if (undoSnapshot === null) return;
+          clearTimeout(undoTimer);
+          undoSnapshot = null;
+          clearLabel.textContent = "Clear";
+        }
+
+        /* Typing or an option change makes any output stale:
+           clear output and stats, cancel Undo and Copied. */
+        function invalidate() {
+          cancelUndo();
+          resetCopyLabel();
+          outputEl.value = "";
+          renderStats(0, false);
+        }
+
+        function setOptions(nextMatchCase, nextWholeWord) {
+          matchCase = nextMatchCase;
+          wholeWord = nextWholeWord;
+          matchCaseChip.setAttribute("aria-pressed", String(matchCase));
+          wholeWordChip.setAttribute("aria-pressed", String(wholeWord));
+        }
+
+        matchCaseChip.addEventListener("click", function () {
+          setOptions(!matchCase, wholeWord);
+          invalidate();
+        });
+        wholeWordChip.addEventListener("click", function () {
+          setOptions(matchCase, !wholeWord);
+          invalidate();
+        });
+
+        document.getElementById("pasteBtn").addEventListener("click", function () {
+          function fallback() {
+            inputEl.focus();
+            showToast("Tap box and paste");
+          }
+          if (!navigator.clipboard || !navigator.clipboard.readText) {
+            fallback();
+            return;
+          }
+          navigator.clipboard.readText().then(function (clip) {
+            if (!clip) { fallback(); return; }
+            var start = inputEl.selectionStart || 0;
+            var end = inputEl.selectionEnd || 0;
+            inputEl.value = inputEl.value.slice(0, start) + clip + inputEl.value.slice(end);
+            inputEl.focus();
+            var pos = start + clip.length;
+            try { inputEl.setSelectionRange(pos, pos); } catch (e) { /* older browser */ }
+            invalidate();
+          }).catch(fallback);
+        });
+
+        document.getElementById("replaceAllBtn").addEventListener("click", function () {
+          if (!inputEl.value.length || !findEl.value.length) return;
+          var result = findReplace(
+            inputEl.value, findEl.value, replaceEl.value,
+            matchCase, wholeWord
+          );
+          outputEl.value = result.output;
+          resetCopyLabel();
+          renderStats(result.count, result.count === 0);
+          announce(result.count === 0
+            ? "No matches found."
+            : "Replacements: " + result.count + ".");
+        });
+
+        document.getElementById("copyBtn").addEventListener("click", function () {
+          if (!outputEl.value.length) return;
+          var generation = ++copyGeneration;
+          var text = outputEl.value;
+          function done() {
+            if (generation !== copyGeneration) return;
+            copyLabel.textContent = "Copied";
+            announce("Text copied.");
+            clearTimeout(copyTimer);
+            copyTimer = setTimeout(function () {
+              copyLabel.textContent = "Copy";
+            }, 2000);
+          }
+          function fallbackCopy() {
+            if (generation !== copyGeneration) return;
+            var helper = document.createElement("textarea");
+            helper.value = text;
+            helper.setAttribute("readonly", "");
+            helper.style.position = "fixed";
+            helper.style.opacity = "0";
+            document.body.appendChild(helper);
+            helper.focus();
+            helper.select();
+            var ok = false;
+            try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+            document.body.removeChild(helper);
+            if (ok) {
+              done();
+            } else {
+              resetCopyLabel();
+              showToast("Select output and copy");
+            }
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
+        });
+
+        clearBtn.addEventListener("click", function () {
+          if (undoSnapshot !== null) {
+            var snap = undoSnapshot;
+            cancelUndo();
+            inputEl.value = snap.input;
+            findEl.value = snap.find;
+            replaceEl.value = snap.replace;
+            outputEl.value = snap.output;
+            setOptions(snap.matchCase, snap.wholeWord);
+            renderStats(snap.stats.count, snap.stats.noMatches);
+            resetCopyLabel();
+            announce("Text restored.");
+            inputEl.focus();
+            return;
+          }
+          var isDefault = !matchCase && !wholeWord;
+          if (!inputEl.value.length && !findEl.value.length &&
+              !replaceEl.value.length && !outputEl.value.length &&
+              isDefault) return;
+          undoSnapshot = {
+            input: inputEl.value,
+            find: findEl.value,
+            replace: replaceEl.value,
+            output: outputEl.value,
+            matchCase: matchCase,
+            wholeWord: wholeWord,
+            stats: {
+              count: currentStats.count,
+              noMatches: currentStats.noMatches
+            }
+          };
+          inputEl.value = "";
+          findEl.value = "";
+          replaceEl.value = "";
+          outputEl.value = "";
+          setOptions(false, false);
+          renderStats(0, false);
+          resetCopyLabel();
+          clearLabel.textContent = "Undo";
+          announce("Cleared. Undo is available.");
+          clearTimeout(undoTimer);
+          undoTimer = setTimeout(cancelUndo, 5000);
+          inputEl.focus();
+        });
+
+        inputEl.addEventListener("input", invalidate);
+        findEl.addEventListener("input", invalidate);
+        replaceEl.addEventListener("input", invalidate);
+
+        renderStats(0, false);
+      }
+    </script>
+  </body>
+</html>
