@@ -9,13 +9,26 @@
     var enc = encodeURIComponent;
     var style = document.createElement('style');
     style.textContent =
-      '.dn-share{max-width:760px;margin:26px auto;padding:16px 18px;box-sizing:border-box;width:calc(100% - 32px);font:15px/1.5 system-ui,sans-serif}' +
-      '.dn-share h2{font-size:1rem;margin:0 0 10px}' +
-      '.dn-share .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}' +
-      '.dn-share a,.dn-share button{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:9px 10px;white-space:nowrap;border-radius:999px;border:1px solid rgba(128,128,128,.5);background:transparent;color:inherit;text-decoration:none;font:600 14px system-ui,sans-serif;cursor:pointer}' +
-      '.dn-share a:hover,.dn-share button:hover{border-color:#22D3EE}' +
-      '.dn-share .msg{font-size:13px;opacity:.8;margin-left:4px}';
+      '.dn-share{max-width:760px;margin:26px auto;padding:0 16px;box-sizing:border-box;width:100%;font:16px/1.6 Inter,system-ui,sans-serif}' +
+      '.dn-share h2{font-family:\'Bricolage Grotesque\',Inter,sans-serif;font-size:1.6rem;font-weight:700;letter-spacing:-.02em;margin:34px 0 14px}' +
+      '.dn-share .row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}' +
+      '@media(min-width:700px){.dn-share .row{grid-template-columns:repeat(4,1fr)}}' +
+      '.dn-share a,.dn-share button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;min-height:48px;padding:8px 14px;box-sizing:border-box;white-space:nowrap;border-radius:999px;border:1px solid rgba(120,170,255,.22);background:rgba(15,23,52,.62);backdrop-filter:blur(8px) saturate(1.3);-webkit-backdrop-filter:blur(8px) saturate(1.3);color:inherit;text-decoration:none;font:600 .9rem Inter,system-ui,sans-serif;cursor:pointer}' +
+      'html[data-theme="light"] .dn-share a,html[data-theme="light"] .dn-share button{background:rgba(255,255,255,.72);border-color:#E2E8F0}' +
+      '.dn-share a:hover,.dn-share button:hover{border-color:rgba(34,211,238,.7)}' +
+      '.dn-share svg{width:18px;height:18px;flex:none;fill:currentColor}' +
+      '.dn-share .msg{font-size:.8rem;opacity:.8}';
     document.head.appendChild(style);
+
+    var ICONS = {
+      share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.1c-.8 0-1.5.3-2 .8L8.9 12.7a3.3 3.3 0 0 0 0-1.4l7-4.1a3 3 0 1 0-.9-1.7l-7 4.1a3 3 0 1 0 0 4.8l7.1 4.2a2.9 2.9 0 1 0 2.9-2.5z"/></svg>',
+      copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>',
+      whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>',
+      x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.3 22h-6.3l-4.9-6.4L6.5 22H3.4l7.3-8.3L1 2h6.5l4.4 5.9L18.9 2zm-1.1 18h1.7L7.6 3.9H5.7L17.8 20z"/></svg>',
+      facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>',
+      telegram: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.6 13.5 3.1 12.1c-1-.3-1-1 .2-1.4l17.6-6.8c.8-.3 1.5.2 1 1.7z"/></svg>',
+      email: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5zm10 7.3L3.2 6h17.6L12 12.3z"/></svg>'
+    };
     var box = document.createElement('section');
     box.className = 'dn-share';
     box.setAttribute('aria-label', 'Share this page');
@@ -27,11 +40,11 @@
       ['Email', 'mailto:?subject=' + enc(text) + '&body=' + enc(text + '\n' + url)]
     ];
     var html = '<h2>Share this page</h2><div class="row">';
-    if (navigator.share) html += '<button type="button" data-dn-native>Share…</button>';
-    html += '<button type="button" data-dn-copy>Copy link</button>';
+    if (navigator.share) html += '<button type="button" data-dn-native>' + ICONS.share + 'Share</button>';
+    html += '<button type="button" data-dn-copy>' + ICONS.copy + 'Copy link</button>';
     links.forEach(function (l) {
       var ext = l[0] === 'Email' ? '' : ' target="_blank" rel="noopener"';
-      html += '<a href="' + l[1] + '"' + ext + ' data-dn-method="' + l[0].toLowerCase() + '">' + l[0] + '</a>';
+      html += '<a href="' + l[1] + '"' + ext + ' data-dn-method="' + l[0].toLowerCase() + '">' + (ICONS[l[0].toLowerCase()] || '') + l[0] + '</a>';
     });
     html += '<span class="msg" role="status"></span></div>';
     box.innerHTML = html;

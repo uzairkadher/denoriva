@@ -294,3 +294,62 @@ footer,.foot,.dn-foot{
 :root[data-theme="light"] .dn-foot{
   background:rgba(255,255,255,.72);
 }
+
+/* --- 20. Homepage UI standard everywhere (24 Dec 2026, Uzair standing order:
+   every section and future page looks like the homepage; no section keeps
+   its own UI; added non-homepage elements removed/restyled to homepage
+   tokens). Full token list: website-audit-2026-12-24/HOMEPAGE-UI-STANDARD.md.
+   This section loads after page inline styles and pulls sub-page drift
+   (solid buttons, pill search, radius-16 cards, solid chips, flex footer)
+   back to exact homepage values. --- */
+body{font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:'Bricolage Grotesque',Inter,sans-serif;line-height:1.1}
+h2{font-size:1.6rem;font-weight:700;letter-spacing:-.02em}
+header .bar{gap:12px}
+.logo{font-size:1.45rem;font-weight:800;letter-spacing:-.02em}
+nav.mainnav a,header nav a{padding:8px 12px;border-radius:999px;font-weight:500}
+.btn,a.btn,button.btn,.play,a.play,.soon{
+  display:inline-block;border:0;padding:12px 22px;border-radius:999px;
+  font-weight:600;color:var(--on-a);background:linear-gradient(90deg,var(--a),var(--b));
+  box-shadow:var(--glow);transition:transform .2s,box-shadow .25s;text-decoration:none}
+.btn:hover,a.btn:hover,button.btn:hover,.play:hover{transform:translateY(-2px)}
+.btn.ghost,a.btn.ghost,button.btn.ghost,.soon{
+  background:transparent;color:var(--text);border:1px solid var(--edge);box-shadow:none}
+.card{border-radius:18px}
+.card .body,.cb{padding:14px 16px 16px}
+.card h3,.cb h3{font-size:1.12rem;font-weight:700;margin:8px 0 6px}
+.card p,.cb p{font-size:.93rem;color:var(--muted)}
+.card .meta,.cb .m{font-size:.8rem;color:var(--muted)}
+.grid{gap:14px}
+.hero{border-radius:26px}
+.news,.panel{border-radius:22px}
+.fact{border-radius:20px}
+.note{border-radius:22px;padding:22px}
+.chip,.badge{padding:3px 11px;border-radius:999px;font-size:.78rem;font-weight:600;
+  color:var(--c,var(--a));border:1px solid var(--c,var(--a));
+  background:color-mix(in srgb,var(--c,var(--a)) 12%,transparent);text-transform:none}
+.chip.space{--c:var(--c-space)}.chip.ocean{--c:var(--c-ocean)}
+.chip.body{--c:var(--c-body)}.chip.animals{--c:var(--c-animals)}
+.chip.earth{--c:var(--c-earth)}.chip.tech{--c:var(--c-tech)}
+.chip.series{--c:#A78BFA}
+input,textarea,select,input[type="search"],input[type="text"]{
+  padding:12px 14px;border-radius:12px;border:1px solid var(--edge);
+  background:color-mix(in srgb,var(--bg) 60%,transparent);color:var(--text);font:inherit}
+input:focus,textarea:focus,select:focus{border-color:var(--a);outline:none;box-shadow:var(--glow)}
+.share a,.share button{padding:8px 14px;border-radius:999px;font-size:.9rem;font-weight:600}
+.follow a{border-radius:14px;padding:12px 8px;min-height:54px;font-weight:600;white-space:nowrap}
+footer{text-align:center;color:var(--muted);font-size:.9rem}
+.foot{justify-content:center;text-align:center}
+.foot .links a,.foot .navlinks a{text-decoration:underline;text-underline-offset:3px}
+/* Invented quote box removed: plain homepage section heading, no box. */
+.coming-quote{background:transparent!important;border:0!important;box-shadow:none!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:8px 16px}
+.coming-quote blockquote{font-size:1.6rem;font-weight:700;letter-spacing:-.02em}
+:root[data-theme="light"] input,:root[data-theme="light"] textarea,
+:root[data-theme="light"] select{background:#fff}
+:root[data-theme="light"] .chip,:root[data-theme="light"] .badge{
+  background:var(--c,var(--a));color:#fff;box-shadow:none}
+/* Share UI equal size (24 Dec 2026): same width/height every button, tidy grid. */
+.share{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.share{grid-template-columns:repeat(4,1fr)}}
+.share a,.share button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;min-height:48px;box-sizing:border-box;white-space:nowrap}
