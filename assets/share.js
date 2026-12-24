@@ -11,8 +11,8 @@
     style.textContent =
       '.dn-share{max-width:760px;margin:26px auto;padding:16px 18px;box-sizing:border-box;width:calc(100% - 32px);font:15px/1.5 system-ui,sans-serif}' +
       '.dn-share h2{font-size:1rem;margin:0 0 10px}' +
-      '.dn-share .row{display:flex;flex-wrap:wrap;gap:10px}' +
-      '.dn-share a,.dn-share button{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid rgba(128,128,128,.5);background:transparent;color:inherit;text-decoration:none;font:600 14px system-ui,sans-serif;cursor:pointer}' +
+      '.dn-share .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}' +
+      '.dn-share a,.dn-share button{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:9px 10px;white-space:nowrap;border-radius:999px;border:1px solid rgba(128,128,128,.5);background:transparent;color:inherit;text-decoration:none;font:600 14px system-ui,sans-serif;cursor:pointer}' +
       '.dn-share a:hover,.dn-share button:hover{border-color:#22D3EE}' +
       '.dn-share .msg{font-size:13px;opacity:.8;margin-left:4px}';
     document.head.appendChild(style);

@@ -226,6 +226,14 @@ input::selection,textarea::selection{background:rgba(34,211,238,.35)}
 .picks-note{color:var(--muted);margin:-8px 0 14px}
 .logo img#logoImg{width:auto;height:38px;max-width:200px;border-radius:8px;object-fit:contain;box-shadow:none}
 footer .logo img{width:auto;height:34px;max-width:190px;object-fit:contain;box-shadow:none}
+/* 24 Dec 2026 audit: text over the busy video background was unreadable;
+   panels/cards/follow buttons get near-solid surfaces, follow buttons even height. */
+.panel,.news,.fact{background:rgba(8,12,32,.9)}
+.card,.hero{background:linear-gradient(135deg,rgba(10,15,40,.88),rgba(10,15,40,.8))}
+.follow a{background:rgba(8,12,32,.88);padding:12px 8px;min-height:54px;white-space:nowrap;font-size:.95rem}
+:root[data-theme="light"] .panel,:root[data-theme="light"] .news,:root[data-theme="light"] .fact,:root[data-theme="light"] .follow a{background:rgba(255,255,255,.94)}
+:root[data-theme="light"] .card,:root[data-theme="light"] .hero{background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,255,255,.85))}
+footer{background:color-mix(in srgb,var(--bg) 88%,transparent)}
 </style>
 <link rel="stylesheet" href="assets/kit.css">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
@@ -375,7 +383,7 @@ function applyLogo(){const im=$('#logoImg');if(im)im.src=document.documentElemen
 const pic=(u,alt)=>u?`<img${u.indexOf('logo-placeholder')>-1?' class="dn-fallback"':''} src="${u}" alt="${escA(alt)}" loading="lazy" decoding=\"async\" width=\"1280\" height=\"720\"${srcsetFor(u)} style="width:100%;height:100%;object-fit:cover;display:block">`:SVG;
 const card=(a,go='article',rv)=>a[4]?`<a class="card s-${a[0]}${rv?' reveal':''}" href="${a[4]}"${a[4].indexOf('http')===0?' target="_blank" rel="noopener"':''}><div class="content"><div class="word"><div class="img">${pic(thumbForArticle(a),a[1])}</div></div><div class="word cb"><span class="badge">${nm(a[0])}</span>${a[6]?`<span class="badge series">${escA(a[6])}</span>`:``}<h3>${a[1]}</h3></div><div class="word cb"><p>${a[2]}</p><span class="m">By Denoriva &middot; ${a[3]} read${a[7]?' &middot; '+a[7].slice(0,10):''}</span></div></div></a>`:`<div class="card s-${a[0]}${rv?' reveal':''}" role="button" tabindex="0" data-go="${go}"><div class="content"><div class="word"><div class="img">${pic(thumbForArticle(a),a[1])}</div></div><div class="word cb"><span class="badge">${nm(a[0])}</span>${a[6]?`<span class="badge series">${escA(a[6])}</span>`:``}<h3>${a[1]}</h3></div><div class="word cb"><p>${a[2]}</p><span class="m">By Denoriva &middot; ${a[3]} read${a[7]?' &middot; '+a[7].slice(0,10):''}</span></div></div></div>`;
 const short=(v,wide,eager,rv)=>{const img=thumbForVideo(v);return `<a class="card short s-${v[0]}${rv?' reveal':''}" href="${v[2]}" target="_blank" rel="noopener"><div class="content"><div class="word"><div class="img">${img?`<img${img.indexOf('logo-placeholder')>-1?' class="dn-fallback"':''} src="${img}" alt="${escA(v[1])}" loading="${eager?'eager':'lazy'}" decoding=\"async\" width=\"720\" height=\"1280\"${srcsetFor(img)} style="width:100%;height:100%;object-fit:${wide?'contain':'cover'};display:block"><span class="play"></span>`:`<span class="play"></span>`}</div></div><div class="word cb"><span class="badge">${nm(v[0])}</span>${v[4]?`<span class="badge series">${escA(v[4])}</span>`:``}<h3>${v[1]}</h3>${v[5]?`<span class="m">${v[5].slice(0,10)}</span>`:``}</div></div></a>`};
-const LOGO={YouTube:'assets/logos/youtube.svg',TikTok:'assets/logos/tiktok.svg',Instagram:'assets/logos/instagram.svg',Facebook:'assets/logos/facebook.svg',Threads:'assets/logos/threads.svg',Pinterest:'assets/logos/pinterest.svg',Tumblr:'assets/logos/tumblr.svg',Spotify:'assets/logos/spotify.svg',WordPress:'assets/logos/wordpress.svg',SoundCloud:'assets/logos/soundcloud.svg',Castbox:'assets/logos/castbox.svg',WhatsApp:'assets/logos/whatsapp.svg','Pocket Casts':'assets/logos/pocketcasts.svg'};
+const LOGO={YouTube:'assets/logos/youtube.svg',TikTok:'assets/logos/tiktok.svg',Instagram:'assets/logos/instagram.svg',Facebook:'assets/logos/facebook.svg',Threads:'assets/logos/threads.svg',Pinterest:'assets/logos/pinterest.svg',Tumblr:'assets/logos/tumblr.svg',Spotify:'assets/logos/spotify.svg',WordPress:'assets/logos/wordpress.svg',SoundCloud:'assets/logos/soundcloud.svg',Castbox:'assets/logos/castbox.svg',WhatsApp:'assets/logos/whatsapp.svg','Pocket Casts':'assets/logos/pocketcasts.svg',Rumble:'assets/logos/rumble.svg',Podchaser:'assets/logos/podchaser.png'};
 const plink=s=>`<a href="${s[1]}" target="_blank" rel="noopener">${LOGO[s[0]]?`<img class="plogo" src="${LOGO[s[0]]}" alt="${s[0]} logo" decoding=\"async\" width=\"24\" height=\"24\" loading="lazy">`:''}${s[0]}</a>`;
 let seriesFilter='';
 function renderAll(){
@@ -606,7 +614,7 @@ addEventListener('scroll',upd,{passive:true});new ResizeObserver(measure).observ
 buildToc();initShare();addEventListener('scroll',updProg,{passive:true});const aq=$('#aq');if(aq)aq.addEventListener('input',renderArchive);
 go(location.hash.slice(1)||'home');
 /* ?q= from the 404 page search form — open the search overlay so results are visible */
-try{const qp=new URLSearchParams(location.search).get('q');if(qp){var xv=document.querySelector('.xov');if(xv){xv.hidden=false;document.documentElement.classList.add('xov-open');}search(qp);var qi=document.querySelector('.xov input');if(qi)qi.focus();}}catch(e){}
+try{const _sp=new URLSearchParams(location.search);const qp=_sp.get('q');if(_sp.has('q')){var xv=document.querySelector('.xov');if(xv){xv.hidden=false;document.documentElement.classList.add('xov-open');}search(qp);var qi=document.querySelector('.xov input');if(qi)qi.focus();}}catch(e){}
 </script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6a23f040efd34c7397905ee828d8fe38"}'></script>
 <script src="assets/kit.js" defer></script>
