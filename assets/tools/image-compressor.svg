@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Image Compressor logo">
+<title>Image Compressor - DENORIVA Tools</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#131B3D"/><stop offset=".55" stop-color="#0B1026"/><stop offset="1" stop-color="#070B16"/></linearGradient>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="80" y1="80" x2="432" y2="432"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#22D3EE" stop-opacity=".28"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="512" height="512" rx="96" fill="url(#bg)"/>
+<rect x="10" y="10" width="492" height="492" rx="88" fill="none" stroke="#78AAFF" stroke-opacity=".35" stroke-width="4"/>
+<circle cx="256" cy="240" r="190" fill="url(#glow)"/>
+<g fill="none" stroke="url(#g)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+
+<rect x="116" y="116" width="280" height="280" rx="36"/>
+<circle cx="196" cy="196" r="26" fill="url(#g)" stroke="none"/>
+<path d="M132 356 L222 262 L282 322 L330 276 L380 330"/>
+<path d="M92 92 L150 150 M150 116 L150 150 L116 150" stroke-width="26"/>
+<path d="M420 420 L362 362 M362 396 L362 362 L396 362" stroke-width="26"/>
+
+</g>
+<circle cx="420" cy="92" r="13" fill="#22D3EE"/>
+<circle cx="92" cy="420" r="9" fill="#8B5CF6"/>
+</svg>

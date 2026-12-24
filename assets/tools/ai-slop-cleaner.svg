@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="AI Slop Cleaner logo">
+<title>AI Slop Cleaner - DENORIVA Tools</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#131B3D"/><stop offset=".55" stop-color="#0B1026"/><stop offset="1" stop-color="#070B16"/></linearGradient>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="80" y1="80" x2="432" y2="432"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#22D3EE" stop-opacity=".28"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="512" height="512" rx="96" fill="url(#bg)"/>
+<rect x="10" y="10" width="492" height="492" rx="88" fill="none" stroke="#78AAFF" stroke-opacity=".35" stroke-width="4"/>
+<circle cx="256" cy="240" r="190" fill="url(#glow)"/>
+<g fill="none" stroke="url(#g)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+
+<path d="M256 108 L286 196 L374 226 L286 256 L256 344 L226 256 L138 226 L226 196 Z" fill="url(#g)" stroke="none"/>
+<path d="M384 316 L398 356 L438 370 L398 384 L384 424 L370 384 L330 370 L370 356 Z" fill="#22D3EE" stroke="none"/>
+<path d="M128 356 L138 386 L168 396 L138 406 L128 436 L118 406 L88 396 L118 386 Z" fill="#8B5CF6" stroke="none"/>
+
+</g>
+<circle cx="420" cy="92" r="13" fill="#22D3EE"/>
+<circle cx="92" cy="420" r="9" fill="#8B5CF6"/>
+</svg>

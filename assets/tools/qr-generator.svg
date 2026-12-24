@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="QR Generator logo">
+<title>QR Generator - DENORIVA Tools</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#131B3D"/><stop offset=".55" stop-color="#0B1026"/><stop offset="1" stop-color="#070B16"/></linearGradient>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="80" y1="80" x2="432" y2="432"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#22D3EE" stop-opacity=".28"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="512" height="512" rx="96" fill="url(#bg)"/>
+<rect x="10" y="10" width="492" height="492" rx="88" fill="none" stroke="#78AAFF" stroke-opacity=".35" stroke-width="4"/>
+<circle cx="256" cy="240" r="190" fill="url(#glow)"/>
+<g fill="none" stroke="url(#g)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+
+<rect x="116" y="116" width="118" height="118" rx="24"/>
+<rect x="278" y="116" width="118" height="118" rx="24"/>
+<rect x="116" y="278" width="118" height="118" rx="24"/>
+<rect x="152" y="152" width="46" height="46" rx="10" fill="url(#g)" stroke="none"/>
+<rect x="314" y="152" width="46" height="46" rx="10" fill="url(#g)" stroke="none"/>
+<rect x="152" y="314" width="46" height="46" rx="10" fill="url(#g)" stroke="none"/>
+<path d="M300 300 h44 v44 M388 300 v52 M300 396 h52 M396 396 v-0" stroke-width="34"/>
+<circle cx="396" cy="396" r="17" fill="url(#g)" stroke="none"/>
+
+</g>
+<circle cx="420" cy="92" r="13" fill="#22D3EE"/>
+<circle cx="92" cy="420" r="9" fill="#8B5CF6"/>
+</svg>
