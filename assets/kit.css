@@ -248,3 +248,49 @@ header .bar{gap:8px}
 header .bar .ib{flex:none;text-decoration:none}
 @media(min-width:960px){header nav.mainnav{margin-left:auto;flex-wrap:nowrap}header nav.mainnav a{padding:8px 9px;font-size:.92rem;white-space:nowrap}header .burger{display:none!important}}
 @media(max-width:959px){header .bar .logo{margin-right:auto}}
+
+/* --- 19. Glassmorphism cards everywhere (24 Dec 2026, Uzair: games cards were
+   hard black; all cards must match article cards). Article-card standard:
+   dark background rgba(15,23,52,.62) (= --card), border 1px solid
+   rgba(120,170,255,.22) (= --edge), radius 18px, backdrop-filter blur(8px),
+   shadow none dark / 0 2px 14px rgba(15,23,42,.08) light. This section loads
+   after page inline styles and pulls every card/panel/hero/follow/footer
+   surface that had drifted to near-solid (.85-.96) back to that standard.
+   Follow buttons use .72 (slightly stronger than article .62) so labels stay
+   readable over the busy background. Light theme: article --card is solid
+   #fff; glass equivalent rgba(255,255,255,.72) over the light page bg keeps
+   dark text readable. Header/drawer stay solid per §18 (menu readability). --- */
+.card,.panel,.news,.fact,.hero,.glass,.coming-quote{
+  background:rgba(15,23,52,.62);
+  border:1px solid rgba(120,170,255,.22);
+  backdrop-filter:blur(8px) saturate(1.3);
+  -webkit-backdrop-filter:blur(8px) saturate(1.3);
+  box-shadow:none;
+}
+.follow a{
+  background:rgba(15,23,52,.72);
+  border:1px solid rgba(120,170,255,.22);
+  backdrop-filter:blur(8px) saturate(1.3);
+  -webkit-backdrop-filter:blur(8px) saturate(1.3);
+}
+footer,.foot,.dn-foot{
+  background:rgba(15,23,52,.62);
+  backdrop-filter:blur(8px) saturate(1.3);
+  -webkit-backdrop-filter:blur(8px) saturate(1.3);
+}
+:root[data-theme="light"] .card,:root[data-theme="light"] .panel,
+:root[data-theme="light"] .news,:root[data-theme="light"] .fact,
+:root[data-theme="light"] .hero,:root[data-theme="light"] .glass,
+:root[data-theme="light"] .coming-quote{
+  background:rgba(255,255,255,.72);
+  border-color:#E2E8F0;
+  box-shadow:0 2px 14px rgba(15,23,42,.08);
+}
+:root[data-theme="light"] .follow a{
+  background:rgba(255,255,255,.8);
+  border-color:#E2E8F0;
+}
+:root[data-theme="light"] footer,:root[data-theme="light"] .foot,
+:root[data-theme="light"] .dn-foot{
+  background:rgba(255,255,255,.72);
+}
