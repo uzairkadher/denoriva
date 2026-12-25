@@ -319,7 +319,7 @@ footer{background:color-mix(in srgb,var(--bg) 88%,transparent)}
 
 <section class="view" id="contact"><div class="panel" style="margin-top:24px">
 <h2 style="font-size:clamp(2rem,7vw,3rem);margin-bottom:8px">Contact</h2>
-<p style="color:var(--muted);margin:0">Write to <a href="mailto:contact@denoriva.tech" style="color:var(--a);text-decoration:underline">contact@denoriva.tech</a> or use the form.</p><p style="color:var(--muted);margin:8px 0 0">This form is a preview only — nothing typed here is sent or stored. Email contact@denoriva.tech to reach us.</p>
+<p style="color:var(--muted);margin:0">Write to <a href="mailto:contact@denoriva.tech" style="color:var(--a);text-decoration:underline">contact@denoriva.tech</a> or use the form.</p><p style="color:var(--muted);margin:8px 0 0">Send opens your email app with your message addressed to contact@denoriva.tech — nothing is stored on this site.</p>
 <label for="n">Name</label><input id="n" autocomplete="name">
 <label for="e2">Email</label><input id="e2" type="email" autocomplete="email" spellcheck="false">
 <label for="m">Message</label><textarea id="m" rows="5"></textarea>
@@ -493,7 +493,7 @@ function trackEvent(name,params){if(typeof gtag==='function'){gtag('event',name,
 function bindSubscribe(root){const em=root.querySelector('input[type=email]'),btn=root.querySelector('[data-sub-btn]'),msg=root.querySelector('[data-sub-msg]');if(!em||!btn||!msg)return;const go=async()=>{const v=em.value.trim();if(!/\S+@\S+\.\S+/.test(v)){msg.textContent='Enter a valid email address.';return}trackEvent('subscribe_click',{form_location:root.getAttribute('data-form-location')||''});msg.textContent='Subscribing…';try{const r=await fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:v})});const j=await r.json();if(j.ok){msg.textContent='Subscribed. Tomorrow’s fact is on its way.';trackEvent('newsletter_subscribe',{form_location:root.getAttribute('data-form-location')||''});}else{msg.textContent=j.error||'Could not subscribe. Try again.';}}catch(e){msg.textContent='Could not subscribe. Try again.'}};btn.addEventListener('click',go);em.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go();}});}
 document.querySelectorAll('.subform').forEach(bindSubscribe);
 document.addEventListener('click',function(e){var a=e.target.closest('a.card[href*="youtube.com"],a.card[href*="youtu.be"]');if(!a)return;var t=a.querySelector('h3');trackEvent('video_click',{video_title:t?t.textContent:'',video_type:a.classList.contains('short')?'short':'long_form'});});
-$('#send').onclick=()=>{const ok=$('#n').value&&/\S+@\S+\.\S+/.test($('#e2').value)&&$('#m').value;$('#sm').textContent=ok?'Message sent (preview only, nothing is stored).':'Fill in your name, a valid email and a message.'};
+$('#send').onclick=()=>{const ok=$('#n').value&&/\S+@\S+\.\S+/.test($('#e2').value)&&$('#m').value;if(!ok){$('#sm').textContent='Fill in your name, a valid email and a message.';return;}location.href='mailto:contact@denoriva.tech?subject='+encodeURIComponent('Denoriva contact from '+$('#n').value)+'&body='+encodeURIComponent($('#m').value+'\n\nFrom: '+$('#n').value+' <'+$('#e2').value+'>');$('#sm').textContent='Opening your email app to send to contact@denoriva.tech.'};
 /* theme */
 function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('dn-theme',t)}catch(e){}applyLogo()}
 try{const s=localStorage.getItem('dn-theme');if(s==='light'||s==='dark')document.documentElement.dataset.theme=s}catch(e){}
