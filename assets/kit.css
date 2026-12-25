@@ -400,3 +400,13 @@ footer,.foot,.dn-foot{background:rgba(8,12,32,.9)!important;border-top:1px solid
 @media(max-width:380px){#ff a,#fl a,.follow a,footer .links a,.foot .links a{font-size:.88rem!important;padding:0 10px!important;gap:7px!important}}
 /* --- 24. Drawer rows exactly 48px everywhere incl home/article (25 Dec) --- */
 @media(max-width:959px){#mnav.open button:not(.kdx),nav.mainnav.open a{height:48px!important;min-height:48px!important;max-height:48px!important;padding:0 14px!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;line-height:1!important}}
+
+/* Print / save article (Audit10 #94) */
+@media print{
+ header,footer,.burger,.dn-drawer,#mnav,.share,.dn-share,.cta,.subform,[data-share-method],.ktoast{display:none!important}
+ body{background:#fff!important;color:#000!important;font-size:12pt}
+ main{max-width:100%!important;padding:0!important}
+ a{color:#000!important;text-decoration:underline}
+ img{max-width:100%!important}
+ .card{box-shadow:none!important;border:1px solid #ccc!important;background:#fff!important}
+}

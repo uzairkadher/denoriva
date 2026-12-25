@@ -10,7 +10,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/assets/kit.css?v=20261225e">
+<link rel="stylesheet" href="/assets/kit.css?v=20261225f">
 <style>
 :root{--bg:#030712;--bg2:#0B1026;--text:#F1F5F9;--muted:#A5B0C5;--card:rgba(15,23,52,.62);--edge:rgba(120,170,255,.22);--edge-h:rgba(34,211,238,.7);--a:#22D3EE;--b:#8B5CF6;--glow:0 0 22px rgba(34,211,238,.35);--on-a:#031018;color-scheme:dark}
 *{box-sizing:border-box}html,body{overflow-x:clip}
@@ -79,7 +79,8 @@ html[data-theme="light"] .card,html[data-theme="light"] .card:hover{background:r
 html[data-theme="light"] .card .body h2{color:#0F172A}
 html[data-theme="light"] .card .body p{color:#475569}
 .card a.play{display:inline-flex;align-items:center;justify-content:center;height:44px;min-height:44px;padding:0 20px;font-size:.95rem;font-weight:600;line-height:1;white-space:nowrap;border-radius:999px;background:linear-gradient(90deg,#22D3EE,#8B5CF6)!important;color:#031018!important;box-shadow:0 0 22px rgba(34,211,238,.35)}
-</style></head><body>
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Games \u2014 Denoriva", "description": "Play Denoriva games: Gridombo, VOTRA.io, Tic Tac Toe and Velocity Isle. Powered by DENORIVA.", "url": "https://denoriva.tech/games/", "publisher": {"@type": "Organization", "name": "Denoriva", "url": "https://denoriva.tech/"}}</script>
+</head><body>
 <canvas id="vbg" aria-hidden="true"></canvas><div id="vshade"></div>
 <div class="nebula"></div><div id="sky"><canvas></canvas></div>
 <style id="dn-head-css">
@@ -129,7 +130,7 @@ html[data-theme="light"] .dn-foot a{color:#0E7490}
 <div>Daily science facts in short video, long video and article.</div>
 <div class="dn-flinks"><a href="/">Home</a><a href="/#article">Article</a><a href="/games/">Games</a><a href="/tools/">Tools</a><a href="https://denoriva.threadless.com/" target="_blank" rel="noopener">Shop</a><a href="/#videos">Videos</a><a href="/archive/">Archive</a><a href="/about/">About</a><a href="/contact/">Contact</a></div>
 <div>denoriva.tech &middot; <a href="mailto:contact@denoriva.tech">contact@denoriva.tech</a></div>
-<div class="dn-flinks"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></div><div class="dn-flinks"><a href="/games/gridombo/">Gridombo details</a><a href="/games/votra/">VOTRA.io details</a><a href="/games/tic-tac-toe/">Tic Tac Toe details</a><a href="/games/velocity-isle/">Velocity Isle details</a><a href="/tools/">DENORIVA Tools</a></div></footer>
+<div class="dn-flinks"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></div><div class="dn-flinks"><a href="/games/gridombo/">Gridombo details</a><a href="/games/votra/">VOTRA.io details</a><a href="/games/tic-tac-toe/">Tic Tac Toe details</a><a href="/games/velocity-isle/">Velocity Isle details</a><a href="/tools/">DENORIVA Tools</a></div><p class="dn-copy" style="text-align:center;color:var(--muted,#A5B0C5);font-size:.9rem;margin:12px 0 0">© 2026 Denoriva. All rights reserved.</p></footer>
 <script>
 /* stars, same as homepage */
 (function(){const cv=document.querySelector('#sky canvas'),x=cv.getContext('2d');let W,H,S=[],run=0;
@@ -157,8 +158,8 @@ im.decode().then(()=>{imgs[best]=im;okf[best]=im.naturalWidth>0}).catch(()=>{}).
 addEventListener('resize',()=>{sizeV();upd()});addEventListener('scroll',upd,{passive:true});
 new ResizeObserver(measure).observe(document.body);pump();
 </script>
-<script src="/assets/kit.js?v=20261225e" defer></script>
-<script src="/assets/share.js?v=20261225e" defer></script><script id="dn-head-js">
+<script src="/assets/kit.js?v=20261225f" defer></script>
+<script src="/assets/share.js?v=20261225f" defer></script><script id="dn-head-js">
 (function(){
 function logo(){var i=document.getElementById('dnLogo');if(i)i.src=document.documentElement.getAttribute('data-theme')==='light'?'/assets/logo-light.png':'/assets/logo-dark.png';}
 try{var s=localStorage.getItem('dn-theme');if(s==='light'||s==='dark')document.documentElement.setAttribute('data-theme',s);}catch(e){}
@@ -174,7 +175,7 @@ if(d)d.addEventListener('click',function(e){if(e.target.closest('a'))set(false);
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
 /* Cookie consent: same key as homepage (denoriva-consent) so the choice persists across every section. */
 try{var cc=localStorage.getItem('denoriva-consent')||(document.cookie.match(/(?:^|; )denoriva_consent=(granted|denied)/)||[])[1];if(cc){try{localStorage.setItem('denoriva-consent',cc);}catch(e){}}
-if(cc!=='granted'&&cc!=='denied'&&!document.getElementById('consentAccept')&&!document.querySelector('script[src*="kit.js?v=20261225e"]')){
+if(cc!=='granted'&&cc!=='denied'&&!document.getElementById('consentAccept')&&!document.querySelector('script[src*="kit.js?v=20261225f"]')){
 var bn=document.createElement('div');bn.setAttribute('role','dialog');bn.setAttribute('aria-label','Cookie consent');
 bn.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:rgba(15,23,52,.92);color:#F1F5F9;padding:20px;border:1px solid rgba(120,170,255,.22);border-radius:22px;font:16px/1.6 Inter,system-ui,sans-serif;backdrop-filter:blur(8px) saturate(1.3);box-shadow:0 8px 30px rgba(0,0,0,.35)';
 bn.innerHTML='<p style="margin:0 0 10px">Denoriva uses analytics cookies to see which facts people read. Accept to help us improve.</p><button id="consentAccept" style="min-height:44px;margin-right:8px;border:0;border-radius:999px;background:linear-gradient(90deg,#22D3EE,#8B5CF6);color:#031018;font-weight:600;padding:12px 22px;cursor:pointer">Accept</button><button id="consentDecline" style="min-height:44px;border:1px solid rgba(120,170,255,.22);border-radius:999px;background:transparent;color:#F1F5F9;padding:12px 22px;font-weight:600;cursor:pointer">Decline</button>';
