@@ -127,9 +127,9 @@ document.addEventListener('DOMContentLoaded',dnLogos);
 <main id="main">
 
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/">Categories</a> / Biology</nav>
-<h1>Biology</h1>
+<h1>Biology</h1><p class="meta">Last updated: 25 December 2026</p>
 <p class="lede">Living things, from see-through frogs to the brain that claims a rubber hand as its own — biology facts, videos and articles from Denoriva.</p>
-<p class="meta" id="dn-counts">4 articles · 6 videos</p>
+<p class="meta" id="dn-counts">13 articles · 18 videos</p>
 <section><h2>Articles</h2><div class="grid" id="dn-articles">
 <!-- static snapshot (generated from /api/content; live fetch re-renders) -->
 <article class="card reveal"><img class="thumb" src="/api/img/imgmx5m37agsl3f" alt="The Gut Bacteria of People Who Live to 100" loading="lazy"><div class="body"><span class="chip animals">Animals</span><h3><a href="/articles/gut-bacteria-centenarians/">The Gut Bacteria of People Who Live to 100</a></h3><p>People who live to 100 carry a chemical fingerprint in their gut — and scientists just used it to make old mice healthier.</p><p class="meta">Article &middot; By Denoriva &middot; 8 min read &middot; 2026-11-30</p></div></article><article class="card reveal"><img class="thumb" src="/api/img/imgmx3cfobc0tk9" alt="Scientists Found a Tiny Dragon — 156 Million Years Old" loading="lazy"><div class="body"><span class="chip animals">Animals</span><h3><a href="https://www.youtube.com/shorts/8ikBg9KCmQQ">Scientists Found a Tiny Dragon — 156 Million Years Old</a></h3><p>A tiny horned reptile from Wyoming, 156 million years old — a choristodere, a long-extinct group of semi-aquatic reptiles, and the oldest of its kind found in North America.</p><p class="meta">Article &middot; By Denoriva &middot; 1 min read &middot; 2026-11-30</p></div></article><article class="card reveal"><img class="thumb" src="/api/img/imgmx3cgihwgpge" alt="This Frog Is See-Through — You Can Watch Its Heart Beat" loading="lazy"><div class="body"><span class="chip animals">Animals</span><h3><a href="https://www.youtube.com/shorts/tvGKj8WY8qU">This Frog Is See-Through — You Can Watch Its Heart Beat</a></h3><p>The glass frog shows its organs through clear skin.</p><p class="meta">Article &middot; By Denoriva &middot; 1 min read &middot; 2026-11-28</p></div></article><article class="card reveal"><img class="thumb" src="/api/img/imgmx3chqgnkc7i" alt="Your Brain Claims a Fake Hand Before You Feel It" loading="lazy"><div class="body"><span class="chip animals">Animals</span><h3><a href="https://denoriva.tech/articles/fake-hand-brain-claims/">Your Brain Claims a Fake Hand Before You Feel It</a></h3><p>30 of 45 people felt a rubber hand as their own.</p><p><a href="https://www.youtube.com/shorts/rGebhk9upLg">Watch the video &rarr;</a></p><p class="meta">Article &middot; By Denoriva &middot; 1 min read &middot; 2026-11-29</p></div></article>
@@ -172,13 +172,13 @@ function dnArticleUrl(a){return (a.longArticle&&a.seo&&a.seo.slug)?'/articles/'+
 function dnDate(x){return ((x&&x.date)||(x&&x.publishedAt)||(x&&x.scheduledAt)||'').toString().slice(0,10);}
 function dnCard(a,isVideo,rel){
   var img=dnImg(a);
-  var cls=isVideo&&(a.link||'').indexOf('/shorts/')!==-1?'thumb short':'thumb';var media=img?'<img class="'+cls+'" src="'+img+'" alt="'+String(a.title||'').replace(/"/g,'&quot;')+'" loading="lazy">':' ';
+  var cls=isVideo&&(a.link||'').indexOf('/shorts/')!==-1?'thumb short':'thumb';var media=img?'<img class="'+cls+'" src="'+img+'" alt="'+String(a.title||'').replace(/"/g,'&quot;')+'" loading="lazy">':' ';if(isVideo&&a.link)media='<a href="'+a.link+'" target="_blank" rel="noopener" aria-label="Watch video">'+media+'</a>';
   var dur=a.duration?' &middot; '+a.duration:' ';
   var read=a.read?' &middot; '+a.read+' read':' ';
   var dt=dnDate(a)?' &middot; '+dnDate(a):' ';
   var ex=a.excerpt?'<p>'+a.excerpt+'</p>':' ';
   var series=a.series?'<span class="chip series">'+a.series+'</span>':' ';
-  var relHtml=rel?'<p><a href="'+rel.link+'">'+rel.label+' &rarr;</a></p>':' ';
+  var relHtml=(isVideo&&a.link?'<p><a class="dn-watch" href="'+a.link+'" target="_blank" rel="noopener">Watch the video &rarr;</a></p>':'')+(rel?'<p><a href="'+rel.link+'">'+rel.label+' &rarr;</a></p>':' ');
   return '<article class="card reveal">'+media+'<div class="body"><span class="chip '+a.category+'">'+a.category+'</span>'+series+'<h3><a href="'+dnArticleUrl(a)+'">'+a.title+'</a></h3>'+ex+relHtml+'<p class="meta">'+(isVideo?'Video':'Article')+(isVideo?'':' &middot; By Denoriva')+dur+read+dt+'</p></div></article>';
 }
 function dnLoadContent(cb){

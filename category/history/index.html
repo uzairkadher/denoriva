@@ -15,16 +15,16 @@ gtag('js', new Date());
 gtag('config', 'G-GFE98VE566');
 </script>
 <title>History Facts, Videos &amp; Articles | Denoriva</title>
-<meta name="description" content="Step into the past with the Titanic, minute by minute — the night of 14 April 1912, from the iceberg strike at 23:40 to the sinking at 02:20. Pompeii, the first flight, the year the sun went out and the Moon landing live as long-form videos under Earth Science and Technology.">
+<meta name="description" content="Denoriva history: Pompeii in 79 AD, Kitty Hawk 1903, AD 536 and the Moon landing, verified from named sources.">
 <link rel="canonical" href="https://denoriva.tech/category/history/">
 <meta property="og:title" content="History Facts, Videos &amp; Articles | Denoriva">
-<meta property="og:description" content="Step into the past with the Titanic, minute by minute — the night of 14 April 1912, from the iceberg strike at 23:40 to the sinking at 02:20. Pompeii, the first flight, the year the sun went out and the Moon landing live as long-form videos under Earth Science and Technology.">
+<meta property="og:description" content="Denoriva history: Pompeii in 79 AD, Kitty Hawk 1903, AD 536 and the Moon landing, verified from named sources.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://denoriva.tech/category/history/">
 <meta property="og:image" content="https://denoriva.tech/assets/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="History Facts, Videos &amp; Articles | Denoriva">
-<meta name="twitter:description" content="Step into the past with the Titanic, minute by minute — the night of 14 April 1912, from the iceberg strike at 23:40 to the sinking at 02:20. Pompeii, the first flight, the year the sun went out and the Moon landing live as long-form videos under Earth Science and Technology.">
+<meta name="twitter:description" content="Denoriva history: Pompeii in 79 AD, Kitty Hawk 1903, AD 536 and the Moon landing, verified from named sources.">
 <meta name="twitter:image" content="https://denoriva.tech/assets/og-image.jpg">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
@@ -127,9 +127,9 @@ document.addEventListener('DOMContentLoaded',dnLogos);
 <main id="main">
 
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/">Categories</a> / History</nav>
-<h1>History</h1>
+<h1>History</h1><p class="meta">Last updated: 25 December 2026</p>
 <p class="lede">Step into the past with the Titanic, minute by minute — the night of 14 April 1912, from the iceberg strike at 23:40 to the sinking at 02:20. Pompeii, the first flight, the year the sun went out and the Moon landing live as long-form videos under Earth Science and Technology.</p>
-<p class="meta" id="dn-counts">1 article · 1 video</p>
+<p class="meta" id="dn-counts">2 articles · 21 videos</p>
 <section><h2>Articles</h2><div class="grid" id="dn-articles">
 <!-- static snapshot (generated from /api/content; live fetch re-renders) -->
 <article class="card reveal"><img class="thumb" src="/api/img/imgmx5lzayfiq5e" alt="What If YOU Were There? The Titanic, Minute by Minute" loading="lazy"><div class="body"><span class="chip earth">Earth</span><span class="chip series">What If YOU Were There?</span><h3><a href="https://www.youtube.com/watch?v=z8sxnShDm4A">What If YOU Were There? The Titanic, Minute by Minute</a></h3><p>What if you were there on the night of 14 April 1912? The Titanic struck an iceberg at 23:40 and sank at 02:20 — two hours and forty minutes later. This is the sinking, minute by minute: the lookout's bell, six seconds of ice, the lifeboats that were never enough, the band that played until the end, and the rescue by the Carpathia.</p><p class="meta">Article &middot; By Denoriva &middot; 1 min read</p></div></article>
@@ -172,13 +172,13 @@ function dnArticleUrl(a){return (a.longArticle&&a.seo&&a.seo.slug)?'/articles/'+
 function dnDate(x){return ((x&&x.date)||(x&&x.publishedAt)||(x&&x.scheduledAt)||'').toString().slice(0,10);}
 function dnCard(a,isVideo,rel){
   var img=dnImg(a);
-  var cls=isVideo&&(a.link||'').indexOf('/shorts/')!==-1?'thumb short':'thumb';var media=img?'<img class="'+cls+'" src="'+img+'" alt="'+String(a.title||'').replace(/"/g,'&quot;')+'" loading="lazy">':' ';
+  var cls=isVideo&&(a.link||'').indexOf('/shorts/')!==-1?'thumb short':'thumb';var media=img?'<img class="'+cls+'" src="'+img+'" alt="'+String(a.title||'').replace(/"/g,'&quot;')+'" loading="lazy">':' ';if(isVideo&&a.link)media='<a href="'+a.link+'" target="_blank" rel="noopener" aria-label="Watch video">'+media+'</a>';
   var dur=a.duration?' &middot; '+a.duration:' ';
   var read=a.read?' &middot; '+a.read+' read':' ';
   var dt=dnDate(a)?' &middot; '+dnDate(a):' ';
   var ex=a.excerpt?'<p>'+a.excerpt+'</p>':' ';
   var series=a.series?'<span class="chip series">'+a.series+'</span>':' ';
-  var relHtml=rel?'<p><a href="'+rel.link+'">'+rel.label+' &rarr;</a></p>':' ';
+  var relHtml=(isVideo&&a.link?'<p><a class="dn-watch" href="'+a.link+'" target="_blank" rel="noopener">Watch the video &rarr;</a></p>':'')+(rel?'<p><a href="'+rel.link+'">'+rel.label+' &rarr;</a></p>':' ');
   return '<article class="card reveal">'+media+'<div class="body"><span class="chip '+a.category+'">'+a.category+'</span>'+series+'<h3><a href="'+dnArticleUrl(a)+'">'+a.title+'</a></h3>'+ex+relHtml+'<p class="meta">'+(isVideo?'Video':'Article')+(isVideo?'':' &middot; By Denoriva')+dur+read+dt+'</p></div></article>';
 }
 function dnLoadContent(cb){

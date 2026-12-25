@@ -127,9 +127,9 @@ document.addEventListener('DOMContentLoaded',dnLogos);
 <main id="main">
 
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/">Categories</a> / Astronomy</nav>
-<h1>Astronomy</h1>
+<h1>Astronomy</h1><p class="meta">Last updated: 25 December 2026</p>
 <p class="lede">Space, planets, and everything beyond Earth — from Venus spinning backwards to dust beyond Neptune, plus the stars above.</p>
-<p class="meta" id="dn-counts">3 articles · 4 videos</p>
+<p class="meta" id="dn-counts">11 articles · 15 videos</p>
 <section><h2>Articles</h2><div class="grid" id="dn-articles">
 <!-- static snapshot (generated from /api/content; live fetch re-renders) -->
 <article class="card reveal"><img class="thumb" src="/api/img/imgmx5m41nu5dse" alt="A Giant Star Swallowed Its Companion — and Astronomers Watched It Happen" loading="lazy"><div class="body"><span class="chip space">Space</span><h3><a href="/articles/giant-star-swallows-companion/">A Giant Star Swallowed Its Companion — and Astronomers Watched It Happen</a></h3><p>For the first time ever, astronomers watched a giant star swallow another star whole — and the survivor may have been born again.</p><p class="meta">Article &middot; By Denoriva &middot; 9 min read &middot; 2026-12-01</p></div></article><article class="card reveal"><img class="thumb" src="/api/img/imgmx3chcvzngai" alt="On Venus, Your Birthday Comes Before Your Day Ends" loading="lazy"><div class="body"><span class="chip space">Space</span><h3><a href="https://denoriva.tech/articles/venus-birthday-before-day-ends/">On Venus, Your Birthday Comes Before Your Day Ends</a></h3><p>Venus spins so slowly its day outlasts its year.</p><p><a href="https://youtube.com/shorts/nJ_z_RQ8YoQ">Watch the video &rarr;</a></p><p class="meta">Article &middot; By Denoriva &middot; 1 min read &middot; 2026-11-29</p></div></article><article class="card reveal"><img class="thumb" src="/api/img/imgmx3cgzwmgv5t" alt="12 Specks of Dust Found an Ocean Beyond Neptune" loading="lazy"><div class="body"><span class="chip space">Space</span><h3><a href="https://www.youtube.com/shorts/9Mw-BNuMh3Q">12 Specks of Dust Found an Ocean Beyond Neptune</a></h3><p>12 tiny specks of dust caught high above Earth hold clues to ancient ice in the Kuiper Belt.</p><p class="meta">Article &middot; By Denoriva &middot; 1 min read &middot; 2026-11-27</p></div></article>
@@ -172,13 +172,13 @@ function dnArticleUrl(a){return (a.longArticle&&a.seo&&a.seo.slug)?'/articles/'+
 function dnDate(x){return ((x&&x.date)||(x&&x.publishedAt)||(x&&x.scheduledAt)||'').toString().slice(0,10);}
 function dnCard(a,isVideo,rel){
   var img=dnImg(a);
-  var cls=isVideo&&(a.link||'').indexOf('/shorts/')!==-1?'thumb short':'thumb';var media=img?'<img class="'+cls+'" src="'+img+'" alt="'+String(a.title||'').replace(/"/g,'&quot;')+'" loading="lazy">':' ';
+  var cls=isVideo&&(a.link||'').indexOf('/shorts/')!==-1?'thumb short':'thumb';var media=img?'<img class="'+cls+'" src="'+img+'" alt="'+String(a.title||'').replace(/"/g,'&quot;')+'" loading="lazy">':' ';if(isVideo&&a.link)media='<a href="'+a.link+'" target="_blank" rel="noopener" aria-label="Watch video">'+media+'</a>';
   var dur=a.duration?' &middot; '+a.duration:' ';
   var read=a.read?' &middot; '+a.read+' read':' ';
   var dt=dnDate(a)?' &middot; '+dnDate(a):' ';
   var ex=a.excerpt?'<p>'+a.excerpt+'</p>':' ';
   var series=a.series?'<span class="chip series">'+a.series+'</span>':' ';
-  var relHtml=rel?'<p><a href="'+rel.link+'">'+rel.label+' &rarr;</a></p>':' ';
+  var relHtml=(isVideo&&a.link?'<p><a class="dn-watch" href="'+a.link+'" target="_blank" rel="noopener">Watch the video &rarr;</a></p>':'')+(rel?'<p><a href="'+rel.link+'">'+rel.label+' &rarr;</a></p>':' ');
   return '<article class="card reveal">'+media+'<div class="body"><span class="chip '+a.category+'">'+a.category+'</span>'+series+'<h3><a href="'+dnArticleUrl(a)+'">'+a.title+'</a></h3>'+ex+relHtml+'<p class="meta">'+(isVideo?'Video':'Article')+(isVideo?'':' &middot; By Denoriva')+dur+read+dt+'</p></div></article>';
 }
 function dnLoadContent(cb){

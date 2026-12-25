@@ -127,9 +127,9 @@ document.addEventListener('DOMContentLoaded',dnLogos);
 <main id="main">
 
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/category/">Categories</a> / Earth Science</nav>
-<h1>Earth Science</h1>
+<h1>Earth Science</h1><p class="meta">Last updated: 25 December 2026</p>
 <p class="lede">Our own planet: volcanoes, oceans, mountains, and the deep history written into its rocks — earth science facts, videos and articles.</p>
-<p class="meta" id="dn-counts">1 article · 7 videos</p>
+<p class="meta" id="dn-counts">3 articles · 3 videos</p>
 <section><h2>Articles</h2><div class="grid" id="dn-articles">
 <!-- static snapshot (generated from /api/content; live fetch re-renders) -->
 <article class="card reveal"><img class="thumb" src="/api/img/imgmx6akcyjvtqy" alt="The Deepest Volcanic Eruption Ever Found — 6 Kilometres Under the Sea" loading="lazy"><div class="body"><span class="chip earth">Earth</span><h3><a href="/articles/deepest-volcanic-eruption-ever-found/">The Deepest Volcanic Eruption Ever Found — 6 Kilometres Under the Sea</a></h3><p>A robot submarine exploring the wall of the Mariana Trench has found rocks blasted apart by an explosive volcanic eruption 6,148 metres below the sea — the deepest evidence of its kind ever found, in a place where volcanoes were not supposed to exist. The vents have not been found, and the rocks have not been dated. Here is what the discovery really shows, and what it does not.</p><p class="meta">Article &middot; By Denoriva &middot; 9 min read &middot; 2026-12-02</p></div></article>
@@ -172,13 +172,13 @@ function dnArticleUrl(a){return (a.longArticle&&a.seo&&a.seo.slug)?'/articles/'+
 function dnDate(x){return ((x&&x.date)||(x&&x.publishedAt)||(x&&x.scheduledAt)||'').toString().slice(0,10);}
 function dnCard(a,isVideo,rel){
   var img=dnImg(a);
-  var cls=isVideo&&(a.link||'').indexOf('/shorts/')!==-1?'thumb short':'thumb';var media=img?'<img class="'+cls+'" src="'+img+'" alt="'+String(a.title||'').replace(/"/g,'&quot;')+'" loading="lazy">':' ';
+  var cls=isVideo&&(a.link||'').indexOf('/shorts/')!==-1?'thumb short':'thumb';var media=img?'<img class="'+cls+'" src="'+img+'" alt="'+String(a.title||'').replace(/"/g,'&quot;')+'" loading="lazy">':' ';if(isVideo&&a.link)media='<a href="'+a.link+'" target="_blank" rel="noopener" aria-label="Watch video">'+media+'</a>';
   var dur=a.duration?' &middot; '+a.duration:' ';
   var read=a.read?' &middot; '+a.read+' read':' ';
   var dt=dnDate(a)?' &middot; '+dnDate(a):' ';
   var ex=a.excerpt?'<p>'+a.excerpt+'</p>':' ';
   var series=a.series?'<span class="chip series">'+a.series+'</span>':' ';
-  var relHtml=rel?'<p><a href="'+rel.link+'">'+rel.label+' &rarr;</a></p>':' ';
+  var relHtml=(isVideo&&a.link?'<p><a class="dn-watch" href="'+a.link+'" target="_blank" rel="noopener">Watch the video &rarr;</a></p>':'')+(rel?'<p><a href="'+rel.link+'">'+rel.label+' &rarr;</a></p>':' ');
   return '<article class="card reveal">'+media+'<div class="body"><span class="chip '+a.category+'">'+a.category+'</span>'+series+'<h3><a href="'+dnArticleUrl(a)+'">'+a.title+'</a></h3>'+ex+relHtml+'<p class="meta">'+(isVideo?'Video':'Article')+(isVideo?'':' &middot; By Denoriva')+dur+read+dt+'</p></div></article>';
 }
 function dnLoadContent(cb){
