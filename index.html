@@ -63,7 +63,7 @@ header .tabs button[aria-current="page"]{background:var(--a);color:var(--on-a);b
 .logo img{width:38px;height:38px;border-radius:10px;object-fit:cover;display:block;box-shadow:0 0 14px rgba(34,211,238,.35)}
 footer .logo img{width:34px;height:34px}
 .plogo{width:22px;height:22px;flex:none;background:#fff;border-radius:6px;padding:2px;vertical-align:-5px}
-.follow a{display:flex;align-items:center;justify-content:center;gap:8px}
+.follow a{display:flex;align-items:center;justify-content:flex-start;gap:9px;height:48px;box-sizing:border-box;text-decoration:none}
 footer .links a{display:inline-flex;align-items:center;gap:6px}
 nav{display:none;gap:4px;margin-left:auto}
 nav button{background:none;border:0;padding:8px 12px;border-radius:999px;color:var(--text);opacity:.85;font-weight:500}
@@ -162,8 +162,8 @@ blockquote{margin:1.6em 0;padding:6px 0 6px 20px;border-left:3px solid var(--a);
 .toast{margin-top:14px;color:var(--c-earth);font-weight:600}
 footer{position:relative;z-index:1;border-top:1px solid var(--edge);padding:28px 16px calc(28px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--muted);font-size:.9rem}
 footer .logo{justify-content:center;margin-bottom:8px}
-footer .links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:10px 0}
-footer .links a{text-decoration:underline;text-underline-offset:3px}
+footer .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:720px;margin:14px auto;padding:0 16px;box-sizing:border-box}
+footer .links a{display:flex;align-items:center;justify-content:flex-start;gap:9px;height:48px;box-sizing:border-box;padding:0 14px;border-radius:14px;border:1px solid rgba(120,170,255,.22);background:rgba(15,23,52,.72);font-size:.95rem;font-weight:600;white-space:nowrap;text-decoration:none}
 #sr{display:none;margin:14px 0;scroll-margin-top:84px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.wide .card .content{grid-template-columns:260px 1fr}.wide .word:first-child{display:flex}.wide .word:first-child .img{flex:1;aspect-ratio:auto;min-height:150px}.follow{grid-template-columns:repeat(4,1fr)}.hero{padding:70px 48px 64px}.planet{right:24px;top:24px;width:340px;height:340px}}
 @media(min-width:960px){.grid.g3{grid-template-columns:repeat(3,1fr)}nav{display:flex}.tabs{display:none}.tools{margin-left:0}}
@@ -235,7 +235,7 @@ footer .logo img{width:auto;height:34px;max-width:190px;object-fit:contain;box-s
 :root[data-theme="light"] .card,:root[data-theme="light"] .hero{background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,255,255,.85))}
 footer{background:color-mix(in srgb,var(--bg) 88%,transparent)}
 </style>
-<link rel="stylesheet" href="assets/kit.css?v=20261225b">
+<link rel="stylesheet" href="assets/kit.css?v=20261225c">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
