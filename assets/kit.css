@@ -398,3 +398,5 @@ footer,.foot,.dn-foot{background:rgba(8,12,32,.9)!important;border-top:1px solid
 :root[data-theme="light"] #ff a,:root[data-theme="light"] #fl a,:root[data-theme="light"] .follow a,:root[data-theme="light"] footer .links a,:root[data-theme="light"] .foot .links a{background:rgba(255,255,255,.85)!important;color:#0F172A!important}
 #ff a img,#fl a img,.follow a img,footer .links a img,.foot .links a img{width:22px!important;height:22px!important;flex:none!important;background:#fff;border-radius:6px;padding:2px;box-sizing:border-box;object-fit:contain}
 @media(max-width:380px){#ff a,#fl a,.follow a,footer .links a,.foot .links a{font-size:.88rem!important;padding:0 10px!important;gap:7px!important}}
+/* --- 24. Drawer rows exactly 48px everywhere incl home/article (25 Dec) --- */
+@media(max-width:959px){#mnav.open button:not(.kdx),nav.mainnav.open a{height:48px!important;min-height:48px!important;max-height:48px!important;padding:0 14px!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;line-height:1!important}}
