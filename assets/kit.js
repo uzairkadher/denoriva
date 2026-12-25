@@ -214,4 +214,4 @@ function canvas(host,draw){if(!host)return;if(getComputedStyle(host).position===
 (function(){try{document.querySelectorAll('details').forEach(function(d){d.style.margin='8px 0';});}catch(e){}})();
 
 /* Broken/missing images are hidden (24 Dec 2026 audit: no placeholder/default images) */
-document.addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='IMG')return;if(t.src.indexOf('logo-placeholder')>-1)return;if(t.closest('.logo')||t.classList.contains('plogo'))return;t.classList.add('dn-fallback');t.removeAttribute('srcset');t.style.display='none';},true);
+document.addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='IMG')return;if(t.src.indexOf('logo-dark.png')>-1)return;if(t.closest('.logo')||t.classList.contains('plogo'))return;t.classList.add('dn-fallback');t.removeAttribute('srcset');t.style.display='none';},true);
