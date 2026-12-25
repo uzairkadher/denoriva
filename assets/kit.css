@@ -381,3 +381,11 @@ footer,.foot,.dn-foot{background:rgba(8,12,32,.9)!important;border-top:1px solid
 .card h2 a,.card h3 a{color:inherit;text-decoration:none!important}
 /* Primary buttons one height everywhere */
 .btn,a.btn,button.btn,.play,a.play{display:inline-flex;align-items:center;justify-content:center;height:50px;min-height:50px;padding:0 22px;box-sizing:border-box}
+
+/* --- 22. Menu drawer clean list (25 Dec 2026): equal rows, no displaced items --- */
+.dn-drawer{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;z-index:1001!important;width:min(84vw,340px)!important;background:#050814!important;color:#F1F5F9!important;border-left:1px solid rgba(120,170,255,.3)!important;padding:14px 16px 24px!important;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:flex-start!important;gap:2px!important;overflow-y:auto!important;box-sizing:border-box!important}
+:root[data-theme="light"] .dn-drawer{background:#F8FAFC!important;color:#0F172A!important}
+.dn-drawer .dn-close{align-self:flex-end!important;flex:none!important;width:44px!important;height:44px!important;margin:0 0 10px!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center!important}
+.dn-drawer a{display:flex!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;width:100%!important;height:48px!important;min-height:48px!important;max-height:48px!important;padding:0 14px!important;margin:0!important;border-radius:12px!important;font-size:1rem!important;font-weight:500!important;line-height:1!important;box-sizing:border-box!important;flex:none!important}
+.dn-drawer a:hover{background:rgba(34,211,238,.14)!important}
+.dn-drawer a[aria-current="page"]{background:rgba(34,211,238,.16)!important;color:inherit!important;font-weight:700!important;box-shadow:inset 3px 0 0 #22D3EE!important}
