@@ -52,3 +52,7 @@
 - [Denoriva on WordPress](https://denoriva.wordpress.com/): Denoriva's WordPress — the daily science facts as written posts.
 - [Denoriva on SoundCloud](https://soundcloud.com/denoriva): Denoriva's SoundCloud — short audio versions of the daily science facts.
 - [Denoriva on Castbox](https://castbox.fm/channel/id7514851?country=us): Denoriva's Castbox channel — the daily science facts as audio episodes.
+- [Games](https://denoriva.tech/games/): Gridombo, VOTRA.io, Tic Tac Toe, Velocity Isle.
+- [Tools](https://denoriva.tech/tools/): Free tools by Denoriva.
+- [What If series](https://denoriva.tech/what-if/): What If YOU Were There episodes.
+- [Daily digest](https://denoriva.tech/digest/): Sample email and archive.
