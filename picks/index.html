@@ -112,7 +112,7 @@ button.btn.ghost{background:transparent;color:var(--text);border:1px solid var(-
 <script>
 (function(){try{var s=localStorage.getItem('dn-theme');if(s==='light'||s==='dark')document.documentElement.dataset.theme=s;}catch(e){}})();
 function dnToggleTheme(){var r=document.documentElement;var n=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=n;try{localStorage.setItem('dn-theme',n);}catch(e){} dnLogos();}
-function dnLogos(){var f=document.getElementById('flogo');if(f){var dark=document.documentElement.dataset.theme!=='light';f.src=dark?'/assets/logo-dark.png':'/assets/logo-light.png';}}
+function dnLogos(){var f=document.getElementById('flogo');if(f){var dark=document.documentElement.dataset.theme!=='light';f.src=dark?'/assets/logo-crown.webp':'/assets/logo-crown.webp';}}
 document.addEventListener('DOMContentLoaded',dnLogos);
 </script>
 
