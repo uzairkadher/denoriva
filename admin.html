@@ -87,6 +87,16 @@ ul.clean li{padding:6px 0;border-bottom:1px solid var(--edge);font-size:13px;wor
   </div>
 
   <div class="card">
+    <h2>Site sections</h2>
+    <p class="small">Trust pages, homepage blocks, archive/lists, LOOK UP, games, tools, shop, SEO per page, social, digest, corrections log, media, redirects. Preview first, then publish. Undo restores the last section change. Secrets are never stored here.</p>
+    <label>Section</label><select id="panelSection"></select>
+    <label>Data (JSON)</label><textarea id="panelData" style="min-height:180px;font-family:monospace"></textarea>
+    <div class="row" style="margin-top:10px"><button id="panelPreview" class="ghost">Preview</button><button id="panelPublish">Publish section</button><button id="panelUndo" class="ghost">Undo section</button></div>
+    <div id="panelPreviewOut" class="small" style="margin-top:10px;white-space:pre-wrap"></div>
+    <ul class="clean" id="panelHistory"></ul>
+  </div>
+
+  <div class="card">
     <h2>Change log <span class="small">(last 20 saves)</span></h2>
     <ul class="clean" id="history"><li class="small">Loading…</li></ul>
   </div>
@@ -208,7 +218,7 @@ async function load(){
   content=await r.json();
   if(!content.videos)content.videos={shorts:[],long:[]};
   if(!content.todayFact)content.todayFact={category:'space',title:'',text:''};
-  render(); loadHistory(); loadSubs();
+  render(); loadHistory(); loadSubs(); loadPanel();
 }
 async function loadHistory(){
   try{const j=await api('/api/admin/history');$('#history').innerHTML=j.history.length?j.history.map(h=>`<li>${esc(h.at)} — ${h.articles} articles</li>`).join(''):'<li class="small">No saves yet.</li>';}
@@ -284,6 +294,25 @@ $('#saveBtn').onclick=async ()=>{
   catch(e){showMsg('Save failed: '+e.message,false);}
   finally{$('#saveBtn').disabled=false;}
 };
+
+
+let panelState=null;
+async function loadPanel(){
+  try{const j=await api('/api/admin/panel/sections');panelState=j;
+    const sel=$('#panelSection');sel.innerHTML=j.sections.map(x=>`<option>${esc(x)}</option>`).join('');
+    const show=()=>{$('#panelData').value=JSON.stringify(panelState.panel[sel.value],null,2);};
+    sel.onchange=show;show();
+    const h=await api('/api/admin/panel/history');
+    $('#panelHistory').innerHTML=h.history.map(x=>`<li>${esc(x.at)} — ${esc(x.section)}</li>`).join('');
+  }catch(e){$('#panelPreviewOut').textContent='Sections failed to load: '+e.message;}
+}
+$('#panelPreview').onclick=async()=>{try{const data=JSON.parse($('#panelData').value);
+  const j=await api('/api/admin/panel/preview',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({section:$('#panelSection').value,data})});
+  $('#panelPreviewOut').textContent='Preview OK. '+(j.warnings||[]).join(' ');}catch(e){showMsg('Preview failed: '+e.message,false);}};
+$('#panelPublish').onclick=async()=>{try{const data=JSON.parse($('#panelData').value);
+  await api('/api/admin/panel/publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({section:$('#panelSection').value,data})});
+  showMsg('Section published.',true);loadPanel();}catch(e){showMsg('Publish failed: '+e.message,false);}};
+$('#panelUndo').onclick=async()=>{try{await api('/api/admin/panel/undo',{method:'POST'});showMsg('Section change undone.',true);loadPanel();}catch(e){showMsg('Undo failed: '+e.message,false);}};
 
 // Auto-login if the password is already in this tab
 if(pw){$('#pw').value=pw;$('#loginBtn').click();}
