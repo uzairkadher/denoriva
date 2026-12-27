@@ -1,0 +1,1 @@
+export async function onRequest(context){let ok=false,count=0;try{const raw=await context.env.CONTENT.get('content');const d=JSON.parse(raw);ok=!!d.todayFact;count=(d.articles||[]).length}catch(e){}return new Response(JSON.stringify({ok,articles:count,service:'denoriva',time:new Date().toISOString()}),{headers:{'content-type':'application/json','cache-control':'no-store'}})}
