@@ -97,6 +97,17 @@ ul.clean li{padding:6px 0;border-bottom:1px solid var(--edge);font-size:13px;wor
   </div>
 
   <div class="card">
+    <h2>Publish tools</h2>
+    <p class="small">Checklist, schedule (PKT / EST / GMT), search and filter, sources, internal links, image and caption checks, banned-wording and link scans, health, qualification and owner steps.</p>
+    <div class="row"><input id="toolSearch" placeholder="Search title or internal link"><select id="toolStatus"><option value="">All statuses</option><option>draft</option><option>scheduled</option><option>published</option></select></div>
+    <label>Caption / text to check</label><textarea id="toolText" placeholder="Paste a caption to count characters and scan wording"></textarea>
+    <div class="row"><input id="toolImg" placeholder="Image URL (.webp)"><input id="toolAlt" placeholder="Alt text"><input id="toolCredit" placeholder="Image credit"></div>
+    <div class="row" style="margin-top:10px"><button id="toolLoad">Load dashboard</button><button id="toolCheck" class="ghost">Run checks</button><button id="toolBackup" class="ghost">Backup (download JSON)</button><button id="toolHealth" class="ghost">Health</button></div>
+    <p class="small">Backup downloads a JSON file; save it to Google Drive for the Drive copy.</p>
+    <div id="toolOut" class="small" style="white-space:pre-wrap;margin-top:10px"></div>
+  </div>
+
+  <div class="card">
     <h2>Change log <span class="small">(last 20 saves)</span></h2>
     <ul class="clean" id="history"><li class="small">Loading…</li></ul>
   </div>
@@ -313,6 +324,22 @@ $('#panelPublish').onclick=async()=>{try{const data=JSON.parse($('#panelData').v
   await api('/api/admin/panel/publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({section:$('#panelSection').value,data})});
   showMsg('Section published.',true);loadPanel();}catch(e){showMsg('Publish failed: '+e.message,false);}};
 $('#panelUndo').onclick=async()=>{try{await api('/api/admin/panel/undo',{method:'POST'});showMsg('Section change undone.',true);loadPanel();}catch(e){showMsg('Undo failed: '+e.message,false);}};
+
+
+async function loadTools(){try{const q=$('#toolSearch').value,st=$('#toolStatus').value;
+ const j=await api('/api/admin/tools');const sr=await api('/api/admin/tools/search?q='+encodeURIComponent(q)+'&status='+encodeURIComponent(st));
+ const lines=['Checklist '+j.checklist.passed+'/'+j.checklist.total,...j.checklist.items.map(i=>(i.ok?'OK ':'MISS ')+i.name+' '+i.detail),
+ 'Counts '+JSON.stringify(j.counts),'Qualification: '+j.qualification.note+' '+j.qualification.games.map(g=>g.name+' '+(g.plays==null?'?':g.plays)+'/'+g.target).join(', '),
+ 'Owner steps: '+j.ownerSteps.join('; '),'Schedule / search ('+sr.results.length+'):',
+ ...sr.results.slice(0,30).map(x=>x.status+' '+x.type+' '+x.title+' | PKT '+(x.times?x.times.PKT:'-')+' | EST '+(x.times?x.times.EST:'-')+' | GMT '+(x.times?x.times.GMT:'-')),
+ 'Internal links:',...sr.internalLinks.slice(0,20).map(l=>l.label+' -> '+l.url),
+ 'Activity:',...j.activity.slice(0,10).map(a=>a.at+' '+a.action+' '+(a.detail||''))];
+ $('#toolOut').textContent=lines.join('\n');}catch(e){showMsg('Tools failed: '+e.message,false);}}
+$('#toolLoad').onclick=loadTools;
+$('#toolCheck').onclick=async()=>{try{const j=await api('/api/admin/tools/check',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text:$('#toolText').value,query:$('#toolSearch').value,image:{url:$('#toolImg').value,alt:$('#toolAlt').value,credit:$('#toolCredit').value}})});
+ $('#toolOut').textContent='Caption '+j.caption.chars+' chars, '+j.caption.words+' words, over: '+JSON.stringify(j.caption.over)+'\nBanned: '+(j.banned.join(', ')||'none')+'\nImage: '+JSON.stringify(j.image)+'\nLink scan hits: '+j.links.length+'\nInternal links: '+j.internalLinks.map(l=>l.url).join(', ');}catch(e){showMsg('Check failed: '+e.message,false);}};
+$('#toolBackup').onclick=async()=>{try{const j=await api('/api/admin/backup');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(j,null,2)],{type:'application/json'}));a.download='denoriva-backup.json';a.click();showMsg('Backup downloaded. Save it to Google Drive.',true);}catch(e){showMsg('Backup failed: '+e.message,false);}};
+$('#toolHealth').onclick=async()=>{try{const j=await api('/api/admin/health');$('#toolOut').textContent=JSON.stringify(j.health,null,2);}catch(e){showMsg('Health failed: '+e.message,false);}};
 
 // Auto-login if the password is already in this tab
 if(pw){$('#pw').value=pw;$('#loginBtn').click();}
