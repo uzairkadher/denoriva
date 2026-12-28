@@ -107,6 +107,14 @@ ul.clean li{padding:6px 0;border-bottom:1px solid var(--edge);font-size:13px;wor
     <div id="toolOut" class="small" style="white-space:pre-wrap;margin-top:10px"></div>
   </div>
 
+
+  <div class="card">
+    <h2>Feedback inbox <span class="small" id="fbCount"></span></h2>
+    <p class="small">Reader feedback from /feedback/. Daily check: research each report true/wrong against the source or a live test first — never rely on feedback alone — then fix, reply, or approve display. Display-approved shows on the site only when the reader gave permission.</p>
+    <div class="row"><select id="fbFilter"><option value="">All statuses</option><option>new</option><option>researching</option><option>true</option><option>wrong</option><option>fixed</option><option>display-approved</option></select><button id="fbLoad" class="ghost">Reload inbox</button></div>
+    <ul class="clean" id="fbList"><li class="small">Loading…</li></ul>
+  </div>
+
   <div class="card">
     <h2>Change log <span class="small">(last 20 saves)</span></h2>
     <ul class="clean" id="history"><li class="small">Loading…</li></ul>
@@ -229,7 +237,7 @@ async function load(){
   content=await r.json();
   if(!content.videos)content.videos={shorts:[],long:[]};
   if(!content.todayFact)content.todayFact={category:'space',title:'',text:''};
-  render(); loadHistory(); loadSubs(); loadPanel();
+  render(); loadHistory(); loadSubs(); loadPanel(); loadFeedback();
 }
 async function loadHistory(){
   try{const j=await api('/api/admin/history');$('#history').innerHTML=j.history.length?j.history.map(h=>`<li>${esc(h.at)} — ${h.articles} articles</li>`).join(''):'<li class="small">No saves yet.</li>';}
@@ -340,6 +348,28 @@ $('#toolCheck').onclick=async()=>{try{const j=await api('/api/admin/tools/check'
  $('#toolOut').textContent='Caption '+j.caption.chars+' chars, '+j.caption.words+' words, over: '+JSON.stringify(j.caption.over)+'\nBanned: '+(j.banned.join(', ')||'none')+'\nImage: '+JSON.stringify(j.image)+'\nLink scan hits: '+j.links.length+'\nInternal links: '+j.internalLinks.map(l=>l.url).join(', ');}catch(e){showMsg('Check failed: '+e.message,false);}};
 $('#toolBackup').onclick=async()=>{try{const j=await api('/api/admin/backup');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(j,null,2)],{type:'application/json'}));a.download='denoriva-backup.json';a.click();showMsg('Backup downloaded. Save it to Google Drive.',true);}catch(e){showMsg('Backup failed: '+e.message,false);}};
 $('#toolHealth').onclick=async()=>{try{const j=await api('/api/admin/health');$('#toolOut').textContent=JSON.stringify(j.health,null,2);}catch(e){showMsg('Health failed: '+e.message,false);}};
+
+
+let fbItems=[];
+async function loadFeedback(){
+  try{const j=await api('/api/admin/feedback');fbItems=j.items||[];
+    $('#fbCount').textContent='('+fbItems.length+' total, '+(j.counts&&j.counts.new||0)+' new)';
+    renderFeedback();
+  }catch(e){$('#fbList').innerHTML='<li class="small">Could not load feedback inbox.</li>';}
+}
+function renderFeedback(){
+  const f=$('#fbFilter').value;
+  const items=fbItems.filter(x=>!f||x.status===f);
+  $('#fbList').innerHTML=items.length?items.map(x=>`<li><b>${esc(x.type)}</b> · ${esc(x.status)} · ${esc(x.at)}<br>${esc(x.message)}<br><span class="small">${x.page?esc(x.page)+' · ':''}${x.email?esc(x.email):'anonymous'} · display permission: ${x.displayOk?'yes':'no'}</span><br><select data-fb-status="${esc(x.id)}">${['new','researching','true','wrong','fixed','display-approved'].map(st=>`<option${st===x.status?' selected':''}>${st}</option>`).join('')}</select></li>`).join(''):'<li class="small">No feedback yet.</li>';
+}
+$('#fbLoad').onclick=loadFeedback;
+$('#fbFilter').onchange=renderFeedback;
+document.addEventListener('change',async e=>{
+  const sel=e.target.closest('[data-fb-status]');if(!sel)return;
+  try{await api('/api/admin/feedback/status',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:sel.getAttribute('data-fb-status'),status:sel.value})});
+    showMsg('Feedback status saved.',true);loadFeedback();
+  }catch(err){showMsg('Status failed: '+err.message,false);loadFeedback();}
+});
 
 // Auto-login if the password is already in this tab
 if(pw){$('#pw').value=pw;$('#loginBtn').click();}

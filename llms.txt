@@ -56,3 +56,4 @@
 - [Tools](https://denoriva.tech/tools/): Free tools by Denoriva.
 - [What If series](https://denoriva.tech/what-if/): What If YOU Were There episodes.
 - [Daily digest](https://denoriva.tech/digest/): Sample email and archive.
+- [Feedback](https://denoriva.tech/feedback/): Report a mistake, suggest a topic, or flag a broken page.
