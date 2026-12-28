@@ -413,3 +413,7 @@ footer,.foot,.dn-foot{background:rgba(8,12,32,.9)!important;border-top:1px solid
 .dn-faq,.faq,[class*=faq]{width:100%!important;max-width:100%!important;box-sizing:border-box}
 .dn-faq>*,.faq>*{width:100%!important;max-width:100%!important;float:none!important}
 @media(max-width:700px){.dn-faq,.faq{display:block!important;grid-template-columns:1fr!important}}
+
+/* ultra28 light vars: pages without inline light palette */
+:root[data-theme="light"]{--bg:#F8FAFC;--bg2:#EEF2F7;--text:#0F172A;--muted:#475569;--card:rgba(255,255,255,.72);--edge:#E2E8F0;--edge-h:#0891B2;--b:#4F46E5;--on-a:#FFFFFF;color-scheme:light}
+:root[data-theme="light"] body{color:#0F172A}
