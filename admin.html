@@ -116,6 +116,13 @@ ul.clean li{padding:6px 0;border-bottom:1px solid var(--edge);font-size:13px;wor
   </div>
 
   <div class="card">
+    <h2>Reader questions inbox <span class="small" id="rqCount"></span></h2>
+    <p class="small">Questions from article pages. Research each one, write the answer, set status published to show it under Reader questions on that article (aim 24-48 hours). Disabled hides a published answer. Reader email is never published.</p>
+    <div class="row"><select id="rqFilter"><option value="">All statuses</option><option>new</option><option>researching</option><option>published</option><option>rejected</option><option>disabled</option></select><button id="rqLoad" class="ghost">Reload inbox</button></div>
+    <ul class="clean" id="rqList"><li class="small">Loading…</li></ul>
+  </div>
+
+  <div class="card">
     <h2>Change log <span class="small">(last 20 saves)</span></h2>
     <ul class="clean" id="history"><li class="small">Loading…</li></ul>
   </div>
@@ -373,6 +380,13 @@ document.addEventListener('change',async e=>{
 
 // Auto-login if the password is already in this tab
 if(pw){$('#pw').value=pw;$('#loginBtn').click();}
+
+let rqItems=[];
+async function loadRQ(){try{const j=await api('/api/admin/reader-questions');rqItems=j.items||[];$('#rqCount').textContent='('+rqItems.length+')';renderRQ();}catch(e){$('#rqList').innerHTML='<li class="small">Could not load reader questions.</li>';}}
+function renderRQ(){const f=$('#rqFilter').value;const items=rqItems.filter(x=>!f||x.status===f);
+ $('#rqList').innerHTML=items.length?items.map(x=>`<li><b>${esc(x.slug)}</b> · ${esc(x.status)} · ${esc(x.at)}<br><label>Question <input data-rq-q="${esc(x.id)}" value="${esc(x.question)}" style="width:100%"></label><br><label>Answer <textarea data-rq-a="${esc(x.id)}" rows="3" style="width:100%">${esc(x.answer||'')}</textarea></label><br><span class="small">${esc(x.page||'')} · ${x.email?esc(x.email):'anonymous'}</span><br><select data-rq-status="${esc(x.id)}">${['new','researching','published','rejected','disabled'].map(st=>`<option${st===x.status?' selected':''}>${st}</option>`).join('')}</select> <button class="ghost" data-rq-save="${esc(x.id)}">Save</button></li>`).join(''):'<li class="small">No reader questions yet.</li>';
+ document.querySelectorAll('[data-rq-save]').forEach(b=>b.addEventListener('click',async()=>{const id=b.getAttribute('data-rq-save');try{const j=await api('/api/admin/reader-questions/update',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id,status:document.querySelector(`[data-rq-status="${id}"]`).value,question:document.querySelector(`[data-rq-q="${id}"]`).value,answer:document.querySelector(`[data-rq-a="${id}"]`).value})});if(j&&j.ok===false)alert(j.error||'Save failed');loadRQ();}catch(e){alert('Save failed');}}));}
+$('#rqLoad').addEventListener('click',loadRQ);$('#rqFilter').addEventListener('change',renderRQ);loadRQ();
 </script>
 </body>
 </html>
