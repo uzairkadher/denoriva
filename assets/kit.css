@@ -544,3 +544,11 @@ main .card img[src*="games"],.game-card img,.grid .card .art img{object-fit:cove
 .dn-drawer-follow a img,.dn-drawer-follow a svg{width:22px!important;height:22px!important;max-width:22px!important;max-height:22px!important;flex:none!important;object-fit:contain}
 .dn-drawer-follow{display:none!important}
 #mnav button,nav.mainnav a,.dn-drawer a{transition:none!important;animation:none!important;transform:none!important;opacity:1!important}
+/* ONE menu everywhere */
+@media(max-width:959px){
+ #mnav,nav.mainnav,.dn-drawer{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(84vw,340px)!important;height:100dvh!important;max-height:none!important;background:#050814!important;color:#F1F5F9!important;border-left:1px solid rgba(120,170,255,.3)!important;border-radius:0!important;padding:18px 16px 24px!important;z-index:1001!important;box-shadow:-18px 0 44px rgba(0,0,0,.45)!important}
+ :root[data-theme="light"] #mnav,:root[data-theme="light"] nav.mainnav,:root[data-theme="light"] .dn-drawer,html[data-theme="light"] .dn-drawer{background:#F8FAFC!important;color:#0F172A!important}
+ #mnav button:not(.kdx),nav.mainnav a,.dn-drawer a{height:50px!important;min-height:50px!important;max-height:50px!important;padding:12px 10px!important;border-radius:12px!important;font-size:1.05rem!important;font-weight:500!important;text-align:left!important;transition:none!important;animation:none!important;transform:none!important;opacity:1!important}
+ #mnav button[aria-current="page"],nav.mainnav a[aria-current="page"],.dn-drawer a[aria-current="page"]{background:linear-gradient(90deg,#22D3EE,#8B5CF6)!important;color:#031018!important;font-weight:700!important}
+ .dn-drawer-follow{display:none!important}
+}
