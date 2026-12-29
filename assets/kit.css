@@ -571,3 +571,15 @@ h2{font-size:25.6px!important}article h2{font-size:22px!important}article h3{fon
 body{font-family:Inter,system-ui,sans-serif!important}
 a,button{min-height:40px}
 .dn-shop-card img[src*="edition02"]{object-fit:cover!important;background:#0B1026}
+/* Round5 */
+:root[data-theme="light"] .pill,:root[data-theme="light"] .more a,:root[data-theme="light"] .dn-more a{background:#E2E8F0!important;color:#0F172A!important}
+footer .links a,.dn-foot .links a{white-space:normal!important}
+footer, .dn-foot{max-height:none!important;overflow:visible!important}
+.kcookie,.cookie,#cookie{flex-direction:row!important;flex-wrap:nowrap!important;max-height:64px!important}
+.dn-head{position:sticky!important;top:0!important;z-index:999!important}
+body,button,input,select,textarea{font-family:Inter,system-ui,sans-serif!important}
+h2{font-size:25.6px!important}
+.dn-vthumb{max-width:160px!important}
+@media(max-width:959px){.dn-vgrid,#vgrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}}
+a,button{min-height:40px}
+.dn-shop-card img{background:#050814!important;object-fit:cover!important}
