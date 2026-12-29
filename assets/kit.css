@@ -430,3 +430,8 @@ footer,.foot,.dn-foot{background:rgba(8,12,32,.9)!important;border-top:1px solid
 header{background:var(--bg)!important}
 .dn-faq,.dn-rq{padding:22px!important}
 .dn-faq>*{margin-left:0!important}
+@media(max-width:959px){
+ header{z-index:95!important}
+ #mnav.open,nav.mainnav.open{position:fixed!important;top:64px!important;left:0!important;right:0!important;bottom:auto!important;max-height:calc(100dvh - 64px);overflow-y:auto}
+ .kscrim{top:64px!important}
+}
