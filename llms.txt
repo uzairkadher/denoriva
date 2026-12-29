@@ -1,6 +1,6 @@
 # Denoriva
 
-> Denoriva is made by Uzair Ahmad. One science fact a day — a short video, a long-form video, and a written article — checked against a named reliable source before it is published. Questions or corrections: contact@denoriva.tech.
+> Denoriva is made by Uzair Ahmad. One science topic every morning. Start in 30 seconds — a short video, a long-form video, and a written article — checked against a named reliable source before it is published. Questions or corrections: contact@denoriva.tech.
 
 ## Main pages
 
@@ -43,18 +43,22 @@
 
 - [Denoriva on YouTube](https://www.youtube.com/@denoriva): Denoriva's YouTube channel — one short video and one long-form video every day.
 - [Denoriva on TikTok](https://www.tiktok.com/@denoriva): Denoriva's TikTok channel — daily science shorts.
-- [Denoriva on Instagram](https://www.instagram.com/denoriva): Denoriva's Instagram — daily science reels and carousels.
+- [Denoriva on Instagram](https://www.instagram.com/thedenoriva): Denoriva's Instagram — daily science reels and carousels.
 - [Denoriva on Facebook](https://www.facebook.com/profile.php?id=61596904143504): Denoriva's Facebook Page — daily science posts.
-- [Denoriva on Threads](https://www.threads.com/@denoriva): Denoriva's Threads — daily science posts.
 - [Denoriva on Pinterest](https://www.pinterest.com/thedenoriva/): Denoriva's Pinterest — science shorts and pins.
 - [Denoriva on Tumblr](https://www.tumblr.com/denoriva): Denoriva's Tumblr — daily science posts.
 - [Denoriva on Spotify](https://open.spotify.com/show/5OhVMDofXF4TQWLPyNq3Qa): Denoriva's Spotify show — the daily science facts as audio episodes.
 - [Denoriva on WordPress](https://denoriva.wordpress.com/): Denoriva's WordPress — the daily science facts as written posts.
 - [Denoriva on SoundCloud](https://soundcloud.com/denoriva): Denoriva's SoundCloud — short audio versions of the daily science facts.
 - [Denoriva on Castbox](https://castbox.fm/channel/id7514851?country=us): Denoriva's Castbox channel — the daily science facts as audio episodes.
-- [Games](https://denoriva.tech/games/): Gridombo, VOTRA.io, Tic Tac Toe, .
+- [Games](https://denoriva.tech/games/): Gridombo, VOTRA.io and Tic Tac Toe, free to play online.
 - [Tools](https://denoriva.tech/tools/): Free tools by Denoriva.
-- [What If series](https://denoriva.tech/what-if/): What If YOU Were There episodes.
+- [What If series](https://denoriva.tech/what-if/): What If episodes, including the You Were There sub-format.
 - [Daily digest](https://denoriva.tech/digest/): Sample email and archive.
 - [Articles](https://denoriva.tech/articles/): Every Denoriva daily science article, latest first, checked against named sources.
 - [Feedback](https://denoriva.tech/feedback/): Report a mistake, suggest a topic, or flag a broken page.
+- [Shop](https://denoriva.tech/shop/): Denoriva crown designs on Threadless and Gumroad.
+- [Videos](https://denoriva.tech/videos/): Daily science Shorts and long-form videos.
+- [DENORIVA 30](https://denoriva.tech/denoriva-30/): 30 researched science questions, coming soon in sequence.
+- [Team](https://denoriva.tech/about/team/): The 12 Denoriva team roles and responsibilities.
+- [LOOK UP 2027](https://denoriva.tech/look-up-2027/): 2027 skywatching events with dates, UTC times and named sources.

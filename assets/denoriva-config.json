@@ -1,1 +1,12 @@
-{"brand":"Denoriva","domain":"https://denoriva.tech","email":"contact@denoriva.tech","logo":"/assets/logo-dark.png","social":{"youtube":"https://www.youtube.com/@thedenoriva","instagram":"https://www.instagram.com/thedenoriva"}}
+{
+  "brand": "Denoriva",
+  "domain": "https://denoriva.tech",
+  "email": "contact@denoriva.tech",
+  "logo": "/assets/logo-crown.webp",
+  "social": {
+    "youtube": "https://www.youtube.com/@denoriva",
+    "instagram": "https://www.instagram.com/thedenoriva",
+    "tiktok": "https://www.tiktok.com/@denoriva",
+    "pinterest": "https://www.pinterest.com/thedenoriva/"
+  }
+}
