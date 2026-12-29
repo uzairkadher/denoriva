@@ -650,3 +650,13 @@ main{margin-bottom:0!important}
 .toc li,.on-this-page li,[class*="toc"] li{list-style:none!important;margin:0!important;padding:0!important}
 .toc a,.on-this-page a,[class*="toc"] a{display:flex!important;width:100%!important;min-height:40px!important;height:auto!important;align-items:center!important;padding:8px 12px!important;font-size:.95rem!important;border-radius:12px!important;box-sizing:border-box!important}
 .xai>div{display:none}.xai>button{width:100%;text-align:left;min-height:48px}
+/* Round9 */
+.toc{padding:10px 12px!important;margin:0 0 14px!important}.toc h2{font-size:15px!important;margin:0 0 6px!important}.toc ul{margin:0!important;padding:0!important;list-style:none!important;display:grid;grid-template-columns:1fr 1fr;gap:4px}.toc li{list-style:none!important}.toc a{min-height:36px!important;padding:6px 8px!important;font-size:.85rem!important;line-height:1.25!important;background:rgba(120,170,255,.08);border-radius:8px}
+@media(max-width:480px){.toc ul{grid-template-columns:1fr 1fr}}
+main{padding-bottom:8px!important}footer,.dn-foot{margin-top:16px!important}
+.dn-featured-compact img{aspect-ratio:16/10!important;max-height:240px!important}
+.brand,.brand span{font-size:12px!important}
+@media(max-width:959px){.dn-drawer,#mnav,nav.mainnav{justify-content:flex-start!important;gap:4px!important}.dn-drawer a,#mnav button:not(.kdx),nav.mainnav a{flex:1 1 50px!important;max-height:64px!important}}
+a,button,input,select,textarea,label{min-height:40px}
+.xai>button{width:100%!important;min-height:52px!important;padding:14px 16px!important;text-align:left!important;cursor:pointer;touch-action:manipulation}
+details>summary{min-height:52px!important;padding:14px 16px!important;cursor:pointer;touch-action:manipulation;width:100%;box-sizing:border-box}
