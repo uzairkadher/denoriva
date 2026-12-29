@@ -417,3 +417,5 @@ footer,.foot,.dn-foot{background:rgba(8,12,32,.9)!important;border-top:1px solid
 /* ultra28 light vars: pages without inline light palette */
 :root[data-theme="light"]{--bg:#F8FAFC;--bg2:#EEF2F7;--text:#0F172A;--muted:#475569;--card:rgba(255,255,255,.72);--edge:#E2E8F0;--edge-h:#0891B2;--b:#4F46E5;--on-a:#FFFFFF;color-scheme:light}
 :root[data-theme="light"] body{color:#0F172A}
+
+.dn-faq,.dn-rq{padding:22px!important;margin:18px 0;text-align:left}
