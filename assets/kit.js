@@ -250,3 +250,4 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 [100,700,1800].forEach(function(t){setTimeout(function(){compactFooter();drawerCurrent();},t)});
 }catch(e){}})();
 document.addEventListener('click',function(e){var b=e.target.closest('.xai>button,.faq button');if(!b)return;var box=b.parentElement,p=box.querySelector('div');var open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));if(p)p.style.display=open?'none':'block';});
+document.querySelectorAll('#mnav,nav.mainnav,.dn-drawer').forEach(function(d){if(!d.querySelector('a[href="/denoriva-30/"]')){var a=document.createElement('a');a.href='/denoriva-30/';a.textContent='Denoriva 30';var about=d.querySelector('a[href="/about/"]');if(about)d.insertBefore(a,about);else d.appendChild(a);}});
