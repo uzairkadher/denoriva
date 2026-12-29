@@ -490,3 +490,8 @@ footer input,.dn-foot input{height:48px;line-height:1.4;padding:12px 14px;box-si
 .dn-vthumb{position:relative;display:block}
 .dn-vthumb img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;border-radius:14px}
 .dn-vthumb::after{content:"";position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;background:rgba(3,7,18,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%23ffffff'/%3E%3C/svg%3E") center/26px no-repeat;border:1px solid rgba(255,255,255,.5)}
+/* Loop1 invisible buttons + header + shop image */
+a.btn,button.btn,.btn{background:linear-gradient(90deg,#22D3EE,#8B5CF6)!important;color:#031018!important;font-weight:700!important}
+header,.dn-head{background:rgba(5,8,20,.96)!important;backdrop-filter:blur(12px)}
+:root[data-theme="light"] header,:root[data-theme="light"] .dn-head,html[data-theme="light"] .dn-head{background:rgba(248,250,252,.97)!important}
+.dn-shop-card img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:top;display:block}
