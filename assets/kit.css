@@ -681,3 +681,19 @@ footer,.dn-foot{margin-top:24px!important}
 article h2,main h2,.toc h2{font-size:22px!important;line-height:1.25!important}article h3,main h3{font-size:18px!important}
 a,button,input,select,textarea,summary{min-height:40px!important;min-width:40px!important}
 @media(max-width:959px){#mnav,nav.mainnav,.dn-drawer{display:flex!important;flex-direction:column!important}#mnav>a,nav.mainnav>a,.dn-drawer>a{flex:1 1 50px!important;max-height:72px!important;display:flex!important;align-items:center!important}}
+
+/* round12 */
+html,body{height:auto!important;overflow-x:visible!important;overflow-y:visible!important}
+body{min-height:100dvh!important;padding-bottom:0!important}
+header,header.dn-head,.dn-head{position:sticky!important;top:0!important;z-index:999!important}
+main,body>main{padding-bottom:8px!important;margin-bottom:0!important}
+footer,.dn-foot{margin-top:16px!important}
+.dn-featured-compact img,.dn-shop-card img{width:min(270px,100%)!important;height:auto!important;max-height:none!important;aspect-ratio:7/8!important;object-fit:contain!important;object-position:center!important;margin:0 auto!important;display:block!important;background:#0B1026!important}
+body a,body button{min-height:40px!important}
+main p a,main li a,main td a,.meta a,.crumbs a,.toc a,[class*="toc"] a{display:inline-flex!important;align-items:center!important;min-height:40px!important}
+.toc a,[class*="toc"] a{display:flex!important}
+@media(max-width:959px){
+#mnav,nav.mainnav,.dn-drawer{justify-content:flex-start!important}
+#mnav>a,nav.mainnav>a,.dn-drawer>a,#mnav>button:not(.kdx){flex:1 1 50px!important;max-height:none!important;height:auto!important;display:flex!important;align-items:center!important}
+}
+a:not([class]){display:inline-flex!important;align-items:center!important;min-height:40px!important}
