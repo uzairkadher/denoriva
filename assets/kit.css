@@ -671,3 +671,13 @@ a,button{min-height:40px!important;min-width:40px}
 #mnav,nav.mainnav,.dn-drawer{justify-content:flex-start!important}
 #mnav a,nav.mainnav a,.dn-drawer a{flex:1 1 auto!important;max-height:64px!important}
 footer .dn-flinks{flex-wrap:wrap}
+
+/* round11 root fixes */
+html,body{overflow-x:clip!important}body>main,main{padding-bottom:24px!important;margin-bottom:0!important}main>section:last-child,main>div:last-child{margin-bottom:0!important;padding-bottom:24px!important}section:empty,div:empty{display:none!important}
+html body .tool,html body main.tool{height:auto!important;min-height:0!important;overflow:visible!important}
+header,header.dn-head,.dn-head{position:sticky!important;top:0!important;z-index:80!important}
+footer,.dn-foot{margin-top:24px!important}
+.dn-shop-card img,.dn-featured-compact img{object-fit:contain!important;object-position:center top!important;max-height:240px!important;height:auto!important;background:#0B1026!important}
+article h2,main h2,.toc h2{font-size:22px!important;line-height:1.25!important}article h3,main h3{font-size:18px!important}
+a,button,input,select,textarea,summary{min-height:40px!important;min-width:40px!important}
+@media(max-width:959px){#mnav,nav.mainnav,.dn-drawer{display:flex!important;flex-direction:column!important}#mnav>a,nav.mainnav>a,.dn-drawer>a{flex:1 1 50px!important;max-height:72px!important;display:flex!important;align-items:center!important}}
