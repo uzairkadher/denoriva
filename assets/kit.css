@@ -645,3 +645,4 @@ footer,.dn-foot{padding-top:28px!important;margin-top:32px!important;overflow:vi
 footer>a:first-child,.dn-foot>a:first-child{display:inline-flex!important;margin:0 auto 14px!important;padding:6px!important;line-height:0!important}
 footer img,.dn-foot img{object-fit:contain!important;overflow:visible!important}
 main{margin-bottom:0!important}
+#mnav .links,nav.mainnav .links,.dn-drawer .links,#mnav .follow,nav.mainnav .follow,.dn-drawer .follow{display:none!important;visibility:hidden!important;height:0!important;overflow:hidden!important}
