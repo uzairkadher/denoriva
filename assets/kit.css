@@ -660,3 +660,14 @@ main{padding-bottom:8px!important}footer,.dn-foot{margin-top:16px!important}
 a,button,input,select,textarea,label{min-height:40px}
 .xai>button{width:100%!important;min-height:52px!important;padding:14px 16px!important;text-align:left!important;cursor:pointer;touch-action:manipulation}
 details>summary{min-height:52px!important;padding:14px 16px!important;cursor:pointer;touch-action:manipulation;width:100%;box-sizing:border-box}
+
+/* round10 */
+main{margin-bottom:24px!important}main>section:last-child{margin-bottom:0!important}
+.dn-shop-card img{max-height:320px!important;object-fit:cover!important;width:100%}
+article h2,.article h2,main h2{font-size:25.6px!important}article h3,main h3{font-size:18px!important}
+header,header.dn-head,.dn-head{position:sticky!important;top:0!important;z-index:60!important}
+.tool,main.tool{height:auto!important;overflow:visible!important}
+a,button{min-height:40px!important;min-width:40px}
+#mnav,nav.mainnav,.dn-drawer{justify-content:flex-start!important}
+#mnav a,nav.mainnav a,.dn-drawer a{flex:1 1 auto!important;max-height:64px!important}
+footer .dn-flinks{flex-wrap:wrap}
