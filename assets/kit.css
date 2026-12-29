@@ -447,3 +447,13 @@ header{background:var(--bg)!important}
  .burger span{transform:none!important;opacity:1!important}
  .kscrim{background:rgba(8,10,25,.35)!important}
 }
+/* Menu LOCKED Tools drawer everywhere 29 Dec */
+@media(max-width:959px){
+ #mnav,nav.mainnav{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(84vw,340px)!important;max-height:none!important;background:#050814!important;color:#F1F5F9!important;border-left:1px solid rgba(120,170,255,.3)!important;border-radius:0!important;box-shadow:-18px 0 44px rgba(0,0,0,.45)!important;padding:18px 16px 24px!important;transform:translateX(104%);visibility:hidden;transition:transform .3s,visibility 0s .3s;display:flex!important;flex-direction:column!important;gap:2px!important;overflow-y:auto!important;z-index:1001!important;backdrop-filter:none!important}
+ #mnav.open,nav.mainnav.open{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(84vw,340px)!important;max-height:none!important;background:#050814!important;transform:none!important;visibility:visible!important;border-radius:0!important;padding:18px 16px 24px!important}
+ :root[data-theme="light"] #mnav,:root[data-theme="light"] nav.mainnav,:root[data-theme="light"] #mnav.open,:root[data-theme="light"] nav.mainnav.open{background:#F8FAFC!important;color:#0F172A!important}
+ #mnav button:not(.kdx),nav.mainnav a{min-height:50px!important;height:50px!important;padding:12px 10px!important;border-radius:12px!important;font-size:1.05rem!important;font-weight:500!important;text-align:left!important}
+ #mnav button[aria-current="page"],nav.mainnav a[aria-current="page"]{background:linear-gradient(90deg,#22D3EE,#8B5CF6)!important;color:#031018!important;font-weight:700!important}
+ .kdx{display:grid!important;align-self:flex-end;width:44px!important;height:44px!important;border-radius:50%!important;margin-bottom:6px!important}
+ .kscrim{top:0!important;background:rgba(8,10,25,.55)!important}
+}
