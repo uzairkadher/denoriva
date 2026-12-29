@@ -427,3 +427,6 @@ footer,.foot,.dn-foot{background:rgba(8,12,32,.9)!important;border-top:1px solid
  #mnav button:not(.kdx),nav.mainnav a{opacity:1!important;transform:none!important;min-height:48px;display:flex;align-items:center}
 }
 @media(max-width:959px){#mnav,nav.mainnav{display:none!important}#mnav.open,nav.mainnav.open{display:flex!important;flex-direction:column!important}}
+header{background:var(--bg)!important}
+.dn-faq,.dn-rq{padding:22px!important}
+.dn-faq>*{margin-left:0!important}
