@@ -249,3 +249,4 @@ function drawerCurrent(){document.querySelectorAll('#mnav a,.dn-drawer a,nav.mai
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){compactFooter();drawerCurrent();});else{compactFooter();drawerCurrent();}
 [100,700,1800].forEach(function(t){setTimeout(function(){compactFooter();drawerCurrent();},t)});
 }catch(e){}})();
+document.addEventListener('click',function(e){var b=e.target.closest('.xai>button,.faq button');if(!b)return;var box=b.parentElement,p=box.querySelector('div');var open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));if(p)p.style.display=open?'none':'block';});
