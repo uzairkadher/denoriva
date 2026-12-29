@@ -457,3 +457,4 @@ header{background:var(--bg)!important}
  .kdx{display:grid!important;align-self:flex-end;width:44px!important;height:44px!important;border-radius:50%!important;margin-bottom:6px!important}
  .kscrim{top:0!important;background:rgba(8,10,25,.55)!important}
 }
+@media(max-width:959px){.dn-drawer{top:0!important;bottom:0!important;height:100dvh!important;max-height:none!important;background:#050814!important;border-radius:0!important;backdrop-filter:none!important}:root[data-theme="light"] .dn-drawer{background:#F8FAFC!important}.dn-drawer .dn-close{display:grid!important}}
