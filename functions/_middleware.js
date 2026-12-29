@@ -9,7 +9,7 @@
 // 500). The response is stored in the Cache API with s-maxage=300, so KV
 // is read at most once per colo per 300s.
 const FACT_TAG_MAP = { 'astronomy': 'space', 'biology': 'animals', 'earth-science': 'earth', 'technology': 'tech', 'history': 'earth', 'physics': 'space' };
-const FACT_TAG_NAMES = { space: 'Space', ocean: 'Ocean', body: 'Body', animals: 'Animals', earth: 'Earth', tech: 'Tech' };
+const FACT_TAG_NAMES = { astronomy: 'Astronomy', biology: 'Biology', 'earth-science': 'Earth Science', technology: 'Technology', history: 'History', physics: 'Physics', space: 'Space', ocean: 'Ocean', body: 'Body', animals: 'Animals', earth: 'Earth', tech: 'Tech' };
 
 function escHtml(s) {
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -55,7 +55,7 @@ export async function onRequest(context) {
       return plain;
     }
     const tag = FACT_TAG_MAP[fact.category || 'space'] || (fact.category || 'space');
-    const name = FACT_TAG_NAMES[tag] || tag;
+    const name = FACT_TAG_NAMES[String(fact.category || '').toLowerCase()] || FACT_TAG_NAMES[tag] || tag;
     const inner = '<span class="badge s-' + escHtml(tag) + '">Today’s fact · ' + escHtml(name) + '</span>' +
       (fact.series ? '<span class="badge series">' + escHtml(fact.series) + '</span>' : '') +
       '<b>' + escHtml(fact.title) + '</b><small>' + escHtml(fact.text || '') + '</small>';
