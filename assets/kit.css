@@ -583,3 +583,12 @@ h2{font-size:25.6px!important}
 @media(max-width:959px){.dn-vgrid,#vgrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}}
 a,button{min-height:40px}
 .dn-shop-card img{background:#050814!important;object-fit:cover!important}
+
+/* Menu final no platforms */
+.dn-drawer-follow,#mnav .dn-drawer-follow,nav.mainnav .dn-drawer-follow{display:none!important;visibility:hidden!important;height:0!important;overflow:hidden!important}
+@media(max-width:959px){
+#mnav,nav.mainnav,.dn-drawer{box-sizing:border-box!important;width:min(84vw,340px)!important;max-width:340px!important;right:0!important;left:auto!important;overflow-x:hidden!important;align-items:stretch!important}
+#mnav button:not(.kdx),nav.mainnav a,.dn-drawer a{box-sizing:border-box!important;width:100%!important;max-width:100%!important;flex:0 0 50px!important}
+#mnav button[aria-current="page"],nav.mainnav a[aria-current="page"],.dn-drawer a[aria-current="page"]{width:100%!important;background:linear-gradient(90deg,#22D3EE,#8B5CF6)!important;color:#031018!important}
+.kdx,.dn-drawer .dn-close{align-self:flex-end!important;margin-left:auto!important}
+}
