@@ -86,7 +86,8 @@ ul.clean li{padding:6px 0;border-bottom:1px solid var(--edge);font-size:13px;wor
     <div id="platforms"></div>
   </div>
 
-  <div class="card">
+  <div class="card"><h2>Featured Designs</h2><p class="small">Add, edit, update or delete shop featured designs/products. Buy now link must be TeePublic. Image can be a site path, /api/img/... upload, or https image URL. Save publishes to the shop.</p><div id="featuredDesigns"></div><div class="row" style="margin-top:10px"><button id="addFeatured" class="ghost">+ Add design</button><button id="saveFeatured">Save featured designs</button></div><div id="featuredMsg" class="small"></div></div>
+<div class="card">
     <h2>Site sections</h2>
     <p class="small">Trust pages, homepage blocks, archive/lists, LOOK UP, games, tools, shop, SEO per page, social, digest, corrections log, media, redirects. Preview first, then publish. Undo restores the last section change. Secrets are never stored here.</p>
     <label>Section</label><select id="panelSection"></select>
@@ -332,6 +333,13 @@ async function loadPanel(){
     $('#panelHistory').innerHTML=h.history.map(x=>`<li>${esc(x.at)} — ${esc(x.section)}</li>`).join('');
   }catch(e){$('#panelPreviewOut').textContent='Sections failed to load: '+e.message;}
 }
+
+let featuredItems=[];
+function renderFeatured(){const box=$('#featuredDesigns');box.innerHTML='';featuredItems.forEach((d,i)=>{const div=document.createElement('div');div.className='card';div.innerHTML='<label>Title</label><input data-f="title"><label>Image URL/path</label><input data-f="image"><label>Buy now TeePublic link</label><input data-f="buyUrl"><label>Button text</label><input data-f="button"><button class="ghost" data-del="1">Delete design</button>';div.querySelectorAll('input').forEach(inp=>{inp.value=d[inp.dataset.f]||'';inp.oninput=()=>featuredItems[i][inp.dataset.f]=inp.value;});div.querySelector('[data-del]').onclick=()=>{featuredItems.splice(i,1);renderFeatured();};box.appendChild(div);});}
+async function loadFeatured(){try{const j=await api('/api/admin/panel/sections');featuredItems=(j.panel&&j.panel.featuredDesigns)||[];renderFeatured();}catch(e){}}
+$('#addFeatured').onclick=()=>{featuredItems.push({title:'',image:'',buyUrl:'https://www.teepublic.com/user/denoriva',button:'Buy now'});renderFeatured();};
+$('#saveFeatured').onclick=async()=>{try{await api('/api/admin/panel/publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({section:'featuredDesigns',data:featuredItems})});$('#featuredMsg').textContent='Saved. Shop updated.';loadPanel();}catch(e){$('#featuredMsg').textContent='Save failed: '+e.message;}};
+loadFeatured();
 $('#panelPreview').onclick=async()=>{try{const data=JSON.parse($('#panelData').value);
   const j=await api('/api/admin/panel/preview',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({section:$('#panelSection').value,data})});
   $('#panelPreviewOut').textContent='Preview OK. '+(j.warnings||[]).join(' ');}catch(e){showMsg('Preview failed: '+e.message,false);}};
