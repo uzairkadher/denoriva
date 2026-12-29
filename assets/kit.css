@@ -426,3 +426,4 @@ footer,.foot,.dn-foot{background:rgba(8,12,32,.9)!important;border-top:1px solid
  #mnav.open,nav.mainnav.open{position:absolute!important;top:100%!important;left:0!important;right:0!important;bottom:auto!important;width:auto!important;visibility:visible;opacity:1;transition:opacity .2s}
  #mnav button:not(.kdx),nav.mainnav a{opacity:1!important;transform:none!important;min-height:48px;display:flex;align-items:center}
 }
+@media(max-width:959px){#mnav,nav.mainnav{display:none!important}#mnav.open,nav.mainnav.open{display:flex!important;flex-direction:column!important}}
