@@ -7,3 +7,13 @@
 /category/animals/ /category/biology/ 301
 /category/animals /category/biology/ 301
 /category/brain/ /category/biology/ 301
+/tools/ai-humanizer/ /tools/text-humanizer/ 301
+/tools/ai-humanizer /tools/text-humanizer/ 301
+/tools/ai-detector/ /tools/machine-text-checker/ 301
+/tools/ai-detector /tools/machine-text-checker/ 301
+/tools/ai-email-writer/ /tools/email-writer/ 301
+/tools/ai-email-writer /tools/email-writer/ 301
+/tools/ai-explain-simply/ /tools/explain-plain-words/ 301
+/tools/ai-explain-simply /tools/explain-plain-words/ 301
+/tools/ai-slop-cleaner/ /tools/slop-cleaner/ 301
+/tools/ai-slop-cleaner /tools/slop-cleaner/ 301

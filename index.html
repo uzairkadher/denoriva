@@ -26,7 +26,7 @@ gtag('config', 'G-GFE98VE566');
 <meta name="twitter:image" content="https://denoriva.tech/assets/og-image.jpg">
 <meta name="twitter:title" content="Denoriva – One science fact a day">
 <meta name="twitter:description" content="One science fact every day. One topic every day in three formats on the same topic each day: a fast short, a deeper long video, and a written article.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Denoriva","url":"https://denoriva.tech/","publisher":{"@type":"Organization","name":"Denoriva","logo":{"@type":"ImageObject","url":"https://denoriva.tech/assets/logo-main.png"},"sameAs":["https://www.youtube.com/@denoriva","https://www.tiktok.com/@denoriva","https://www.instagram.com/thedenoriva","https://www.facebook.com/profile.php?id=61596904143504","https://www.pinterest.com/thedenoriva/","https://www.tumblr.com/denoriva","https://open.spotify.com/show/5OhVMDofXF4TQWLPyNq3Qa","https://soundcloud.com/denoriva","https://castbox.fm/channel/id7514851?country=us","https://whatsapp.com/channel/0029Vb9chYf7DAWsoUQe2n0S","https://pca.st/g94azelj","https://rumble.com/user/denoriva/","https://www.podchaser.com/podcasts/denoriva-6698622"]},"potentialAction":{"@type":"SearchAction","target":"https://denoriva.tech/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type": "Article", "headline": "Old Gut Bacteria, Weaker Memory — in Mice", "description": "In mice, age-shifted gut bacteria raised inflammation that quieted vagus nerve signals to the hippocampus and hurt memory. Restoring the signal restored memory in old mice. No human test exists yet.", "image": "https://denoriva.tech/api/img/imgmy49zx2evn94", "url": "https://denoriva.tech/articles/gut-bacteria-memory-mice-vagus-nerve/", "datePublished": "2026-12-26", "author": {"@type": "Person", "name": "Uzair Ahmad"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Denoriva","url":"https://denoriva.tech/","publisher":{"@type":"Organization","name":"Denoriva","logo":{"@type":"ImageObject","url":"https://denoriva.tech/assets/logo-main.png"},"sameAs":["https://www.youtube.com/@denoriva","https://www.tiktok.com/@denoriva","https://www.instagram.com/thedenoriva","https://www.facebook.com/profile.php?id=61596904143504","https://www.pinterest.com/thedenoriva/","https://www.tumblr.com/denoriva","https://open.spotify.com/show/5OhVMDofXF4TQWLPyNq3Qa","https://soundcloud.com/denoriva","https://castbox.fm/channel/id7514851?country=us","https://whatsapp.com/channel/0029Vb9chYf7DAWsoUQe2n0S","https://pca.st/g94azelj","https://rumble.com/user/denoriva/","https://www.podchaser.com/podcasts/denoriva-6698622"]},"potentialAction":{"@type":"SearchAction","target":"https://denoriva.tech/?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type": "Article", "headline": "Old Gut Bacteria, Weaker Memory — in Mice", "description": "In mice, age-shifted gut bacteria raised inflammation that quieted vagus nerve signals to the hippocampus and hurt memory. Restoring the signal restored memory in old mice. No human test exists yet.", "image": "https://denoriva.tech/api/img/imgmy49zx2evn94", "url": "https://denoriva.tech/articles/gut-bacteria-memory-mice-vagus-nerve/", "datePublished": "2026-12-26", "author": {"@type": "Organization", "name": "Denoriva"}}]}</script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -257,10 +257,17 @@ footer{background:color-mix(in srgb,var(--bg) 88%,transparent)}
  div[role="dialog"][aria-label="Cookie consent"]{bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}
 }
 </style>
-<link rel="stylesheet" href="assets/kit.css?v=20261229l">
+<link rel="stylesheet" href="assets/kit.css?v=20261229m">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Denoriva?", "acceptedAnswer": {"@type": "Answer", "text": "Denoriva is a daily science publication."}}]}</script><meta name="google-adsense-account" content="ca-pub-6938946533858565">
-<link rel="manifest" href="/manifest.webmanifest"></head>
+<link rel="manifest" href="/manifest.webmanifest"><style id="dn-hero-abc">/* A: hero darken/desaturate + solid glass text card, identity unchanged */
+#vbg{filter:brightness(.55) saturate(.55)}
+#vshade{background:linear-gradient(180deg,rgba(3,7,18,.45),rgba(3,7,18,.55) 45%,rgba(3,7,18,.65))}
+.hero{background:rgba(15,23,52,.82)!important;backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(120,170,255,.35)!important}
+:root[data-theme="light"] #vbg{filter:brightness(1.05) saturate(.5)}
+:root[data-theme="light"] #vshade{background:rgba(248,250,252,.72)}
+:root[data-theme="light"] .hero{background:rgba(255,255,255,.88)!important;border-color:rgba(15,23,42,.14)!important}
+</style></head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <canvas id="vbg" aria-hidden="true"></canvas><div id="vshade"></div>
@@ -651,6 +658,6 @@ go(location.hash.slice(1)||'home');
 try{const _sp=new URLSearchParams(location.search);const qp=_sp.get('q');if(_sp.has('q')){var xv=document.querySelector('.xov');if(xv){xv.hidden=false;document.documentElement.classList.add('xov-open');}search(qp);var qi=document.querySelector('.xov input');if(qi)qi.focus();}}catch(e){}
 </script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6a23f040efd34c7397905ee828d8fe38"}'></script>
-<script src="assets/kit.js?v=20261229l" defer></script>
-<script src="/assets/share.js?v=20261229l" defer></script></body>
+<script src="assets/kit.js?v=20261229m" defer></script>
+<script src="/assets/share.js?v=20261229m" defer></script></body>
 </html>
