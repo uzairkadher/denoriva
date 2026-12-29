@@ -435,3 +435,7 @@ header{background:var(--bg)!important}
  #mnav.open,nav.mainnav.open{position:fixed!important;top:64px!important;left:0!important;right:0!important;bottom:auto!important;max-height:calc(100dvh - 64px);overflow-y:auto}
  .kscrim{top:64px!important}
 }
+/* Audit4 light-theme root fix 29 Dec */
+:root[data-theme="light"]{--text:#0F172A!important;--muted:#475569!important;--bg:#F8FAFC!important}
+:root[data-theme="light"] h1,:root[data-theme="light"] h2,:root[data-theme="light"] h3{color:#0F172A!important}
+:root[data-theme="light"] .card a,:root[data-theme="light"] main a{color:#0E7490}
