@@ -257,7 +257,7 @@ footer{background:color-mix(in srgb,var(--bg) 88%,transparent)}
  div[role="dialog"][aria-label="Cookie consent"]{bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}
 }
 </style>
-<link rel="stylesheet" href="assets/kit.css?v=20261229i">
+<link rel="stylesheet" href="assets/kit.css?v=20261229j">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Denoriva?", "acceptedAnswer": {"@type": "Answer", "text": "Denoriva is a daily science publication."}}]}</script><meta name="google-adsense-account" content="ca-pub-6938946533858565">
 <link rel="manifest" href="/manifest.webmanifest"></head>
@@ -267,7 +267,7 @@ footer{background:color-mix(in srgb,var(--bg) 88%,transparent)}
 <div class="nebula"></div><div id="sky"><canvas></canvas></div>
 <header>
 <div class="bar">
-<button class="logo" data-go="home" aria-label="Denoriva home"><img id="logoImg" src="assets/logo-horizontal.png" alt="Denoriva logo" width="1400" height="320"></button>
+<button class="logo" data-go="home" aria-label="Denoriva home"><img id="logoImg" src="assets/logo-crown.webp" alt="" width="38" height="38"><span>denoriva</span></button>
 <nav id="nav"></nav>
 <div class="tools">
 <button class="ib" id="srch" data-xov-open aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
@@ -299,7 +299,7 @@ footer{background:color-mix(in srgb,var(--bg) 88%,transparent)}
 </section>
 
 <section class="view" id="article"><div class="art">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="#home" data-go="home">Home</a><span aria-hidden="true"> / </span><a href="/articles/" data-go="article">Article</a><span aria-hidden="true"> / </span><span aria-current="page">On Venus, Your Birthday Comes Before Your Day Ends</span></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="#home" data-go="home">Home</a><span aria-hidden="true"> / </span><a href="/articles/" data-go="article">Articles</a><span aria-hidden="true"> / </span><span aria-current="page">On Venus, Your Birthday Comes Before Your Day Ends</span></nav>
 <div id="readProg" aria-hidden="true"><div id="readProgBar"></div></div>
 <div class="img s-space"><img class="dn-fallback" src="/assets/logo-crown.webp" alt="Denoriva" style="width:100%;height:100%;object-fit:contain;padding:4%;display:block"></div>
 <p class="meta" id="artMeta" style="margin:16px 0 0"><span class="badge s-space">Space</span> &nbsp; By Denoriva &middot; 29 November 2026 · <span id="readTime">1 min read</span></p>
@@ -359,7 +359,7 @@ footer{background:color-mix(in srgb,var(--bg) 88%,transparent)}
 
 <script>
 const $=s=>document.querySelector(s);
-const PAGES=[['home','Home'],['article','Article'],['games','Games'],['tools','Tools'],['shop','Shop'],['videos','Videos'],['archive','Archive'],['about','About'],['contact','Contact']];
+const PAGES=[['home','Home'],['article','Articles'],['games','Games'],['tools','Tools'],['shop','Shop'],['videos','Videos'],['archive','Archive'],['about','About'],['contact','Contact']];
 let SOC=[['YouTube','https://www.youtube.com/@denoriva'],['TikTok','https://www.tiktok.com/@denoriva'],['Instagram','https://www.instagram.com/thedenoriva'],['Facebook','https://www.facebook.com/profile.php?id=61596904143504'],['Pinterest','https://www.pinterest.com/thedenoriva'],['Tumblr','https://www.tumblr.com/denoriva'],['Spotify','https://open.spotify.com/show/5OhVMDofXF4TQWLPyNq3Qa'],['SoundCloud','https://soundcloud.com/denoriva'],['Castbox','https://castbox.fm/channel/id7514851?country=us'],['WhatsApp','https://whatsapp.com/channel/0029Vb9chYf7DAWsoUQe2n0S']];
 const CAT=[['space','Space'],['ocean','Ocean'],['body','Body'],['animals','Animals'],['earth','Earth'],['tech','Tech']];
 let ARTS=[
@@ -403,7 +403,7 @@ function updProg(){const bar=$('#readProgBar');if(!bar)return;const art=$('#arti
 const SHARE_URL='https://denoriva.tech/';
 const SHARE_TITLE='On Venus, Your Birthday Comes Before Your Day Ends';
 function initShare(){const x=$('#shX');if(!x)return;x.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(SHARE_TITLE)+'&url='+encodeURIComponent(SHARE_URL);$('#shFb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(SHARE_URL);$('#shWa').href='https://wa.me/?text='+encodeURIComponent(SHARE_TITLE+' '+SHARE_URL);var sid='on-venus-your-birthday-comes-before-your-day-ends';x.addEventListener('click',function(){trackEvent('share',{method:'x',content_type:'article',item_id:sid});});$('#shFb').addEventListener('click',function(){trackEvent('share',{method:'facebook',content_type:'article',item_id:sid});});$('#shWa').addEventListener('click',function(){trackEvent('share',{method:'whatsapp',content_type:'article',item_id:sid});});$('#shCopy').onclick=async()=>{try{await navigator.clipboard.writeText(SHARE_URL);$('#copyToast').textContent='Link copied';trackEvent('share',{method:'copy_link',content_type:'article',item_id:sid});}catch(e){$('#copyToast').textContent='Could not copy automatically.'}}}
-function applyLogo(){const im=$('#logoImg');if(im)im.src=document.documentElement.dataset.theme==='light'?'assets/logo-light.png':'assets/logo-crown.webp'}
+function applyLogo(){const im=$('#logoImg');if(im)im.src='assets/logo-crown.webp'}
 
 const pic=(u,alt)=>u?`<img${u.indexOf('logo-dark.png')>-1?' class="dn-fallback"':''} src="${u}" alt="${escA(alt)}" loading="lazy" decoding=\"async\" width=\"1280\" height=\"720\"${srcsetFor(u)} style="width:100%;height:100%;object-fit:cover;display:block">`:SVG;
 const card=(a,go='article',rv)=>a[4]?`<a class="card s-${a[0]}${rv?' reveal':''}" href="${a[4]}"${a[4].indexOf('http')===0?' target="_blank" rel="noopener"':''}><div class="content"><div class="word"><div class="img">${pic(thumbForArticle(a),a[1])}</div></div><div class="word cb"><span class="badge">${nm(a[0])}</span>${a[6]?`<span class="badge series">${escA(a[6])}</span>`:``}<h3>${a[1]}</h3></div><div class="word cb"><p>${a[2]}</p><span class="m">By Denoriva &middot; ${a[3]} read${a[7]?' &middot; '+a[7].slice(0,10):''}</span></div></div></a>`:`<div class="card s-${a[0]}${rv?' reveal':''}" role="button" tabindex="0" data-go="${go}"><div class="content"><div class="word"><div class="img">${pic(thumbForArticle(a),a[1])}</div></div><div class="word cb"><span class="badge">${nm(a[0])}</span>${a[6]?`<span class="badge series">${escA(a[6])}</span>`:``}<h3>${a[1]}</h3></div><div class="word cb"><p>${a[2]}</p><span class="m">By Denoriva &middot; ${a[3]} read${a[7]?' &middot; '+a[7].slice(0,10):''}</span></div></div></div>`;
@@ -651,6 +651,6 @@ go(location.hash.slice(1)||'home');
 try{const _sp=new URLSearchParams(location.search);const qp=_sp.get('q');if(_sp.has('q')){var xv=document.querySelector('.xov');if(xv){xv.hidden=false;document.documentElement.classList.add('xov-open');}search(qp);var qi=document.querySelector('.xov input');if(qi)qi.focus();}}catch(e){}
 </script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6a23f040efd34c7397905ee828d8fe38"}'></script>
-<script src="assets/kit.js?v=20261229i" defer></script>
-<script src="/assets/share.js?v=20261229i" defer></script></body>
+<script src="assets/kit.js?v=20261229j" defer></script>
+<script src="/assets/share.js?v=20261229j" defer></script></body>
 </html>

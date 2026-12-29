@@ -458,3 +458,35 @@ header{background:var(--bg)!important}
  .kscrim{top:0!important;background:rgba(8,10,25,.55)!important}
 }
 @media(max-width:959px){.dn-drawer{top:0!important;bottom:0!important;height:100dvh!important;max-height:none!important;background:#050814!important;border-radius:0!important;backdrop-filter:none!important}:root[data-theme="light"] .dn-drawer{background:#F8FAFC!important}.dn-drawer .dn-close{display:grid!important}}
+
+/* --- 25. Approved design 7 (29 Dec 2026): light/chips, one logo/header,
+   compact footer, show-more, shop/video cards, glass drawer. --- */
+.btn:not(.ghost),a.btn:not(.ghost),button.btn:not(.ghost),.play,a.play{color:#031018!important}
+.chip:not(.ktabs .chip),.badge{background:color-mix(in srgb,var(--c,var(--a,#22D3EE)) 16%,transparent)!important;color:#F1F5F9!important;border:1px solid var(--c,var(--a,#22D3EE))!important}
+:root[data-theme="light"] .chip,:root[data-theme="light"] .badge{color:#0F172A!important;background:color-mix(in srgb,var(--c,var(--a,#0891B2)) 14%,#fff)!important}
+:root[data-theme="light"] .hero{color:#0F172A}
+header .bar,.dn-bar{min-height:65px!important;height:65px;box-sizing:border-box}
+.logo,.dn-logo{display:inline-flex!important;align-items:center;gap:9px;font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:800;font-size:1.4rem;letter-spacing:-.02em;text-decoration:none;color:inherit}
+.logo img,.dn-logo img{height:38px!important;width:38px!important;object-fit:contain;border-radius:9px}
+footer,.dn-foot{padding-top:18px!important;padding-bottom:18px!important}
+footer p,.dn-foot p{margin:6px 0!important}
+#ff,#fl,.follow,footer .links,.foot .links,.dn-foot .links{gap:8px!important;margin:8px auto!important}
+#ff a,#fl a,.follow a,footer .links a,.foot .links a,.dn-foot .links a{height:44px!important;min-height:44px!important;max-height:44px!important}
+footer input,.dn-foot input{height:48px;line-height:1.4;padding:12px 14px;box-sizing:border-box}
+.dn-hidden{display:none!important}
+.dn-showmore{display:flex;margin:14px auto}
+.dn-drawer-follow{margin-top:auto;padding-top:16px;border-top:1px solid rgba(120,170,255,.25);display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dn-drawer-follow a{height:44px!important;min-height:44px!important;max-height:44px!important;font-size:.92rem!important;border:1px solid rgba(120,170,255,.25);background:rgba(15,23,52,.55)}
+:root[data-theme="light"] .dn-drawer-follow a{background:rgba(255,255,255,.7)}
+@media(max-width:959px){
+ #mnav,nav.mainnav,#mnav.open,nav.mainnav.open,.dn-drawer{background:rgba(15,23,52,.92)!important;backdrop-filter:blur(14px) saturate(1.3)!important;-webkit-backdrop-filter:blur(14px) saturate(1.3)!important}
+ :root[data-theme="light"] #mnav,:root[data-theme="light"] nav.mainnav,:root[data-theme="light"] #mnav.open,:root[data-theme="light"] nav.mainnav.open,:root[data-theme="light"] .dn-drawer{background:rgba(248,250,252,.94)!important}
+ .dn-drawer a[aria-current="page"]{background:linear-gradient(90deg,#22D3EE,#8B5CF6)!important;color:#031018!important;font-weight:700!important;box-shadow:none!important}
+}
+.dn-shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.dn-shop-card{overflow:hidden}
+.dn-shop-card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.dn-shop-card .body{padding:14px 16px 16px}
+.dn-vthumb{position:relative;display:block}
+.dn-vthumb img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;border-radius:14px}
+.dn-vthumb::after{content:"";position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;background:rgba(3,7,18,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%23ffffff'/%3E%3C/svg%3E") center/26px no-repeat;border:1px solid rgba(255,255,255,.5)}
