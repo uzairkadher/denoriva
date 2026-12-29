@@ -542,3 +542,4 @@ main .card img[src*="games"],.game-card img,.grid .card .art img{object-fit:cove
 .dn-drawer-follow{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:auto;padding-top:16px;width:100%;box-sizing:border-box}
 .dn-drawer-follow a{display:flex!important;align-items:center;gap:8px;height:44px!important;min-height:44px!important;padding:0 10px!important;font-size:.9rem!important;overflow:hidden;white-space:nowrap;border-radius:12px;border:1px solid rgba(120,170,255,.25)}
 .dn-drawer-follow a img,.dn-drawer-follow a svg{width:22px!important;height:22px!important;max-width:22px!important;max-height:22px!important;flex:none!important;object-fit:contain}
+.dn-drawer-follow{display:none!important}
