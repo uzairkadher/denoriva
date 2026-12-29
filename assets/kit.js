@@ -238,3 +238,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 }catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run2);else run2();[700,1800].forEach(function(t){setTimeout(run2,t)});})();
 try{if(!document.querySelector('link[rel="icon"]')){var l=document.createElement('link');l.rel='icon';l.href='/assets/logo-crown.webp';document.head.appendChild(l)}document.querySelectorAll('button,a').forEach(function(e){if(!e.getAttribute('aria-label')&&!e.textContent.trim())e.setAttribute('aria-label','Open')})}catch(e){}
+
+/* Round6 runtime normalization */
+(function(){try{
+document.querySelectorAll('link[rel~="icon"]').forEach(function(l){l.href='/assets/logo-crown.webp';l.type='image/webp';});
+if(!document.querySelector('link[rel~="icon"]')){var f=document.createElement('link');f.rel='icon';f.type='image/webp';f.href='/assets/logo-crown.webp';document.head.appendChild(f);}
+document.querySelectorAll('a,button').forEach(function(el){if(!el.textContent.trim()&&!el.getAttribute('aria-label'))el.setAttribute('aria-label',el.title||el.id||'Button');});
+function compactFooter(){var ft=document.querySelector('footer,.dn-foot');if(!ft||ft.dataset.r6)return;var seen={},links=[];ft.querySelectorAll('a[href]').forEach(function(a){var t=a.textContent.trim();if(!t)return;var k=a.getAttribute('href')+'|'+t;if(seen[k])return;seen[k]=1;links.push([t,a.getAttribute('href')]);});
+if(links.length<4){[['Home','/'],['Articles','/articles/'],['Games','/games/'],['Tools','/tools/'],['Shop','/shop/'],['Videos','/videos/'],['Archive','/archive/'],['About','/about/'],['Contact','/contact/'],['Privacy','/privacy/'],['Terms','/terms/'],['Feedback','/feedback/']].forEach(function(x){if(!seen[x[1]+'|'+x[0]])links.push(x);});}
+ft.dataset.r6='1';ft.innerHTML='<a href="/" aria-label="Denoriva home"><img src="/assets/logo-crown.webp" alt="Denoriva logo" width="38" height="38" style="width:38px;height:38px;object-fit:contain"></a><div class="dn-foot-grid">'+links.map(function(x){return '<a href="'+x[1].replace(/"/g,'&quot;')+'">'+x[0].replace(/</g,'&lt;')+'</a>';}).join('')+'</div><p style="margin:4px 0;font-size:.9rem">denoriva.tech &middot; contact@denoriva.tech</p><p class="dn-copy" style="margin:2px 0;font-size:.9rem">&copy; 2026 Denoriva. All rights reserved.</p>';}
+setTimeout(compactFooter,600);window.addEventListener('load',function(){setTimeout(compactFooter,300);});
+}catch(e){}})();
