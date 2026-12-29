@@ -616,3 +616,14 @@ h2{font-size:25.6px!important;line-height:1.25!important}h3{font-size:18px!impor
 nav a,footer a,.dn-foot a,.card a,.crumbs a,button{min-height:40px!important}
 .dn-powered,.powered,[class*="powered"]{font-size:12px!important}
 .dn-shop-card img[src*="edition02"],img[src*="edition02"]{object-fit:cover!important;object-position:center 20%!important;background:#050814!important}
+
+/* Round7 */
+footer,.dn-foot{padding:12px 16px 14px!important}footer>*{margin:4px auto!important}footer p{font-size:.82rem!important;line-height:1.35!important}
+footer .dn-foot-grid{grid-template-columns:repeat(4,1fr)!important;gap:5px!important;margin:6px auto!important}
+footer img,.dn-foot img{width:22px!important;height:22px!important}footer>a img,.dn-foot>a img{width:32px!important;height:32px!important}
+header,.dn-head,.tool-head{position:sticky!important;top:0!important;z-index:999!important;background:rgba(8,12,32,.96)!important}
+html[data-theme=light] header{background:rgba(255,255,255,.96)!important}
+*{font-family:Inter,system-ui,sans-serif!important}h1,h2,h3,.logo{font-family:'Bricolage Grotesque',Inter,sans-serif!important}h2,.card h2{font-size:25.6px!important}
+#dn-shorts .btn,#dn-shorts a.btn{white-space:nowrap!important;font-size:.85rem!important;padding:10px 8px!important;width:100%!important;box-sizing:border-box!important}
+.dn-shop-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}.dn-shop-card{height:100%!important}.dn-shop-card img{width:100%!important;aspect-ratio:4/5!important;object-fit:cover!important}
+a,button,input,select,textarea{min-height:40px!important}
