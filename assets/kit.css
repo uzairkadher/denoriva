@@ -641,3 +641,7 @@ footer .dn-foot-grid a{height:40px!important;min-height:40px!important}
 #dn-shorts img,#dn-long img{object-fit:cover!important;background:#0B1026!important}
 .dn-vthumb{display:none!important}
 @media(max-width:959px){#mnav [aria-current="page"],.dn-drawer [aria-current="page"],nav.mainnav [aria-current="page"]{background:linear-gradient(90deg,#22D3EE,#8B5CF6)!important;color:#031018!important;font-weight:700!important;width:100%!important}}
+footer,.dn-foot{padding-top:28px!important;margin-top:32px!important;overflow:visible!important}
+footer>a:first-child,.dn-foot>a:first-child{display:inline-flex!important;margin:0 auto 14px!important;padding:6px!important;line-height:0!important}
+footer img,.dn-foot img{object-fit:contain!important;overflow:visible!important}
+main{margin-bottom:0!important}
