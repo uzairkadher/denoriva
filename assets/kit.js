@@ -406,3 +406,11 @@ window.addEventListener('load',function(){document.querySelectorAll('.dn-skeleto
  if(location.pathname==='/contact/'){var m=document.querySelector('main');if(m&&!m.querySelector('a[href*="whatsapp.com/channel"]')){var p=document.createElement('p');p.innerHTML='<a class="btn" href="https://whatsapp.com/channel/0029Vb9chYf7DAWsoUQe2n0S">Follow on WhatsApp</a>';m.appendChild(p);}}
 }
 fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1200);})();
+/* PC headers2 dedupe + TOC heading text only */
+(function(){function fix(){
+ document.querySelectorAll('header a[href="/contact/"]').forEach(function(a){if(!a.closest('#mnav,nav.mainnav,.dn-drawer'))a.remove();});
+ var seen={};document.querySelectorAll('h1,h2,h3').forEach(function(h){var t=h.textContent.trim().toLowerCase().replace(/\s+/g,' ');if(t.indexOf('editor')>-1){if(seen[t]){var s=h.closest('section');if(s&&s.querySelectorAll('h2').length<3)s.remove();else h.remove();}seen[t]=1;}});
+ document.querySelectorAll('.toc a,.dn-toc a').forEach(function(a){var t=a.textContent.trim().replace(/\s+/g,' ');if(t.length>110){var cut=t.slice(0,110);var dot=cut.lastIndexOf('. ');a.textContent=(dot>40?cut.slice(0,dot):cut.trim())+'…';}});
+ document.querySelectorAll('a[href="/text-size/"]').forEach(function(a){if(a.textContent.trim().length<3)a.textContent='Text Size';});
+}
+fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1500);})();
