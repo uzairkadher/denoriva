@@ -251,7 +251,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 }catch(e){}})();
 document.querySelectorAll('#mnav,nav.mainnav,.dn-drawer').forEach(function(d){d.querySelectorAll('button:not(.kdx):not(.dn-close)').forEach(function(b){b.remove();});var old=d.querySelector('a[href="/denoriva-30/"]');if(old)old.remove();if(true){var a=document.createElement('a');a.href='/denoriva-30/';a.textContent='Denoriva 30';var art=d.querySelector('a[href="/articles/"]');if(art&&art.nextSibling)d.insertBefore(a,art.nextSibling);else d.appendChild(a);}});
 /* Round9 labels + FAQ whole row */
-(function(){try{document.querySelectorAll('a,button').forEach(function(el){if(!el.getAttribute('aria-label')&&!el.textContent.trim())el.setAttribute('aria-label',el.title||'Denoriva link');});document.querySelectorAll('.xai').forEach(function(x){x.addEventListener('click',function(e){if(e.target.closest('button'))return;var b=x.querySelector('button');if(b)b.click();});});}catch(e){}})();
+(function(){try{document.querySelectorAll('a,button').forEach(function(el){if(!el.getAttribute('aria-label')&&!el.textContent.trim())el.setAttribute('aria-label',el.title||'Denoriva link');});}catch(e){}})();
 
 ;(function(){document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){if(/wa\.me\/\d/.test(a.href))a.remove()});document.querySelectorAll('a,button').forEach(function(e){if(!e.textContent.trim()&&!e.getAttribute('aria-label'))e.setAttribute('aria-label',e.title||'Denoriva link')});})();
 
@@ -318,3 +318,4 @@ document.addEventListener('DOMContentLoaded',run);[400,1200,2600,4500].forEach(f
 })();
 setInterval(function(){try{caps()}catch(e){}},700);
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.xai>button');if(!b)return;var d=b.parentElement.querySelector('div');setTimeout(function(){var open=b.parentElement.classList.contains('open');if(d){d.hidden=!open;}},0);},true);
+(function(){function hd(){document.querySelectorAll('main *').forEach(function(el){if(el.children.length===0&&/^\d{4}-\d{2}-\d{2}$/.test(el.textContent.trim())){var d=new Date(el.textContent.trim()+'T00:00:00Z');el.textContent=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});}});}hd();setInterval(hd,3000);})();

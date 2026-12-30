@@ -754,3 +754,6 @@ nav[aria-label="Signature sequence"] a{background:transparent!important;border:1
 @media(min-width:960px){nav.mainnav{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:2px!important;padding:0!important;width:auto!important;position:static!important;transform:none!important;visibility:visible!important;background:transparent!important}nav.mainnav>a{flex:0 0 auto!important;width:auto!important;height:auto!important;min-height:40px!important;max-height:none!important;padding:8px 10px!important;white-space:nowrap!important}}
 .sig-seq a[aria-current],.sequence a[aria-current]{background:linear-gradient(90deg,#22D3EE,#8B5CF6)!important;color:#031018!important}
 button,label{overflow:visible!important;text-overflow:clip!important;white-space:normal!important}
+[aria-current="page"]{background:linear-gradient(90deg,#22D3EE,#8B5CF6)!important;color:#031018!important}
+label{overflow:visible!important;white-space:normal!important}
+input[type=color]{width:56px!important;min-width:56px!important}
