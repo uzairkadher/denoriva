@@ -318,3 +318,4 @@ document.addEventListener('DOMContentLoaded',run);[400,1200,2600,4500].forEach(f
 })();
 setInterval(function(){try{caps()}catch(e){}},700);
 (function(){function hd(){document.querySelectorAll('main *').forEach(function(el){if(el.children.length===0&&/^\d{4}-\d{2}-\d{2}$/.test(el.textContent.trim())){var d=new Date(el.textContent.trim()+'T00:00:00Z');el.textContent=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});}});}hd();setInterval(hd,3000);})();
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.xai>button');if(!b)return;var d=b.parentElement.querySelector('div');if(d)d.style.display=b.parentElement.classList.contains('open')?'block':'none';});
