@@ -257,7 +257,7 @@ footer{background:color-mix(in srgb,var(--bg) 88%,transparent)}
  div[role="dialog"][aria-label="Cookie consent"]{bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}
 }
 </style>
-<link rel="preload" href="assets/kit.css?v=20261231ab" as="style"><link rel="preload" href="assets/logo-crown.webp" as="image" fetchpriority="high"><link rel="dns-prefetch" href="https://i.ytimg.com"><link rel="stylesheet" href="assets/kit.css?v=20261231ab">
+<link rel="preload" href="assets/kit.css?v=20261231ac" as="style"><link rel="preload" href="assets/logo-crown.webp" as="image" fetchpriority="high"><link rel="dns-prefetch" href="https://i.ytimg.com"><link rel="stylesheet" href="assets/kit.css?v=20261231ac">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Denoriva?", "acceptedAnswer": {"@type": "Answer", "text": "Denoriva is a daily science publication for busy adults: one checked topic every morning, starting with a 30-second Short, then a matching long video and article with named sources."}}]}</script><meta name="google-adsense-account" content="ca-pub-6938946533858565">
 <link rel="manifest" href="/manifest.webmanifest"><style id="dn-hero-abc">/* A: hero darken/desaturate + solid glass text card, identity unchanged */
@@ -275,13 +275,11 @@ footer{background:color-mix(in srgb,var(--bg) 88%,transparent)}
 <header>
 <div class="bar">
 <button class="logo" data-go="home" aria-label="Denoriva home"><img id="logoImg" src="assets/logo-crown.webp" alt="" width="38" height="38"><span>denoriva</span></button>
-<nav id="nav"></nav>
 <div class="tools">
 <button class="ib" id="srch" data-xov-open aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
 <button class="ib" id="tg" aria-label="Switch between dark and light theme"><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
 <button class="ib burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
 </div></div>
-<div class="tabs" id="tabs"></div>
 <nav id="mnav" class="mnav" aria-label="Menu"></nav>
 </header>
 <main id="main" tabindex="-1">
@@ -430,9 +428,6 @@ $('#lv').innerHTML=LONG.filter(v=>!seriesFilter||v[5]===seriesFilter).map(v=>lon
 $('#cats').innerHTML=CAT.map(c=>`<button class="badge s-${c[0]}" data-q="${c[1]}" data-cat="${c[0]}" aria-label="Search ${c[1]}">${c[1]}</button>`).join('');
 $('#fl').innerHTML=SOC.map(plink).join('');
 $('#ff').innerHTML=SOC.map(plink).join('');
-$('#nav').innerHTML=PAGES.map(p=>`<button data-go="${p[0]}" aria-label="Go to ${p[1]}">${p[1]}</button>`).join('');
-$('#tabs').innerHTML=PAGES.map(p=>`<button data-go="${p[0]}" aria-label="Go to ${p[1]}">${p[1]}</button>`).join('');
-$('#mnav').innerHTML=PAGES.map(p=>`<button data-go="${p[0]}" aria-label="Go to ${p[1]}">${p[1]}</button>`).join('');
 renderArchive();
 }
 renderAll();
@@ -654,6 +649,6 @@ go(location.hash.slice(1)||'home');
 try{const _sp=new URLSearchParams(location.search);const qp=_sp.get('q');if(_sp.has('q')){var xv=document.querySelector('.xov');if(xv){xv.hidden=false;document.documentElement.classList.add('xov-open');}search(qp);var qi=document.querySelector('.xov input');if(qi)qi.focus();}}catch(e){}
 </script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6a23f040efd34c7397905ee828d8fe38"}'></script>
-<script src="assets/kit.js?v=20261231ab" defer></script>
+<script src="assets/kit.js?v=20261231ac" defer></script>
 <script src="/assets/share.js?v=20261229v" defer></script></body>
 </html>
