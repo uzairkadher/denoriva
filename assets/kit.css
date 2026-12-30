@@ -780,3 +780,5 @@ input[type=color]{width:64px!important;min-width:64px}label{overflow:visible!imp
 .btn,a.btn,button{height:auto!important;min-height:48px;white-space:normal!important;line-height:1.35!important;padding:12px 20px!important;overflow:visible!important}
 #mnav,nav.mainnav,.dn-drawer{background:#070b1a!important;opacity:1!important;z-index:9999!important}
 #mnav a,nav.mainnav a,.dn-drawer a{display:block!important;padding:14px 20px!important;margin:4px 12px!important}
+#mnav,nav.mainnav,.dn-drawer{overflow-y:auto!important;max-height:100dvh!important;padding-bottom:24px!important}
+#mnav a,nav.mainnav a,.dn-drawer a{padding:10px 20px!important;margin:2px 12px!important;font-size:1rem!important}
