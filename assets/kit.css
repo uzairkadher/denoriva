@@ -721,3 +721,13 @@ main .grid .card h2,main .card h2{font-size:22px!important;line-height:1.25!impo
 :root[data-theme="light"] .logo,:root[data-theme="light"] .brand,:root[data-theme="light"] header a{color:#0F172A!important;background:none!important;-webkit-text-fill-color:#0F172A!important}
 footer .links a,.foot .links a,#ff a,#fl a{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
 input[type=email]{line-height:1.4!important;padding:12px 14px!important;box-sizing:border-box!important}
+
+/* round22 email label + footer social logos only */
+.fl{position:relative!important;height:56px!important}
+.fl input{height:56px!important;padding:22px 14px 6px!important;box-sizing:border-box!important;line-height:1.3!important}
+.fl label{top:50%!important;transform:translateY(-50%)!important;line-height:1!important}
+.fl input:focus+label,.fl input:not(:placeholder-shown)+label{top:8px!important;transform:translateY(0) scale(.75)!important}
+.dn-foot-social{display:flex!important;justify-content:center!important;gap:8px!important;margin:8px auto!important;max-width:360px!important}
+.dn-foot-social a{width:44px!important;height:44px!important;min-height:44px!important;flex:0 0 44px!important;display:flex!important;align-items:center!important;justify-content:center!important;border-radius:12px!important;border:1px solid rgba(120,170,255,.25)!important;background:rgba(15,23,52,.72)!important;overflow:hidden!important}
+:root[data-theme="light"] .dn-foot-social a{background:rgba(255,255,255,.9)!important}
+.dn-foot-social svg{width:24px!important;height:24px!important;flex:none!important}
