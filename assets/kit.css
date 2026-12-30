@@ -717,3 +717,5 @@ main .grid .card h2,main .card h2{font-size:22px!important;line-height:1.25!impo
 #mnav a,nav.mainnav a,.dn-drawer a,#mnav button,nav.mainnav button,.dn-drawer button{flex:0 0 48px!important;height:48px!important;min-height:48px!important;max-height:48px!important}
 :root[data-theme="light"] .btn,:root[data-theme="light"] a.btn{background:linear-gradient(90deg,#0891B2,#0284C7)!important;color:#fff!important}
 #mnav a,nav.mainnav a,.dn-drawer a{border:none!important}
+#mnav a:not([aria-current]),nav.mainnav a:not([aria-current]),.dn-drawer a:not([aria-current]){background:transparent!important;border:none!important}
+:root[data-theme="light"] .logo,:root[data-theme="light"] .brand,:root[data-theme="light"] header a{color:#0F172A!important;background:none!important;-webkit-text-fill-color:#0F172A!important}
