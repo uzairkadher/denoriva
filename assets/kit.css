@@ -1193,3 +1193,18 @@ html:root[data-theme="light"] body main :where(h1,h2,h3):not(.hero h1):not(.hero
 html:root:not([data-theme="light"]) body:not(.light) main :where(h1,h2,h3){color:#F8FAFC!important;-webkit-text-fill-color:#F8FAFC!important}
 main a[href*="whatsapp.com/channel"]{display:flex!important;clear:both!important;position:static!important;align-items:center!important;justify-content:center!important;width:fit-content!important;max-width:100%!important;min-height:48px!important;margin:16px 0!important;padding:12px 18px!important;box-sizing:border-box!important;line-height:1.4!important;white-space:normal!important}
 .logo img,header img,footer img,main img[src*="logo"],main img[src*="crown"]{object-fit:contain!important;max-height:48px!important;width:auto!important;max-width:100%!important}
+/* PC first-load settled */
+header,.dn-header,.site-header{height:auto!important;min-height:68px!important;overflow:visible!important}
+header *,.dn-header *{overflow:visible!important;text-overflow:clip!important}
+html[data-theme="light"] header,html[data-theme="light"] .dn-header{background:#F8FAFC!important;color:#0B1226!important}
+html[data-theme="light"] header a,html[data-theme="light"] header button{color:#0B1226!important}
+html:not([data-theme="light"]) header{background:#070B1A!important;color:#F8FAFC!important}
+html:not([data-theme="light"]) header a,html:not([data-theme="light"]) header button{color:#F8FAFC!important}
+.xov{max-width:min(760px,calc(100vw - 32px))!important;max-height:calc(100dvh - 100px)!important;overflow:auto!important}
+.toc p,.toc small{display:none!important}
+.toc a{white-space:normal!important;overflow-wrap:anywhere!important}
+main img,main video{max-width:100%!important;height:auto!important}
+main .card img,main article img{object-fit:cover!important;max-height:300px!important}
+img[src*="logo"],img[src*="crown"],.games img,.hero img{object-fit:contain!important;max-height:360px!important}
+label{position:static!important;transform:none!important;display:block!important;margin-bottom:6px!important}
+@media(min-width:960px){#mnav,nav.mainnav,.dn-drawer{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:4px!important;position:static!important;width:100%!important;height:auto!important;transform:none!important;background:transparent!important}}
