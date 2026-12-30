@@ -124,6 +124,7 @@ ul.clean li{padding:6px 0;border-bottom:1px solid var(--edge);font-size:13px;wor
     <ul class="clean" id="rqList"><li class="small">Loading…</li></ul>
   </div>
 
+<div id="admin16"></div>
   <div class="card">
     <h2>Change log <span class="small">(last 20 saves)</span></h2>
     <ul class="clean" id="history"><li class="small">Loading…</li></ul>
@@ -290,6 +291,13 @@ document.addEventListener('click',e=>{
   if(e.target.classList.contains('del-platform')){const i=+e.target.closest('.item').dataset.i;content.platforms.splice(i,1);render();}
 });
 
+
+const ADMIN16=[['designTokens','1. Design System Lock','Tokens locked. New UI component + tokens only, direct custom blocked, Design zero loop.'],['componentLibrary','2. Component Library','Drawer, footer, card, button, FAQ, Show more, email label. Reuse only.'],['menuFooter','3. Menu / Footer Manager','Exact 10 menu, Denoriva 30 under Articles, footer 16 logo + full name.'],['contentManager','4. Content Manager','Articles minimum 10 visible, cap 10, By Denoriva.'],['certificatesTrust','5. Certificates / Trust','Roman pixel + Dragonfly, no endorsement claim.'],['platformsManager','6. Platforms Manager','16 live platforms, Pakistan / uzair scan.'],['seoFields','7. SEO / AEO / GEO Fields','Title, meta, canonical, alt, schema, FAQ answer-first.'],['gamesToolsShop','8. Games / Tools / Shop','Gridombo first, Play free on Playgama all, shop paused honest.'],['mediaLibrary','9. Media Library','Licence required, WebP, no placeholder.'],['qualityGate','10. Quality Gate','Phone 360/390, dark/light, buttons/links, cutoff, banned, 404.'],['publishSafety','11. Publish Safety','Backup, GitHub deploy-key, Cloudflare saved token, purge, live verify, rollback.'],['auditLog','12. Audit Log','Before/after + version every change.'],['redirectsCleanup','13. Redirects / Deleted Cleanup','Deleted proof count 0, sitemap/schema/links removed.'],['analyticsHealth','14. Analytics / Health','Feed HEAD, sitemap, health checks.'],['scheduleQueue','15. Schedule / Queue','Kill dates, Denoriva 30 review 31 Jan 2027.'],['permissions','16. Permissions','Owner gates: Playgama, CrazyGames, NEVER SPEND.']];
+async function loadAdmin16(){try{const j=await api('/api/admin/panel/sections');const box=$('#admin16');box.innerHTML=ADMIN16.map(([k,t,d])=>`<div class="card"><h2>${esc(t)}</h2><p class="small">${esc(d)}</p><textarea id="a16-${k}" style="min-height:110px;font-family:monospace">${esc(JSON.stringify((j.panel||{})[k]||{},null,2))}</textarea><div class="row" style="margin-top:10px"><button data-a16save="${k}">Save ${esc(t.split('. ')[1]||k)}</button><button class="ghost" data-a16check="${k}">Run check</button></div><div class="small" id="a16msg-${k}"></div></div>`).join('');
+box.querySelectorAll('[data-a16save]').forEach(b=>b.onclick=async()=>{const k=b.dataset.a16save;try{const data=JSON.parse($('#a16-'+k).value);const r=await api('/api/admin/panel/publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({section:k,data})});$('#a16msg-'+k).textContent='Saved live.'+((r.warnings||[]).length?' Warnings: '+r.warnings.join('; '):'');}catch(e){$('#a16msg-'+k).textContent='Save failed: '+e.message;}});
+box.querySelectorAll('[data-a16check]').forEach(b=>b.onclick=()=>{const k=b.dataset.a16check;const v=$('#a16-'+k).value;let ok=true,notes=[];try{JSON.parse(v)}catch(e){ok=false;notes.push('bad JSON')}if(/AI-generated|placeholder|lorem/i.test(v)){ok=false;notes.push('banned wording')}if(k!=='platformsManager'&&/Pakistan|uzairkadher/i.test(v))notes.push('public scan hit');$('#a16msg-'+k).textContent=(ok?'Check PASS':'Check FAIL')+(notes.length?': '+notes.join('; '):'');});
+}catch(e){}}
+
 $('#loginBtn').onclick=async ()=>{
   pw=$('#pw').value;
   if(!pw){$('#loginErr').textContent='Enter the admin password.';return;}
@@ -325,7 +333,7 @@ $('#saveBtn').onclick=async ()=>{
 
 
 let panelState=null;
-async function loadPanel(){
+async function loadPanel(){loadAdmin16();
   try{const j=await api('/api/admin/panel/sections');panelState=j;
     const sel=$('#panelSection');sel.innerHTML=j.sections.map(x=>`<option>${esc(x)}</option>`).join('');
     const show=()=>{$('#panelData').value=JSON.stringify(panelState.panel[sel.value],null,2);};
