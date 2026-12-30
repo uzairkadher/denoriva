@@ -1330,3 +1330,9 @@ html[data-theme="dark"] header,html[data-theme="dark"] .dn-header{background:#07
 label{position:static!important;transform:none!important;display:block!important;margin:0 0 6px!important}
 main img,main video{max-width:100%!important;height:auto!important}
 footer,.dn-foot{opacity:1!important;visibility:visible!important}
+/* Round48 */
+@media(max-width:959px){header,.dn-head{height:69px!important;min-height:69px!important;max-height:69px!important}}
+@media(min-width:960px){header,.dn-head{height:140px!important;min-height:140px!important}}
+header button span{display:block!important;width:18px!important;height:2px!important;background:currentColor!important;margin:3px auto!important}
+.games img,.game-card img,[class*=game] img,main img[src*=gridombo i],main img[src*=votra i]{object-fit:contain!important;aspect-ratio:auto!important;height:auto!important;max-height:360px!important;background:#0B1226}
+main textarea,main input,main select,main button,main label,main output,main pre,main code{font-size:1rem!important}
