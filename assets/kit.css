@@ -1246,3 +1246,9 @@ html[data-theme="light"] #todayFact :where(b,p,small,span,a),html[data-theme="li
 .toc a,.dn-toc a{display:block!important;margin:0 0 8px!important;line-height:1.45!important;white-space:normal!important;overflow-wrap:anywhere!important}
 main a[href*="whatsapp.com/channel"]{display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;min-height:48px!important;margin:12px 0!important;padding:12px 18px!important;white-space:normal!important}
 label{position:static!important;transform:none!important;display:block!important;margin:0 0 6px!important;line-height:1.4!important}
+/* Round46 */
+@media(max-width:959px){header,.dn-header{height:69px!important;min-height:69px!important;max-height:69px!important;overflow:visible!important}}
+@media(min-width:960px){header,.dn-header{height:140px!important;min-height:140px!important;max-height:140px!important;overflow:visible!important}}
+main .card img,main article img{object-fit:contain!important;background:#0B1226}
+body:has(a[href*="playgama"]) main .card img{width:100%!important;aspect-ratio:16/9!important;height:auto!important;object-fit:contain!important}
+main input,main textarea,main select,main button,main label,main output{font-size:1rem!important}
