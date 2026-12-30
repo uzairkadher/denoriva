@@ -770,3 +770,4 @@ header .bar{overflow:hidden}header .logo{flex:none;position:relative;z-index:2;b
 .dn-foot-social img{flex:none!important}
 footer .links a,.dn-foot .links a{white-space:normal!important;overflow-wrap:break-word!important;min-width:0!important;height:auto!important}
 @media(max-width:480px){.dn-foot-social{padding:0 10px!important;gap:7px!important}.dn-foot-social a{gap:7px!important;padding:9px 10px!important}}
+.dn-foot-social a{justify-content:center!important;text-align:center!important;align-items:center!important}
