@@ -775,3 +775,5 @@ footer .links a,.dn-foot .links a{white-space:normal!important;overflow-wrap:bre
 input[type=color]{width:64px!important;min-width:64px}label{overflow:visible!important}
 .xai>button{white-space:normal!important;overflow:visible!important;height:auto!important}
 .toc li{margin:0 0 10px!important}.toc a{font-size:1rem!important;line-height:1.45!important;padding:6px 0!important}
+.hero .btn,.hero a.btn{margin:6px!important;display:inline-block;max-width:100%;white-space:normal;text-align:center}
+@media(max-width:640px){.hero .btn{display:block!important;width:100%!important;margin:8px 0!important}}
