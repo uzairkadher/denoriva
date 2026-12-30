@@ -331,7 +331,7 @@ document.querySelectorAll('.dn-faq:not(.dn-rq)').forEach(function(sec){
     wrap.appendChild(btn); wrap.appendChild(body); h.replaceWith(wrap); p.remove();
   });
 });
-(function(){var v=localStorage.getItem('denoriva-text-size')||'100';document.documentElement.style.fontSize=v+'%';document.body.style.fontSize=(v/100)+'rem';})();
+(function(){var v=localStorage.getItem('denoriva-text-size')||'100';document.documentElement.style.fontSize=v+'%';document.body.style.fontSize='';})();
 
 /* ONE single menu for ALL pages (old + new). Source of truth: Admin Panel
    Menu Manager -> Worker /api/menu (KV panel.menuFooter.menuItems).

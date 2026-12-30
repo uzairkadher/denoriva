@@ -796,3 +796,7 @@ input[type=color]{width:64px!important;min-width:64px}label{overflow:visible!imp
  .dn-oneline{max-width:760px!important}.dn-oneline li{display:block!important;width:100%!important}
  img,video{max-width:100%!important;height:auto!important}
 }
+h1{font-size:2rem!important}main p,main li{font-size:1rem!important}
+label{overflow:visible!important;white-space:normal!important}
+#mnav,nav.mainnav,.dn-drawer{background:#070b1a!important}
+html,body{overflow-x:hidden!important}img,video{max-width:100%!important}
