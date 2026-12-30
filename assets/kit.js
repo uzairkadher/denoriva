@@ -435,3 +435,15 @@ fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1500);})
 fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1200);})();
 (function(){function fix(){var menus=document.querySelectorAll('#mnav,nav.mainnav,.dn-drawer');menus.forEach(function(m,i){if(i>0)m.remove();});document.querySelectorAll('.dn-nav,#nav').forEach(function(n){n.remove();});var heads={};document.querySelectorAll('h2').forEach(function(h){var t=h.textContent.trim();if(t&&heads[t]&&/Editor/.test(t)){var s=h.closest('section')||h;s.remove();}heads[t]=1;});}
 fix();setInterval(fix,1500);})();
+(function(){function fix(){
+ document.querySelectorAll('.dn-nav,#nav').forEach(function(n){n.remove();});
+ var menus=[].slice.call(document.querySelectorAll('#mnav,nav.mainnav,.dn-drawer'));menus.slice(1).forEach(function(m){m.remove();});
+ var menu=menus[0],bar=document.querySelector('header .bar,header .dn-bar,.dn-head .dn-bar');
+ if(menu&&bar&&menu.parentElement!==bar)bar.appendChild(menu);
+ document.querySelectorAll('header a[href="/contact/"]').forEach(function(a){if(!a.closest('#mnav,nav.mainnav,.dn-drawer'))a.remove();});
+ var seen={};document.querySelectorAll('h2').forEach(function(h){var t=h.textContent.trim().toLowerCase();if(t.indexOf('editor')>-1){if(seen[t]){var s=h.closest('section');if(s)s.remove();else h.remove();}seen[t]=1;}});
+ document.querySelectorAll('.toc p,.dn-toc p,.toc small,.dn-toc small').forEach(function(p){p.remove();});
+ document.querySelectorAll('a,button,span').forEach(function(el){if(el.children.length===0&&el.textContent.trim()==='Aa')el.textContent='Text Size';});
+ if(location.pathname.indexOf('/contact')===0){var m=document.querySelector('main');if(m){var links=[].slice.call(m.querySelectorAll('a[href*="whatsapp.com/channel"]'));links.slice(1).forEach(function(a){a.remove();});if(!links[0]){var a=document.createElement('a');a.href='https://whatsapp.com/channel/0029Vb9chYf7DAWsoUQe2n0S';a.textContent='Follow on WhatsApp Channel';a.className='btn';var f=m.querySelector('form');if(f)f.after(a);else m.appendChild(a);}}}
+}
+fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1200);})();
