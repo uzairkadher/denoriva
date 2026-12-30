@@ -697,3 +697,9 @@ main p a,main li a,main td a,.meta a,.crumbs a,.toc a,[class*="toc"] a{display:i
 #mnav>a,nav.mainnav>a,.dn-drawer>a,#mnav>button:not(.kdx){flex:1 1 50px!important;max-height:none!important;height:auto!important;display:flex!important;align-items:center!important}
 }
 a:not([class]){display:inline-flex!important;align-items:center!important;min-height:40px!important}
+
+/* round13 */
+@media(max-width:959px){#mnav,nav.mainnav,.dn-drawer{justify-content:flex-start!important;gap:4px!important}#mnav>a,#mnav>button:not(.kdx),nav.mainnav>a,.dn-drawer>a{flex:1 1 0!important;height:auto!important;min-height:50px!important;max-height:none!important;display:flex!important;align-items:center!important}}
+h2,article h2,main h2,.card h2,.toc h2,.dn-about h2{font-size:22px!important;line-height:1.25!important}
+.dn-faq{height:auto!important;min-height:0!important;align-self:start!important}
+section.card.dn-faq{padding:18px 22px!important}section.card.dn-faq p:last-child{margin-bottom:0!important}
