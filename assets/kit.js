@@ -415,3 +415,21 @@ fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1200);})
 }
 fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1500);})();
 (function(){function fix(){document.querySelectorAll('header a[href="/contact/"]').forEach(function(a){if(!a.closest('#mnav,nav.mainnav,.dn-drawer'))a.remove();});var seen={};document.querySelectorAll('h1,h2').forEach(function(h){var t=h.textContent.trim().toLowerCase();if(t.indexOf("editor")>-1){if(seen[t])h.remove();seen[t]=1;}});document.querySelectorAll('a,button').forEach(function(el){if(el.textContent.trim()==='Aa'){el.textContent='Text Size';el.setAttribute('aria-label','Text Size');}});if(location.pathname.indexOf('/contact')===0&&!document.querySelector('main a[href*="whatsapp.com/channel"]')){var m=document.querySelector('main');if(m){var a=document.createElement('a');a.href='https://whatsapp.com/channel/denoriva';a.textContent='Follow on WhatsApp Channel';a.className='btn';m.appendChild(a);}}}fix();setInterval(fix,1200);})();
+/* PC second-menu round: one menu element in header, duplicates removed, close works */
+(function(){function fix(){
+ document.querySelectorAll('.dn-nav,#nav').forEach(function(n){n.remove();});
+ var menus=[].slice.call(document.querySelectorAll('#mnav,nav.mainnav,.dn-drawer'));
+ menus.slice(1).forEach(function(m){m.remove();});
+ var menu=menus[0],bar=document.querySelector('header .bar,header .dn-bar,.dn-head .dn-bar');
+ if(menu&&bar&&menu.parentElement!==bar){var tools=bar.querySelector('.tools');if(tools)bar.insertBefore(menu,tools);else bar.appendChild(menu);}
+ document.querySelectorAll('.kdx,.dn-close').forEach(function(b){if(b.dataset.dnClose)return;b.dataset.dnClose='1';b.addEventListener('click',function(){var d=b.closest('#mnav,nav.mainnav,.dn-drawer');if(d){d.classList.remove('open');d.setAttribute('aria-hidden','true');}document.querySelectorAll('.burger,.dn-burger').forEach(function(x){x.setAttribute('aria-expanded','false');});});});
+ document.querySelectorAll('header a[href="/contact/"]').forEach(function(a){if(!a.closest('#mnav,nav.mainnav,.dn-drawer'))a.remove();});
+ var seen={};document.querySelectorAll('h2').forEach(function(h){var t=h.textContent.trim().toLowerCase().replace(/\s+/g,' ');if(t.indexOf('editor')>-1){if(seen[t]){var s=h.closest('section');if(s)s.remove();else h.remove();}seen[t]=1;}});
+ document.querySelectorAll('.toc a,.dn-toc a').forEach(function(a){var t=a.textContent.trim().replace(/\s+/g,' ');if(t.length>80){var cut=t.slice(0,80);var dot=cut.lastIndexOf('. ');a.textContent=(dot>30?cut.slice(0,dot):cut.trim())+'…';}});
+ document.querySelectorAll('a,button,span').forEach(function(el){if(el.children.length===0&&el.textContent.trim()==='Aa'){el.textContent='Text Size';}});
+ if(location.pathname.indexOf('/contact')===0){var m=document.querySelector('main');if(m){var links=[].slice.call(m.querySelectorAll('a[href*="whatsapp.com/channel"]'));links.slice(1).forEach(function(a){a.remove();});var wa=links[0];if(!wa){wa=document.createElement('a');wa.href='https://whatsapp.com/channel/0029Vb9chYf7DAWsoUQe2n0S';wa.textContent='Follow on WhatsApp Channel';wa.className='btn';}var form=m.querySelector('form');if(form&&wa.previousElementSibling!==form)form.after(wa);else if(!wa.parentElement)m.appendChild(wa);}}
+ var q=new URLSearchParams(location.search).get('q');
+ if(q&&location.pathname!=='/'&&!document.querySelector('.xov')){/* search lives on home overlay */ }
+ document.querySelectorAll('.xov input,#q').forEach(function(inp){if(inp.dataset.dnFilter)return;inp.dataset.dnFilter='1';inp.addEventListener('input',function(){var v=inp.value.trim().toLowerCase();if(v.length<3)return;document.querySelectorAll('#res .card,#res article,.xov .card').forEach(function(c){c.style.display=c.textContent.toLowerCase().indexOf(v)>-1?'':'none';});});});
+}
+fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1200);})();
