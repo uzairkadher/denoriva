@@ -337,3 +337,4 @@ document.querySelectorAll('.dn-faq:not(.dn-rq)').forEach(function(sec){
   });
 });
 (function(){var v=localStorage.getItem('denoriva-text-size')||'100';document.documentElement.style.fontSize=v+'%';document.body.style.fontSize=(v/100)+'rem';})();
+setInterval(function(){document.querySelectorAll('#mnav,nav.mainnav,.dn-drawer').forEach(function(d){if(!d.querySelector('a[href="/text-size/"]')){var a=document.createElement('a');a.href='/text-size/';a.textContent='Text Size';var ab=d.querySelector('a[href="/about/"]');if(ab)d.insertBefore(a,ab);else d.appendChild(a);}});},800);
