@@ -376,3 +376,5 @@ build(); load();
 document.addEventListener('DOMContentLoaded',function(){build();load();});
 setInterval(build,1000);
 })();
+(function(){var t;document.addEventListener('input',function(e){if(e.target&&/search/i.test(e.target.id+' '+e.target.className+' '+(e.target.placeholder||''))){clearTimeout(t);var v=e.target.value;t=setTimeout(function(){if(typeof window.search==='function')window.search(v);},250);}},true);
+document.querySelectorAll('img:not([loading])').forEach(function(i){i.loading='lazy';i.decoding='async';});})();

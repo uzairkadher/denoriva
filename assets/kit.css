@@ -842,3 +842,5 @@ html,body{overflow-x:hidden!important}img,video{max-width:100%!important}
  main pre,main code{max-width:100%!important;overflow-x:auto!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important}
  main ul,main ol{padding-left:22px!important}
 }
+@media(min-width:960px){header{flex-wrap:nowrap}.toc{max-width:760px}}
+img{max-width:100%;height:auto}
