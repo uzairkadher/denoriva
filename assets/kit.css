@@ -774,3 +774,4 @@ footer .links a,.dn-foot .links a{white-space:normal!important;overflow-wrap:bre
 .dn-foot-social a{white-space:normal!important;height:auto!important;min-height:48px;overflow:visible!important}.dn-foot-social span{overflow-wrap:anywhere;word-break:break-word}
 input[type=color]{width:64px!important;min-width:64px}label{overflow:visible!important}
 .xai>button{white-space:normal!important;overflow:visible!important;height:auto!important}
+.toc li{margin:0 0 10px!important}.toc a{font-size:1rem!important;line-height:1.45!important;padding:6px 0!important}
