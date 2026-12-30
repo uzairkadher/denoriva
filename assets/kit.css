@@ -744,3 +744,5 @@ input[type=email]{line-height:1.4!important;padding:12px 14px!important;box-sizi
 .fl input{padding:24px 14px 4px!important}
 .fl input{padding:24px 14px 6px!important;height:56px!important}
 .fl:focus-within label,.fl input:not(:placeholder-shown)+label{top:8px!important;transform:scale(.75)!important;transform-origin:left top!important}
+.fl{position:relative!important}.fl label{position:absolute!important;top:6px!important;left:14px!important;transform:none!important;font-size:11px!important;min-height:0!important;height:auto!important;pointer-events:none!important}
+.fl input{height:56px!important;padding:24px 14px 8px!important}
