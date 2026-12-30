@@ -449,3 +449,21 @@ fix();setInterval(fix,1500);})();
 fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1200);})();
 (function(){function fix(){document.querySelectorAll('#tabs,.tabs').forEach(function(t){t.remove();});var m=document.querySelector('#mnav,nav.mainnav,.dn-drawer');if(m&&m.querySelectorAll('a').length<11&&!m.dataset.apiMenu){m.dataset.apiMenu='1';fetch('/api/menu').then(function(r){return r.json();}).then(function(d){var items=(d&&d.items)||[];if(items.length>=11){m.innerHTML='';items.forEach(function(x){var a=document.createElement('a');a.href=x.url||x.href;a.textContent=x.label||x.name;if(a.getAttribute('href')===location.pathname)a.setAttribute('aria-current','page');m.appendChild(a);});}}).catch(function(){});}}
 fix();setInterval(fix,1500);})();
+/* PC settled3 guard */
+(function(){var fallback=[['Home','/'],['Articles','/articles/'],['Denoriva 30','/denoriva-30/'],['Games','/games/'],['Tools','/tools/'],['Shop','/shop/'],['Videos','/videos/'],['Archive','/archive/'],['Text Size','/text-size/'],['About','/about/'],['Contact','/contact/']];
+function render(menu,items){var close=menu.querySelector('.kdx,.dn-close');menu.innerHTML='';if(close)menu.appendChild(close);items.forEach(function(x){var a=document.createElement('a');a.href=x[1]||x.url||x.href;a.textContent=x[0]||x.label||x.name;if(a.getAttribute('href')===location.pathname)a.setAttribute('aria-current','page');menu.appendChild(a);});}
+function fix(){
+ document.querySelectorAll('#tabs,.tabs,.kbar,.dn-nav,#nav').forEach(function(n){n.remove();});
+ var menus=[].slice.call(document.querySelectorAll('#mnav,nav.mainnav,.dn-drawer'));menus.slice(1).forEach(function(m){m.remove();});
+ var menu=menus[0],bar=document.querySelector('header .bar,header .dn-bar,.dn-head .dn-bar');
+ if(menu&&bar&&menu.parentElement!==bar)bar.appendChild(menu);
+ if(menu&&menu.querySelectorAll('a').length<11&&!menu.dataset.settledMenu){menu.dataset.settledMenu='1';fetch('/api/menu').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){var items=(d&&d.items)||[];render(menu,items.length>=11?items:fallback);}).catch(function(){render(menu,fallback);});}
+ document.querySelectorAll('header a[href="/contact/"]').forEach(function(a){if(!a.closest('#mnav,nav.mainnav,.dn-drawer'))a.remove();});
+ var seen={};document.querySelectorAll('h2').forEach(function(h){var t=h.textContent.trim().toLowerCase().replace(/\s+/g,' ');if(t.indexOf('editor')>-1){if(seen[t]){var s=h.closest('section');if(s)s.remove();else h.remove();}seen[t]=1;}});
+ document.querySelectorAll('.toc p,.dn-toc p,.toc small,.dn-toc small').forEach(function(p){p.remove();});
+ document.querySelectorAll('a,button,span').forEach(function(el){if(el.children.length===0&&(el.textContent.trim()==='Aa'||el.textContent.trim()==='A')){el.textContent='Text Size';el.setAttribute('aria-label','Text Size');}});
+ if(location.pathname.indexOf('/archive')===0){var facts={};document.querySelectorAll('.dn-fact').forEach(function(el){var a=el.querySelector('a[href]');var k=(a?a.getAttribute('href'):'')+'|'+el.textContent.trim().slice(0,120);if(facts[k])el.remove();facts[k]=1;});}
+ if(location.pathname.indexOf('/contact')===0){var m=document.querySelector('main');if(m){var links=[].slice.call(m.querySelectorAll('a[href*="whatsapp.com/channel"]'));links.slice(1).forEach(function(a){a.remove();});var wa=links[0];if(!wa){wa=document.createElement('a');wa.href='https://whatsapp.com/channel/0029Vb9chYf7DAWsoUQe2n0S';wa.textContent='Follow on WhatsApp Channel';wa.className='btn';}var form=m.querySelector('form');if(form&&wa.previousElementSibling!==form)form.after(wa);else if(!wa.parentElement)m.appendChild(wa);}}
+ document.querySelectorAll('.xov input,#q,input[type="search"]').forEach(function(inp){if(inp.dataset.settledFilter)return;inp.dataset.settledFilter='1';inp.addEventListener('input',function(){var terms=inp.value.trim().toLowerCase().split(/\s+/).filter(Boolean);if(!terms.length)return;document.querySelectorAll('#res .card,#res article,.xov .card,.xov article').forEach(function(c){var t=c.textContent.toLowerCase();c.style.display=terms.every(function(x){return t.indexOf(x)>-1;})?'':'none';});});});
+}
+fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1500);})();
