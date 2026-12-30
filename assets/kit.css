@@ -1223,3 +1223,26 @@ html{scroll-padding-top:150px!important}
 .toc a,[id]{scroll-margin-top:150px!important}
 main img,main video{object-fit:cover!important}
 img[src*="logo"],img[src*="crown"],.game-card img,.shop-card img{object-fit:contain!important}
+/* PC hero/cards final */
+.hero,.dn-hero{opacity:1!important;visibility:visible!important;min-height:280px!important;background:#0B1226!important}
+.hero :where(h1,h2,p,a,span,strong),.dn-hero :where(h1,h2,p,a,span,strong){opacity:1!important;visibility:visible!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+main .card,main article,main .dn-card,main .tile{opacity:1!important;visibility:visible!important}
+.reveal{opacity:1!important;transform:none!important;visibility:visible!important}
+@media(min-width:960px){
+ header .burger,header .hamburger,header .dn-burger,header .kdx,header .dn-close,header .menu-btn{display:none!important}
+ header img,header .logo img{height:40px!important;max-height:40px!important;width:auto!important;max-width:180px!important;object-fit:contain!important}
+ main h1{font-size:2.2rem!important;line-height:1.2!important;overflow-wrap:anywhere!important}
+ .hero h1,.dn-hero h1{font-size:clamp(2rem,4vw,3.2rem)!important}
+ main img,main video{max-width:100%!important;max-height:400px!important;height:auto!important}
+ .card img,.video-card img,.tool-card img,main article img{width:100%!important;aspect-ratio:16/9!important;object-fit:cover!important;max-height:300px!important}
+ .game-card img,.shop-card img,img[src*="logo"],img[src*="crown"],.hero img,.dn-hero img{object-fit:contain!important;aspect-ratio:auto!important;max-height:360px!important}
+ .xov,#sr,.search-overlay{top:150px!important;max-height:calc(100dvh - 170px)!important}
+}
+#todayFact,.fact,.dn-fact{background:#111C3A!important;color:#F8FAFC!important}
+#todayFact :where(b,p,small,span,a),.fact :where(b,p,small,span,a),.dn-fact :where(b,p,small,span,a,h2,h3){color:#F8FAFC!important;-webkit-text-fill-color:#F8FAFC!important}
+html[data-theme="light"] #todayFact,html[data-theme="light"] .fact,html[data-theme="light"] .dn-fact{background:#EEF2FF!important;color:#0B1226!important}
+html[data-theme="light"] #todayFact :where(b,p,small,span,a),html[data-theme="light"] .fact :where(b,p,small,span,a),html[data-theme="light"] .dn-fact :where(b,p,small,span,a,h2,h3){color:#0B1226!important;-webkit-text-fill-color:#0B1226!important}
+.toc :where(p,small),.dn-toc :where(p,small){display:none!important}
+.toc a,.dn-toc a{display:block!important;margin:0 0 8px!important;line-height:1.45!important;white-space:normal!important;overflow-wrap:anywhere!important}
+main a[href*="whatsapp.com/channel"]{display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;min-height:48px!important;margin:12px 0!important;padding:12px 18px!important;white-space:normal!important}
+label{position:static!important;transform:none!important;display:block!important;margin:0 0 6px!important;line-height:1.4!important}
