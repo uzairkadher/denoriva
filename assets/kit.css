@@ -739,3 +739,6 @@ input[type=email]{line-height:1.4!important;padding:12px 14px!important;box-sizi
 :root[data-theme="light"] .dn-foot-social a{background:rgba(255,255,255,.9)!important;color:#0F172A!important}
 .dn-foot-social img{width:22px!important;height:22px!important;flex:none!important;background:#fff;border-radius:6px;padding:2px;box-sizing:border-box;object-fit:contain}
 .dn-foot-social span{overflow:visible!important;text-overflow:clip!important}
+/* round23 */
+.fl label{min-height:0!important;height:auto!important}
+.fl input{padding:24px 14px 4px!important}
