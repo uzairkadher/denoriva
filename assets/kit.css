@@ -1108,3 +1108,14 @@ html:not([data-theme="light"]) header :where(a,button,span),html:not([data-theme
 .logo img,header img,footer img,.dn-foot img,.platform img,.dn-platform img{object-fit:contain!important;max-height:48px!important;width:auto!important;max-width:100%!important}
 .card img,.video-card img,.game-card img,.tool-card img{width:100%!important;aspect-ratio:16/9!important;object-fit:cover!important}
 main a[href*="whatsapp.com/channel"]{display:inline-flex!important;align-items:center!important;min-height:48px!important;margin:16px 0!important;white-space:normal!important}
+/* Round43 */
+html:root[data-theme="light"] body .hero,html:root[data-theme="day"] body .hero,html:root body .hero,html:root body .dn-hero{background:#0B1226!important;color:#fff!important}
+html:root[data-theme="light"] body .hero :where(h1,h2,h3,p,li,a,span),html:root body .dn-hero :where(h1,h2,h3,p,li,a,span){color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.65)!important}
+html:root body #mnav,html:root body nav.mainnav,html:root body .dn-drawer,html:root body #mnav.open,html:root body nav.mainnav.open{background:rgba(15,23,52,.97)!important;color:#fff!important}
+html:root[data-theme="light"] body #mnav,html:root[data-theme="light"] body nav.mainnav,html:root[data-theme="light"] body .dn-drawer,html:root[data-theme="light"] body #mnav.open,html:root[data-theme="light"] body nav.mainnav.open{background:rgba(248,250,252,.98)!important;color:#0B1226!important}
+@media(min-width:960px){html:root body #mnav,html:root body nav.mainnav,html:root body .dn-drawer{background:transparent!important}.mnav{display:none!important}}
+@media(max-width:959px){header,.dn-head{min-height:68px!important;height:auto!important}}
+main img[src*="logo"],main img[src*="crown"],.dn-hero img,.hero img{object-fit:contain!important}
+main .card img,main article img{object-fit:cover}
+main button,main input,main textarea,main select,main label,main td,main th{font-size:1rem!important}
+.toc a{overflow-wrap:anywhere}
