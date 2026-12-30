@@ -1336,3 +1336,28 @@ footer,.dn-foot{opacity:1!important;visibility:visible!important}
 header button span{display:block!important;width:18px!important;height:2px!important;background:currentColor!important;margin:3px auto!important}
 .games img,.game-card img,[class*=game] img,main img[src*=gridombo i],main img[src*=votra i]{object-fit:contain!important;aspect-ratio:auto!important;height:auto!important;max-height:360px!important;background:#0B1226}
 main textarea,main input,main select,main button,main label,main output,main pre,main code{font-size:1rem!important}
+/* PC privacy search hero duplicates headers archive media final ar */
+html,body{overflow-x:hidden!important}
+main,main section,main article,main p,main li,main h1,main h2,main h3,.hero,.hero *{opacity:1!important;visibility:visible!important}
+.hero{position:relative!important;background:#0B1226!important;color:#fff!important;min-height:280px!important;height:auto!important;overflow:visible!important}
+.hero h1,.hero h2,.hero h3,.hero p,.hero a,.hero .fact,.hero [class*="fact"],#dn-today,.today-fact{color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.65)}
+.hero .fact,.hero [class*="fact"],#dn-today,.today-fact{background:rgba(11,18,38,.88)!important;min-height:64px!important}
+header,.dn-head,.dn-header,.site-header{position:sticky!important;top:0!important;z-index:9000!important;height:auto!important;overflow:visible!important}
+@media(max-width:959px){header,.dn-head{height:69px!important;min-height:69px!important}}
+@media(min-width:960px){header,.dn-head{min-height:140px!important}header .bar,.dn-head .bar{min-height:68px!important;flex-wrap:wrap!important}}
+html[data-theme="light"] header,html[data-theme="light"] .dn-head{background:#F8FAFC!important;color:#0B1226!important}
+html[data-theme="light"] header *,html[data-theme="light"] .dn-head *{color:#0B1226!important}
+html[data-theme="dark"] header,html[data-theme="dark"] .dn-head{background:#070B1A!important;color:#F8FAFC!important}
+html[data-theme="dark"] header *,html[data-theme="dark"] .dn-head *{color:#F8FAFC!important}
+header img,.logo img{height:40px!important;width:auto!important;max-width:180px!important;object-fit:contain!important}
+.xov,.dn-search,.search-overlay{position:fixed!important;left:50%!important;transform:translateX(-50%)!important;top:84px!important;width:min(760px,calc(100vw - 32px))!important;max-height:calc(100dvh - 100px)!important;overflow:auto!important;z-index:10000!important;background:#0B1226!important;color:#fff!important;box-sizing:border-box!important}
+@media(min-width:960px){.xov,.dn-search,.search-overlay{top:150px!important;max-height:calc(100dvh - 170px)!important}}
+.xov[hidden],.dn-search[hidden],.search-overlay[hidden]{display:none!important}
+.xov input,.dn-search input{background:#fff!important;color:#0B1226!important;width:100%!important;box-sizing:border-box!important;min-height:48px!important}
+[data-xov-open],.dn-search-btn,button[aria-label*="Search" i]{display:inline-flex!important;visibility:visible!important;opacity:1!important;min-width:44px!important;min-height:44px!important;align-items:center!important;justify-content:center!important}
+main img,main video{max-width:100%!important;height:auto!important}
+.card img,article img,.video-card img,.tile img{object-fit:cover!important;aspect-ratio:16/9!important;max-height:300px!important;width:100%!important}
+.games img,.game-card img,.shop img,img[src*="logo"],img[src*="crown"],header img,footer img{object-fit:contain!important;aspect-ratio:auto!important}
+label{position:static!important;transform:none!important;display:block!important;margin:0 0 6px!important}
+.btn,a.btn,button{height:auto!important;min-height:44px!important;white-space:normal!important;overflow-wrap:anywhere!important}
+footer,.dn-foot{display:block!important;opacity:1!important;visibility:visible!important;overflow:visible!important}
