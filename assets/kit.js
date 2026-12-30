@@ -396,3 +396,13 @@ window.addEventListener('load',function(){document.querySelectorAll('.dn-skeleto
  }
  fix();document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,600);
 })();
+/* PC navigation round: dedupe + TOC headings + search close + contact WhatsApp, repeated for in-site navigation */
+(function(){function fix(){
+ document.querySelectorAll('.dn-head-contact').forEach(function(a){a.remove();});
+ var seen={};document.querySelectorAll('h2').forEach(function(h){var t=h.textContent.trim().toLowerCase();if(t.indexOf('editor')===0){if(seen[t]){var s=h.closest('section');if(s)s.remove();else h.remove();}seen[t]=1;}});
+ document.querySelectorAll('.toc p,.dn-toc p,.toc small,.dn-toc small').forEach(function(p){p.remove();});
+ document.querySelectorAll('a[href="/text-size/"]').forEach(function(a){if(a.textContent.trim()==='Aa'||!a.textContent.trim())a.textContent='Text Size';a.setAttribute('aria-label','Text Size');});
+ document.querySelectorAll('[data-xov-close]').forEach(function(b){if(!b.textContent.trim())b.textContent='Close';b.setAttribute('aria-label','Close search');});
+ if(location.pathname==='/contact/'){var m=document.querySelector('main');if(m&&!m.querySelector('a[href*="whatsapp.com/channel"]')){var p=document.createElement('p');p.innerHTML='<a class="btn" href="https://whatsapp.com/channel/0029Vb9chYf7DAWsoUQe2n0S">Follow on WhatsApp</a>';m.appendChild(p);}}
+}
+fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1200);})();
