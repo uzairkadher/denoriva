@@ -1213,3 +1213,13 @@ label{position:static!important;transform:none!important;display:block!important
 @media(min-width:960px){header,.dn-head{min-height:140px!important;height:auto!important;overflow:visible!important}header .bar,header .dn-bar{min-height:68px!important}}
 main img[src*="games"],main img[src*="shop"],main img[src*="logo"],main img[src*="crown"],.game-card img,.shop-card img{object-fit:contain!important;aspect-ratio:auto!important;height:auto!important;max-height:360px!important;background:transparent!important}
 main :where(p,li,label,button,input,textarea,select,td,th,small){font-size:1rem!important}
+/* PC headers3 settled */
+header img,header .logo img,.dn-header img{width:auto!important;height:40px!important;max-height:40px!important;max-width:180px!important;object-fit:contain!important}
+header{position:sticky!important;top:0!important;z-index:1000!important}
+@media(min-width:960px){header .kdx,header .dn-close,header .burger,header .hamburger{display:none!important}}
+.xov{position:fixed!important;top:84px!important;left:50%!important;transform:translateX(-50%)!important;z-index:2000!important}
+.hero,.hero *{animation:none!important;transition:none!important;opacity:1!important;visibility:visible!important}
+html{scroll-padding-top:150px!important}
+.toc a,[id]{scroll-margin-top:150px!important}
+main img,main video{object-fit:cover!important}
+img[src*="logo"],img[src*="crown"],.game-card img,.shop-card img{object-fit:contain!important}
