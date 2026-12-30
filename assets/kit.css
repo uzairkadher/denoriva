@@ -1269,3 +1269,21 @@ label{position:static!important;display:block;margin:0 0 6px;transform:none!impo
 .toc p,.toc small,.dn-toc p,.dn-toc small{display:none!important}
 .toc a,.dn-toc a{display:block;padding:10px 12px;margin:0 0 8px;line-height:1.4;overflow-wrap:anywhere}
 footer,.dn-foot{opacity:1!important;visibility:visible!important;overflow:visible!important}
+/* PC hero2 final */
+.hero .fact,.hero [class*="fact"],#dn-today,.today-fact{opacity:1!important;visibility:visible!important;color:#fff!important;background:rgba(11,18,38,.85)!important;min-height:64px}
+.card,article,.tile{min-height:120px}
+.card img,article img{aspect-ratio:16/9}
+.filters,.filter,[data-filter]{min-height:48px;visibility:visible!important;opacity:1!important}
+.xov{left:50%!important;transform:translateX(-50%)!important;top:150px!important;position:fixed!important;z-index:9998}
+@media(max-width:959px){.xov{top:84px!important}}
+header,.dn-head,.bar{overflow:visible!important;height:auto!important}
+html[data-theme="dark"] header,html[data-theme="dark"] .dn-head{background:#070B1A!important;color:#fff!important}
+html[data-theme="dark"] header a,html[data-theme="dark"] header button{color:#fff!important}
+.breadcrumb,.breadcrumbs{display:block;visibility:visible!important;opacity:1!important;margin:8px 0}
+main,main p,main li,main h1,main h2,main h3{opacity:1!important;visibility:visible!important}
+.toc a,.dn-toc a{display:block!important;clear:both}
+main img{object-fit:cover}
+img[src*="logo"],img[src*="crown"],.games img,.shop img,footer img{object-fit:contain!important}
+label{position:static!important;transform:none!important}
+.btn,a.btn,button{white-space:normal!important;height:auto!important;min-height:44px}
+footer,.dn-foot{display:block!important;visibility:visible!important;opacity:1!important}

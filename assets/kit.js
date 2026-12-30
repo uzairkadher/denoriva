@@ -536,3 +536,12 @@ setInterval(function(){document.querySelectorAll('main section').forEach(functio
  document.querySelectorAll('.toc a,.dn-toc a').forEach(function(a){var id=(a.getAttribute('href')||'').slice(1);var h=id&&document.getElementById(id);if(h&&/^H[23]$/.test(h.tagName))a.textContent=h.textContent.trim();});
  if(location.pathname.indexOf('/contact')===0){var btns=[].slice.call(document.querySelectorAll('main a')).filter(function(a){return /whatsapp/i.test(a.textContent+a.href);});btns.slice(1).forEach(function(a){a.remove();});var h1=document.querySelector('main h1');if(btns[0]&&h1&&btns[0].previousElementSibling!==h1)h1.after(btns[0]);}
 }catch(e){}}fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1500);})();
+/* PC hero2 final */
+(function(){function fix(){try{
+ document.querySelectorAll('.hero [class*="fact"],#dn-today,.today-fact').forEach(function(e){e.style.opacity='1';e.style.visibility='visible';if(!e.textContent.trim())e.style.display='none';});
+ document.querySelectorAll('main section').forEach(function(s){var h=s.querySelector('h2,h3');if(h&&/editor|picks|featured/i.test(h.textContent)&&!s.querySelector('a[href^="/articles/"],a[href^="/videos/"]'))s.style.display='none';});
+ var seen={};document.querySelectorAll('main .card,main article,main .tile').forEach(function(c){var a=c.querySelector('a[href]');if(!a)return;var u=a.getAttribute('href');if(seen[u]&&c.closest('main')){/* keep first only on home */if(location.pathname==='/')c.style.display='none';}else seen[u]=1;});
+ document.querySelectorAll('.toc p,.toc small,.dn-toc p,.dn-toc small').forEach(function(e){e.remove();});
+ if(location.pathname.indexOf('/contact')===0){var btns=[].slice.call(document.querySelectorAll('main a')).filter(function(a){return /whatsapp/i.test(a.textContent+a.href);});btns.slice(1).forEach(function(a){a.remove();});var h1=document.querySelector('main h1');if(btns[0]&&h1){btns[0].style.display='inline-flex';if(btns[0].previousElementSibling!==h1)h1.after(btns[0]);}}
+ if(location.pathname.indexOf('/privacy')===0||location.pathname.indexOf('/terms')===0){document.querySelectorAll('main,main *').forEach(function(e){e.style.opacity='1';e.style.visibility='visible';});}
+}catch(e){}}fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1500);})();
