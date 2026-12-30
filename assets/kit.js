@@ -249,7 +249,6 @@ function drawerCurrent(){document.querySelectorAll('#mnav a,.dn-drawer a,nav.mai
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){compactFooter();drawerCurrent();});else{compactFooter();drawerCurrent();}
 [100,700,1800].forEach(function(t){setTimeout(function(){compactFooter();drawerCurrent();},t)});
 }catch(e){}})();
-document.querySelectorAll('#mnav,nav.mainnav,.dn-drawer').forEach(function(d){d.querySelectorAll('button:not(.kdx):not(.dn-close)').forEach(function(b){b.remove();});var old=d.querySelector('a[href="/denoriva-30/"]');if(old)old.remove();if(true){var a=document.createElement('a');a.href='/denoriva-30/';a.textContent='Denoriva 30';var art=d.querySelector('a[href="/articles/"]');if(art&&art.nextSibling)d.insertBefore(a,art.nextSibling);else d.appendChild(a);}});
 /* Round9 labels + FAQ whole row */
 (function(){try{document.querySelectorAll('a,button').forEach(function(el){if(!el.getAttribute('aria-label')&&!el.textContent.trim())el.setAttribute('aria-label',el.title||'Denoriva link');});}catch(e){}})();
 
@@ -267,11 +266,7 @@ if(location.pathname.indexOf('/videos')===0&&innerWidth<=480){var cards=[].slice
 document.body.style.paddingBottom='';[document.documentElement,document.body].forEach(function(e){e.style.setProperty('overflow-x','visible','important');e.style.setProperty('overflow-y','visible','important');e.style.setProperty('height','auto','important');});
 var main=document.querySelector('main'),foot=document.querySelector('footer,.dn-foot');
 if(main&&foot){var n=main.nextElementSibling;while(n&&n!==foot){var nx=n.nextElementSibling;if(!/SCRIPT|STYLE|NAV/.test(n.tagName)&&!n.classList.contains('dn-scrim')&&!n.classList.contains('dn-drawer'))main.appendChild(n);n=nx;}}
-document.querySelectorAll('#mnav,nav.mainnav,.dn-drawer').forEach(function(d){d.querySelectorAll('button:not(.kdx):not(.dn-close)').forEach(function(b){b.remove();});
- var want=[['Home','/'],['Articles','/articles/'],['Denoriva 30','/denoriva-30/'],['Games','/games/'],['Tools','/tools/'],['Shop','/shop/'],['Videos','/videos/'],['Archive','/archive/'],['Text Size','/text-size/'],['About','/about/'],['Contact','/contact/']];
- want.forEach(function(w,i){var a=d.querySelector('a[href="'+w[1]+'"]');if(!a){a=document.createElement('a');a.href=w[1];a.textContent=w[0];}a.textContent=w[0];var ref=d.querySelectorAll('a')[i];if(ref!==a)d.insertBefore(a,ref||null);});
- d.querySelectorAll('a').forEach(function(a){if(!want.some(function(w){return w[1]===a.getAttribute('href')}))a.remove();});
-});
+
 document.querySelectorAll('a,button').forEach(function(el){if(!el.getAttribute('aria-label')&&!el.textContent.trim())el.setAttribute('aria-label',el.title||'Denoriva link');});
 }catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',r12);else r12();
@@ -337,5 +332,47 @@ document.querySelectorAll('.dn-faq:not(.dn-rq)').forEach(function(sec){
   });
 });
 (function(){var v=localStorage.getItem('denoriva-text-size')||'100';document.documentElement.style.fontSize=v+'%';document.body.style.fontSize=(v/100)+'rem';})();
-setInterval(function(){document.querySelectorAll('#mnav,nav.mainnav,.dn-drawer').forEach(function(d){if(!d.querySelector('a[href="/text-size/"]')){var a=document.createElement('a');a.href='/text-size/';a.textContent='Text Size';var ab=d.querySelector('a[href="/about/"]');if(ab)d.insertBefore(a,ab);else d.appendChild(a);}});},800);
-(function(){var items=[['Home','/'],['Articles','/articles/'],['Denoriva 30','/denoriva-30/'],['Games','/games/'],['Tools','/tools/'],['Shop','/shop/'],['Videos','/videos/'],['Archive','/archive/'],['Text Size','/text-size/'],['About','/about/'],['Contact','/contact/']];function build(){document.querySelectorAll('#mnav,nav.mainnav,.dn-drawer').forEach(function(d){if(d.dataset.oneMenu)return;d.dataset.oneMenu='1';var close=d.querySelector('.kdx,.dn-close');d.innerHTML='';if(close)d.appendChild(close);items.forEach(function(x){var a=document.createElement('a');a.href=x[1];a.textContent=x[0];if(x[1]===location.pathname)a.setAttribute('aria-current','page');d.appendChild(a);});});}build();setInterval(build,1000);})();
+
+/* ONE single menu for ALL pages (old + new). Source of truth: Admin Panel
+   Menu Manager -> Worker /api/menu (KV panel.menuFooter.menuItems).
+   Fallback below only if the API is unreachable. No per-page menus. */
+(function(){
+var FALLBACK=[['Home','/'],['Articles','/articles/'],['Denoriva 30','/denoriva-30/'],['Games','/games/'],['Tools','/tools/'],['Shop','/shop/'],['Videos','/videos/'],['Archive','/archive/'],['Text Size','/text-size/'],['About','/about/'],['Contact','/contact/']].map(function(x,i){return{label:x[0],url:x[1],order:i+1};});
+var items=FALLBACK, sig='';
+function drawers(){
+  var list=[].slice.call(document.querySelectorAll('#mnav,nav.mainnav,.dn-drawer'));
+  if(!list.length && document.body){
+    var nav=document.createElement('nav'); nav.id='mnav'; nav.className='mnav dn-drawer'; nav.setAttribute('aria-label','Menu');
+    document.body.appendChild(nav); list=[nav];
+  }
+  return list;
+}
+function build(){
+  var key=items.map(function(x){return x.label+'|'+x.url;}).join(',');
+  drawers().forEach(function(d){
+    if(d.dataset.oneMenu===key) return;
+    d.dataset.oneMenu=key;
+    var close=d.querySelector('.kdx,.dn-close');
+    d.innerHTML='';
+    if(close) d.appendChild(close);
+    items.forEach(function(x){
+      var a=document.createElement('a'); a.href=x.url; a.textContent=x.label; a.setAttribute('aria-label',x.label);
+      if(x.url===location.pathname) a.setAttribute('aria-current','page');
+      d.appendChild(a);
+    });
+  });
+}
+function load(){
+  fetch('/api/menu',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+    if(j&&j.ok&&Array.isArray(j.items)&&j.items.length){
+      items=j.items.filter(function(x){return x&&x.label&&/^\//.test(x.url||'');})
+        .sort(function(a,b){return (a.order||99)-(b.order||99);});
+      if(!items.length) items=FALLBACK;
+    }
+    build();
+  }).catch(function(){ build(); });
+}
+build(); load();
+document.addEventListener('DOMContentLoaded',function(){build();load();});
+setInterval(build,1000);
+})();
