@@ -884,3 +884,8 @@ label:has(input[type="radio"]),label:has(input[type="checkbox"]){display:flex!im
  #mnav>a,.dn-drawer>a{height:auto!important;min-height:48px!important;max-height:none!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.35!important;padding:10px 14px!important}
 }
 @media(max-width:959px){.hero h1{font-size:clamp(1.85rem,8vw,2.6rem)!important}}
+.color-pick{width:64px!important;overflow:visible!important}
+.fb-check{min-width:0!important;max-width:100%!important}.fb-check span{min-width:0;overflow-wrap:anywhere}
+#mnav,nav.mainnav,.dn-drawer{background:#070b1a!important}
+html[data-theme="light"] #mnav,html[data-theme="light"] nav.mainnav,html[data-theme="light"] .dn-drawer,html[data-theme="day"] #mnav,html[data-theme="day"] nav.mainnav,html[data-theme="day"] .dn-drawer{background:#F8FAFC!important}
+main a{overflow-wrap:anywhere}input,select,textarea,button{font-size:1rem}
