@@ -320,3 +320,4 @@ function run(){foot();contact();caps();}
 document.addEventListener('DOMContentLoaded',run);[400,1200,2600,4500].forEach(function(t){setTimeout(run,t)});
 })();
 setInterval(function(){try{caps()}catch(e){}},700);
+setInterval(function(){try{foot();}catch(e){}},2000);
