@@ -378,3 +378,7 @@ setInterval(build,1000);
 })();
 (function(){var t;document.addEventListener('input',function(e){if(e.target&&/search/i.test(e.target.id+' '+e.target.className+' '+(e.target.placeholder||''))){clearTimeout(t);var v=e.target.value;t=setTimeout(function(){if(typeof window.search==='function')window.search(v);},250);}},true);
 document.querySelectorAll('img:not([loading])').forEach(function(i){i.loading='lazy';i.decoding='async';});})();
+/* Perf: optimistic feedback + skeleton cleanup + CLS image hints */
+document.addEventListener('submit',function(e){var f=e.target;if(f&&f.tagName==='FORM'){f.setAttribute('aria-busy','true');var b=f.querySelector('button[type="submit"],button:not([type])');if(b&&!b.dataset.orig){b.dataset.orig=b.textContent;b.textContent='Sending...';}setTimeout(function(){f.removeAttribute('aria-busy');if(b&&b.dataset.orig)b.textContent=b.dataset.orig;},8000);}},true);
+document.querySelectorAll('img:not([loading])').forEach(function(i){i.loading='lazy';i.decoding='async';});
+window.addEventListener('load',function(){document.querySelectorAll('.dn-skeleton').forEach(function(s){s.classList.remove('dn-skeleton');});});
