@@ -596,3 +596,13 @@ setInterval(function(){try{
  document.querySelectorAll('header a[href="/contact/"],header a[href="/contact"]').forEach(function(a){if(!a.closest('#mnav,.mnav,.dn-drawer,.mainnav,nav'))a.remove();});
  document.querySelectorAll('.toc a').forEach(function(a){var id=(a.getAttribute('href')||'').slice(1);var h=id&&document.getElementById(id);if(h&&a.textContent.trim()!==h.textContent.trim())a.textContent=h.textContent.trim();});
 }catch(e){}}fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1500);})();
+
+/* PC av */
+(function(){function fix(){try{
+ document.querySelectorAll('.reveal,main,main section,main article,.prose').forEach(function(e){if(e.style.display==='none'&&e.textContent.trim().length>20)e.style.display='';e.style.opacity='1';e.style.visibility='visible';});
+ var tf=document.querySelector('#todayFact,.hero .fact');if(tf&&tf.textContent.trim()){tf.style.display='block';tf.style.opacity='1';tf.style.visibility='visible';tf.style.color='#fff';}
+ document.querySelectorAll('main section').forEach(function(s){var h=s.querySelector(':scope > h2,:scope > h3');if(h&&/editor|picks|featured/i.test(h.textContent)){var has=s.querySelector('a[href^="/articles/"],a[href^="/videos/"]');s.style.display=has?'':'none';}});
+ if(location.pathname==='/'){var seen={};document.querySelectorAll('main .card,main .tile').forEach(function(c){if(c.closest('.xov,header,footer,nav'))return;var a=c.querySelector('a[href^="/articles/"],a[href^="/videos/"]');if(!a)return;var u=a.getAttribute('href');if(seen[u]&&seen[u]!==c)c.style.display='none';else{seen[u]=c;if(c.style.display==='none')c.style.display='';}});}
+ var ai=document.querySelector('#dn-art-search,input[type="search"]');if(ai&&!ai.dataset.av){ai.dataset.av='1';ai.addEventListener('input',function(){var q=ai.value.trim().toLowerCase();document.querySelectorAll('main .card,main .tile,main article').forEach(function(c){if(!q){c.style.display='';return;}c.style.display=c.textContent.toLowerCase().indexOf(q)>-1?'':'none';});});}
+ if(location.pathname.indexOf('/contact')===0){var b=[].slice.call(document.querySelectorAll('main a')).filter(function(a){return /whatsapp/i.test(a.textContent+a.href)});b.slice(1).forEach(function(a){a.remove()});var h1=document.querySelector('main h1');if(b[0]&&h1){b[0].style.display='inline-flex';b[0].style.margin='12px 0';if(!/follow/i.test(b[0].textContent))b[0].textContent='Follow on WhatsApp Channel';if(b[0].previousElementSibling!==h1)h1.after(b[0]);}}
+}catch(e){}}fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1500);})();

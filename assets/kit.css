@@ -1411,3 +1411,21 @@ footer{display:block!important;opacity:1!important;visibility:visible!important}
 header .logo,header .dn-logo{overflow:visible!important;flex-shrink:0!important}header .logo span,header .dn-logo span{overflow:visible!important;white-space:nowrap!important}
 main .games img,main .game-card img,main [class*=game] img{object-fit:contain!important;aspect-ratio:16/9!important;width:100%!important;height:auto!important;background:#0B1226!important}
 main output,main .result,main [class*=output],main [class*=result]{font-size:1rem!important}
+
+/* PC av search hero headers archive media */
+.xov{position:fixed!important;left:50%!important;transform:translateX(-50%)!important;top:150px!important;width:min(760px,calc(100vw - 32px))!important;height:min(720px,calc(100dvh - 180px))!important;max-height:calc(100dvh - 180px)!important;overflow:auto!important;z-index:9999!important;background:#0B1226!important;color:#F8FAFC!important}
+.xov[hidden]{display:none!important}
+@media(max-width:959px){.xov{top:84px!important;height:min(720px,calc(100dvh - 100px))!important;max-height:calc(100dvh - 100px)!important}}
+.xov input{width:100%!important;min-height:48px!important;background:#fff!important;color:#111!important}
+.hero,#todayFact,.hero .fact{opacity:1!important;visibility:visible!important}
+.hero{background:#0B1226!important;color:#fff!important;min-height:280px!important}
+.hero h1,.hero h2,.hero p,.hero a,#todayFact{color:#fff!important}
+html[data-theme="light"] main h2{color:#0B1226!important}
+html[data-theme="dark"] main h2,main h2{color:inherit}
+.reveal,main,main section,main article,.prose{opacity:1!important;visibility:visible!important;animation:none!important;transform:none!important}
+header{overflow:visible!important}
+@media(min-width:960px){header .bar,header .dn-bar{min-height:68px!important}header .logo img,header .dn-logo img{height:40px!important;width:auto!important;max-width:180px!important;object-fit:contain!important}}
+main .card img,main .video-card img,main article img{object-fit:cover!important;max-width:100%!important}
+main .games img,main .game-card img,main [class*=game] img,main .shop img,header img,footer img{object-fit:contain!important}
+label{position:static!important;transform:none!important;display:block!important;white-space:normal!important;overflow:visible!important}
+main h1,main h2,main h3{overflow:visible!important;text-overflow:clip!important;white-space:normal!important}
