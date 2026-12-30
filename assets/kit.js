@@ -297,3 +297,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 [300,1000,2500,5000].forEach(function(t){setTimeout(fix,t)});
 try{new MutationObserver(function(){clearTimeout(window.__dnR13);window.__dnR13=setTimeout(fix,250)}).observe(document.body,{childList:true,subtree:true});}catch(e){}
 })();
+
+/* round14 drawer labels + closed hidden state */
+(function(){document.querySelectorAll('#mnav a,#mnav button,nav.mainnav a,.dn-drawer a,.dn-drawer button').forEach(function(el){var t=(el.textContent||'').trim();if(t&&!el.getAttribute('aria-label'))el.setAttribute('aria-label',t);});
+function sync(){document.querySelectorAll('#mnav,nav.mainnav,.dn-drawer').forEach(function(n){var open=n.classList.contains('open')||n.style.transform==='none'||n.getAttribute('data-open')==='true';var mobile=window.matchMedia('(max-width:959px)').matches;if(mobile&&!open){n.setAttribute('aria-hidden','true');}else{n.removeAttribute('aria-hidden');}});}
+sync();document.addEventListener('click',function(){setTimeout(sync,50);});if(window.MutationObserver){document.querySelectorAll('#mnav,nav.mainnav,.dn-drawer').forEach(function(n){new MutationObserver(sync).observe(n,{attributes:true,attributeFilter:['class','style']});});}})();
