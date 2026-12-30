@@ -432,3 +432,13 @@ document.getElementById('backupBtn').onclick=function(){var a=document.createEle
 document.getElementById('collapseBtn').onclick=function(){document.querySelectorAll('.card').forEach(function(c){if(c.id!=='adminUxTools')c.style.display=c.style.display==='none'?'':'none';});};
 </script></body>
 </html>
+<script>
+(function(){var cards=[].slice.call(document.querySelectorAll('.card'));var s=document.querySelector('#adminSearch');if(s){s.addEventListener('input',function(){var q=s.value.toLowerCase(),n=0;cards.forEach(function(c){var ok=!q||c.textContent.toLowerCase().indexOf(q)>-1;c.style.display=ok?'':'none';if(ok)n++});var st=document.querySelector('#adminStatus');if(st)st.textContent=n+' of '+cards.length+' sections shown';});}
+document.querySelectorAll('.card').forEach(function(c){c.style.scrollMarginTop='150px'});
+var b=document.querySelector('#backupBtn');if(b)b.onclick=function(){var data={};document.querySelectorAll('input,textarea,select').forEach(function(x,i){data[x.id||i]=x.value});var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='denoriva-admin-backup.json';a.click();};
+var col=document.querySelector('#collapseBtn');if(col)col.onclick=function(){cards.forEach(function(c){c.style.display='none'});if(s)s.value='';var st=document.querySelector('#adminStatus');if(st)st.textContent='0 of '+cards.length+' sections shown — search to show';};
+})();
+</script>
+<div class="card"><h2>Games Playgama status</h2><p>Gridombo, VOTRA.io, Tic Tac Toe — Play free on Playgama. Upload gate: Uzair approval required.</p></div>
+<div class="card"><h2>SEO checklist export</h2><p>Title, meta, canonical, FAQ schema, sitemap, internal links, alt text. Export backup JSON above.</p></div>
+<div class="card"><h2>Platforms Shop Email tools</h2><p>Platforms 16 logo+name. Shop paused, bulk preview before publish. Email consent timestamp, preview, history.</p></div>
