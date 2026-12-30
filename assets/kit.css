@@ -988,3 +988,13 @@ html[data-theme="light"] main h1,html[data-theme="light"] main h2,html[data-them
 .toc a,.dn-toc a{white-space:normal!important;overflow-wrap:break-word!important}
 main img,main video{max-width:100%!important;object-fit:cover!important}
 .card img,.video-card img,.game-card img,.tool-card img{width:100%!important;aspect-ratio:16/9!important;object-fit:cover!important}
+/* Round41 */
+#mnav,.dn-drawer,nav.mainnav{background:#070b1a!important;color:#F8FAFC!important}
+#mnav a,.dn-drawer a,nav.mainnav a{color:#F8FAFC!important}
+html[data-theme="light"] #mnav,html[data-theme="light"] .dn-drawer,html[data-theme="light"] nav.mainnav{background:#F8FAFC!important;color:#0B1226!important}
+html[data-theme="light"] #mnav a,html[data-theme="light"] .dn-drawer a,html[data-theme="light"] nav.mainnav a{color:#0B1226!important}
+.hero,.dn-hero{background:#0B1226!important;color:#fff!important}
+.hero h1,.hero p,.dn-hero h1,.dn-hero p{color:#fff!important}
+.fb-hp{display:none!important}
+main input,main textarea,main select,main button{font-size:1rem!important}
+@media(min-width:960px){.mnav{display:none!important}header{height:auto!important;min-height:68px}}
