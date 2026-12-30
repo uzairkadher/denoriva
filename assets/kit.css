@@ -719,3 +719,5 @@ main .grid .card h2,main .card h2{font-size:22px!important;line-height:1.25!impo
 #mnav a,nav.mainnav a,.dn-drawer a{border:none!important}
 #mnav a:not([aria-current]),nav.mainnav a:not([aria-current]),.dn-drawer a:not([aria-current]){background:transparent!important;border:none!important}
 :root[data-theme="light"] .logo,:root[data-theme="light"] .brand,:root[data-theme="light"] header a{color:#0F172A!important;background:none!important;-webkit-text-fill-color:#0F172A!important}
+footer .links a,.foot .links a,#ff a,#fl a{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+input[type=email]{line-height:1.4!important;padding:12px 14px!important;box-sizing:border-box!important}
