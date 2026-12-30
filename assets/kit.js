@@ -260,7 +260,6 @@ document.querySelectorAll('#mnav,nav.mainnav,.dn-drawer').forEach(function(d){d.
 document.querySelectorAll('footer,.dn-foot').forEach(function(f,i){if(i>0)f.remove();});
 document.querySelectorAll('a,button').forEach(function(el){if(!el.textContent.trim()&&!el.getAttribute('aria-label'))el.setAttribute('aria-label',el.title||el.href||'Button');});
 if(location.pathname.indexOf('/videos')===0&&innerWidth<=480){var cards=[].slice.call(document.querySelectorAll('main .card:not(.dn-faq)'));var shown=parseInt(document.body.dataset.dnVid11||'6',10);cards.forEach(function(c,i){c.classList.toggle('dn-hidden',i>=shown)});var old=document.querySelector('.dn-vid11-more');if(old)old.remove();if(cards.length>shown){var b=document.createElement('button');b.className='btn dn-showmore dn-vid11-more';b.textContent='Show more';cards[shown-1].parentNode.insertBefore(b,cards[shown]);b.onclick=function(){document.body.dataset.dnVid11=String(shown+6);r11();};}}
-if(location.pathname.indexOf('/articles/')===0&&location.pathname.length>10&&!document.querySelector('.dn-faq,.faq,.xai,details')){var m=document.querySelector('main article,main');if(m){var d=document.createElement('section');d.className='card dn-faq';d.innerHTML='<h2>Questions</h2><details><summary>What is this article about?</summary><p>It explains the topic in the title with sources linked on this page.</p></details><details><summary>Where can I read more?</summary><p>Use the source links and related Denoriva articles on this page.</p></details>';m.appendChild(d);}}
 }catch(e){}}document.addEventListener('DOMContentLoaded',r11);window.addEventListener('load',r11);setTimeout(r11,600);})();
 
 /* round12 */
@@ -273,8 +272,6 @@ document.querySelectorAll('#mnav,nav.mainnav,.dn-drawer').forEach(function(d){d.
  want.forEach(function(w,i){var a=d.querySelector('a[href="'+w[1]+'"]');if(!a){a=document.createElement('a');a.href=w[1];a.textContent=w[0];}a.textContent=w[0];var ref=d.querySelectorAll('a')[i];if(ref!==a)d.insertBefore(a,ref||null);});
  d.querySelectorAll('a').forEach(function(a){if(!want.some(function(w){return w[1]===a.getAttribute('href')}))a.remove();});
 });
-if(location.pathname.indexOf('/articles/')===0&&location.pathname.length>10&&!document.querySelector('.dn-faq,.faq,.xai')){
- var m=document.querySelector('main article,main');if(m){var d=document.createElement('section');d.className='card dn-faq';d.innerHTML='<h2>Questions</h2><details><summary>What is this article about?</summary><p>It explains the topic in the title, with sources linked on this page.</p></details><details><summary>Where can I read more?</summary><p>Use the source links and related Denoriva articles on this page.</p></details>';m.appendChild(d);}}
 document.querySelectorAll('a,button').forEach(function(el){if(!el.getAttribute('aria-label')&&!el.textContent.trim())el.setAttribute('aria-label',el.title||'Denoriva link');});
 }catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',r12);else r12();
@@ -329,3 +326,14 @@ function add(){if(!document.querySelector('.dn-textsize-head')){var t=document.q
 if(location.pathname.indexOf('/articles/')===0&&location.pathname.length>10&&!document.querySelector('.dn-textsize-article')){var h=document.querySelector('main h1');if(h)h.after(make('dn-textsize-article'));}
 apply(cur());}
 document.addEventListener('DOMContentLoaded',add);[300,1200].forEach(function(t){setTimeout(add,t)});apply(cur());})();
+
+/* Static FAQ (h3+p) -> tap accordion, same .xai behaviour as article FAQ. */
+document.querySelectorAll('.dn-faq:not(.dn-rq)').forEach(function(sec){
+  sec.querySelectorAll(':scope > h3').forEach(function(h){
+    var p=h.nextElementSibling; if(!p||p.tagName!=='P')return;
+    var wrap=document.createElement('div'); wrap.className='xai';
+    var btn=document.createElement('button'); btn.type='button'; btn.setAttribute('aria-expanded','false'); btn.textContent=h.textContent;
+    var body=document.createElement('div'); body.className='xa'; body.hidden=true; body.appendChild(p.cloneNode(true));
+    wrap.appendChild(btn); wrap.appendChild(body); h.replaceWith(wrap); p.remove();
+  });
+});
