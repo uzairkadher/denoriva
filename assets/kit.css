@@ -764,3 +764,9 @@ header .bar{overflow:hidden}header .logo{flex:none;position:relative;z-index:2;b
 .toc ul{display:block!important;columns:1!important}.toc li{display:block!important;width:100%!important}.toc a{display:block;padding:8px 0;white-space:normal}
 .dn-textsize{display:inline-flex;align-items:center;gap:4px;font-weight:700}.dn-textsize select{min-height:44px;border-radius:999px;padding:6px 10px;background:var(--card);color:var(--text);border:1px solid var(--edge);font:inherit;font-size:.85rem}.dn-textsize-article{display:flex;margin:10px 0}
 .dn-oneline{list-style:none;margin:0;padding:0}.dn-oneline li{display:block;width:100%}.dn-oneline a{display:block;padding:10px 0;min-height:44px}
+/* footer platforms wrap/fit at all text sizes (Pocket Casts, WordPress, SoundCloud, Podchaser, FlipHTML5, SlideServe) */
+.dn-foot-social a{white-space:normal!important;height:auto!important;min-height:48px!important;min-width:0!important;padding:10px 12px!important;line-height:1.2!important}
+.dn-foot-social span{min-width:0!important;overflow-wrap:break-word!important;word-break:normal!important;line-height:1.2!important}
+.dn-foot-social img{flex:none!important}
+footer .links a,.dn-foot .links a{white-space:normal!important;overflow-wrap:break-word!important;min-width:0!important;height:auto!important}
+@media(max-width:480px){.dn-foot-social{padding:0 10px!important;gap:7px!important}.dn-foot-social a{gap:7px!important;padding:9px 10px!important}}
