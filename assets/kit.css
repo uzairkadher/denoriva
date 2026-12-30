@@ -757,3 +757,5 @@ button,label{overflow:visible!important;text-overflow:clip!important;white-space
 [aria-current="page"]{background:linear-gradient(90deg,#22D3EE,#8B5CF6)!important;color:#031018!important}
 label{overflow:visible!important;white-space:normal!important}
 input[type=color]{width:56px!important;min-width:56px!important}
+.xai.open>div{display:block!important;grid-template-rows:1fr!important}
+[aria-current="page"]{background:linear-gradient(90deg,#22D3EE,#8B5CF6)!important;color:#031018!important}
