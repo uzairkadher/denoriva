@@ -777,3 +777,4 @@ input[type=color]{width:64px!important;min-width:64px}label{overflow:visible!imp
 .toc li{margin:0 0 10px!important}.toc a{font-size:1rem!important;line-height:1.45!important;padding:6px 0!important}
 .hero .btn,.hero a.btn{margin:6px!important;display:inline-block;max-width:100%;white-space:normal;text-align:center}
 @media(max-width:640px){.hero .btn{display:block!important;width:100%!important;margin:8px 0!important}}
+.btn,a.btn,button{height:auto!important;min-height:48px;white-space:normal!important;line-height:1.35!important;padding:12px 20px!important;overflow:visible!important}
