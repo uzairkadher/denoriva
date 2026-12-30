@@ -147,7 +147,7 @@ input,button,select,textarea{min-height:44px!important} @media(prefers-color-sch
 <script>
 const CATS=[['space','Space'],['ocean','Ocean'],['body','Body'],['animals','Animals'],['earth','Earth'],['tech','Tech']];
 let content=null;
-let pw=sessionStorage.getItem('dn-admin-pw')||'';
+let pw='';sessionStorage.removeItem('dn-admin-pw');
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 function showMsg(t,ok){const m=$('#msg');m.textContent=t;m.className=ok?'ok':'err';m.style.display='block';setTimeout(()=>{m.style.display='none'},5000);}
@@ -241,7 +241,7 @@ function collect(){
 
 async function api(path,opts){
   opts=opts||{};
-  opts.headers=Object.assign({'X-Admin-Password':pw},opts.headers||{});
+  opts.credentials='same-origin';opts.headers=Object.assign({},opts.headers||{});
   const r=await fetch(path,opts);
   const j=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error(j.error||('Request failed ('+r.status+')'));
@@ -310,8 +310,7 @@ $('#loginBtn').onclick=async ()=>{
   if(!pw){$('#loginErr').textContent='Enter the admin password.';return;}
   $('#loginBtn').disabled=true;
   try{
-    await api('/api/admin/history'); // password check
-    sessionStorage.setItem('dn-admin-pw',pw);
+    const lr=await fetch('/api/admin/login',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({password:pw})});const lj=await lr.json().catch(()=>({}));if(!lr.ok||lj.needTotp)throw new Error(lj.needTotp?'MFA code required':'login failed');pw='';$('#pw').value='';
     $('#login').classList.add('hidden');$('#panel').classList.remove('hidden');
     await load();
   }catch(err){
@@ -320,7 +319,7 @@ $('#loginBtn').onclick=async ()=>{
   }finally{$('#loginBtn').disabled=false;}
 };
 $('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#loginBtn').click();});
-$('#logoutBtn').onclick=()=>{sessionStorage.removeItem('dn-admin-pw');pw='';location.reload();};
+$('#logoutBtn').onclick=async()=>{try{await fetch('/api/admin/logout',{method:'POST',credentials:'same-origin'});}catch(e){}pw='';location.reload();};
 $('#addArticle').onclick=()=>{collect();content.articles.unshift({category:'space',title:'',excerpt:'',read:'',link:'',image:''});render();};
 $('#addVideo').onclick=()=>{collect();content.videos.shorts.unshift({category:'space',title:'',link:'',image:''});render();};
 $('#addPlatform').onclick=()=>{collect();content.platforms.push({name:'',url:''});render();};
