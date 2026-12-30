@@ -1208,3 +1208,8 @@ main .card img,main article img{object-fit:cover!important;max-height:300px!impo
 img[src*="logo"],img[src*="crown"],.games img,.hero img{object-fit:contain!important;max-height:360px!important}
 label{position:static!important;transform:none!important;display:block!important;margin-bottom:6px!important}
 @media(min-width:960px){#mnav,nav.mainnav,.dn-drawer{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:4px!important;position:static!important;width:100%!important;height:auto!important;transform:none!important;background:transparent!important}}
+/* Round45 */
+@media(max-width:959px){header,.dn-head{height:68px!important;min-height:68px!important;max-height:68px!important;overflow:visible!important}}
+@media(min-width:960px){header,.dn-head{min-height:140px!important;height:auto!important;overflow:visible!important}header .bar,header .dn-bar{min-height:68px!important}}
+main img[src*="games"],main img[src*="shop"],main img[src*="logo"],main img[src*="crown"],.game-card img,.shop-card img{object-fit:contain!important;aspect-ratio:auto!important;height:auto!important;max-height:360px!important;background:transparent!important}
+main :where(p,li,label,button,input,textarea,select,td,th,small){font-size:1rem!important}
