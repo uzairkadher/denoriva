@@ -257,7 +257,7 @@ footer{background:color-mix(in srgb,var(--bg) 88%,transparent)}
  div[role="dialog"][aria-label="Cookie consent"]{bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}
 }
 </style>
-<link rel="preload" href="assets/kit.css?v=20261231am" as="style"><link rel="preload" href="assets/logo-crown.webp" as="image" fetchpriority="high"><link rel="dns-prefetch" href="https://i.ytimg.com"><link rel="stylesheet" href="assets/kit.css?v=20261231am">
+<link rel="preload" href="assets/logo-crown.webp" as="image" fetchpriority="high"><link rel="dns-prefetch" href="https://i.ytimg.com"><link rel="stylesheet" href="assets/kit.css?v=20261231an">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Denoriva?", "acceptedAnswer": {"@type": "Answer", "text": "Denoriva is a daily science publication for busy adults: one checked topic every morning, starting with a 30-second Short, then a matching long video and article with named sources."}}]}</script><meta name="google-adsense-account" content="ca-pub-6938946533858565">
 <link rel="manifest" href="/manifest.webmanifest"><style id="dn-hero-abc">/* A: hero darken/desaturate + solid glass text card, identity unchanged */
@@ -413,7 +413,7 @@ const LOGO={YouTube:'assets/logos/youtube.svg',TikTok:'assets/logos/tiktok.svg',
 const plink=s=>`<a href="${s[1]}" target="_blank" rel="noopener">${LOGO[s[0]]?`<img class="plogo" src="${LOGO[s[0]]}" alt="${s[0]} logo" decoding=\"async\" width=\"24\" height=\"24\" loading="lazy">`:''}${s[0]}</a>`;
 let seriesFilter='';
 function renderAll(){
-$('#arts').innerHTML=ARTS.slice().sort((x,y)=>String(y[7]||'').localeCompare(String(x[7]||''))).map(a=>card(a,'article',true)).join('');
+const _pk=picksList().map(a=>a[1]);$('#arts').innerHTML=ARTS.slice().sort((x,y)=>String(y[7]||'').localeCompare(String(x[7]||''))).filter(a=>_pk.indexOf(a[1])<0).map(a=>card(a,'article',true)).join('');
 renderRelated();
 $('#picks').innerHTML=picksList().map(a=>card(a,'article',true)).join('');
 const hasLists=LISTS.length>0;
@@ -422,9 +422,9 @@ $('#lists-note').style.display=hasLists?'':'none';
 $('#lists').style.display=hasLists?'':'none';
 if(hasLists)$('#lists').innerHTML=LISTS.map(l=>listCard(l,true)).join('');
 populateSeriesFilter();
-$('#sh').innerHTML=VID.filter(v=>!seriesFilter||v[4]===seriesFilter).map(v=>short(v,false,false,true)).join('');
-$('#hs').innerHTML=mostViewed().map((x,i)=>x.k==='s'?short(x.v,false,i<2,true):longCard(x.v,i<2,true)).join('');
-$('#lv').innerHTML=LONG.filter(v=>!seriesFilter||v[5]===seriesFilter).map(v=>longCard(v,false,true)).join('');
+const _ft=mostViewed().slice(0,6);window._featTitles=_ft.map(x=>x.v[1]);$('#hs').innerHTML=_ft.map((x,i)=>x.k==='s'?short(x.v,false,i<2,true):longCard(x.v,i<2,true)).join('');
+$('#sh').innerHTML=VID.filter(v=>(window._featTitles||[]).indexOf(v[1])<0).filter(v=>!seriesFilter||v[4]===seriesFilter).map(v=>short(v,false,false,true)).join('');
+$('#lv').innerHTML=LONG.filter(v=>(window._featTitles||[]).indexOf(v[1])<0).filter(v=>!seriesFilter||v[5]===seriesFilter).map(v=>longCard(v,false,true)).join('');
 $('#cats').innerHTML=CAT.map(c=>`<button class="badge s-${c[0]}" data-q="${c[1]}" data-cat="${c[0]}" aria-label="Search ${c[1]}">${c[1]}</button>`).join('');
 $('#fl').innerHTML=SOC.map(plink).join('');
 $('#ff').innerHTML=SOC.map(plink).join('');
@@ -649,6 +649,6 @@ go(location.hash.slice(1)||'home');
 try{const _sp=new URLSearchParams(location.search);const qp=_sp.get('q');if(_sp.has('q')){var xv=document.querySelector('.xov');if(xv){xv.hidden=false;document.documentElement.classList.add('xov-open');}search(qp);var qi=document.querySelector('.xov input');if(qi)qi.focus();}}catch(e){}
 </script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6a23f040efd34c7397905ee828d8fe38"}'></script>
-<script src="assets/kit.js?v=20261231am" defer></script>
+<script src="assets/kit.js?v=20261231an" defer></script>
 <script src="/assets/share.js?v=20261229v" defer></script></body>
 </html>

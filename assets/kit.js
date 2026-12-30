@@ -545,3 +545,11 @@ setInterval(function(){document.querySelectorAll('main section').forEach(functio
  if(location.pathname.indexOf('/contact')===0){var btns=[].slice.call(document.querySelectorAll('main a')).filter(function(a){return /whatsapp/i.test(a.textContent+a.href);});btns.slice(1).forEach(function(a){a.remove();});var h1=document.querySelector('main h1');if(btns[0]&&h1){btns[0].style.display='inline-flex';if(btns[0].previousElementSibling!==h1)h1.after(btns[0]);}}
  if(location.pathname.indexOf('/privacy')===0||location.pathname.indexOf('/terms')===0){document.querySelectorAll('main,main *').forEach(function(e){e.style.opacity='1';e.style.visibility='visible';});}
 }catch(e){}}fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1500);})();
+
+/* Round47 final */
+(function(){function fix(){try{
+ if(location.pathname==='/'){var seen={};document.querySelectorAll('main .card').forEach(function(c){if(c.closest('.xov'))return;var h=c.querySelector('h3');if(!h)return;var t=h.textContent.trim().toLowerCase();if(seen[t])c.remove();else seen[t]=1;});}
+ document.querySelectorAll('header a[href="/contact/"],.dn-head a[href="/contact/"]').forEach(function(a){if(!a.closest('#mnav,nav.mainnav,.dn-drawer'))a.remove();});
+ document.querySelectorAll('main h3').forEach(function(h){var t=h.textContent.trim();var n=t.replace(/[,\s]+(and|a|an|the|of|to|with)$/i,'');if(n!==t&&n.length>8)h.textContent=n;});
+ document.querySelectorAll('.toc a,.dn-toc a').forEach(function(a){var id=(a.getAttribute('href')||'').slice(1);var h=id&&document.getElementById(id);if(h&&/^H[23]$/.test(h.tagName))a.textContent=h.textContent.trim();});
+}catch(e){}}fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1500);})();

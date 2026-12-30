@@ -1287,3 +1287,13 @@ img[src*="logo"],img[src*="crown"],.games img,.shop img,footer img{object-fit:co
 label{position:static!important;transform:none!important}
 .btn,a.btn,button{white-space:normal!important;height:auto!important;min-height:44px}
 footer,.dn-foot{display:block!important;visibility:visible!important;opacity:1!important}
+
+/* Round47 final */
+@media(max-width:959px){header,.dn-head{height:69px!important;min-height:69px!important;overflow:visible!important}header .bar,.dn-head .bar{height:69px!important;min-height:69px!important;flex-wrap:nowrap!important;overflow:visible!important}}
+@media(min-width:960px){header,.dn-head{min-height:140px!important;height:auto!important}header .bar,.dn-head .bar{min-height:68px!important;height:68px!important;flex-wrap:nowrap!important}#mnav,nav.mainnav,.dn-drawer{flex-wrap:nowrap!important;overflow-x:auto!important;min-height:52px;align-items:center}#mnav a,nav.mainnav a,.dn-drawer a{white-space:nowrap!important;font-size:.82rem!important;padding:8px 7px!important}}
+.burger span,#burger span{display:block!important;width:18px!important;height:2px!important;margin:2.5px auto!important;background:currentColor!important;border-radius:2px}
+.burger,#burger{display:grid;place-items:center;min-width:44px;min-height:44px}
+@media(min-width:960px){.burger,#burger{display:none!important}}
+main .card img[src*="games"],main a[href*="playgama"] img,.games .card img{object-fit:contain!important;background:#0B1226!important;aspect-ratio:16/9!important;width:100%!important;height:auto!important}
+html[data-theme="light"] main h2{color:#0B1226!important;background:rgba(248,250,252,.88);display:inline-block;padding:4px 10px;border-radius:8px}
+main textarea,main input,main select,main output,main pre,main code,[class*="tool"] textarea,[class*="tool"] input,[class*="tool"] select,[class*="tool"] button,[class*="tool"] label{font-size:1rem!important}
