@@ -1156,3 +1156,8 @@ header .bar,header .dn-bar,.dn-head .dn-bar{height:auto!important;max-height:non
 main img,main video{max-width:100%!important;height:auto!important}
 @media(min-width:960px){main img,main video{max-height:400px!important;object-fit:cover!important}.hero img,.dn-hero img{max-height:440px!important;object-fit:contain!important}.card img,.video-card img,.game-card img,.tool-card img,main article img{aspect-ratio:16/9!important;object-fit:cover!important;max-height:300px!important}}
 main a[href*="whatsapp.com/channel"]{display:flex!important;clear:both!important;position:static!important;max-width:100%!important;box-sizing:border-box!important;line-height:1.4!important;padding:12px 18px!important}
+/* Round44 */
+@media(max-width:959px){header,.dn-head,.site-header{height:68px!important;min-height:68px!important;max-height:68px!important}}
+@media(min-width:960px){#mnav,nav.mainnav,.dn-drawer{min-height:52px!important;align-items:center!important}header .bar,header .dn-bar{min-height:68px!important}}
+main img[src*="/games/"],.game-card img,.games img,main img[src*="/shop/"],.shop-card img,img[src*="logo-crown"],img[alt*="crown" i]{object-fit:contain!important;height:auto!important;max-height:320px!important;background:transparent!important}
+main textarea,main input,main select,main button,main label{font-size:1rem!important}
