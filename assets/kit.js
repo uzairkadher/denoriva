@@ -336,3 +336,4 @@ document.querySelectorAll('.dn-faq:not(.dn-rq)').forEach(function(sec){
     wrap.appendChild(btn); wrap.appendChild(body); h.replaceWith(wrap); p.remove();
   });
 });
+(function(){var v=localStorage.getItem('denoriva-text-size')||'100';document.documentElement.style.fontSize=v+'%';document.body.style.fontSize=(v/100)+'rem';})();
