@@ -1380,3 +1380,28 @@ main img,main video{max-width:100%!important;height:auto!important}
 .dn-fact,main [id]{scroll-margin-top:160px!important}
 label{position:static!important;transform:none!important}
 footer{display:block!important;opacity:1!important;visibility:visible!important}
+
+/* PC final at: uniform header, search panel height, prose, hero fact, media */
+main article.prose,main .prose{display:block!important;opacity:1!important;visibility:visible!important}
+#todayFact,.hero .fact{display:block!important;opacity:1!important;visibility:visible!important}
+.xov:not([hidden]){display:block!important;height:min(720px,calc(100dvh - 180px))!important;overflow:auto!important}
+.xov #sr{position:static!important;max-height:none!important;overflow:visible!important}
+@media(max-width:959px){.xov:not([hidden]){height:calc(100dvh - 100px)!important;top:84px!important}}
+@media(min-width:960px){
+ header,.dn-head{min-height:117px!important;height:auto!important;overflow:visible!important}
+ header .bar,header .dn-bar,.dn-head .dn-bar{padding:8px 16px 0!important;row-gap:0!important;align-items:center!important;flex-wrap:wrap!important}
+ header .logo,header .dn-logo{height:44px!important;min-height:44px!important;display:inline-flex!important;align-items:center!important}
+ header .logo img,header .dn-logo img{height:40px!important;width:auto!important;max-width:180px!important;object-fit:contain!important}
+ header #mnav,header nav.mainnav,header .dn-drawer,header .mnav{order:10!important;flex-basis:100%!important;height:auto!important;min-height:56px!important;margin-top:8px!important;display:flex!important;align-items:center!important;flex-wrap:wrap!important;position:static!important;transform:none!important;visibility:visible!important;opacity:1!important}
+ header #mnav a,header nav.mainnav a,header .dn-drawer a,header .mnav a{height:44px!important;display:inline-flex!important;align-items:center!important;white-space:nowrap!important}
+ header .burger,header .dn-burger{display:none!important}
+}
+.shorts,.grid{gap:16px!important}
+main .card img,main .video-card img{aspect-ratio:16/9!important;object-fit:cover!important;width:100%!important}
+.about-team img,.team img,main [class*=team] img{object-fit:contain!important;aspect-ratio:auto!important;height:auto!important;max-height:220px!important}
+label{position:static!important;transform:none!important;display:block!important}
+footer{display:block!important;opacity:1!important;visibility:visible!important}
+@media(min-width:960px){header .dn-drawer{padding:6px 0!important;margin-top:8px!important}header .dn-bar{padding:8px 16px 0!important;margin:0 auto!important}}
+@media(min-width:960px){header .dn-drawer a{margin:0!important}header .dn-bar{row-gap:0!important;column-gap:12px!important}}
+@media(min-width:960px){header .dn-drawer{min-height:56px!important;height:56px!important}}
+@media(min-width:960px) and (max-width:1150px){header .dn-drawer{height:auto!important}}
