@@ -383,3 +383,16 @@ document.addEventListener('submit',function(e){var f=e.target;if(f&&f.tagName===
 document.querySelectorAll('img:not([loading])').forEach(function(i){i.loading='lazy';i.decoding='async';});
 window.addEventListener('load',function(){document.querySelectorAll('.dn-skeleton').forEach(function(s){s.classList.remove('dn-skeleton');});});
 (function(){document.querySelectorAll('header .tools,header .bar').forEach(function(b){if(b.querySelector('.dn-head-contact'))return;var a=document.createElement('a');a.className='dn-head-contact';a.href='/contact/';a.textContent='Contact';a.setAttribute('aria-label','Contact Denoriva');b.appendChild(a);});var n=document.querySelector('#nav');if(n&&!n.getAttribute('aria-label'))n.setAttribute('aria-label','Main menu');})();
+/* PC round: dedupe Contact/Editor, TOC headings only, search ?q, WhatsApp contact, Aa label */
+(function(){
+ function fix(){
+  var seen={};document.querySelectorAll('header a[href="/contact/"],header .dn-head-contact').forEach(function(a){if(seen.c)a.remove();seen.c=1;});
+  var eh={};document.querySelectorAll('h2').forEach(function(h){var t=h.textContent.trim().toLowerCase();if(t.indexOf("editor")===0){if(eh[t])h.remove();eh[t]=1;}});
+  document.querySelectorAll('.toc p,.dn-toc p').forEach(function(p){p.remove();});
+  document.querySelectorAll('a[href="/text-size/"]').forEach(function(a){if(a.textContent.trim()==='Aa')a.textContent='Text Size';a.setAttribute('aria-label','Text Size');});
+  if(location.pathname==='/contact/'&&!document.querySelector('a[href*="whatsapp.com/channel"]')){var m=document.querySelector('main');if(m){var p=document.createElement('p');p.innerHTML='<a class="btn" href="https://whatsapp.com/channel/0029Vb9chYf7DAWsoUQe2n0S">Follow on WhatsApp</a>';m.appendChild(p);}}
+  var q=new URLSearchParams(location.search).get('q');
+  if(q&&!window.__dnQ){window.__dnQ=1;var inp=document.querySelector('input[type="search"],#q,.xov input');if(inp){inp.value=q;inp.dispatchEvent(new Event('input',{bubbles:true}));}var ov=document.querySelector('.xov');if(ov)ov.hidden=false;}
+ }
+ fix();document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,600);
+})();
