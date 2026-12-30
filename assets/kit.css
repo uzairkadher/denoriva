@@ -1252,3 +1252,20 @@ label{position:static!important;transform:none!important;display:block!important
 main .card img,main article img{object-fit:contain!important;background:#0B1226}
 body:has(a[href*="playgama"]) main .card img{width:100%!important;aspect-ratio:16/9!important;height:auto!important;object-fit:contain!important}
 main input,main textarea,main select,main button,main label,main output{font-size:1rem!important}
+/* PC hero articles final */
+.hero,main,main section,.card,article{opacity:1!important;visibility:visible!important}
+.hero{background:#0B1226!important;color:#fff!important;min-height:280px}
+.hero h1,.hero h2,.hero p{color:#fff!important;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+header,.dn-head{height:auto!important;min-height:68px;overflow:visible!important}
+@media(min-width:960px){header,.dn-head{min-height:140px}header .bar,.dn-head .bar{min-height:68px;flex-wrap:wrap!important;overflow:visible!important}#mnav,nav.mainnav,.dn-drawer{display:flex!important;flex-wrap:wrap!important;justify-content:center;gap:4px;position:static!important;transform:none!important;visibility:visible!important;opacity:1!important}}
+html[data-theme="light"] header,html[data-theme="light"] .dn-head{background:#F8FAFC!important;color:#0B1226!important}
+html[data-theme="light"] header a,html[data-theme="light"] header button,html[data-theme="light"] .dn-head a,html[data-theme="light"] .dn-head button{color:#0B1226!important}
+[data-xov-open],.search-btn,button[aria-label*="Search" i]{display:inline-flex!important;visibility:visible!important;opacity:1!important;min-width:44px;min-height:44px;align-items:center;justify-content:center}
+.xov{max-width:min(760px,calc(100vw - 32px))!important;max-height:calc(100dvh - 170px)!important;overflow:auto!important}
+main img,main video{max-width:100%!important;height:auto}
+.card img,article img,.tile img{aspect-ratio:16/9;object-fit:cover!important;max-height:300px;width:100%}
+.games img,.shop img,img[src*="logo"],img[src*="crown"]{object-fit:contain!important;aspect-ratio:auto!important}
+label{position:static!important;display:block;margin:0 0 6px;transform:none!important}
+.toc p,.toc small,.dn-toc p,.dn-toc small{display:none!important}
+.toc a,.dn-toc a{display:block;padding:10px 12px;margin:0 0 8px;line-height:1.4;overflow-wrap:anywhere}
+footer,.dn-foot{opacity:1!important;visibility:visible!important;overflow:visible!important}

@@ -527,3 +527,12 @@ setInterval(function(){document.querySelectorAll('main section').forEach(functio
  document.querySelectorAll('.toc a,.dn-toc a').forEach(function(a){var id=(a.getAttribute('href')||'').slice(1);var h=id&&document.getElementById(id);if(h&&/^H[23]$/.test(h.tagName))a.textContent=h.textContent.trim();});
  if(location.pathname.indexOf('/archive')===0){var today=document.querySelector('#dn-today');if(today&&/protein/i.test(today.textContent)){var chip=today.querySelector('.chip');if(chip){chip.textContent='Biology';chip.className='chip biology';}}}
 }catch(e){}}fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1500);})();
+/* PC hero articles final */
+(function(){function fix(){try{
+ document.querySelectorAll('.hero,main,main section').forEach(function(e){e.style.opacity='1';e.style.visibility='visible';});
+ if(location.pathname==='/articles/'||location.pathname.indexOf('/category/')===0){var cards=document.querySelectorAll('main .card,main article,main .tile');cards.forEach(function(c,i){if(i<10){c.style.display='';c.hidden=false;c.style.opacity='1';c.style.visibility='visible';}});document.querySelectorAll('main h1,main h2,.filters,.filter,[data-filter]').forEach(function(e){e.style.display='';e.hidden=false;e.style.visibility='visible';e.style.opacity='1';});}
+ document.querySelectorAll('main section').forEach(function(s){var h=s.querySelector('h2,h3');if(h&&/editor|picks|featured/i.test(h.textContent)&&!s.querySelector('a[href^="/articles/"],a[href^="/videos/"]'))s.style.display='none';});
+ document.querySelectorAll('.toc p,.toc small,.dn-toc p,.dn-toc small').forEach(function(e){e.remove();});
+ document.querySelectorAll('.toc a,.dn-toc a').forEach(function(a){var id=(a.getAttribute('href')||'').slice(1);var h=id&&document.getElementById(id);if(h&&/^H[23]$/.test(h.tagName))a.textContent=h.textContent.trim();});
+ if(location.pathname.indexOf('/contact')===0){var btns=[].slice.call(document.querySelectorAll('main a')).filter(function(a){return /whatsapp/i.test(a.textContent+a.href);});btns.slice(1).forEach(function(a){a.remove();});var h1=document.querySelector('main h1');if(btns[0]&&h1&&btns[0].previousElementSibling!==h1)h1.after(btns[0]);}
+}catch(e){}}fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1500);})();
