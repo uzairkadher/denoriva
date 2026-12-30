@@ -322,8 +322,7 @@ setInterval(function(){document.querySelectorAll('.xai').forEach(function(x){var
 function cur(){var v=parseInt(localStorage.getItem('denoriva-text-size')||'100',10);return L.some(function(x){return x[1]===v})?v:100;}
 function apply(v){document.documentElement.style.fontSize=v+'%';document.documentElement.dataset.textSize=v;try{localStorage.setItem('denoriva-text-size',v)}catch(e){}document.querySelectorAll('.dn-textsize select').forEach(function(s){s.value=v});}
 function make(cls){var d=document.createElement('label');d.className='dn-textsize '+cls;d.innerHTML='<span aria-hidden="true">A</span><select aria-label="Text size">'+L.map(function(x){return '<option value="'+x[1]+'">'+x[0]+'</option>'}).join('')+'</select>';d.querySelector('select').addEventListener('change',function(e){apply(parseInt(e.target.value,10))});return d;}
-function add(){if(!document.querySelector('.dn-textsize-head')){var t=document.querySelector('header .tools,header');if(t)t.appendChild(make('dn-textsize-head'));}
-if(location.pathname.indexOf('/articles/')===0&&location.pathname.length>10&&!document.querySelector('.dn-textsize-article')){var h=document.querySelector('main h1');if(h)h.after(make('dn-textsize-article'));}
+function add(){var slot=document.querySelector('[data-text-size-slot]');if(slot&&!slot.querySelector('.dn-textsize'))slot.appendChild(make('dn-textsize-page'));
 apply(cur());}
 document.addEventListener('DOMContentLoaded',add);[300,1200].forEach(function(t){setTimeout(add,t)});apply(cur());})();
 
