@@ -589,3 +589,10 @@ setInterval(function(){try{
  if(location.pathname==='/'){var seen={};document.querySelectorAll('main .card,main .tile').forEach(function(c){if(c.closest('.xov,header,footer,nav'))return;var a=c.querySelector('a[href^="/articles/"],a[href^="/videos/"]');if(!a)return;var u=a.getAttribute('href');if(seen[u]&&seen[u]!==c)c.style.display='none';else{seen[u]=c;if(c.style.display==='none')c.style.display='';}});}
  if(location.pathname.indexOf('/contact')===0){var b=[].slice.call(document.querySelectorAll('main a')).filter(function(a){return /whatsapp/i.test(a.textContent+a.href)});b.slice(1).forEach(function(a){a.remove()});var h1=document.querySelector('main h1');if(b[0]&&h1){b[0].style.display='inline-flex';b[0].style.margin='12px 0';if(b[0].previousElementSibling!==h1)h1.after(b[0]);}}
 }catch(e){}}fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1500);})();
+
+/* Round49 au */
+(function(){function fix(){try{
+ if(location.pathname==='/'){var seen={};document.querySelectorAll('main .card,main .tile').forEach(function(c){if(c.closest('.xov,header,footer,nav'))return;var h=c.querySelector('h2,h3,h4');if(!h)return;var t=h.textContent.trim().toLowerCase().replace(/\s+/g,' ');if(t.length<8)return;if(seen[t]&&seen[t]!==c)c.style.display='none';else seen[t]=c;});}
+ document.querySelectorAll('header a[href="/contact/"],header a[href="/contact"]').forEach(function(a){if(!a.closest('#mnav,.mnav,.dn-drawer,.mainnav,nav'))a.remove();});
+ document.querySelectorAll('.toc a').forEach(function(a){var id=(a.getAttribute('href')||'').slice(1);var h=id&&document.getElementById(id);if(h&&a.textContent.trim()!==h.textContent.trim())a.textContent=h.textContent.trim();});
+}catch(e){}}fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1500);})();

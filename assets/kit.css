@@ -1405,3 +1405,9 @@ footer{display:block!important;opacity:1!important;visibility:visible!important}
 @media(min-width:960px){header .dn-drawer a{margin:0!important}header .dn-bar{row-gap:0!important;column-gap:12px!important}}
 @media(min-width:960px){header .dn-drawer{min-height:56px!important;height:56px!important}}
 @media(min-width:960px) and (max-width:1150px){header .dn-drawer{height:auto!important}}
+
+/* Round49 au */
+@media(max-width:959px){header,.dn-head{height:69px!important;min-height:69px!important;overflow:visible!important}header .bar,header .dn-bar{height:69px!important;padding:0 12px!important;align-items:center!important;flex-wrap:nowrap!important}header .logo,header .dn-logo{flex:0 1 auto!important;min-width:0!important;overflow:visible!important}header .logo img,header .dn-logo img{height:36px!important;width:auto!important;object-fit:contain!important}header .logo span,header .dn-logo span{overflow:visible!important;white-space:nowrap!important;width:auto!important;max-width:none!important}}
+header .logo,header .dn-logo{overflow:visible!important;flex-shrink:0!important}header .logo span,header .dn-logo span{overflow:visible!important;white-space:nowrap!important}
+main .games img,main .game-card img,main [class*=game] img{object-fit:contain!important;aspect-ratio:16/9!important;width:100%!important;height:auto!important;background:#0B1226!important}
+main output,main .result,main [class*=output],main [class*=result]{font-size:1rem!important}
