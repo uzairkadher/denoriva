@@ -571,3 +571,12 @@ setInterval(function(){try{
  if(location.pathname.indexOf('/archive')===0){var facts=[].slice.call(document.querySelectorAll('.dn-fact'));if(facts.length>1&&facts[0].parentElement){var parent=facts[0].parentElement;var seen={};facts=facts.filter(function(el){var t=el.textContent.trim().replace(/\s+/g,' ');if(seen[t]){el.remove();return false;}seen[t]=1;return true;});facts.slice().sort(function(x,y){function d(el){var m=(el.getAttribute('data-text')||el.textContent).match(/(\d{1,2})\s+(january|february|march|april|may|june|july|august|september|october|november|december)\s+(\d{4})/i);return m?Date.parse(m[1]+' '+m[2]+' '+m[3]):0;}return d(y)-d(x);}).forEach(function(el){parent.appendChild(el);});}}
  if(location.pathname.indexOf('/contact')===0){var btns=[].slice.call(document.querySelectorAll('main a')).filter(function(a){return /whatsapp/i.test(a.textContent+a.href);});btns.slice(1).forEach(function(a){a.remove();});var h1=document.querySelector('main h1');if(btns[0]&&h1){btns[0].style.display='inline-flex';if(btns[0].previousElementSibling!==h1)h1.after(btns[0]);}}
 }catch(e){}}fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1500);})();
+
+/* PC final as */
+(function(){function fix(){try{
+ document.querySelectorAll('.reveal,main,main section,main article,main .prose').forEach(function(e){e.classList.add('in');e.style.opacity='1';e.style.visibility='visible';e.style.transform='none';e.style.animation='none';});
+ document.querySelectorAll('main section').forEach(function(s){var h=s.querySelector('h2,h3');if(h&&/editor|picks|featured|team|shop|videos/i.test(h.textContent)&&!s.querySelector('a[href]'))s.style.display='none';});
+ var si=document.querySelector('#dn-art-search,input[type=search],input[placeholder*=Search i]');
+ if(si&&!si.dataset.dnFilter){si.dataset.dnFilter='1';si.addEventListener('input',function(){var q=si.value.trim().toLowerCase();document.querySelectorAll('main .card,main article,main .tile').forEach(function(c){c.style.display=(!q||c.textContent.toLowerCase().indexOf(q)>-1)?'':'none';});});}
+ if(location.pathname.indexOf('/contact')===0){var b=[].slice.call(document.querySelectorAll('main a')).filter(function(a){return /whatsapp/i.test(a.textContent+a.href)});b.slice(1).forEach(function(a){a.remove()});var h1=document.querySelector('main h1');if(b[0]&&h1){b[0].style.display='inline-flex';if(b[0].previousElementSibling!==h1)h1.after(b[0]);}}
+}catch(e){}}fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1500);})();
