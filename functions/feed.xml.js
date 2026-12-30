@@ -59,3 +59,4 @@ export async function onRequestGet(context) {
     }
   });
 }
+export async function onRequestHead(context){const r=await onRequestGet(context);return new Response(null,{status:r.status,headers:r.headers});}
