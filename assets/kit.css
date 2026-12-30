@@ -998,3 +998,23 @@ html[data-theme="light"] #mnav a,html[data-theme="light"] .dn-drawer a,html[data
 .fb-hp{display:none!important}
 main input,main textarea,main select,main button{font-size:1rem!important}
 @media(min-width:960px){.mnav{display:none!important}header{height:auto!important;min-height:68px}}
+/* PC settled */
+@media(min-width:960px){
+ .dn-nav,#nav,.mnav{display:none!important}
+ header,.dn-header{height:auto!important;min-height:68px!important;overflow:visible!important;flex-wrap:wrap!important}
+ #mnav,nav.mainnav,.dn-drawer{position:static!important;transform:none!important;visibility:visible!important;width:auto!important;height:auto!important;max-height:none!important;overflow:visible!important;background:transparent!important;box-shadow:none!important;display:flex!important;flex-wrap:wrap!important;gap:2px!important;align-items:center!important}
+ #mnav a,nav.mainnav a,.dn-drawer a{white-space:normal!important;overflow-wrap:break-word!important}
+}
+html[data-theme="light"] header,html[data-theme="light"] .dn-header{background:#F8FAFC!important;color:#0B1226!important}
+html[data-theme="light"] header a,html[data-theme="light"] header button{color:#0B1226!important}
+html:not([data-theme="light"]) header a,html:not([data-theme="light"]) header button{color:#F8FAFC!important}
+.hero,.dn-hero{background:#0B1226!important;color:#fff!important}
+.hero h1,.hero h2,.hero p,.dn-hero h1,.dn-hero p{color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.xov,#sr,.search-overlay{background:#0B1226!important;color:#F8FAFC!important}
+.xov input,#sr input{background:#fff!important;color:#0B1226!important}
+.xov a,#sr a{color:#F8FAFC!important}
+main{max-width:1100px;margin-left:auto;margin-right:auto}
+article,main article{max-width:760px;margin-left:auto;margin-right:auto}
+main img{object-fit:cover}
+.logo img,header img,footer img,.platform img,.dn-foot img{object-fit:contain!important;max-height:48px!important;width:auto!important}
+.toc p,.dn-toc p{display:none!important}

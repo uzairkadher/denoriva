@@ -433,3 +433,5 @@ fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1500);})
  document.querySelectorAll('.xov input,#q').forEach(function(inp){if(inp.dataset.dnFilter)return;inp.dataset.dnFilter='1';inp.addEventListener('input',function(){var v=inp.value.trim().toLowerCase();if(v.length<3)return;document.querySelectorAll('#res .card,#res article,.xov .card').forEach(function(c){c.style.display=c.textContent.toLowerCase().indexOf(v)>-1?'':'none';});});});
 }
 fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1200);})();
+(function(){function fix(){var menus=document.querySelectorAll('#mnav,nav.mainnav,.dn-drawer');menus.forEach(function(m,i){if(i>0)m.remove();});document.querySelectorAll('.dn-nav,#nav').forEach(function(n){n.remove();});var heads={};document.querySelectorAll('h2').forEach(function(h){var t=h.textContent.trim();if(t&&heads[t]&&/Editor/.test(t)){var s=h.closest('section')||h;s.remove();}heads[t]=1;});}
+fix();setInterval(fix,1500);})();
