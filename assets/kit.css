@@ -748,3 +748,9 @@ input[type=email]{line-height:1.4!important;padding:12px 14px!important;box-sizi
 .fl input{height:56px!important;padding:24px 14px 8px!important}
 @media(min-width:960px){nav.mainnav{flex-wrap:nowrap!important;gap:2px!important}nav.mainnav a{padding:8px 8px!important;font-size:.9rem!important;white-space:nowrap!important}}
 nav[aria-label="Signature sequence"] a{background:transparent!important;border:1px solid rgba(120,170,255,.4)!important;color:inherit!important}
+.xai.open>div{display:block!important;height:auto!important}
+.xai>div[hidden]{display:none!important}
+.xai.open>div[hidden]{display:block!important}
+@media(min-width:960px){nav.mainnav{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:2px!important;padding:0!important;width:auto!important;position:static!important;transform:none!important;visibility:visible!important;background:transparent!important}nav.mainnav>a{flex:0 0 auto!important;width:auto!important;height:auto!important;min-height:40px!important;max-height:none!important;padding:8px 10px!important;white-space:nowrap!important}}
+.sig-seq a[aria-current],.sequence a[aria-current]{background:linear-gradient(90deg,#22D3EE,#8B5CF6)!important;color:#031018!important}
+button,label{overflow:visible!important;text-overflow:clip!important;white-space:normal!important}

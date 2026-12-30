@@ -317,3 +317,4 @@ function run(){contact();caps();}
 document.addEventListener('DOMContentLoaded',run);[400,1200,2600,4500].forEach(function(t){setTimeout(run,t)});
 })();
 setInterval(function(){try{caps()}catch(e){}},700);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.xai>button');if(!b)return;var d=b.parentElement.querySelector('div');setTimeout(function(){var open=b.parentElement.classList.contains('open');if(d){d.hidden=!open;}},0);},true);
