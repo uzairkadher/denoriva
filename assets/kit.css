@@ -711,3 +711,5 @@ section.card.dn-faq{padding:18px 22px!important}section.card.dn-faq p:last-child
 #mnav [aria-current="page"],nav.mainnav [aria-current="page"],.dn-drawer [aria-current="page"]{background:linear-gradient(90deg,#22D3EE,#8B5CF6)!important;color:#031018!important;font-weight:700!important;border-radius:12px!important}
 }
 main .grid .card h2,main .card h2{font-size:22px!important;line-height:1.25!important}
+#mnav,nav.mainnav,.dn-drawer{gap:4px!important}
+#mnav a,nav.mainnav a,.dn-drawer a,#mnav button,nav.mainnav button,.dn-drawer button{flex:0 0 50px!important;height:50px!important;min-height:50px!important;max-height:50px!important}
