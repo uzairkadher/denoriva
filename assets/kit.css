@@ -1144,3 +1144,15 @@ html:root body .hero :where(h1,h2,h3,p,li,a,span),html:root body .dn-hero :where
 .toc a,.dn-toc a{display:block!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.45!important;margin:0 0 8px!important}
 .logo img,header img,footer img,.dn-foot img,.platform img,main img[src*="logo"],main img[src*="crown"]{object-fit:contain!important;max-height:48px!important;width:auto!important;max-width:100%!important}
 main a[href*="whatsapp.com/channel"]{display:inline-flex!important;align-items:center!important;min-height:48px!important;margin:16px 0!important;white-space:normal!important}
+/* PC sitewide final */
+html:root body header,html:root body .dn-head{height:auto!important;min-height:68px!important;overflow:visible!important}
+html:root[data-theme="light"] body header,html:root[data-theme="light"] body .dn-head{background:#F8FAFC!important;color:#0B1226!important}
+html:root[data-theme="light"] body header :where(a,button,span,strong),html:root[data-theme="light"] body .dn-head :where(a,button,span,strong){color:#0B1226!important;-webkit-text-fill-color:#0B1226!important}
+html:root:not([data-theme="light"]) body header,html:root:not([data-theme="light"]) body .dn-head{background:#070B1A!important;color:#F8FAFC!important}
+html:root:not([data-theme="light"]) body header :where(a,button,span,strong),html:root:not([data-theme="light"]) body .dn-head :where(a,button,span,strong){color:#F8FAFC!important;-webkit-text-fill-color:#F8FAFC!important}
+header .bar,header .dn-bar,.dn-head .dn-bar{height:auto!important;max-height:none!important;overflow:visible!important;flex-wrap:wrap!important}
+.xov,#sr,.search-overlay{position:fixed!important;left:50%!important;top:84px!important;transform:translateX(-50%)!important;z-index:9998!important;width:min(760px,calc(100vw - 24px))!important;max-height:calc(100dvh - 108px)!important;overflow:auto!important}
+.toc a::first-letter,.dn-toc a::first-letter{text-transform:uppercase}
+main img,main video{max-width:100%!important;height:auto!important}
+@media(min-width:960px){main img,main video{max-height:400px!important;object-fit:cover!important}.hero img,.dn-hero img{max-height:440px!important;object-fit:contain!important}.card img,.video-card img,.game-card img,.tool-card img,main article img{aspect-ratio:16/9!important;object-fit:cover!important;max-height:300px!important}}
+main a[href*="whatsapp.com/channel"]{display:flex!important;clear:both!important;position:static!important;max-width:100%!important;box-sizing:border-box!important;line-height:1.4!important;padding:12px 18px!important}
