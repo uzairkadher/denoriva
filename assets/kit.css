@@ -761,3 +761,4 @@ input[type=color]{width:56px!important;min-width:56px!important}
 [aria-current="page"]{background:linear-gradient(90deg,#22D3EE,#8B5CF6)!important;color:#031018!important}
 .xai>div{display:none!important}.xai.open>div{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important}.xai.open p{overflow:visible!important;height:auto!important}
 header .bar{overflow:hidden}header .logo{flex:none;position:relative;z-index:2;background:inherit}
+.toc ul{display:block!important;columns:1!important}.toc li{display:block!important;width:100%!important}.toc a{display:block;padding:8px 0;white-space:normal}
