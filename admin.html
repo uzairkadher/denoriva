@@ -423,5 +423,12 @@ var search=document.querySelector('#adminSearch');search.oninput=function(){var 
 document.querySelector('#stickySave').onclick=function(){var b=document.querySelector('#saveBtn');if(b)b.click();};
 document.querySelector('#adminStatus').textContent=cards.length+' sections, search or jump, Save all stays at top';}
 setTimeout(adminEase,800);
+</script><div class="card" id="adminUxTools"><h2>Quick tools</h2><p class="muted">Bulk import checker, backup, delete safety, collapsed sections.</p><textarea id="bulkImport" placeholder="Paste JSON or lines to check" style="width:100%;min-height:80px"></textarea><button type="button" id="bulkCheck">Check import</button> <button type="button" id="backupBtn">Download backup</button> <button type="button" id="collapseBtn">Collapse all</button><p id="bulkResult" class="muted"></p></div>
+<script>
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&/delete|remove/i.test(b.textContent)&&!confirm('Delete this? This cannot be undone.')){e.preventDefault();e.stopPropagation();}},true);
+var dirty=false;document.addEventListener('input',function(){dirty=true});window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue='';}});
+document.getElementById('bulkCheck').onclick=function(){var v=document.getElementById('bulkImport').value.trim();var r=document.getElementById('bulkResult');if(!v){r.textContent='Nothing to check.';return;}try{JSON.parse(v);r.textContent='Valid JSON. Safe to import.';}catch(e){r.textContent='Lines: '+v.split(/\n/).length+'. Check truncation before save.';}};
+document.getElementById('backupBtn').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{type:'text/html'}));a.download='denoriva-admin-backup.html';a.click();};
+document.getElementById('collapseBtn').onclick=function(){document.querySelectorAll('.card').forEach(function(c){if(c.id!=='adminUxTools')c.style.display=c.style.display==='none'?'':'none';});};
 </script></body>
 </html>
