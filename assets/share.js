@@ -33,7 +33,6 @@
     box.className = 'dn-share';
     box.setAttribute('aria-label', 'Share this page');
     var links = [
-      ['WhatsApp', 'https://wa.me/?text=' + enc(text + ' ' + url)],
       ['X', 'https://twitter.com/intent/tweet?text=' + enc(text) + '&url=' + enc(url)],
       ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + enc(url)],
       ['Telegram', 'https://t.me/share/url?url=' + enc(url) + '&text=' + enc(text)],

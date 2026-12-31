@@ -1442,3 +1442,26 @@ main .card img,main .video-card img{aspect-ratio:16/9!important;object-fit:cover
 main [class*=team] img,.team img,main .games img,main .game-card img{object-fit:contain!important;aspect-ratio:auto!important;background:#0B1226!important}
 body{background:#070B1A}
 html[data-theme="light"] body{background:#F8FAFC}
+
+/* PC ax: wa.me removed, hero/search/header/archive/media stable */
+html{scrollbar-gutter:stable}
+#todayFact,.hero .fact{display:block!important;min-height:56px!important;opacity:1!important;visibility:visible!important;color:#fff!important;background:rgba(15,23,52,.92)!important}
+#todayFact *, .hero .fact *{color:#fff!important;opacity:1!important;visibility:visible!important}
+.xov:not([hidden]){display:block!important;height:min(720px,calc(100dvh - 180px))!important;min-height:min(480px,calc(100dvh - 180px))!important;overflow:auto!important}
+@media(max-width:959px){.xov:not([hidden]){height:calc(100dvh - 100px)!important;min-height:calc(100dvh - 100px)!important}}
+.xov #sr,.xov [id*=result]{display:block!important;visibility:visible!important;opacity:1!important}
+header button,header .theme-toggle,header [class*=theme]{min-width:44px!important;min-height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+header .burger span,header .dn-burger span{display:block!important;width:18px!important;height:2px!important;margin:3px auto!important;background:currentColor!important}
+@media(min-width:960px){header,.dn-head{min-height:133px!important}}
+#dn-art-search,#dn-art-cat{min-height:48px!important;font-size:1rem!important;visibility:visible!important;opacity:1!important}
+main img{max-width:100%!important}
+main .card img,main .video-card img{aspect-ratio:16/9!important;object-fit:cover!important;width:100%!important;background:#0B1226!important}
+main [class*=team] img,main .games img,main .game-card img,main .shop img{object-fit:contain!important;background:#0B1226!important}
+label{position:static!important;transform:none!important;display:block!important;white-space:normal!important;overflow:visible!important;margin:0 0 6px!important}
+main a.dn-wa-channel{display:inline-flex!important;clear:both!important;margin:12px 0!important;position:static!important}
+
+/* R50 ay */ header .logo,header .brand,.dn-logo{max-width:220px!important;overflow:visible!important}header .logo span,header .brand span{overflow:visible!important;white-space:nowrap!important;width:auto!important;max-width:none!important}
+@media(min-width:960px){header{height:134px!important;min-height:134px!important}header .mnav .close,header .dn-drawer .close{display:none!important}}
+@media(max-width:959px){header{height:69px!important;min-height:69px!important}}
+main img[src*="gridombo"],main img[src*="votra"],main img[src*="tic"],.game-card img,.games img{object-fit:contain!important;background:#0B1226!important;aspect-ratio:16/9!important}
+main textarea,main input,main select,main button,main label,main output{font-size:1rem!important}
