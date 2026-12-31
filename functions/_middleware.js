@@ -27,7 +27,8 @@ export async function onRequest(context) {
   }
   const cache = caches.default;
   try {
-    const hit = await cache.match(request);
+    const cacheKey = new Request(url.origin + '/?dnv=20261231bn', request);
+    const hit = await cache.match(cacheKey);
     if (hit) return hit;
   } catch (e) { /* cache unavailable: fall through to origin */ }
 
@@ -51,7 +52,7 @@ export async function onRequest(context) {
     headers.set('cache-control', 'public, max-age=0, must-revalidate');
     if (!fact) {
       const plain = new Response(response.body, { status: 200, headers });
-      context.waitUntil(cache.put(request, plain.clone()).catch(() => {}));
+      context.waitUntil(cache.put(cacheKey, plain.clone()).catch(() => {}));
       return plain;
     }
     const tag = FACT_TAG_MAP[fact.category || 'space'] || (fact.category || 'space');
@@ -69,7 +70,7 @@ export async function onRequest(context) {
       .on('meta[name="twitter:description"]', setDesc)
       .transform(response);
     const final = new Response(transformed.body, { status: 200, headers });
-    context.waitUntil(cache.put(request, final.clone()).catch(() => {}));
+    context.waitUntil(cache.put(cacheKey, final.clone()).catch(() => {}));
     return final;
   } catch (e) {
     return fallback;
