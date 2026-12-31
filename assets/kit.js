@@ -421,7 +421,7 @@ fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1500);})
  var menus=[].slice.call(document.querySelectorAll('#mnav,nav.mainnav,.dn-drawer'));
  menus.slice(1).forEach(function(m){m.remove();});
  var menu=menus[0],bar=document.querySelector('header .bar,header .dn-bar,.dn-head .dn-bar');
- if(menu&&bar&&menu.parentElement!==bar){var tools=bar.querySelector('.tools');if(tools)bar.insertBefore(menu,tools);else bar.appendChild(menu);}
+ if(menu&&bar&&menu.parentElement!==bar&&window.innerWidth>=960){var tools=bar.querySelector('.tools');if(tools)bar.insertBefore(menu,tools);else bar.appendChild(menu);}
  document.querySelectorAll('.kdx,.dn-close').forEach(function(b){if(b.dataset.dnClose)return;b.dataset.dnClose='1';b.addEventListener('click',function(){var d=b.closest('#mnav,nav.mainnav,.dn-drawer');if(d){d.classList.remove('open');d.setAttribute('aria-hidden','true');}document.querySelectorAll('.burger,.dn-burger').forEach(function(x){x.setAttribute('aria-expanded','false');});});});
  document.querySelectorAll('header a[href="/contact/"]').forEach(function(a){if(!a.closest('#mnav,nav.mainnav,.dn-drawer'))a.remove();});
  var seen={};document.querySelectorAll('h2').forEach(function(h){var t=h.textContent.trim().toLowerCase().replace(/\s+/g,' ');if(t.indexOf('editor')>-1){if(seen[t]){var s=h.closest('section');if(s)s.remove();else h.remove();}seen[t]=1;}});
@@ -439,7 +439,7 @@ fix();setInterval(fix,1500);})();
  document.querySelectorAll('.dn-nav,#nav').forEach(function(n){n.remove();});
  var menus=[].slice.call(document.querySelectorAll('#mnav,nav.mainnav,.dn-drawer'));menus.slice(1).forEach(function(m){m.remove();});
  var menu=menus[0],bar=document.querySelector('header .bar,header .dn-bar,.dn-head .dn-bar');
- if(menu&&bar&&menu.parentElement!==bar)bar.appendChild(menu);
+ if(menu&&bar&&menu.parentElement!==bar&&window.innerWidth>=960)bar.appendChild(menu);
  document.querySelectorAll('header a[href="/contact/"]').forEach(function(a){if(!a.closest('#mnav,nav.mainnav,.dn-drawer'))a.remove();});
  var seen={};document.querySelectorAll('h2').forEach(function(h){var t=h.textContent.trim().toLowerCase();if(t.indexOf('editor')>-1){if(seen[t]){var s=h.closest('section');if(s)s.remove();else h.remove();}seen[t]=1;}});
  document.querySelectorAll('.toc p,.dn-toc p,.toc small,.dn-toc small').forEach(function(p){p.remove();});
@@ -456,7 +456,7 @@ function fix(){
  document.querySelectorAll('#tabs,.tabs,.kbar,.dn-nav,#nav').forEach(function(n){n.remove();});
  var menus=[].slice.call(document.querySelectorAll('#mnav,nav.mainnav,.dn-drawer'));menus.slice(1).forEach(function(m){m.remove();});
  var menu=menus[0],bar=document.querySelector('header .bar,header .dn-bar,.dn-head .dn-bar');
- if(menu&&bar&&menu.parentElement!==bar)bar.appendChild(menu);
+ if(menu&&bar&&menu.parentElement!==bar&&window.innerWidth>=960)bar.appendChild(menu);
  if(menu&&menu.querySelectorAll('a').length<11&&!menu.dataset.settledMenu){menu.dataset.settledMenu='1';fetch('/api/menu').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){var items=(d&&d.items)||[];render(menu,items.length>=11?items:fallback);}).catch(function(){render(menu,fallback);});}
  document.querySelectorAll('header a[href="/contact/"]').forEach(function(a){if(!a.closest('#mnav,nav.mainnav,.dn-drawer'))a.remove();});
  var seen={};document.querySelectorAll('h2').forEach(function(h){var t=h.textContent.trim().toLowerCase().replace(/\s+/g,' ');if(t.indexOf('editor')>-1){if(seen[t]){var s=h.closest('section');if(s)s.remove();else h.remove();}seen[t]=1;}});
@@ -479,7 +479,7 @@ if(location.pathname==='/contact/'){var w=document.querySelector('main a[href*="
  document.querySelectorAll('#nav,#tabs,.tabs,.kbar,.dn-nav').forEach(function(n){n.remove();});
  var menus=[].slice.call(document.querySelectorAll('#mnav,nav.mainnav,.dn-drawer'));menus.slice(1).forEach(function(m){m.remove();});
  var menu=menus[0],bar=document.querySelector('header .bar,header .dn-bar,.dn-head .dn-bar');
- if(menu&&bar&&menu.parentElement!==bar)bar.appendChild(menu);
+ if(menu&&bar&&menu.parentElement!==bar&&window.innerWidth>=960)bar.appendChild(menu);
  document.querySelectorAll('header a[href="/contact/"]').forEach(function(a){if(!a.closest('#mnav,nav.mainnav,.dn-drawer'))a.remove();});
  document.querySelectorAll('.toc p,.dn-toc p,.toc small,.dn-toc small').forEach(function(p){p.remove();});
  document.querySelectorAll('.toc a,.dn-toc a').forEach(function(a){var t=a.textContent.trim().replace(/\s+/g,' ');if(t.length>70)a.textContent=t.slice(0,67).replace(/\s+\S*$/,'')+'…';});
@@ -646,3 +646,6 @@ document.querySelectorAll('a[href*="wa.me"],a[href*="api.whatsapp.com/send"]').f
  document.querySelectorAll('a[href*="wa.me"],a[href*="api.whatsapp.com/send"]').forEach(function(a){a.remove()});
  if(location.pathname.indexOf('/contact')===0){var b=[].slice.call(document.querySelectorAll('main a')).filter(function(a){return /whatsapp/i.test(a.textContent+a.href)});b.slice(1).forEach(function(a){a.remove()});var h1=document.querySelector('main h1');if(b[0]){b[0].textContent='Follow on WhatsApp Channel';b[0].style.display='inline-flex';if(h1&&b[0].previousElementSibling!==h1)h1.after(b[0]);}}
 }catch(e){}}f();document.addEventListener('DOMContentLoaded',f);setInterval(f,1500)})();
+
+/* Phone drawer must live on body (header backdrop-filter breaks fixed) */
+(function(){function fix(){if(window.innerWidth<960){var m=document.querySelector('#mnav,nav.mainnav,.dn-drawer');if(m&&m.parentElement!==document.body)document.body.appendChild(m);}}fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,800);window.addEventListener('resize',fix);})();
