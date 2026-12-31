@@ -719,3 +719,7 @@ setInterval(run,3000);})();
 /* bz breadcrumb Home pill duplicate removed (Uzair 31 Dec): menu is the one navigation.
    Visible breadcrumb navs deleted at source; guard stops any returning. Schema kept. */
 (function(){function f(){document.querySelectorAll('nav.crumb,nav.crumbs').forEach(function(n){n.remove();});}f();document.addEventListener('DOMContentLoaded',f);setInterval(f,2500);})();
+
+/* cc menu smooth scroll + one active (Uzair 31 Dec): body lock while drawer open, exactly one aria-current */
+(function(){function run(){var m=document.getElementById('dnMenu');if(!m)return;var open=m.classList.contains('open')&&window.innerWidth<960;document.documentElement.classList.toggle('dn-menu-open',open);if(document.body)document.body.classList.toggle('dn-menu-open',open);[document.documentElement,document.body].forEach(function(e){if(e)e.style.setProperty('overflow-y',open?'hidden':'visible','important');});var done=false;m.querySelectorAll('a').forEach(function(a){if(!done&&a.getAttribute('href')===location.pathname){a.setAttribute('aria-current','page');done=true;}else a.removeAttribute('aria-current');});}
+run();document.addEventListener('click',function(){setTimeout(run,30);},true);window.addEventListener('resize',run);setInterval(run,800);var mm=document.getElementById('dnMenu');if(mm&&window.MutationObserver)new MutationObserver(run).observe(mm,{attributes:true,attributeFilter:['class']});})();

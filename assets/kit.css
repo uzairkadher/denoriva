@@ -1529,3 +1529,10 @@ nav.crumb,nav.crumbs,.crumb,.crumbs{display:none!important}
  #dnMenu .dn-menu-head{display:block!important;font-weight:900!important;font-size:1.35rem!important;letter-spacing:.14em!important;text-transform:uppercase!important;padding:4px 16px 12px!important;color:#22D3EE!important;cursor:default!important;pointer-events:none!important;user-select:none!important;background:none!important;border:0!important;box-shadow:none!important;text-decoration:none!important}
  html[data-theme="light"] #dnMenu .dn-menu-head,html[data-theme="day"] #dnMenu .dn-menu-head{color:#7C3AED!important}
 }
+
+/* cc menu smooth scroll (Uzair 31 Dec 19:48): single drawer scrolls smoothly inside, page behind locked. No design change. */
+@media(max-width:959px){
+ #dnMenu{overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;scroll-behavior:smooth!important;touch-action:pan-y!important}
+ html.dn-menu-open,html.dn-menu-open body{overflow:hidden!important;overscroll-behavior:none!important}
+}
+@media(max-width:959px){body.dn-menu-open{overflow:hidden!important;overscroll-behavior:none!important}}
