@@ -1575,3 +1575,9 @@ html[data-theme="light"] .dn-search1 .dn-search-box{background:#FFFFFF;color:#0F
 .dn-search1 .dn-search-res{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .dn-search1 .dn-search-res a{display:block;padding:14px 16px;border-radius:14px;border:1px solid rgba(120,170,255,.3);color:inherit;text-decoration:none;font-weight:600}
 .dn-search1 .dn-search-res small{display:block;font-weight:400;opacity:.8;margin-top:4px}
+/* DN R51 PC MOBILE */
+.xov,#dnSearchOv,.search-ov{left:50%!important;transform:translateX(-50%)!important;max-width:calc(100vw - 24px)!important;box-sizing:border-box!important}
+footer a,footer span,.dn-foot a{word-break:normal!important;overflow-wrap:break-word!important;white-space:normal!important}
+main textarea,main input,main select,main button,main label,main output,.tool textarea,.tool input,.tool select{font-size:1rem!important}
+.dropzone,[class*=drop]{max-width:100%!important;box-sizing:border-box!important;overflow-wrap:break-word!important}
+main img[src*=games],.game-card img,.games img{object-fit:contain!important;background:#0B1226!important;aspect-ratio:16/9!important;height:auto!important}
