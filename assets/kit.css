@@ -1575,9 +1575,20 @@ html[data-theme="light"] .dn-search1 .dn-search-box{background:#FFFFFF;color:#0F
 .dn-search1 .dn-search-res{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .dn-search1 .dn-search-res a{display:block;padding:14px 16px;border-radius:14px;border:1px solid rgba(120,170,255,.3);color:inherit;text-decoration:none;font-weight:600}
 .dn-search1 .dn-search-res small{display:block;font-weight:400;opacity:.8;margin-top:4px}
-/* DN R51 PC MOBILE */
-.xov,#dnSearchOv,.search-ov{left:50%!important;transform:translateX(-50%)!important;max-width:calc(100vw - 24px)!important;box-sizing:border-box!important}
-footer a,footer span,.dn-foot a{word-break:normal!important;overflow-wrap:break-word!important;white-space:normal!important}
-main textarea,main input,main select,main button,main label,main output,.tool textarea,.tool input,.tool select{font-size:1rem!important}
-.dropzone,[class*=drop]{max-width:100%!important;box-sizing:border-box!important;overflow-wrap:break-word!important}
-main img[src*=games],.game-card img,.games img{object-fit:contain!important;background:#0B1226!important;aspect-ratio:16/9!important;height:auto!important}
+
+/* Logo/drawer be: no line over wordmark, real hamburger, drawer close */
+#dnHead .dn-logo,#dnHead .dn-logo span,#dnFoot .dn-foot-logo span{border:0!important;text-decoration:none!important;box-shadow:none!important;background:none!important}
+#dnHead .dn-logo{align-items:center!important}
+#dnHead .dn-logo img{display:block!important}
+#dnHead .dn-burger{display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important}
+#dnHead .dn-burger span{display:block!important;width:20px!important;height:2.5px!important;min-width:20px!important;background:currentColor!important;border-radius:2px!important;opacity:1!important}
+@media(min-width:960px){#dnHead .dn-burger{display:none!important}}
+.dn-menu-close{display:none!important}
+@media(max-width:959px){
+ .dn-menu-close{display:inline-flex!important;align-items:center;justify-content:center;align-self:flex-end;width:44px;height:44px;min-height:44px;flex:none;border-radius:12px;border:1px solid rgba(120,170,255,.4);background:transparent;color:inherit;font-size:1.2rem;cursor:pointer;padding:0;margin:-48px 0 4px}
+ #dnMenu{padding-top:64px!important}
+ .dn-search1{padding:76px 12px 12px!important}
+ .dn-search1 .dn-search-box{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+}
+main [class*=game] img,.game-card img{object-fit:contain!important;background:#0B1226!important}
+#dnFoot a{word-break:normal!important;overflow-wrap:normal!important}
