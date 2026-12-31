@@ -1408,3 +1408,15 @@ main img{background:transparent!important}
 main section,main .card{opacity:1!important;visibility:visible!important}
 .card img,.thumb{aspect-ratio:16/9;background:#050B24}
 html[data-theme="light"] .card img{background:#EEF2F7}
+
+/* bn PC first-load singleton final */
+#dnHead,#dnHead .dn-bar,#dnHead .dn-logo,#dnHead .dn-logo span{border:0!important;box-shadow:none!important;background-image:none!important}
+#dnHead .dn-logo img,#dnFoot .dn-foot-logo img{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;max-width:42px!important;max-height:42px!important;object-fit:contain!important;background:transparent!important;filter:none!important;opacity:1!important;visibility:visible!important}
+.orb,[class*="orb-"]{display:none!important}
+.dn-search1{position:fixed!important;inset:0!important;z-index:10000!important;display:flex!important;align-items:flex-start!important;justify-content:center!important;padding:96px 12px 12px!important;box-sizing:border-box!important}
+.dn-search1[hidden]{display:none!important}
+.dn-search-box{width:min(760px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;max-height:calc(100dvh - 120px)!important;overflow:auto!important;box-sizing:border-box!important}
+main img{max-width:100%!important;background:transparent!important}
+.card img,.video-card img,.thumb{object-fit:cover!important}
+main img[src*="logo"],main img[src*="crown"],.game-card img,[class*=team] img{object-fit:contain!important;background:transparent!important}
+main section,main .card{opacity:1!important;visibility:visible!important}
