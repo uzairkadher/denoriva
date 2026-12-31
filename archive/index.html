@@ -102,7 +102,7 @@ button.btn.ghost{background:transparent;color:var(--text);border:1px solid var(-
 .empty{color:var(--muted)}
 @media(max-width:640px){nav.mainnav a{padding:8px 8px;font-size:.88rem}.logo{font-size:1.2rem}}
 .dn-faq{display:block;width:100%;max-width:100%;box-sizing:border-box}.dn-faq>*{grid-column:1/-1;width:auto;max-width:100%}@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)!important}.grid>*{min-width:0}}</style>
-<link rel="stylesheet" href="/assets/kit.css?v=20261231ba">
+<link rel="stylesheet" href="/assets/kit.css?v=20261231bb">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://denoriva.tech/"},{"@type":"ListItem","position":2,"name":"Fact of the Day Archive","item":"https://denoriva.tech/archive/"}]}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the Denoriva fact archive?", "acceptedAnswer": {"@type": "Answer", "text": "The archive lists today's fact first, then every past daily science fact newest first, each linking to its article or video so you can check the named sources."}}, {"@type": "Question", "name": "Where is today's fact?", "acceptedAnswer": {"@type": "Answer", "text": "Today's fact is at the top of this archive and on the Denoriva homepage. Past facts follow below, newest first."}}, {"@type": "Question", "name": "Can I check the sources for old facts?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Archive entries keep their named sources so you can check the original evidence."}}]}</script><meta name="google-adsense-account" content="ca-pub-6938946533858565">
@@ -129,7 +129,6 @@ document.addEventListener('DOMContentLoaded',dnLogos);
 <main id="main" tabindex="-1">
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / Fact of the Day Archive</nav>
 <h1>Fact of the Day Archive</h1><p>This archive lists today's fact first, then past daily facts newest first. Today's fact is also on the <a href="/">homepage</a>.</p>
-<p class="lede">One science fact, every day. Today's fact is at the top, followed by every past daily fact we have published. This archive grows daily — check back tomorrow for a new one.</p>
 <section><h2>Today</h2><div id="dn-today">
 <!-- static snapshot (generated from /api/content; live fetch re-renders) -->
 <article class="card reveal"><div class="body"><span class="chip animals">Animals</span><h3>Scientists found a tiny dragon — 156 million years old.</h3><p>A newly described choristodere fossil, a dragon no bigger than a cat, from the Jurassic period, 156 million years ago.</p><p><a href="https://www.youtube.com/shorts/8ikBg9KCmQQ">Read / watch &rarr;</a></p></div></article>
@@ -181,7 +180,7 @@ function dnCard(a,isVideo,rel){
 }
 function dnLoadContent(cb){
   fetch('/api/content').then(function(r){return r.json();}).then(function(d){
-    var TAGMAP={astronomy:'space',biology:'animals','earth-science':'earth',technology:'tech',history:'earth',physics:'space'};
+    var TAGMAP={astronomy:'Astronomy',biology:'Biology','earth-science':'Earth Science',technology:'Technology',history:'History',physics:'Physics'};
     var mapCat=function(c){return TAGMAP[c]||c;};
     (d.articles||[]).forEach(function(a){a.category=mapCat(a.category);});
     (d.videos&&d.videos.shorts||[]).forEach(function(v){v.category=mapCat(v.category);});
@@ -213,6 +212,8 @@ function dnSeriesFilter(d){
   });
 }
 dnLoadContent(function(d){
+  var grid=document.querySelector('.grid');
+  if(grid&&d.factsArchive&&d.factsArchive.length){var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};var facts=d.factsArchive.slice().sort(function(a,b){return String(b.date||'').localeCompare(String(a.date||''))});grid.innerHTML=facts.map(function(f){var dt=f.date?new Date(f.date+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):'';var cat=String(f.category||'').replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase()});return '<article class="card dn-fact" data-text="'+esc((dt+' '+f.title+' '+f.text).toLowerCase())+'"><div class="body"><p class="meta"><strong>'+esc(dt)+'</strong> · '+esc(cat)+'</p><h3>'+esc(f.title)+'</h3><p>'+esc(f.text)+'</p>'+(f.slug?'<p><a href="/articles/'+esc(f.slug)+'/">Read / watch &rarr;</a></p>':'')+'</div></article>'}).join('');}
   dnSeriesFilter(d);
   var t=document.getElementById('dn-today');
   if(d.todayFact){var tlink='';var tall=(d.articles||[]).concat(DN_VIDEOS);for(var ti=0;ti<tall.length;ti++){if((tall[ti].title||'').toLowerCase().replace(/\.+$/,'')===String(d.todayFact.title||'').toLowerCase().replace(/\.+$/,'')){tlink=tall[ti].link;break;}}t.innerHTML='<article class="card reveal" data-series="'+(d.todayFact.series||'')+'"><div class="body"><span class="chip '+d.todayFact.category+'">'+d.todayFact.category+'</span>'+(d.todayFact.series?'<span class="chip series">'+d.todayFact.series+'</span>':'')+'<h3>'+d.todayFact.title+'</h3><p>'+d.todayFact.text+'</p>'+(tlink?'<p><a href="'+tlink+'">Read / watch &rarr;</a></p>':'')+'</div></article>';}
@@ -223,7 +224,7 @@ dnLoadContent(function(d){
 (function(){var b=document.querySelector('.burger'),n=document.getElementById('mainnav');if(!b||!n)return;function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');}b.addEventListener('click',function(e){e.stopPropagation();set(!n.classList.contains('open'));});n.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});document.addEventListener('click',function(e){if(!n.contains(e.target)&&e.target!==b)set(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
 </script>
 <script>function trackEvent(n,p){if(typeof gtag==='function'){gtag('event',n,p||{});}}document.addEventListener('click',function(e){var a=e.target.closest('.card a[href*="youtube.com"],.card a[href*="youtu.be"]');if(!a)return;trackEvent('video_click',{video_title:a.textContent||'',video_type:a.href.indexOf('/shorts/')!==-1?'short':'long_form'});});</script>
-<script src="/assets/kit.js?v=20261231ba" defer></script>
+<script src="/assets/kit.js?v=20261231bb" defer></script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6a23f040efd34c7397905ee828d8fe38"}'></script>
 </body>
 </html>
