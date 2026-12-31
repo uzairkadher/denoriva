@@ -1371,3 +1371,14 @@ html[data-theme="light"] main [class*=team] img,html[data-theme="light"] main [c
 .dn-search1 .dn-search-res{overflow-y:auto!important}
 main img{height:auto}
 .orb{display:none!important}
+/* bj PC logo/search/archive/media final */
+#dnHead{border-bottom:0!important;box-shadow:none!important}
+#dnHead .dn-logo{align-self:center!important}
+#dnHead .dn-logo img,#dnFoot .dn-foot-logo img{background:transparent!important;vertical-align:middle!important}
+#dnHead .dn-logo span{transform:none!important}
+main h1,main h2,main h3,.card h3{word-break:normal!important;overflow-wrap:break-word!important;hyphens:none!important}
+main img{max-width:100%}
+.card img,.thumb{object-fit:cover}
+main img[src*="logo"],main img[src*="crown"],.game-card img{object-fit:contain!important;background:transparent!important}
+.dn-search1{box-sizing:border-box!important}
+.dn-search-box{max-width:min(760px,calc(100vw - 24px))!important;box-sizing:border-box!important}
