@@ -634,7 +634,7 @@ if(qp!==null&&location.pathname!=='/'){openSearch();if(input){input.value=qp;run
    }
   }).catch(function(){});
  }
- function broken(){document.querySelectorAll('main img').forEach(function(i){if(!i.getAttribute('src')){i.remove();return;}i.addEventListener('error',function(){i.remove();},{once:true});if(i.complete&&i.naturalWidth===0&&i.src.indexOf('.svg')===-1)i.remove();});}
+ function broken(){document.querySelectorAll('main img').forEach(function(i){if(!i.getAttribute('src')){i.remove();return;}i.addEventListener('error',function(){i.remove();},{once:true});});}
  broken();document.addEventListener('DOMContentLoaded',broken);
 })();
 
@@ -646,3 +646,6 @@ if(qp!==null&&location.pathname!=='/'){openSearch();if(input){input.value=qp;run
  if(soc&&!soc.querySelector('a[href*="whatsapp.com/channel"]')){var a=document.createElement('a');a.href='https://whatsapp.com/channel/0029Vb9chYf7DAWsoUQe2n0S';a.innerHTML='<img src="/assets/logos/whatsapp.svg" alt="" loading="lazy" width="20" height="20"><span>WhatsApp</span>';soc.appendChild(a);}
 }
 fix();setInterval(fix,2000);})();
+
+/* bl archive filter */
+(function(){var inp=document.getElementById('dn-archive-search');if(!inp)return;inp.addEventListener('input',function(){var q=inp.value.trim().toLowerCase();document.querySelectorAll('.dn-fact').forEach(function(c){var t=(c.getAttribute('data-text')||c.textContent||'').toLowerCase();c.style.display=(!q||t.indexOf(q)>-1)?'':'none';});});})();

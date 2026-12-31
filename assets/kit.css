@@ -1391,3 +1391,13 @@ main .art{aspect-ratio:16/9!important;overflow:hidden!important;background:#050B
 main .art img{width:100%!important;height:100%!important;object-fit:contain!important;display:block!important;background:transparent!important}
 main p,main li,main label,main small,main output,main pre,main code,main td,main th{font-size:1rem!important}
 @media(min-width:960px){.hero h1{max-width:20ch!important}.hero p{max-width:62ch!important}}
+
+/* bl PC variant-zero hardening */
+.dn-search1{position:fixed!important;inset:0!important;z-index:9999!important;display:flex!important;align-items:flex-start!important;justify-content:center!important;padding:96px 12px 12px!important;box-sizing:border-box!important;background:rgba(3,6,20,.72)!important}
+.dn-search1[hidden]{display:none!important}
+.dn-search-box{width:min(760px,calc(100vw - 24px))!important;max-height:calc(100dvh - 120px)!important;overflow:auto!important;box-sizing:border-box!important}
+.dn-search-res{overflow:auto!important;max-height:calc(100dvh - 220px)!important}
+.dn-search-res a{display:block!important;padding:12px!important}
+#dnHead .dn-logo img,#dnFoot .dn-foot-logo img{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;max-width:42px!important;max-height:42px!important}
+.dn-archive-tools input{min-height:48px!important;width:min(480px,100%)!important;font-size:1rem!important}
+main img{background:transparent!important}
