@@ -1346,3 +1346,18 @@ main img{object-fit:cover}
 @media(max-width:959px){.dn-menu-head{display:block;font-weight:800;font-size:1.15rem;padding:2px 16px 8px}}
 @media(min-width:960px){#dnHead .dn-bar{flex-wrap:nowrap}#dnMenu{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#dnMenu a{font-size:clamp(.78rem,.92rem,1rem);padding:10px 7px}}
 .dn-search1{padding-top:76px}
+
+/* bh final: ONE logo/header/search/media, variant-zero */
+#dnHead{height:auto!important;min-height:0!important;max-height:none!important;background:#070B1A!important;color:#F8FAFC!important;border:0!important;border-bottom:1px solid rgba(120,170,255,.22)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-theme="light"] #dnHead{background:#F8FAFC!important;color:#0F172A!important;border-bottom-color:#E2E8F0!important}
+#dnHead .dn-bar{min-height:60px!important;padding:8px 16px!important;box-sizing:border-box!important}
+#dnHead .dn-logo,#dnFoot .dn-foot-logo{display:inline-flex!important;align-items:center!important;gap:9px!important;border:0!important;background:none!important;box-shadow:none!important;text-decoration:none!important;line-height:1!important}
+#dnHead .dn-logo span,#dnFoot .dn-foot-logo span{border:0!important;background:none!important;box-shadow:none!important;text-decoration:none!important;text-shadow:none!important}
+#dnHead .dn-logo img,#dnFoot .dn-foot-logo img{width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;min-height:42px!important;max-height:42px!important;object-fit:contain!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;opacity:1!important;visibility:visible!important}
+.dn-search1{z-index:10000!important;padding:76px 12px 12px!important}
+.dn-search1 .dn-search-box{width:min(760px,100%)!important;max-width:100%!important;max-height:calc(100dvh - 96px)!important;box-sizing:border-box!important}
+main img{max-width:100%!important}
+main .card img,main .video-card img,main article img{object-fit:cover!important}
+main [class*=team] img,main [class*=game] img,main .game-card img,main .shop img,main img[src*="logo-crown-mark"],main img[src*="/assets/tools/"]{object-fit:contain!important;background:transparent!important}
+html[data-theme="light"] main [class*=team] img,html[data-theme="light"] main [class*=game] img,html[data-theme="light"] main .game-card img{background:#FFFFFF!important}
+@media(max-width:959px){#dnHead .dn-bar{min-height:60px!important;padding:8px 12px!important;flex-wrap:nowrap!important}#dnHead .dn-logo{font-size:1.3rem!important}}

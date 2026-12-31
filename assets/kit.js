@@ -562,6 +562,7 @@ if(menu){
 }
 var overlay=null,input=null,results=null,cache=null;
 function buildSearch(){
+  document.querySelectorAll('.dn-search1').forEach(function(x){x.remove();});
   overlay=document.createElement('div');overlay.className='dn-search1';overlay.hidden=true;
   overlay.setAttribute('role','dialog');overlay.setAttribute('aria-label','Search Denoriva');
   overlay.innerHTML='<div class="dn-search-box"><div class="dn-search-row">'
@@ -578,7 +579,7 @@ function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&
 function runSearch(q){
   q=(q||'').trim().toLowerCase();
   var render=function(items){
-    var hits=items.filter(function(x){return !q||x.text.indexOf(q)>-1;}).slice(0,20);
+    var terms=q.split(/\s+/).filter(Boolean);var seen={};var hits=items.filter(function(x){if(seen[x.url])return false;seen[x.url]=1;return !terms.length||terms.every(function(t){return x.text.indexOf(t)>-1;});}).slice(0,20);
     results.innerHTML=hits.length?hits.map(function(x){
       return '<a href="'+esc(x.url)+'">'+esc(x.title)+'<small>'+esc(x.kind)+'</small></a>';
     }).join(''):'<p>No matches. Try another word.</p>';
@@ -607,3 +608,6 @@ document.addEventListener('click',function(e){
 var qp=new URLSearchParams(location.search).get('q');
 if(qp!==null&&location.pathname!=='/'){openSearch();if(input){input.value=qp;runSearch(qp);}}
 })();
+
+/* bh: no placeholder media ever */
+(function(){function f(){document.querySelectorAll('img[src*="logo-placeholder"]').forEach(function(i){i.remove();});}f();document.addEventListener('DOMContentLoaded',f);})();
