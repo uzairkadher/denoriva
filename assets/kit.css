@@ -188,7 +188,7 @@ button,a{touch-action:manipulation}
 /* --- 18. Logo placeholder (22 Dec 2026, Uzair): while article/video images load,
    or when missing/broken, show the denoriva logo centered contain on dark glass.
    No blank purple/orange gradients. Real image covers it once loaded. --- */
-:root{--dn-logo:url("/assets/logo-original-crown.webp")}
+:root{--dn-logo:url("/assets/logo-denoriva-crown-white.webp")}
 .img,.card .thumb,.hero-img,.thumb{background-color:rgba(7,12,32,.72);background-image:var(--dn-logo);background-repeat:no-repeat;background-position:center;background-size:contain}
 .img::before{content:none!important;background:none!important}
 .img svg{display:none}
@@ -1475,3 +1475,8 @@ main a.dn-wa-channel{display:inline-flex!important;align-items:center!important;
 /* BV original logo header */
 #dnHead .dn-logo img{width:56px!important;height:42px!important;min-width:56px!important;min-height:42px!important;max-width:56px!important;max-height:42px!important;object-fit:cover!important;border-radius:10px!important;background:#050814!important}
 #dnFoot .dn-foot-logo img{width:132px!important;height:132px!important;min-width:132px!important;max-width:132px!important;max-height:132px!important;object-fit:contain!important;border-radius:18px!important}
+
+/* BW white DENORIVA logo everywhere (Uzair 31 Dec) */
+#dnHead .dn-logo img{width:auto!important;height:38px!important;max-width:185px!important;min-width:0!important;min-height:0!important;max-height:38px!important;object-fit:contain!important;background:#050814!important;border-radius:9px!important;filter:none!important}
+#dnFoot .dn-foot-logo img{width:min(300px,82vw)!important;height:auto!important;max-width:300px!important;min-width:0!important;min-height:0!important;max-height:none!important;object-fit:contain!important;background:#050814!important;border-radius:12px!important;filter:none!important}
+@media(min-width:960px){#dnHead .dn-logo img{height:44px!important;max-height:44px!important;max-width:215px!important}}
