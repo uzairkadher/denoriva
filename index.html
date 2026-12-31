@@ -253,7 +253,7 @@ footer{background:color-mix(in srgb,var(--bg) 88%,transparent)}
  div[role="dialog"][aria-label="Cookie consent"]{bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}
 }
 </style>
-<link rel="preload" href="assets/logo-denoriva-white.webp" as="image" fetchpriority="high"><link rel="dns-prefetch" href="https://i.ytimg.com"><link rel="stylesheet" href="assets/kit.css?v=20261231by">
+<link rel="preload" href="assets/logo-denoriva-white.webp" as="image" fetchpriority="high"><link rel="dns-prefetch" href="https://i.ytimg.com"><link rel="stylesheet" href="assets/kit.css?v=20261231bz">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Denoriva?", "acceptedAnswer": {"@type": "Answer", "text": "Denoriva is a daily science publication for busy adults: one checked topic every morning, starting with a 30-second Short, then a matching long video and article with named sources."}}]}</script><meta name="google-adsense-account" content="ca-pub-6938946533858565">
 <link rel="manifest" href="/manifest.webmanifest"><style id="dn-hero-abc">/* A: hero darken/desaturate + solid glass text card, identity unchanged */
@@ -276,7 +276,7 @@ footer{background:color-mix(in srgb,var(--bg) 88%,transparent)}
 <h1>One science topic every morning. Start in 30 seconds.</h1>
 <p>One topic every day in three formats on the same topic each day: a fast short, a deeper long video, and a written article.</p>
 <div class="row"><a class="btn shine clk" id="todayArticleBtn" href="/articles/">Read today’s article</a><button type="button" class="btn ghost clk" data-go="videos">Watch the videos</button></div></div>
-<div class="fact" id="todayFact"><span class="badge s-animals">Today’s fact · Biology</span><b>The Womb May Not Be Completely Dark</b><a href="/articles/womb-may-not-be-completely-dark-red-light-simulation/">Read today's article</a> <small>A computer simulation suggests a small amount of red light could reach the womb when bright sunlight falls on a bare pregnant abdomen, up to 0.138 lux, about the level of a clear night between a quarter Moon and a full Moon. This does not show what a baby sees: the model used a virtual detector, not an eye.</small></div>
+<div class="fact" id="todayFact"><span class="badge s-animals">Today’s fact · Biology</span><b>The Womb May Not Be Completely Dark</b><small>A computer simulation suggests a small amount of red light could reach the womb when bright sunlight falls on a bare pregnant abdomen, up to 0.138 lux, about the level of a clear night between a quarter Moon and a full Moon. This does not show what a baby sees: the model used a virtual detector, not an eye.</small></div>
 <div class="row"><a class="btn ghost clk" href="#archive" data-go="archive">Browse past facts</a></div>
 <h2>Latest articles</h2><div class="grid g3" id="arts"></div>
 <div class="news subform" id="getDaily" data-form-location="home-after-articles"><h2 style="margin-top:0">Get the daily fact by email</h2><p style="color:var(--muted);margin:6px 0 0">One short email each morning. No spam. <a href="/digest/">See a sample digest</a>.</p><div class="dn-sample"><h3>Sample email</h3><p><strong>Subject:</strong> Today’s fact: Parts of White-Tailed Deer Glow Under UV Light</p><p>Parts of the tail and several scent glands of white-tailed deer glow under ultraviolet and violet light, brightest in fall under violet light. The study used 48 dead deer in a lab, so whether living deer see or use the glow is still unproven.</p><p><a href="/digest/">See the full sample, archive and unsubscribe information</a></p></div><div class="inl"><div class="fl"><input type="email" placeholder=" " aria-label="Email address" autocomplete="email" spellcheck="false"><label>Email address</label></div><button type="button" class="btn shine clk" data-sub-btn>Subscribe</button></div><div class="toast" data-sub-msg></div></div>
@@ -287,7 +287,7 @@ footer{background:color-mix(in srgb,var(--bg) 88%,transparent)}
 </section>
 
 <section class="view" id="article"><div class="art">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="#home" data-go="home">Home</a><span aria-hidden="true"> / </span><a href="/articles/" data-go="article">Articles</a><a href="/denoriva-30/">Denoriva 30</a><span aria-hidden="true"> / </span><span aria-current="page">On Venus, Your Birthday Comes Before Your Day Ends</span></nav>
+
 <div id="readProg" aria-hidden="true"><div id="readProgBar"></div></div>
 <div class="img s-space"><img class="dn-fallback" src="/assets/logo-denoriva-crown-white.webp" alt="Denoriva" style="width:100%;height:100%;object-fit:contain;padding:4%;display:block"></div>
 <p class="meta" id="artMeta" style="margin:16px 0 0"><span class="badge s-space">Space</span> &nbsp; By Denoriva &middot; 29 November 2026 · <span id="readTime">1 min read</span></p>
@@ -306,7 +306,7 @@ footer{background:color-mix(in srgb,var(--bg) 88%,transparent)}
 </section>
 
 <section class="view" id="archive"><div class="panel" style="margin-top:24px">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="#home" data-go="home">Home</a><span aria-hidden="true"> / </span><span aria-current="page">Fact archive</span></nav>
+
 <h2 style="font-size:clamp(2rem,7vw,3rem);margin-bottom:8px">Fact of the Day archive</h2>
 <p style="color:var(--muted);margin:0 0 14px">Every daily fact, newest first.</p>
 <input id="aq" type="search" placeholder="Search past facts" aria-label="Search past facts">
@@ -416,7 +416,7 @@ if(c.articles&&c.articles.length)ARTS=c.articles.map(a=>[mapTag(a.category),a.ti
 if(c.picks&&c.picks.length)PICKS=c.picks;
 if(c.lists&&c.lists.length)LISTS=c.lists;
 if(c.platforms&&c.platforms.length)SOC=c.platforms.map(p=>[p.name,p.url]);
-if(c.todayFact){TODAYFACT=c.todayFact;var _tb=document.getElementById('todayArticleBtn');if(_tb&&c.todayFact.slug)_tb.href='/articles/'+c.todayFact.slug+'/';const t=$('#todayFact');if(t)t.innerHTML=`<span class="badge s-${mapTag(c.todayFact.category||'space')}">Today\u2019s fact \u00b7 ${catName(c.todayFact.category||'space')}</span>${c.todayFact.series?`<span class="badge series">${escA(c.todayFact.series)}</span>`:''}<b>${c.todayFact.title}</b>${c.todayFact.slug?`<a href="/articles/${c.todayFact.slug}/">Read today's article</a> `:''}<small>${c.todayFact.text||''}</small>`;}
+if(c.todayFact){TODAYFACT=c.todayFact;var _tb=document.getElementById('todayArticleBtn');if(_tb&&c.todayFact.slug)_tb.href='/articles/'+c.todayFact.slug+'/';const t=$('#todayFact');if(t)t.innerHTML=`<span class="badge s-${mapTag(c.todayFact.category||'space')}">Today\u2019s fact \u00b7 ${catName(c.todayFact.category||'space')}</span>${c.todayFact.series?`<span class="badge series">${escA(c.todayFact.series)}</span>`:''}<b>${c.todayFact.title}</b><small>${c.todayFact.text||''}</small>`;}
 if(c.videos){if(c.videos.shorts&&c.videos.shorts.length)VID=c.videos.shorts.map(v=>[mapTag(v.category),v.title,v.link,v.image||'',v.series||'',v.publishedAt||v.scheduledAt||'',v.id||'']);if(c.videos.long&&c.videos.long.length){const sd={};LONG.forEach(v=>{const id=ytId(v[3]);if(id)sd[id]=v[2]});LONG=c.videos.long.map(v=>[mapTag(v.category),v.title,v.duration||sd[ytId(v.link)]||'',v.link,v.image||'',v.series||'',v.publishedAt||v.scheduledAt||'',v.id||'']);}const addV=v=>{const id=ytId(v.link);if(id&&typeof v.views==='number')VIEWS[id]=v.views};(c.videos.shorts||[]).forEach(addV);(c.videos.long||[]).forEach(addV);}
 if(c.homepage&&c.homepage.videoOrder)VIDEOORDER=c.homepage.videoOrder;
 renderAll();try{const _q=new URLSearchParams(location.search);if(_q.has('q')&&typeof search==='function')search(_q.get('q'),false);}catch(e){}
@@ -627,6 +627,6 @@ go(location.hash.slice(1)||'home');
 /* ?q= from the 404 page search form — open the search overlay so results are visible */
 </script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6a23f040efd34c7397905ee828d8fe38"}'></script>
-<script src="assets/kit.js?v=20261231by" defer></script>
+<script src="assets/kit.js?v=20261231bz" defer></script>
 <script src="/assets/share.js?v=20261229v" defer></script></body>
 </html>

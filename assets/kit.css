@@ -1488,3 +1488,25 @@ html[data-theme="light"] #dnHead .dn-logo img.dn-logo-day,html[data-theme="day"]
 html[data-theme="light"] #dnFoot .dn-foot-logo img.dn-logo-day,html[data-theme="day"] #dnFoot .dn-foot-logo img.dn-logo-day{display:block!important;background:transparent!important}
 html[data-theme="light"],html[data-theme="day"]{--dn-logo:url("/assets/logo-denoriva-crown-black.webp")}
 html[data-theme="light"] img.dn-fallback,html[data-theme="day"] img.dn-fallback{background-color:#F8FAFC!important}
+
+/* bz drawer Home clickable + transparent overlap + theme hero (Uzair video 31 Dec 12:03) */
+/* One stacking order: page < scrim(990) < header+drawer(1000) < search(10000).
+   Closed drawer/scrim/search never intercept taps. */
+#dnHead{position:sticky!important;top:0!important;z-index:1000!important}
+div.dn-scrim1{display:block!important;position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;z-index:990!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;background:rgba(2,6,18,.62)!important;transition:opacity .25s,visibility .25s!important}
+div.dn-scrim1.open{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+@media(max-width:959px){
+ #dnMenu{z-index:120!important;pointer-events:none!important}
+ #dnMenu.open{pointer-events:auto!important;visibility:visible!important;transform:none!important}
+ #dnMenu a{pointer-events:auto!important;position:relative!important;z-index:1!important;cursor:pointer!important;-webkit-tap-highlight-color:rgba(34,211,238,.25)}
+ #dnMenu .dn-menu-close{pointer-events:auto!important;position:relative!important;z-index:2!important}
+}
+.dn-search1[hidden]{display:none!important;pointer-events:none!important}
+/* Theme hero: day/light = light hero dark text, night/dark = dark hero white text.
+   Older layers forced dark hero in both themes. */
+html:root[data-theme="light"] body main .hero,html:root[data-theme="day"] body main .hero,html:root[data-theme="light"] body main .dn-hero,html:root[data-theme="day"] body main .dn-hero{background:rgba(255,255,255,.92)!important;color:#0F172A!important;border:1px solid rgba(15,23,42,.14)!important;box-shadow:0 18px 50px rgba(15,23,42,.12)!important}
+html:root[data-theme="light"] body main .hero h1,html:root[data-theme="light"] body main .hero h2,html:root[data-theme="light"] body main .hero p,html:root[data-theme="light"] body main .hero .lead,html:root[data-theme="day"] body main .hero h1,html:root[data-theme="day"] body main .hero h2,html:root[data-theme="day"] body main .hero p,html:root[data-theme="light"] body main .dn-hero h1,html:root[data-theme="light"] body main .dn-hero p{color:#0F172A!important;-webkit-text-fill-color:#0F172A!important;text-shadow:none!important}
+html[data-theme="dark"] body .hero,html:not([data-theme]) body .hero{background:#0B1226!important;color:#F8FAFC!important}
+html[data-theme="dark"] body .hero h1,html[data-theme="dark"] body .hero h2,html[data-theme="dark"] body .hero p{color:#F8FAFC!important;-webkit-text-fill-color:#F8FAFC!important}
+/* bz breadcrumb Home pill duplicate removed everywhere (Uzair 31 Dec) */
+nav.crumb,nav.crumbs{display:none!important}

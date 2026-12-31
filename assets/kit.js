@@ -533,7 +533,9 @@ var scrim=document.createElement('div');scrim.className='dn-scrim1';scrim.setAtt
 if(document.body)document.body.appendChild(scrim);
 function setMenu(open){
   if(!menu)return;
+  menu.style.display='';
   menu.classList.toggle('open',open);
+  if(window.innerWidth<960){if(open)menu.removeAttribute('aria-hidden');else menu.setAttribute('aria-hidden','true');}else menu.removeAttribute('aria-hidden');
   scrim.classList.toggle('open',open);
   document.documentElement.classList.toggle('dn-menu-open',open);
   if(burger){burger.setAttribute('aria-expanded',open?'true':'false');burger.setAttribute('aria-label',open?'Close menu':'Open menu');}
@@ -551,6 +553,10 @@ if(menu){
     var items=j.items.filter(function(x){return x&&x.label&&/^\//.test(x.url||'');})
       .sort(function(a,b){return (a.order||99)-(b.order||99);});
     if(!items.length)return;
+    var cur=[].slice.call(menu.querySelectorAll('a')).map(function(a){return a.textContent.trim()+'|'+a.getAttribute('href');}).join(';');
+    var nxt=items.map(function(x){return x.label+'|'+x.url;}).join(';');
+    if(cur===nxt){ensureClose();return;}
+    if(menu.classList.contains('open'))return;
     menu.innerHTML='';
     items.forEach(function(x){
       var a=document.createElement('a');a.href=x.url;a.textContent=x.label;
@@ -691,8 +697,6 @@ fix();setInterval(fix,2000);})();
 
 /* R53 */
 (function(){function r53(){try{
-var b=document.querySelector('#dnHead .dn-burger,#dnHead [aria-label*="menu" i],#dnHead button:last-child');
-if(b&&!b.__r53){b.__r53=1;b.addEventListener('click',function(){var m=document.getElementById('dnMenu');if(m&&innerWidth<960){m.classList.add('open');m.style.display='flex';}},true);}
 document.querySelectorAll('main h3').forEach(function(h){var t=h.textContent.trim();if(t.length>70&&!h.__r53){h.__r53=1;var cut=t.slice(0,70),i=cut.lastIndexOf(' ');if(i>30)cut=cut.slice(0,i);var p=document.createElement('p');p.textContent=t.slice(cut.length).trim();h.textContent=cut;h.after(p);}});
 if(location.pathname==='/'){var seen={};document.querySelectorAll('main .card,main article').forEach(function(c){var a=c.querySelector('a[href*="/articles/"],a[href*="/videos/"]');if(!a)return;var k=a.getAttribute('href');if(seen[k])c.style.display='none';else{seen[k]=1;if(c.style.display==='none')c.style.display='';}});}
 }catch(e){}}r53();addEventListener('load',r53);setInterval(r53,2000);})();
@@ -711,3 +715,7 @@ document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]').forE
 run();document.addEventListener('DOMContentLoaded',run);
 try{new MutationObserver(run).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});}catch(e){}
 setInterval(run,3000);})();
+
+/* bz breadcrumb Home pill duplicate removed (Uzair 31 Dec): menu is the one navigation.
+   Visible breadcrumb navs deleted at source; guard stops any returning. Schema kept. */
+(function(){function f(){document.querySelectorAll('nav.crumb,nav.crumbs').forEach(function(n){n.remove();});}f();document.addEventListener('DOMContentLoaded',f);setInterval(f,2500);})();
