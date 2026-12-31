@@ -48,7 +48,7 @@ export async function onRequest(context) {
     // Preserve origin headers (CSP/HSTS/etc. from _headers); override
     // only cache-control so the injected fact refreshes within 300s.
     const headers = new Headers(response.headers);
-    headers.set('cache-control', 'public, max-age=60, s-maxage=300');
+    headers.set('cache-control', 'public, max-age=0, must-revalidate');
     if (!fact) {
       const plain = new Response(response.body, { status: 200, headers });
       context.waitUntil(cache.put(request, plain.clone()).catch(() => {}));
