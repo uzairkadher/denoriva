@@ -27,7 +27,7 @@ export async function onRequest(context) {
   }
   const cache = caches.default;
   try {
-    const cacheKey = new Request(url.origin + '/?dnv=20261231bs', request);
+    const cacheKey = new Request(url.origin + '/?dnv=20261231ca', request);
     const hit = await cache.match(cacheKey);
     if (hit) return hit;
   } catch (e) { /* cache unavailable: fall through to origin */ }
@@ -49,10 +49,9 @@ export async function onRequest(context) {
     // Preserve origin headers (CSP/HSTS/etc. from _headers); override
     // only cache-control so the injected fact refreshes within 300s.
     const headers = new Headers(response.headers);
-    headers.set('cache-control', 'public, max-age=0, must-revalidate');
+    headers.set('cache-control', 'no-cache, must-revalidate');
     if (!fact) {
       const plain = new Response(response.body, { status: 200, headers });
-      context.waitUntil(cache.put(cacheKey, plain.clone()).catch(() => {}));
       return plain;
     }
     const tag = FACT_TAG_MAP[fact.category || 'space'] || (fact.category || 'space');
@@ -70,7 +69,6 @@ export async function onRequest(context) {
       .on('meta[name="twitter:description"]', setDesc)
       .transform(response);
     const final = new Response(transformed.body, { status: 200, headers });
-    context.waitUntil(cache.put(cacheKey, final.clone()).catch(() => {}));
     return final;
   } catch (e) {
     return fallback;

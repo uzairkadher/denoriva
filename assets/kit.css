@@ -1510,3 +1510,16 @@ html[data-theme="dark"] body .hero,html:not([data-theme]) body .hero{background:
 html[data-theme="dark"] body .hero h1,html[data-theme="dark"] body .hero h2,html[data-theme="dark"] body .hero p{color:#F8FAFC!important;-webkit-text-fill-color:#F8FAFC!important}
 /* bz breadcrumb Home pill duplicate removed everywhere (Uzair 31 Dec) */
 nav.crumb,nav.crumbs{display:none!important}
+
+/* ca old-logo purge (Uzair 31 Dec 13:08): locked day black / night white DENORIVA everywhere, no breadcrumb, no dot, footer no cutoff */
+.dn-body-logo{display:block;max-width:min(340px,86vw);margin:0 0 14px;line-height:0}
+.dn-body-logo img{width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;background:transparent!important}
+.dn-body-logo img.dn-logo-day{display:none!important}
+html[data-theme="light"] .dn-body-logo img.dn-logo-night,html[data-theme="day"] .dn-body-logo img.dn-logo-night{display:none!important}
+html[data-theme="light"] .dn-body-logo img.dn-logo-day,html[data-theme="day"] .dn-body-logo img.dn-logo-day{display:block!important}
+html[data-theme="light"] #dnHead .dn-logo img.dn-logo-night,html[data-theme="day"] #dnHead .dn-logo img.dn-logo-night{background:transparent!important}
+nav.crumb,nav.crumbs,.crumb,.crumbs{display:none!important}
+.orb,[class*="orb-"],img[src*="logo-original"],img[src*="logo-crown-mark"],img[src*="logo-icon"],img[src*="logo-main"],img[src*="logo-dark"]{display:none!important}
+#dnHead .dn-burger{display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important}
+#dnHead .dn-burger span{display:block!important;width:20px!important;height:2.5px!important;min-width:20px!important;background:currentColor!important;border-radius:2px!important;opacity:1!important;flex:none!important}
+@media(max-width:700px){.dn-foot .dn-foot-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}.dn-foot .dn-foot-grid a{min-width:0!important;min-height:44px!important;height:auto!important;padding:8px 4px!important;font-size:.85rem!important;white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;overflow:visible!important;text-align:center!important}}
