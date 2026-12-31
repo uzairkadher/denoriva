@@ -1457,3 +1457,12 @@ main .prose>img[src*="logo-crown-mark"],main>img[src*="logo-crown-mark"]{width:6
 @media(max-width:959px){main h1{font-size:clamp(1.85rem,7.5vw,2.6rem)!important;line-height:1.12!important}}
 body main .card .art{aspect-ratio:auto!important;height:auto!important;max-height:none!important}
 body main .card .art img{width:100%!important;height:auto!important;aspect-ratio:auto!important;max-height:none!important;object-fit:contain!important}
+
+/* bs logo still-there root fix: no hero crown, one 42px header/footer crown */
+.dn-page-hero img[src*="logo-crown"],main .hero img[src*="logo-crown"],main .dn-hero img[src*="logo-crown"]{display:none!important}
+#dnHead .dn-logo img,.dn-foot-logo img{width:42px!important;height:42px!important;object-fit:contain!important;background:transparent!important;border:0!important;box-shadow:none!important}
+
+/* bt contact: one WhatsApp button, no duplicate sentence, compact text */
+main .dn-wa-row{margin:10px 0 18px!important}
+main a.dn-wa-channel{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:48px!important;padding:12px 22px!important;border-radius:999px!important;background:linear-gradient(90deg,#22D3EE,#38BDF8)!important;color:#031018!important;font-size:1rem!important;font-weight:700!important;line-height:1.3!important;text-decoration:none!important;max-width:100%!important;box-sizing:border-box!important}
+@media(max-width:959px){main h1{font-size:clamp(1.7rem,6.5vw,2.15rem)!important;line-height:1.15!important}main .prose p,main .prose li{font-size:1rem!important;line-height:1.55!important;margin:0 0 14px!important}main .crumb{font-size:.9rem!important;margin-bottom:14px!important}main .card h2{font-size:1.35rem!important;line-height:1.25!important}}
