@@ -1536,3 +1536,9 @@ nav.crumb,nav.crumbs,.crumb,.crumbs{display:none!important}
  html.dn-menu-open,html.dn-menu-open body{overflow:hidden!important;overscroll-behavior:none!important}
 }
 @media(max-width:959px){body.dn-menu-open{overflow:hidden!important;overscroll-behavior:none!important}}
+
+/* cd footer platform names + WhatsApp first paint (Uzair 31 Dec): no mid-word break, WhatsApp static+eager, never late-appended */
+#dnFoot .dn-foot-social{grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))!important}
+#dnFoot .dn-foot-social a,#dnFoot .dn-foot-social span{word-break:keep-all!important;overflow-wrap:normal!important;hyphens:none!important;white-space:nowrap!important}
+#dnFoot .dn-foot-social span{flex:none!important}
+@media(max-width:700px){.dn-foot .dn-foot-grid{grid-template-columns:repeat(auto-fit,minmax(min(118px,100%),1fr))!important}.dn-foot .dn-foot-grid a{word-break:keep-all!important;overflow-wrap:normal!important;hyphens:none!important}}

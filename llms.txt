@@ -57,7 +57,6 @@
 - [Daily digest](https://denoriva.tech/digest/): Sample email and archive.
 - [Articles](https://denoriva.tech/articles/): Every Denoriva daily science article, latest first, checked against named sources.
 - [Feedback](https://denoriva.tech/feedback/): Report a mistake, suggest a topic, or flag a broken page.
-- [Shop](https://denoriva.tech/shop/): Denoriva crown designs on Threadless and Gumroad.
 - [Videos](https://denoriva.tech/videos/): Daily science Shorts and long-form videos.
 - [DENORIVA 30](https://denoriva.tech/denoriva-30/): 30 researched science questions, coming soon in sequence.
 - [Team](https://denoriva.tech/about/team/): The 12 Denoriva team roles and responsibilities.
