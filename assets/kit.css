@@ -1444,3 +1444,16 @@ main img[src*="logo-crown"],main img[src*="crown"]{object-fit:contain!important;
 .card h3,.card h2,article h3 a{font-weight:700!important;color:inherit!important}
 .card h3 span,.card h2 span{font-weight:700!important;color:inherit!important;opacity:1!important}
 main textarea,main input,main select,main button,main label,main output,main pre,main code{font-size:1rem!important}
+
+/* br logos/hero/games/shop: no giant crown, no empty hero, no crop, no huge title */
+main .dn-page-hero{min-height:0!important;height:auto!important;padding:24px 20px!important}
+main .dn-page-hero h1{font-size:clamp(1.85rem,7vw,2.6rem)!important;line-height:1.12!important;margin:0 0 10px!important;overflow-wrap:normal!important}
+main .dn-page-hero p{font-size:1rem!important;line-height:1.55!important;margin:0 auto 14px!important;max-width:58ch!important}
+main .dn-page-hero p:last-child{margin-bottom:0!important}
+main .art{aspect-ratio:auto!important;height:auto!important;overflow:hidden!important;background:#050B24!important}
+main .art img{width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;display:block!important;background:transparent!important}
+main img[src*="logo-crown-mark"]{object-fit:contain!important;background:transparent!important}
+main .prose>img[src*="logo-crown-mark"],main>img[src*="logo-crown-mark"]{width:64px!important;height:64px!important;max-width:64px!important;max-height:64px!important}
+@media(max-width:959px){main h1{font-size:clamp(1.85rem,7.5vw,2.6rem)!important;line-height:1.12!important}}
+body main .card .art{aspect-ratio:auto!important;height:auto!important;max-height:none!important}
+body main .card .art img{width:100%!important;height:auto!important;aspect-ratio:auto!important;max-height:none!important;object-fit:contain!important}

@@ -120,7 +120,7 @@ function canvas(host,draw){if(!host)return;if(getComputedStyle(host).position===
 (function(){try{document.querySelectorAll('details').forEach(function(d){d.style.margin='8px 0';});}catch(e){}})();
 
 /* Broken/missing images are hidden (24 Dec 2026 audit: no placeholder/default images) */
-document.addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='IMG')return;if(t.src.indexOf('logo-dark.png')>-1)return;if(t.closest('.logo')||t.classList.contains('plogo'))return;t.classList.add('dn-fallback');t.removeAttribute('srcset');t.style.display='none';},true);
+document.addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='IMG')return;if(t.src.indexOf('logo-crown-mark.svg')>-1)return;if(t.closest('.logo')||t.classList.contains('plogo'))return;t.classList.add('dn-fallback');t.removeAttribute('srcset');t.style.display='none';},true);
 
 /* Approved design 7 (29 Dec 2026): show-more caps (links stay in DOM),
    human dates, drawer follow links, video play cards. */
@@ -696,3 +696,6 @@ if(b&&!b.__r53){b.__r53=1;b.addEventListener('click',function(){var m=document.g
 document.querySelectorAll('main h3').forEach(function(h){var t=h.textContent.trim();if(t.length>70&&!h.__r53){h.__r53=1;var cut=t.slice(0,70),i=cut.lastIndexOf(' ');if(i>30)cut=cut.slice(0,i);var p=document.createElement('p');p.textContent=t.slice(cut.length).trim();h.textContent=cut;h.after(p);}});
 if(location.pathname==='/'){var seen={};document.querySelectorAll('main .card,main article').forEach(function(c){var a=c.querySelector('a[href*="/articles/"],a[href*="/videos/"]');if(!a)return;var k=a.getAttribute('href');if(seen[k])c.style.display='none';else{seen[k]=1;if(c.style.display==='none')c.style.display='';}});}
 }catch(e){}}r53();addEventListener('load',r53);setInterval(r53,2000);})();
+
+/* br old orb/crown logos -> one crown mark */
+(function(){function run(){document.querySelectorAll('img[src*="logo-crown.webp"],img[src*="logo-placeholder"],img[src*="logo-dark.png"],img[src*="logo-icon.png"],img[src*="logo-main.png"]').forEach(function(i){i.src='/assets/logo-crown-mark.svg';});}run();document.addEventListener('DOMContentLoaded',run);setTimeout(run,600);setInterval(run,2500);})();
