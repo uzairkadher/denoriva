@@ -1,6 +1,6 @@
 # Denoriva
 
-> Denoriva is made by Uzair Ahmad. One science topic every morning. Start in 30 seconds — a short video, a long-form video, and a written article — checked against a named reliable source before it is published. Questions or corrections: contact@denoriva.tech.
+> Denoriva is a daily science publication. One science topic every morning. Start in 30 seconds — a short video, a long-form video, and a written article — checked against a named reliable source before it is published. Questions or corrections: contact@denoriva.tech.
 
 ## Main pages
 
