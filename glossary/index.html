@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
-<head>
+<head><script>try{var t=localStorage.getItem('dn-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var z=parseFloat(localStorage.getItem('denoriva-text-size'));if(z>=90&&z<=140)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -47,16 +47,13 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.05);backdro
 .bar{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
 .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.4rem;font-family:'Bricolage Grotesque',Inter,sans-serif;text-decoration:none}
 .logo img{height:38px;width:auto;display:block}
-nav.mainnav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
 .burger{display:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--edge);background:var(--card);place-items:center;flex:none;cursor:pointer;padding:0}
 .burger span{display:block;width:18px;height:2px;background:var(--text);border-radius:2px;margin:2.5px auto;transition:transform .2s,opacity .2s}
 .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
 .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 @media(prefers-reduced-motion:no-preference){@keyframes mnavIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}}
-@media(max-width:959px){nav.mainnav{display:none}.burger{display:grid}nav.mainnav.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--card);border-bottom:1px solid var(--edge);box-shadow:var(--shadow);padding:8px 16px 12px;gap:2px;z-index:30;animation:mnavIn .2s ease}nav.mainnav.open a{padding:12px 8px;font-size:1rem}}
-nav.mainnav a{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:500;font-size:.95rem}
-nav.mainnav a:hover,nav.mainnav a[aria-current="page"]{background:rgba(34,211,238,.14)}
+@media(max-width:959px){.burger{display:grid}}
 .ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--edge);background:var(--card);display:grid;place-items:center;flex:none}
 .ib:hover{border-color:var(--edge-h);box-shadow:var(--glow)}
 .ib svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
@@ -99,9 +96,9 @@ input[type="search"],input[type="text"]{width:100%;max-width:520px;padding:12px 
 button.btn{background:var(--a);color:var(--on-a);border:0;border-radius:999px;padding:10px 20px;font-weight:600}
 button.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--edge)}
 .empty{color:var(--muted)}
-@media(max-width:640px){nav.mainnav a{padding:8px 8px;font-size:.88rem}.logo{font-size:1.2rem}}
+@media(max-width:640px){.logo{font-size:1.2rem}}
 @media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)!important}.grid>*{min-width:0}}</style>
-<link rel="stylesheet" href="/assets/kit.css?v=20261231bf">
+<link rel="stylesheet" href="/assets/kit.css?v=20261231bg">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://denoriva.tech/"},{"@type":"ListItem","position":2,"name":"Science Glossary","item":"https://denoriva.tech/glossary/"}]}]}</script>
 <meta name="google-adsense-account" content="ca-pub-6938946533858565">
@@ -135,9 +132,8 @@ document.addEventListener('DOMContentLoaded',dnLogos);
 function dnSearchGlossary(q){q=q.toLowerCase().trim();var n=0;document.querySelectorAll('.dn-term').forEach(function(el){var show=!q||el.dataset.term.indexOf(q)!==-1||el.textContent.toLowerCase().indexOf(q)!==-1;el.style.display=show?'':'none';if(show)n++;});document.getElementById('dn-count').textContent=n+' term'+(n===1?'':'s');}
 </script>
 <script>
-(function(){var b=document.querySelector('.burger'),n=document.getElementById('mainnav');if(!b||!n)return;function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');}b.addEventListener('click',function(e){e.stopPropagation();set(!n.classList.contains('open'));});n.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});document.addEventListener('click',function(e){if(!n.contains(e.target)&&e.target!==b)set(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
 </script>
-<script src="/assets/kit.js?v=20261231bf" defer></script>
+<script src="/assets/kit.js?v=20261231bg" defer></script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6a23f040efd34c7397905ee828d8fe38"}'></script>
 </body>
 </html>
