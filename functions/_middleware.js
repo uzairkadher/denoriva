@@ -27,7 +27,7 @@ export async function onRequest(context) {
   }
   const cache = caches.default;
   try {
-    const cacheKey = new Request(url.origin + '/?dnv=20261231ca', request);
+    const cacheKey = new Request(url.origin + '/?dnv=20261231cb', request);
     const hit = await cache.match(cacheKey);
     if (hit) return hit;
   } catch (e) { /* cache unavailable: fall through to origin */ }

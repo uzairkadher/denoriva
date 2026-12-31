@@ -1523,3 +1523,9 @@ nav.crumb,nav.crumbs,.crumb,.crumbs{display:none!important}
 #dnHead .dn-burger{display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important}
 #dnHead .dn-burger span{display:block!important;width:20px!important;height:2.5px!important;min-width:20px!important;background:currentColor!important;border-radius:2px!important;opacity:1!important;flex:none!important}
 @media(max-width:700px){.dn-foot .dn-foot-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}.dn-foot .dn-foot-grid a{min-width:0!important;min-height:44px!important;height:auto!important;padding:8px 4px!important;font-size:.85rem!important;white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;overflow:visible!important;text-align:center!important}}
+
+/* cb Menu heading label (Uzair 31 Dec 13:16): opposite colour, extra bold, clearly not a button */
+@media(max-width:959px){
+ #dnMenu .dn-menu-head{display:block!important;font-weight:900!important;font-size:1.35rem!important;letter-spacing:.14em!important;text-transform:uppercase!important;padding:4px 16px 12px!important;color:#22D3EE!important;cursor:default!important;pointer-events:none!important;user-select:none!important;background:none!important;border:0!important;box-shadow:none!important;text-decoration:none!important}
+ html[data-theme="light"] #dnMenu .dn-menu-head,html[data-theme="day"] #dnMenu .dn-menu-head{color:#7C3AED!important}
+}
