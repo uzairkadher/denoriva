@@ -153,7 +153,7 @@ function dnArticleUrl(a){return (a.longArticle&&a.seo&&a.seo.slug)?'/articles/'+
 function dnDate(x){return ((x&&x.date)||(x&&x.publishedAt)||(x&&x.scheduledAt)||'').toString().slice(0,10);}
 function dnCard(a,isVideo,rel){
   var img=dnImg(a);
-  var cls=isVideo&&(a.link||'').indexOf('/shorts/')!==-1?'thumb short':'thumb';var media=img?'<img class="'+cls+'" src="'+img+'" alt="'+String(a.title||'').replace(/"/g,'&quot;')+'" loading="lazy">':' ';
+  var cls=isVideo&&(a.link||'').indexOf('/shorts/')!==-1?'thumb short':'thumb';var media=img?'<img class="'+cls+'" src="'+img+'" alt="'+String(a.title||'').replace(/"/g,'&quot;')+'" loading="lazy" width="1200" height="675">':' ';
   var dur=a.duration?' &middot; '+a.duration:' ';
   var read=a.read?' &middot; '+a.read+' read':' ';
   var dt=dnDate(a)?' &middot; '+dnDate(a):' ';

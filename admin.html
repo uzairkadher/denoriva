@@ -176,7 +176,7 @@ function render(){
       </div>
       <label>Image URL</label>
       <input class="f-image" value="${esc(a.image||'')}" placeholder="https://… (auto-filled from YouTube link)">
-      ${a.image?`<img class="thumb" src="${esc(a.image)}" alt="">`:''}
+      ${a.image?`<img class="thumb" src="${esc(a.image)}" alt="" width="1200" height="675">`:''}
       <label>Or upload a thumbnail (under 1MB)</label>
       <input type="file" accept="image/*" class="f-upload">
       <div style="margin-top:10px"><button class="danger del-article">Delete article</button></div>
@@ -198,7 +198,7 @@ function render(){
       </div>
       <label>Thumbnail URL</label>
       <input class="f-image" value="${esc(v.image||'')}" placeholder="Auto-filled from the YouTube link">
-      ${v.image?`<img class="thumb" src="${esc(v.image)}" alt="">`:''}
+      ${v.image?`<img class="thumb" src="${esc(v.image)}" alt="" width="1200" height="675">`:''}
       <label>Or upload a thumbnail (under 1MB)</label>
       <input type="file" accept="image/*" class="f-upload">
       <div style="margin-top:10px"><button class="danger del-video">Delete video</button></div>

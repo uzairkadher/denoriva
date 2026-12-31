@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded',dnLogos);
 </div></section>
 <section><h2>Videos</h2><div class="grid" id="dn-videos">
 <!-- static snapshot (generated from /api/content; live fetch re-renders) -->
-<article class="card reveal"><img class="thumb" src="/api/img/imgmx33t727kd8q" alt="You Are 24. The Computer Just Said 1202 — and the Moon Landing Hangs on You" loading="lazy"><div class="body"><span class="chip tech">Tech</span><h3><a href="https://youtu.be/ibceGJ1mXoc">You Are 24. The Computer Just Said 1202 — and the Moon Landing Hangs on You</a></h3><p class="meta">Video &middot; 9:45</p></div></article>
+<article class="card reveal"><img class="thumb" src="/api/img/imgmx33t727kd8q" alt="You Are 24. The Computer Just Said 1202 — and the Moon Landing Hangs on You" loading="lazy" width="1200" height="675"><div class="body"><span class="chip tech">Tech</span><h3><a href="https://youtu.be/ibceGJ1mXoc">You Are 24. The Computer Just Said 1202 — and the Moon Landing Hangs on You</a></h3><p class="meta">Video &middot; 9:45</p></div></article>
 </div></section>
 <ul class="dn-oneline"><li><a href="/category/astronomy/">Astronomy</a></li><li><a href="/category/biology/">Biology</a></li><li><a href="/category/physics/">Physics</a></li><li><a href="/category/technology/">Technology</a></li><li><a href="/category/earth-science/">Earth Science</a></li><li><a href="/category/history/">History</a></li></ul>
 
@@ -158,7 +158,7 @@ function dnArticleUrl(a){return (a.longArticle&&a.seo&&a.seo.slug)?'/articles/'+
 function dnDate(x){return ((x&&x.date)||(x&&x.publishedAt)||(x&&x.scheduledAt)||'').toString().slice(0,10);}
 function dnCard(a,isVideo,rel){
   var img=dnImg(a);
-  var cls=isVideo&&(a.link||'').indexOf('/shorts/')!==-1?'thumb short':'thumb';var media=img?'<img class="'+cls+'" src="'+img+'" alt="'+String(a.title||'').replace(/"/g,'&quot;')+'" loading="lazy">':' ';if(isVideo&&a.link)media='<a href="'+a.link+'" target="_blank" rel="noopener" aria-label="Watch video">'+media+'</a>';
+  var cls=isVideo&&(a.link||'').indexOf('/shorts/')!==-1?'thumb short':'thumb';var media=img?'<img class="'+cls+'" src="'+img+'" alt="'+String(a.title||'').replace(/"/g,'&quot;')+'" loading="lazy" width="1200" height="675">':' ';if(isVideo&&a.link)media='<a href="'+a.link+'" target="_blank" rel="noopener" aria-label="Watch video">'+media+'</a>';
   var dur=a.duration?' &middot; '+a.duration:' ';
   var read=a.read?' &middot; '+a.read+' read':' ';
   var dt=dnDate(a)?' &middot; '+dnDate(a):' ';

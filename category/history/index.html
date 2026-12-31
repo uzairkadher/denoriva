@@ -124,11 +124,11 @@ document.addEventListener('DOMContentLoaded',dnLogos);
 <p class="meta" id="dn-counts">2 articles · 21 videos</p>
 <section><h2>Articles</h2><div class="grid" id="dn-articles">
 <!-- static snapshot (generated from /api/content; live fetch re-renders) -->
-<article class="card reveal"><img class="thumb" src="/api/img/imgmx5lzayfiq5e" alt="What If: You Were There? The Titanic, Minute by Minute" loading="lazy"><div class="body"><span class="chip earth">Earth</span><span class="chip series">What If: You Were There?</span><h3><a href="https://www.youtube.com/watch?v=z8sxnShDm4A">What If: You Were There? The Titanic, Minute by Minute</a></h3><p>What if you were there on the night of 14 April 1912? The Titanic struck an iceberg at 23:40 and sank at 02:20 — two hours and forty minutes later. This is the sinking, minute by minute: the lookout's bell, six seconds of ice, the lifeboats that were never enough, the band that played until the end, and the rescue by the Carpathia.</p><p class="meta">Article &middot; By Denoriva &middot; 1 min read</p></div></article>
+<article class="card reveal"><img class="thumb" src="/api/img/imgmx5lzayfiq5e" alt="What If: You Were There? The Titanic, Minute by Minute" loading="lazy" width="1200" height="675"><div class="body"><span class="chip earth">Earth</span><span class="chip series">What If: You Were There?</span><h3><a href="https://www.youtube.com/watch?v=z8sxnShDm4A">What If: You Were There? The Titanic, Minute by Minute</a></h3><p>What if you were there on the night of 14 April 1912? The Titanic struck an iceberg at 23:40 and sank at 02:20 — two hours and forty minutes later. This is the sinking, minute by minute: the lookout's bell, six seconds of ice, the lifeboats that were never enough, the band that played until the end, and the rescue by the Carpathia.</p><p class="meta">Article &middot; By Denoriva &middot; 1 min read</p></div></article>
 </div></section>
 <section><h2>Videos</h2><div class="grid" id="dn-videos">
 <!-- static snapshot (generated from /api/content; live fetch re-renders) -->
-<article class="card reveal"><img class="thumb" src="/api/img/imgmx3x6y4nrkr2" alt="What If: You Were There? The Titanic, Minute by Minute" loading="lazy"><div class="body"><span class="chip earth">Earth</span><span class="chip series">What If: You Were There?</span><h3><a href="https://www.youtube.com/watch?v=z8sxnShDm4A">What If: You Were There? The Titanic, Minute by Minute</a></h3><p class="meta">Video &middot; 5:37 &middot; 2026-11-30</p></div></article>
+<article class="card reveal"><img class="thumb" src="/api/img/imgmx3x6y4nrkr2" alt="What If: You Were There? The Titanic, Minute by Minute" loading="lazy" width="1200" height="675"><div class="body"><span class="chip earth">Earth</span><span class="chip series">What If: You Were There?</span><h3><a href="https://www.youtube.com/watch?v=z8sxnShDm4A">What If: You Were There? The Titanic, Minute by Minute</a></h3><p class="meta">Video &middot; 5:37 &middot; 2026-11-30</p></div></article>
 </div></section>
 <ul class="dn-oneline"><li><a href="/category/astronomy/">Astronomy</a></li><li><a href="/category/biology/">Biology</a></li><li><a href="/category/physics/">Physics</a></li><li><a href="/category/technology/">Technology</a></li><li><a href="/category/earth-science/">Earth Science</a></li><li><a href="/category/history/">History</a></li></ul>
 
@@ -158,7 +158,7 @@ function dnArticleUrl(a){return (a.longArticle&&a.seo&&a.seo.slug)?'/articles/'+
 function dnDate(x){return ((x&&x.date)||(x&&x.publishedAt)||(x&&x.scheduledAt)||'').toString().slice(0,10);}
 function dnCard(a,isVideo,rel){
   var img=dnImg(a);
-  var cls=isVideo&&(a.link||'').indexOf('/shorts/')!==-1?'thumb short':'thumb';var media=img?'<img class="'+cls+'" src="'+img+'" alt="'+String(a.title||'').replace(/"/g,'&quot;')+'" loading="lazy">':' ';if(isVideo&&a.link)media='<a href="'+a.link+'" target="_blank" rel="noopener" aria-label="Watch video">'+media+'</a>';
+  var cls=isVideo&&(a.link||'').indexOf('/shorts/')!==-1?'thumb short':'thumb';var media=img?'<img class="'+cls+'" src="'+img+'" alt="'+String(a.title||'').replace(/"/g,'&quot;')+'" loading="lazy" width="1200" height="675">':' ';if(isVideo&&a.link)media='<a href="'+a.link+'" target="_blank" rel="noopener" aria-label="Watch video">'+media+'</a>';
   var dur=a.duration?' &middot; '+a.duration:' ';
   var read=a.read?' &middot; '+a.read+' read':' ';
   var dt=dnDate(a)?' &middot; '+dnDate(a):' ';
