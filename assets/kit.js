@@ -596,8 +596,10 @@ function runSearch(q){
     cache=[];
     (d.articles||[]).forEach(function(a){var sl=a&&((a.seo&&a.seo.slug)||a.slug);if(a&&a.title&&sl)cache.push({title:a.title,url:'/articles/'+sl+'/',kind:'Article',text:(a.title+' '+(a.category||'')+' '+(a.excerpt||a.summary||'')).toLowerCase()});});
     (d.factsArchive||[]).forEach(function(f){if(f&&f.title)cache.push({title:f.title,url:f.slug?'/articles/'+f.slug+'/':'/archive/',kind:'Fact',text:(f.title+' '+(f.category||'')+' '+(f.text||'')).toLowerCase()});});if(d.todayFact&&d.todayFact.title)cache.push({title:d.todayFact.title,url:d.todayFact.slug?'/articles/'+d.todayFact.slug+'/':'/',kind:'Fact',text:(d.todayFact.title+' '+(d.todayFact.category||'')+' '+(d.todayFact.text||'')).toLowerCase()});
-    (d.videos||d.shorts||[]).forEach(function(v){if(v&&v.title&&(v.url||v.id))cache.push({title:v.title,url:v.url||('https://www.youtube.com/watch?v='+v.id),kind:'Video',text:v.title.toLowerCase()});});
-    render(cache);
+    var vids=Array.isArray(d.videos)?d.videos:[].concat((d.videos&&d.videos.shorts)||[],(d.videos&&d.videos.long)||[],d.shorts||[]);
+    vids.forEach(function(v){var u=v&&(v.url||v.link||(v.id?'https://www.youtube.com/watch?v='+v.id:''));if(v&&v.title&&u)cache.push({title:v.title,url:u,kind:'Video',text:(v.title+' '+(v.category||'')).toLowerCase()});});
+    [['Articles','/articles/','Page'],['Videos','/videos/','Page'],['Games','/games/','Page'],['Gridombo','/games/gridombo/','Game'],['VOTRA.io','/games/votra/','Game'],['Tic Tac Toe','/games/tic-tac-toe/','Game'],['Tools','/tools/','Page'],['Archive','/archive/','Page'],['Denoriva 30','/denoriva-30/','Page'],['About Denoriva','/about/','Page'],['Contact','/contact/','Page'],['Sources','/sources/','Page'],['Text Size','/text-size/','Page']].forEach(function(p){cache.push({title:p[0],url:p[1],kind:p[2],text:p[0].toLowerCase()});});
+    fetch('/api/site-manager').then(function(r){return r.json();}).then(function(s){var ss=(s&&s.searchSettings)||{};if(ss.placeholder&&input)input.placeholder=ss.placeholder;(ss.pinned||[]).forEach(function(p){if(p&&p.label&&p.url)cache.unshift({title:p.label,url:p.url,kind:'Pinned',text:p.label.toLowerCase()});});render(cache);}).catch(function(){render(cache);});
   }).catch(function(){results.innerHTML='<p>Search is unavailable right now.</p>';});
 }
 function openSearch(){
