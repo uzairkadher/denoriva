@@ -1434,3 +1434,13 @@ main h1,main h2,main h3{word-break:normal!important;overflow-wrap:break-word}
 #dnMenu a[aria-current="page"]{background:linear-gradient(90deg,rgba(34,211,238,.28),rgba(139,92,246,.28))!important}
 .dn-chip{text-transform:none}
 main section:empty{display:none}
+
+/* R53 */
+@media(min-width:960px){#dnHead,.dn-head{height:69px!important;min-height:69px!important;max-height:69px!important}#dnHead .dn-bar,.dn-bar{height:69px!important;min-height:69px!important;align-items:center!important}}
+html[data-theme="light"] #dnMenu,html[data-theme="light"] .dn-menu{background:#F8FAFC!important;color:#0B1226!important}
+html[data-theme="light"] #dnMenu a,html[data-theme="light"] .dn-menu a{color:#0B1226!important}
+html[data-theme="dark"] #dnMenu,html[data-theme="dark"] .dn-menu{background:#070B1A!important;color:#F8FAFC!important}
+main img[src*="logo-crown"],main img[src*="crown"]{object-fit:contain!important;aspect-ratio:auto!important;height:auto!important;max-height:180px!important;width:auto!important;max-width:min(320px,80%)!important}
+.card h3,.card h2,article h3 a{font-weight:700!important;color:inherit!important}
+.card h3 span,.card h2 span{font-weight:700!important;color:inherit!important;opacity:1!important}
+main textarea,main input,main select,main button,main label,main output,main pre,main code{font-size:1rem!important}
