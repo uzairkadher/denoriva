@@ -1361,3 +1361,13 @@ main .card img,main .video-card img,main article img{object-fit:cover!important}
 main [class*=team] img,main [class*=game] img,main .game-card img,main .shop img,main img[src*="logo-crown-mark"],main img[src*="/assets/tools/"]{object-fit:contain!important;background:transparent!important}
 html[data-theme="light"] main [class*=team] img,html[data-theme="light"] main [class*=game] img,html[data-theme="light"] main .game-card img{background:#FFFFFF!important}
 @media(max-width:959px){#dnHead .dn-bar{min-height:60px!important;padding:8px 12px!important;flex-wrap:nowrap!important}#dnHead .dn-logo{font-size:1.3rem!important}}
+
+/* bi final: ONE component, Huge wrap, search/filter/footer stable */
+@media(min-width:960px){#dnHead .dn-bar{flex-wrap:wrap!important}#dnMenu{flex-wrap:wrap!important;overflow:visible!important;justify-content:center}#dnMenu a{white-space:normal!important;text-align:center}}
+#dnFoot .dn-foot-social a,#dnFoot .dn-foot-grid a{word-break:keep-all!important;overflow-wrap:normal!important;hyphens:none!important;min-width:0!important;white-space:normal!important;text-align:center}
+#dnFoot .dn-foot-social{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;gap:10px!important}
+.dn-search1{left:0!important;right:0!important;width:100%!important;box-sizing:border-box!important;overflow:hidden!important}
+.dn-search1 .dn-search-box{margin:0 auto!important;overflow-y:auto!important}
+.dn-search1 .dn-search-res{overflow-y:auto!important}
+main img{height:auto}
+.orb{display:none!important}
