@@ -749,3 +749,10 @@ run();document.addEventListener('DOMContentLoaded',run);window.addEventListener(
 if(f.tagline&&q('.dn-foot-tag'))q('.dn-foot-tag').textContent=f.tagline;
 var heads=document.querySelectorAll('.dn-foot-head');if(heads[0]&&f.exploreHeading)heads[0].textContent=f.exploreHeading;if(heads[1]&&f.platformsHeading)heads[1].textContent=f.platformsHeading;
 if(f.copyright&&q('.dn-copy'))q('.dn-copy').textContent=f.copyright;}).catch(function(){});})();
+
+/* Admin controls: announcement, visibility, search placeholder (text only, design locked) */
+(function(){try{fetch('/api/site-manager').then(function(r){return r.json()}).then(function(j){
+var a=j.announcements||{}; if(a.visible&&a.text&&!document.getElementById('dnAnnounce')){var d=document.createElement('div');d.id='dnAnnounce';d.className='dn-card';d.style.cssText='margin:12px auto;max-width:1100px;padding:12px 16px;text-align:center;font-weight:700';if(a.url){var l=document.createElement('a');l.href=a.url;l.textContent=a.text;d.appendChild(l);}else d.textContent=a.text;var m=document.querySelector('main');if(m)m.insertBefore(d,m.firstChild);}
+var hidden=(j.visibilityOrder&&j.visibilityOrder.hiddenSections)||[];hidden.forEach(function(id){var el=document.getElementById(id)||document.querySelector('[data-section="'+id+'"]');if(el)el.style.display='none';});
+var ph=j.searchSettings&&j.searchSettings.placeholder;if(ph)document.querySelectorAll('input[type="search"],.dn-search-input').forEach(function(i){i.placeholder=ph;});
+}).catch(function(){});}catch(e){}})();
