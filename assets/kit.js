@@ -142,12 +142,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  if(location.pathname.indexOf('/videos')===0){var cards=[].slice.call(document.querySelectorAll('main .card:not(.dn-faq)'));var shown=parseInt(document.body.dataset.dnVid||(innerWidth<=380?'6':'8'),10);cards.forEach(function(c,i){c.classList.toggle('dn-hidden',i>=shown)});if(cards.length>shown&&!document.querySelector('.dn-vid-more')){var btn=document.createElement('button');btn.className='btn dn-showmore dn-vid-more';btn.textContent='Show more';cards[shown-1].parentNode.insertBefore(btn,cards[shown]);btn.onclick=function(){document.body.dataset.dnVid=String(shown+8);btn.remove();run2();};}}
 }catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run2);else run2();[700,1800].forEach(function(t){setTimeout(run2,t)});})();
-try{if(!document.querySelector('link[rel="icon"]')){var l=document.createElement('link');l.rel='icon';l.href='/assets/logo-denoriva-crown-white.webp';document.head.appendChild(l)}document.querySelectorAll('button,a').forEach(function(e){if(!e.getAttribute('aria-label')&&!e.textContent.trim())e.setAttribute('aria-label','Open')})}catch(e){}
+try{if(!document.querySelector('link[rel="icon"]')){var l=document.createElement('link');l.rel='icon';l.href=(document.documentElement.dataset.theme==='light'||document.documentElement.dataset.theme==='day')?'/assets/logo-denoriva-crown-black.webp':'/assets/logo-denoriva-crown-white.webp';document.head.appendChild(l)}document.querySelectorAll('button,a').forEach(function(e){if(!e.getAttribute('aria-label')&&!e.textContent.trim())e.setAttribute('aria-label','Open')})}catch(e){}
 
 /* Round6 runtime normalization */
 (function(){try{
-document.querySelectorAll('link[rel~="icon"]').forEach(function(l){l.href='/assets/logo-denoriva-crown-white.webp';l.type='image/webp';});
-if(!document.querySelector('link[rel~="icon"]')){var f=document.createElement('link');f.rel='icon';f.type='image/webp';f.href='/assets/logo-denoriva-crown-white.webp';document.head.appendChild(f);}
+document.querySelectorAll('link[rel~="icon"]').forEach(function(l){l.href=(document.documentElement.dataset.theme==='light'||document.documentElement.dataset.theme==='day')?'/assets/logo-denoriva-crown-black.webp':'/assets/logo-denoriva-crown-white.webp';l.type='image/webp';});
+if(!document.querySelector('link[rel~="icon"]')){var f=document.createElement('link');f.rel='icon';f.type='image/webp';f.href=(document.documentElement.dataset.theme==='light'||document.documentElement.dataset.theme==='day')?'/assets/logo-denoriva-crown-black.webp':'/assets/logo-denoriva-crown-white.webp';document.head.appendChild(f);}
 document.querySelectorAll('a,button').forEach(function(el){if(!el.textContent.trim()&&!el.getAttribute('aria-label'))el.setAttribute('aria-label',el.title||el.id||'Button');});
 function drawerCurrent(){document.querySelectorAll('#dnMenu a,#dnMenu a,#dnMenu a,#dnMenu button').forEach(function(a){var h=a.getAttribute('href');if(h&&h===location.pathname)a.setAttribute('aria-current','page');});document.querySelectorAll('a,button').forEach(function(el){if(!el.textContent.trim()&&!el.getAttribute('aria-label'))el.setAttribute('aria-label',el.title||'Button');});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){drawerCurrent();});else{drawerCurrent();}
@@ -506,7 +506,7 @@ document.querySelectorAll('a[href*="wa.me"],a[href*="api.whatsapp.com/send"]').f
 
 /* Video2 bb: single logo/H1/headings/controls, no duplicate intro */
 (function(){function f(){try{
- document.querySelectorAll('header .logo,header .dn-logo').forEach(function(l){var s=l.querySelectorAll('span');s.forEach(function(x,i){if(i>0)x.remove()});var im=l.querySelectorAll('img');im.forEach(function(x,i){if(i>0)x.remove()});});
+ document.querySelectorAll('header .logo,header .dn-logo').forEach(function(l){var s=l.querySelectorAll('span');s.forEach(function(x,i){if(i>0)x.remove()});var im=l.querySelectorAll('img:not(.dn-logo-day):not(.dn-logo-night)');im.forEach(function(x,i){if(i>0)x.remove()});});
  var seen={};document.querySelectorAll('main h1,main h2').forEach(function(h){var k=h.tagName+':'+h.textContent.trim().toLowerCase();if(seen[k])h.style.display='none';else seen[k]=1;});
  ['dn-art-search','dn-art-cat','dn-art-count','dn-art-more'].forEach(function(id){document.querySelectorAll('#'+id).forEach(function(e,i){if(i>0)e.remove()});});
  if(location.pathname.indexOf('/archive')===0){var ps=document.querySelectorAll('main>p');ps.forEach(function(p,i){if(i>0&&/today|archive|fact/i.test(p.textContent))p.style.display='none';});}
@@ -699,5 +699,15 @@ if(location.pathname==='/'){var seen={};document.querySelectorAll('main .card,ma
 
 /* br old orb/crown logos -> one crown mark */
 (function(){function run(){document.querySelectorAll('img[src*="logo-crown.webp"],img[src*="logo-placeholder"],img[src*="logo-dark.png"],img[src*="logo-icon.png"],img[src*="logo-main.png"]').forEach(function(i){i.src='/assets/logo-denoriva-crown-white.webp';});}run();document.addEventListener('DOMContentLoaded',run);setTimeout(run,600);setInterval(run,2500);})();
-/* LOGO LOCK (Uzair 31 Dec 2026): white crown DENORIVA is the ONLY Denoriva logo visible anywhere. Never add another Denoriva logo. */
-(function(){var FULL='/assets/logo-denoriva-white.webp',CROWN='/assets/logo-denoriva-crown-white.webp',OLD=/logo-(crown|original|placeholder|dark|light|icon|main|footer|horizontal|secondary|transparent)/;function run(){document.querySelectorAll('#dnHead .dn-logo img,#dnFoot .dn-foot-logo img').forEach(function(i){if(i.getAttribute('src')!==FULL)i.src=FULL;});document.querySelectorAll('img').forEach(function(i){var s=i.getAttribute('src')||'';if(OLD.test(s))i.src=CROWN;});document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]').forEach(function(l){l.href=CROWN;});}run();document.addEventListener('DOMContentLoaded',run);setInterval(run,3000);})();
+/* LOGO LOCK (Uzair 31 Dec 2026): crown DENORIVA only - BLACK day/light, WHITE night/dark. Never another Denoriva logo. */
+(function(){var OLD=/logo-(crown|original|placeholder|dark|light|icon|main|footer|horizontal|secondary|transparent)/;
+function day(){var t=document.documentElement.dataset.theme;return t==='light'||t==='day';}
+function run(){var FULL=day()?'/assets/logo-denoriva-black.webp':'/assets/logo-denoriva-white.webp',CROWN=day()?'/assets/logo-denoriva-crown-black.webp':'/assets/logo-denoriva-crown-white.webp';
+document.querySelectorAll('img').forEach(function(i){if(i.classList.contains('dn-logo-day')||i.classList.contains('dn-logo-night'))return;var src=i.getAttribute('src')||'';
+if(src.indexOf('logo-denoriva-white.webp')>-1||src.indexOf('logo-denoriva-black.webp')>-1){if(src!==FULL)i.src=FULL;}
+else if(src.indexOf('logo-denoriva-crown-white.webp')>-1||src.indexOf('logo-denoriva-crown-black.webp')>-1){if(src!==CROWN)i.src=CROWN;}
+else if(OLD.test(src))i.src=CROWN;});
+document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]').forEach(function(l){if(l.getAttribute('href')!==CROWN)l.href=CROWN;});}
+run();document.addEventListener('DOMContentLoaded',run);
+try{new MutationObserver(run).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});}catch(e){}
+setInterval(run,3000);})();

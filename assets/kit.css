@@ -1480,3 +1480,11 @@ main a.dn-wa-channel{display:inline-flex!important;align-items:center!important;
 #dnHead .dn-logo img{width:auto!important;height:38px!important;max-width:185px!important;min-width:0!important;min-height:0!important;max-height:38px!important;object-fit:contain!important;background:#050814!important;border-radius:9px!important;filter:none!important}
 #dnFoot .dn-foot-logo img{width:min(300px,82vw)!important;height:auto!important;max-width:300px!important;min-width:0!important;min-height:0!important;max-height:none!important;object-fit:contain!important;background:#050814!important;border-radius:12px!important;filter:none!important}
 @media(min-width:960px){#dnHead .dn-logo img{height:44px!important;max-height:44px!important;max-width:215px!important}}
+
+/* BY day/night logo (Uzair 31 Dec): black crown DENORIVA day/light, white night/dark */
+#dnHead .dn-logo img.dn-logo-day,#dnFoot .dn-foot-logo img.dn-logo-day{display:none!important}
+html[data-theme="light"] #dnHead .dn-logo img.dn-logo-night,html[data-theme="day"] #dnHead .dn-logo img.dn-logo-night,html[data-theme="light"] #dnFoot .dn-foot-logo img.dn-logo-night,html[data-theme="day"] #dnFoot .dn-foot-logo img.dn-logo-night{display:none!important}
+html[data-theme="light"] #dnHead .dn-logo img.dn-logo-day,html[data-theme="day"] #dnHead .dn-logo img.dn-logo-day{display:block!important;background:transparent!important}
+html[data-theme="light"] #dnFoot .dn-foot-logo img.dn-logo-day,html[data-theme="day"] #dnFoot .dn-foot-logo img.dn-logo-day{display:block!important;background:transparent!important}
+html[data-theme="light"],html[data-theme="day"]{--dn-logo:url("/assets/logo-denoriva-crown-black.webp")}
+html[data-theme="light"] img.dn-fallback,html[data-theme="day"] img.dn-fallback{background-color:#F8FAFC!important}
