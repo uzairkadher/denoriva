@@ -579,7 +579,7 @@ function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&
 function runSearch(q){
   q=(q||'').trim().toLowerCase();
   var render=function(items){
-    var terms=q.split(/\s+/).filter(Boolean);var seen={};var hits=items.filter(function(x){if(seen[x.url])return false;seen[x.url]=1;return !terms.length||terms.every(function(t){return x.text.indexOf(t)>-1;});}).slice(0,20);
+    var terms=q.split(/\s+/).filter(Boolean);var seen={};var hits=items.filter(function(x){if(seen[x.url])return false;seen[x.url]=1;return !terms.length||terms.every(function(t){return x.text.indexOf(t)>-1;});});if(!hits.length&&terms.length>1){seen={};hits=items.filter(function(x){if(seen[x.url])return false;seen[x.url]=1;return terms.some(function(t){return x.text.indexOf(t)>-1;});});}hits=hits.slice(0,20);
     results.innerHTML=hits.length?hits.map(function(x){
       return '<a href="'+esc(x.url)+'">'+esc(x.title)+'<small>'+esc(x.kind)+'</small></a>';
     }).join(''):'<p>No matches. Try another word.</p>';
@@ -588,8 +588,8 @@ function runSearch(q){
   results.innerHTML='<p>Loading…</p>';
   fetch('/api/content').then(function(r){return r.json();}).then(function(d){
     cache=[];
-    (d.articles||[]).forEach(function(a){if(a&&a.title&&a.slug)cache.push({title:a.title,url:'/articles/'+a.slug+'/',kind:'Article',text:(a.title+' '+(a.excerpt||a.summary||'')).toLowerCase()});});
-    (d.factsArchive||[]).forEach(function(f){if(f&&f.title)cache.push({title:f.title,url:f.slug?'/articles/'+f.slug+'/':'/archive/',kind:'Fact',text:(f.title+' '+(f.text||'')).toLowerCase()});});if(d.todayFact&&d.todayFact.title)cache.push({title:d.todayFact.title,url:d.todayFact.slug?'/articles/'+d.todayFact.slug+'/':'/',kind:'Fact',text:(d.todayFact.title+' '+(d.todayFact.text||'')).toLowerCase()});
+    (d.articles||[]).forEach(function(a){if(a&&a.title&&a.slug)cache.push({title:a.title,url:'/articles/'+a.slug+'/',kind:'Article',text:(a.title+' '+(a.category||'')+' '+(a.excerpt||a.summary||'')).toLowerCase()});});
+    (d.factsArchive||[]).forEach(function(f){if(f&&f.title)cache.push({title:f.title,url:f.slug?'/articles/'+f.slug+'/':'/archive/',kind:'Fact',text:(f.title+' '+(f.category||'')+' '+(f.text||'')).toLowerCase()});});if(d.todayFact&&d.todayFact.title)cache.push({title:d.todayFact.title,url:d.todayFact.slug?'/articles/'+d.todayFact.slug+'/':'/',kind:'Fact',text:(d.todayFact.title+' '+(d.todayFact.category||'')+' '+(d.todayFact.text||'')).toLowerCase()});
     (d.videos||d.shorts||[]).forEach(function(v){if(v&&v.title&&(v.url||v.id))cache.push({title:v.title,url:v.url||('https://www.youtube.com/watch?v='+v.id),kind:'Video',text:v.title.toLowerCase()});});
     render(cache);
   }).catch(function(){results.innerHTML='<p>Search is unavailable right now.</p>';});
@@ -624,7 +624,7 @@ if(qp!==null&&location.pathname!=='/'){openSearch();if(input){input.value=qp;run
     grid.innerHTML=facts.map(function(f){
      var url=f.slug?'/articles/'+f.slug+'/':'/archive/';
      var cat=String(f.category||'Science');cat=cat.charAt(0).toUpperCase()+cat.slice(1);
-     return '<article class="card dn-fact" data-text="'+esc((human(f.date)+' '+f.title+' '+f.text).toLowerCase())+'"><div class="body"><p class="meta"><strong>'+esc(human(f.date))+'</strong> &middot; '+esc(cat)+'</p><h3>'+esc(f.title)+'</h3><p>'+esc(f.text)+'</p><p><a href="'+esc(url)+'">Read / watch &rarr;</a></p></div></article>';
+     return '<article class="card dn-fact" data-text="'+esc((human(f.date)+' '+cat+' '+f.title+' '+f.text).toLowerCase())+'"><div class="body"><p class="meta"><strong>'+esc(human(f.date))+'</strong> &middot; '+esc(cat)+'</p><h3>'+esc(f.title)+'</h3><p>'+esc(f.text)+'</p><p><a href="'+esc(url)+'">Read / watch &rarr;</a></p></div></article>';
     }).join('');
    }
    var today=document.querySelector('#dn-today');
@@ -678,3 +678,6 @@ fix();setInterval(fix,2000);})();
  }
  run();document.addEventListener('DOMContentLoaded',run);setTimeout(run,800);setInterval(run,2500);
 })();
+
+/* bo old crown gone, theme sync, media */
+(function(){function run(){document.querySelectorAll('img[src*="logo-crown.webp"],img[src*="logo-placeholder"]').forEach(function(i){i.src='/assets/logo-crown-mark.svg';});try{var t=localStorage.getItem('dn-theme');if((t==='light'||t==='dark')&&document.documentElement.dataset.theme!==t)document.documentElement.dataset.theme=t;}catch(e){}}run();document.addEventListener('DOMContentLoaded',run);})();

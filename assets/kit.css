@@ -1420,3 +1420,10 @@ main img{max-width:100%!important;background:transparent!important}
 .card img,.video-card img,.thumb{object-fit:cover!important}
 main img[src*="logo"],main img[src*="crown"],.game-card img,[class*=team] img{object-fit:contain!important;background:transparent!important}
 main section,main .card{opacity:1!important;visibility:visible!important}
+
+/* bo search archive media final */
+.dn-search-res a{display:flex!important;justify-content:space-between;gap:12px;padding:12px 14px;min-height:48px;align-items:center;text-decoration:none}
+#dn-archive-search{width:100%;min-height:52px;font-size:1rem;padding:12px 16px;border-radius:14px;box-sizing:border-box}
+main img{height:auto}
+.card .art img,.art img{height:100%!important;object-fit:contain!important}
+main>img,main article>img{max-height:520px;object-fit:contain}
