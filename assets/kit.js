@@ -649,3 +649,19 @@ fix();setInterval(fix,2000);})();
 
 /* bl archive filter */
 (function(){var inp=document.getElementById('dn-archive-search');if(!inp)return;inp.addEventListener('input',function(){var q=inp.value.trim().toLowerCase();document.querySelectorAll('.dn-fact').forEach(function(c){var t=(c.getAttribute('data-text')||c.textContent||'').toLowerCase();c.style.display=(!q||t.indexOf(q)>-1)?'':'none';});});})();
+
+/* bm: theme persistence, crown eager, delegated filters, dedupe, empty sections */
+(function(){
+ function theme(){try{var t=localStorage.getItem('dn-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}}
+ theme();document.addEventListener('DOMContentLoaded',theme);window.addEventListener('storage',theme);
+ function crown(){document.querySelectorAll('#dnHead .dn-logo img,#dnFoot .dn-foot-logo img').forEach(function(i){i.width=42;i.height=42;i.loading='eager';try{i.fetchPriority='high';}catch(e){}});}
+ crown();document.addEventListener('DOMContentLoaded',crown);
+ document.addEventListener('input',function(e){
+  if(e.target.id==='dn-archive-search'){var q=e.target.value.trim().toLowerCase();document.querySelectorAll('.dn-fact').forEach(function(c){var t=(c.getAttribute('data-text')||c.textContent||'').toLowerCase();c.style.display=(!q||q.split(/\s+/).every(function(w){return t.indexOf(w)>-1;}))?'':'none';});}
+ });
+ function dedupe(){if(location.pathname!=='/')return;var seen={};document.querySelectorAll('main .card,main .tile').forEach(function(c){var a=c.querySelector('a[href*="/articles/"],a[href*="/videos/"]');if(!a)return;var k=a.getAttribute('href');if(seen[k])c.style.display='none';else seen[k]=1;});}
+ function empty(){document.querySelectorAll('main section').forEach(function(s){var links=s.querySelectorAll('a[href]').length;if(links>0){s.style.opacity='1';s.style.visibility='visible';}});}
+ function iso(){if(location.pathname.indexOf('/archive')!==0)return;var mo=['January','February','March','April','May','June','July','August','September','October','November','December'];document.querySelectorAll('main .meta,main time').forEach(function(el){el.textContent=el.textContent.replace(/(\d{4})-(\d{2})-(\d{2})/g,function(m,y,mm,d){return (+d)+' '+mo[+mm-1]+' '+y;});});}
+ function run(){dedupe();empty();iso();}
+ run();document.addEventListener('DOMContentLoaded',run);setTimeout(run,1200);
+})();

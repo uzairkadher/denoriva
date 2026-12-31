@@ -1401,3 +1401,10 @@ main p,main li,main label,main small,main output,main pre,main code,main td,main
 #dnHead .dn-logo img,#dnFoot .dn-foot-logo img{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;max-width:42px!important;max-height:42px!important}
 .dn-archive-tools input{min-height:48px!important;width:min(480px,100%)!important;font-size:1rem!important}
 main img{background:transparent!important}
+
+/* bm PC cache/crown/theme/filter final */
+#dnHead,#dnHead .dn-bar,#dnHead .dn-logo,#dnHead .dn-logo span{border:0!important;box-shadow:none!important;text-decoration:none!important}
+#dnHead .dn-logo img,#dnFoot .dn-foot-logo img{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;max-width:42px!important;max-height:42px!important;object-fit:contain!important;background:transparent!important;opacity:1!important;visibility:visible!important}
+main section,main .card{opacity:1!important;visibility:visible!important}
+.card img,.thumb{aspect-ratio:16/9;background:#050B24}
+html[data-theme="light"] .card img{background:#EEF2F7}
