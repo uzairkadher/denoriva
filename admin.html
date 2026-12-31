@@ -106,6 +106,13 @@ input,button,select,textarea{min-height:44px!important} @media(prefers-color-sch
 <h3>Digest + search</h3><label>Digest send time (UTC HH:MM)</label><input id="smDigestTime"><label>Search placeholder</label><input id="smSearchPh"><label>Search pinned links (Label | Path, one per line)</label><textarea id="smSearchPins"></textarea>
 <h3>FAQ + About + contact</h3><label>FAQ (Question | Answer, one per line)</label><textarea id="smFaq" style="min-height:120px"></textarea><label>About intro</label><textarea id="smAbout"></textarea><label>Contact intro</label><textarea id="smContactIntro"></textarea>
 <h3>Images + backup + broken links</h3><label>Image format</label><select id="smImgFormat"><option>webp</option><option>jpeg</option></select><label>Image quality 1-100</label><input id="smImgQuality" type="number" min="1" max="100"><label><input type="checkbox" id="smImgLazy" style="width:auto"> Lazy-load below-fold images</label><div class="row" style="margin-top:8px"><button id="smBroken" class="ghost" type="button">Check broken links</button></div>
+<h3>Daily Discovery P0 — master, claims, gate, recovery</h3><p class="small">Existing-card workflow only. Each format has separate status. A failed gate blocks published status. Blank metric = no data, never zero.</p>
+<label>Discovery master (ID | Date | Topic | Main claim | Short status | Long status | Article status | Evidence | Research type | Limitations | How we know | Original source, one per line)</label><textarea id="smDiscovery" style="min-height:120px"></textarea>
+<label>Claim register (Discovery ID | Claim | Source | Exact passage/page/table | Direct yes/no | Conflicting evidence | Confidence | Population/model | Status pending/verified/conflicting/rejected | Reviewer | Review date)</label><textarea id="smClaims" style="min-height:120px"></textarea>
+<label>Scientific publishing gate (Discovery ID | Check | pass/fail | Reviewer | Reason if fail)</label><textarea id="smGate" style="min-height:100px"></textarea>
+<label>Post-publication verification (Discovery ID | URL | HTTP | Title/date | Canonical | Image | Video | Sitemap | Noindex | Homepage/archive | Mobile | Cache | Status)</label><textarea id="smPostPublish" style="min-height:100px"></textarea>
+<label>Content-to-return metrics (Date | Discovery ID | New | Returning | Day1 | Day7 | Day30 | Source | Article to video | Video to article | Email visits)</label><textarea id="smReturn" style="min-height:100px"></textarea>
+<label>Missed-publication recovery (Discovery ID | Format | Expected | Actual | Status missed/failed/retrying/recovered/manual | Retry | Duplicate check | Timezone | Recovery note)</label><textarea id="smMissed" style="min-height:100px"></textarea>
 <div class="row" style="margin-top:10px"><button id="smPreview" class="ghost">Preview all</button><button id="smPublish">Publish all</button><button id="smBackup" class="ghost">Download backup</button><button id="smUndo" class="ghost">Undo last section</button></div><div id="smOut" class="small" style="white-space:pre-wrap;margin-top:10px"></div></div>
 <div class="card">
     <h2>Site sections</h2>
@@ -465,6 +472,12 @@ scheduleQueue:{items:lines('smSchedule').map(function(l){var a=l.split('|').map(
 searchSettings:{placeholder:$('smSearchPh').value.trim(),pinned:lines('smSearchPins').map(function(l){var a=l.split('|').map(function(x){return x.trim()});return{label:a[0]||'',url:a[1]||''}})},
 faqAboutContact:{faq:lines('smFaq').map(function(l){var a=l.split('|').map(function(x){return x.trim()});return{question:a[0]||'',answer:a[1]||''}}),aboutIntro:$('smAbout').value.trim(),contactIntro:$('smContactIntro').value.trim()},
 imageSettings:{format:$('smImgFormat').value,quality:Number($('smImgQuality').value)||80,lazyBelowFold:$('smImgLazy').checked},
+discoveryWorkflow:{records:lines('smDiscovery').map(function(l){var a=l.split('|').map(function(x){return x.trim()});return{id:a[0]||'',date:a[1]||'',topic:a[2]||'',claim:a[3]||'',shortStatus:a[4]||'draft',longStatus:a[5]||'draft',articleStatus:a[6]||'draft',evidence:a[7]||'',researchType:a[8]||'',limitations:a[9]||'',howWeKnow:a[10]||'',source:a[11]||''}}),
+claims:lines('smClaims').map(function(l){var a=l.split('|').map(function(x){return x.trim()});return{discoveryId:a[0]||'',claim:a[1]||'',source:a[2]||'',passage:a[3]||'',direct:(a[4]||'').toLowerCase()==='yes',conflicting:a[5]||'',confidence:a[6]||'',population:a[7]||'',status:a[8]||'pending',reviewer:a[9]||'',reviewDate:a[10]||''}}),
+gate:lines('smGate').map(function(l){var a=l.split('|').map(function(x){return x.trim()});return{discoveryId:a[0]||'',check:a[1]||'',result:(a[2]||'').toLowerCase(),reviewer:a[3]||'',reason:a[4]||''}}),
+postPublish:lines('smPostPublish').map(function(l){var a=l.split('|').map(function(x){return x.trim()});return{discoveryId:a[0]||'',url:a[1]||'',http:a[2]||'',titleDate:a[3]||'',canonical:a[4]||'',image:a[5]||'',video:a[6]||'',sitemap:a[7]||'',noindex:a[8]||'',homepageArchive:a[9]||'',mobile:a[10]||'',cache:a[11]||'',status:a[12]||''}}),
+returnMetrics:lines('smReturn').map(function(l){var a=l.split('|').map(function(x){return x.trim()});return{date:a[0]||'',discoveryId:a[1]||'',newVisitors:a[2]||'',returningVisitors:a[3]||'',day1:a[4]||'',day7:a[5]||'',day30:a[6]||'',source:a[7]||'',articleToVideo:a[8]||'',videoToArticle:a[9]||'',emailVisits:a[10]||''}}),
+missedRecovery:lines('smMissed').map(function(l){var a=l.split('|').map(function(x){return x.trim()});return{discoveryId:a[0]||'',format:a[1]||'',expected:a[2]||'',actual:a[3]||'',status:a[4]||'missed',retry:a[5]||'',duplicateCheck:a[6]||'',timezone:a[7]||'',recovery:a[8]||''}})},
 menuFooterExtra:{footer:{tagline:$('smTagline').value.trim(),exploreHeading:$('smExploreHead').value.trim(),platformsHeading:$('smPlatHead').value.trim(),contactEmail:$('smContact').value.trim(),copyright:$('smCopy').value.trim()}}};}
 function preview(){var d=data();$('smEmailPreview').innerHTML='<strong>Subject:</strong> '+d.digest.subject.replace(/</g,'&lt;')+'<br><br>'+d.digest.intro.replace(/</g,'&lt;');
 $('smOut').textContent='PREVIEW (not live)\nHomepage: '+d.homepageBlocks.heroTitle+' | featured '+d.homepageBlocks.featuredArticles.length+'\nFooter: '+d.menuFooterExtra.footer.tagline+'\nPlatforms visible: '+d.platformsManager.footerCount+'/'+d.platformsManager.platforms.length+'\nMenu: use Menu Manager card above (one menu everywhere).';}
@@ -480,10 +493,17 @@ $('smHidden').value=(vo.hiddenSections||[]).join('\n');$('smSchedule').value=(sq
 $('smDigestTime').value=dg.sendTimeUtc||'04:00';$('smSearchPh').value=ss.placeholder||'';$('smSearchPins').value=(ss.pinned||[]).map(function(x){return[x.label,x.url].join(' | ')}).join('\n');
 $('smFaq').value=(fac.faq||[]).map(function(x){return[x.question,x.answer].join(' | ')}).join('\n');$('smAbout').value=fac.aboutIntro||'';$('smContactIntro').value=fac.contactIntro||'';
 $('smImgFormat').value=im.format||'webp';$('smImgQuality').value=im.quality||80;$('smImgLazy').checked=im.lazyBelowFold!==false;
+var dw=(j.panel||{}).discoveryWorkflow||{};
+$('smDiscovery').value=(dw.records||[]).map(function(x){return[x.id,x.date,x.topic,x.claim,x.shortStatus,x.longStatus,x.articleStatus,x.evidence,x.researchType,x.limitations,x.howWeKnow,x.source].join(' | ')}).join('\n');
+$('smClaims').value=(dw.claims||[]).map(function(x){return[x.discoveryId,x.claim,x.source,x.passage,x.direct?'yes':'no',x.conflicting,x.confidence,x.population,x.status,x.reviewer,x.reviewDate].join(' | ')}).join('\n');
+$('smGate').value=(dw.gate||[]).map(function(x){return[x.discoveryId,x.check,x.result,x.reviewer,x.reason].join(' | ')}).join('\n');
+$('smPostPublish').value=(dw.postPublish||[]).map(function(x){return[x.discoveryId,x.url,x.http,x.titleDate,x.canonical,x.image,x.video,x.sitemap,x.noindex,x.homepageArchive,x.mobile,x.cache,x.status].join(' | ')}).join('\n');
+$('smReturn').value=(dw.returnMetrics||[]).map(function(x){return[x.date,x.discoveryId,x.newVisitors,x.returningVisitors,x.day1,x.day7,x.day30,x.source,x.articleToVideo,x.videoToArticle,x.emailVisits].join(' | ')}).join('\n');
+$('smMissed').value=(dw.missedRecovery||[]).map(function(x){return[x.discoveryId,x.format,x.expected,x.actual,x.status,x.retry,x.duplicateCheck,x.timezone,x.recovery].join(' | ')}).join('\n');
 preview();}catch(e){}}
 document.addEventListener('DOMContentLoaded',function(){setTimeout(load,800);});
 $('smPreview').onclick=preview;
-$('smPublish').onclick=async function(){preview();var d=data();try{for(var k of['homepageBlocks','digest','platformsManager','announcements','seoPages','redirects','visibilityOrder','scheduleQueue','searchSettings','faqAboutContact','imageSettings']){await api('/api/admin/panel/publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({section:k,data:d[k]})});}
+$('smPublish').onclick=async function(){preview();var d=data();try{for(var k of['homepageBlocks','digest','platformsManager','announcements','seoPages','redirects','visibilityOrder','scheduleQueue','searchSettings','faqAboutContact','imageSettings','discoveryWorkflow']){await api('/api/admin/panel/publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({section:k,data:d[k]})});}
 var j=await getPanelSections(true);var mf=(j.panel||{}).menuFooter||{};mf.footer=d.menuFooterExtra.footer;await api('/api/admin/panel/publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({section:'menuFooter',data:mf})});
 $('smOut').textContent='Published. Backup snapshot saved before each section. Undo restores last section.';}catch(e){$('smOut').textContent='Publish failed: '+e.message;}};
 $('smBackup').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data(),null,2)],{type:'application/json'}));a.download='denoriva-site-manager-backup.json';a.click();};
@@ -513,6 +533,7 @@ box.textContent=['Counts '+JSON.stringify(j.counts),
 'Activity: '+(j.activity.map(function(x){return (x.at||'').slice(0,16)+' '+(x.action||'');}).join(' | ')||'none'),
 'Quality: '+j.quality.passed+'/'+j.quality.total+(j.quality.failed.length?' · failed: '+j.quality.failed.join(', '):''),
 'Integrations: digest '+(j.integrations.digestEnabled?'on':'off')+' · platforms visible '+j.integrations.platformsVisible+' · menu items '+j.integrations.menuItems+' · shop hidden',
+'Discovery P0: '+JSON.stringify(j.discoveryP0||{}),
 'Errors: '+(j.errors.length?j.errors.join(' | '):'none')
 ].join('\n');}catch(e){box.textContent='Dashboard failed: '+e.message+' (log in first)';}}
 document.getElementById('cmsDashLoad').onclick=load;setTimeout(load,1200);})();
