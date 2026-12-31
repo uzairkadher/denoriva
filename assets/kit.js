@@ -120,7 +120,7 @@ function canvas(host,draw){if(!host)return;if(getComputedStyle(host).position===
 (function(){try{document.querySelectorAll('details').forEach(function(d){d.style.margin='8px 0';});}catch(e){}})();
 
 /* Broken/missing images are hidden (24 Dec 2026 audit: no placeholder/default images) */
-document.addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='IMG')return;if(t.src.indexOf('logo-crown-mark.svg')>-1)return;if(t.closest('.logo')||t.classList.contains('plogo'))return;t.classList.add('dn-fallback');t.removeAttribute('srcset');t.style.display='none';},true);
+document.addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='IMG')return;if(t.src.indexOf('logo-original-crown.svg')>-1)return;if(t.closest('.logo')||t.classList.contains('plogo'))return;t.classList.add('dn-fallback');t.removeAttribute('srcset');t.style.display='none';},true);
 
 /* Approved design 7 (29 Dec 2026): show-more caps (links stay in DOM),
    human dates, drawer follow links, video play cards. */
@@ -142,12 +142,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  if(location.pathname.indexOf('/videos')===0){var cards=[].slice.call(document.querySelectorAll('main .card:not(.dn-faq)'));var shown=parseInt(document.body.dataset.dnVid||(innerWidth<=380?'6':'8'),10);cards.forEach(function(c,i){c.classList.toggle('dn-hidden',i>=shown)});if(cards.length>shown&&!document.querySelector('.dn-vid-more')){var btn=document.createElement('button');btn.className='btn dn-showmore dn-vid-more';btn.textContent='Show more';cards[shown-1].parentNode.insertBefore(btn,cards[shown]);btn.onclick=function(){document.body.dataset.dnVid=String(shown+8);btn.remove();run2();};}}
 }catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run2);else run2();[700,1800].forEach(function(t){setTimeout(run2,t)});})();
-try{if(!document.querySelector('link[rel="icon"]')){var l=document.createElement('link');l.rel='icon';l.href='/assets/logo-crown-mark.svg';document.head.appendChild(l)}document.querySelectorAll('button,a').forEach(function(e){if(!e.getAttribute('aria-label')&&!e.textContent.trim())e.setAttribute('aria-label','Open')})}catch(e){}
+try{if(!document.querySelector('link[rel="icon"]')){var l=document.createElement('link');l.rel='icon';l.href='/assets/logo-original-crown.webp';document.head.appendChild(l)}document.querySelectorAll('button,a').forEach(function(e){if(!e.getAttribute('aria-label')&&!e.textContent.trim())e.setAttribute('aria-label','Open')})}catch(e){}
 
 /* Round6 runtime normalization */
 (function(){try{
-document.querySelectorAll('link[rel~="icon"]').forEach(function(l){l.href='/assets/logo-crown-mark.svg';l.type='image/webp';});
-if(!document.querySelector('link[rel~="icon"]')){var f=document.createElement('link');f.rel='icon';f.type='image/webp';f.href='/assets/logo-crown-mark.svg';document.head.appendChild(f);}
+document.querySelectorAll('link[rel~="icon"]').forEach(function(l){l.href='/assets/logo-original-crown.webp';l.type='image/webp';});
+if(!document.querySelector('link[rel~="icon"]')){var f=document.createElement('link');f.rel='icon';f.type='image/webp';f.href='/assets/logo-original-crown.webp';document.head.appendChild(f);}
 document.querySelectorAll('a,button').forEach(function(el){if(!el.textContent.trim()&&!el.getAttribute('aria-label'))el.setAttribute('aria-label',el.title||el.id||'Button');});
 function drawerCurrent(){document.querySelectorAll('#dnMenu a,#dnMenu a,#dnMenu a,#dnMenu button').forEach(function(a){var h=a.getAttribute('href');if(h&&h===location.pathname)a.setAttribute('aria-current','page');});document.querySelectorAll('a,button').forEach(function(el){if(!el.textContent.trim()&&!el.getAttribute('aria-label'))el.setAttribute('aria-label',el.title||'Button');});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){drawerCurrent();});else{drawerCurrent();}
@@ -680,7 +680,7 @@ fix();setInterval(fix,2000);})();
 })();
 
 /* bo old crown gone, theme sync, media */
-(function(){function run(){document.querySelectorAll('img[src*="logo-crown.webp"],img[src*="logo-placeholder"]').forEach(function(i){i.src='/assets/logo-crown-mark.svg';});try{var t=localStorage.getItem('dn-theme');if((t==='light'||t==='dark')&&document.documentElement.dataset.theme!==t)document.documentElement.dataset.theme=t;}catch(e){}}run();document.addEventListener('DOMContentLoaded',run);})();
+(function(){function run(){document.querySelectorAll('img[src*="logo-crown.webp"],img[src*="logo-placeholder"]').forEach(function(i){i.src='/assets/logo-original-crown.webp';});try{var t=localStorage.getItem('dn-theme');if((t==='light'||t==='dark')&&document.documentElement.dataset.theme!==t)document.documentElement.dataset.theme=t;}catch(e){}}run();document.addEventListener('DOMContentLoaded',run);})();
 
 /* bp PC articles/archive/search/theme/media */
 (function(){function run(){
@@ -698,4 +698,4 @@ if(location.pathname==='/'){var seen={};document.querySelectorAll('main .card,ma
 }catch(e){}}r53();addEventListener('load',r53);setInterval(r53,2000);})();
 
 /* br old orb/crown logos -> one crown mark */
-(function(){function run(){document.querySelectorAll('img[src*="logo-crown.webp"],img[src*="logo-placeholder"],img[src*="logo-dark.png"],img[src*="logo-icon.png"],img[src*="logo-main.png"]').forEach(function(i){i.src='/assets/logo-crown-mark.svg';});}run();document.addEventListener('DOMContentLoaded',run);setTimeout(run,600);setInterval(run,2500);})();
+(function(){function run(){document.querySelectorAll('img[src*="logo-crown.webp"],img[src*="logo-placeholder"],img[src*="logo-dark.png"],img[src*="logo-icon.png"],img[src*="logo-main.png"]').forEach(function(i){i.src='/assets/logo-original-crown.webp';});}run();document.addEventListener('DOMContentLoaded',run);setTimeout(run,600);setInterval(run,2500);})();

@@ -188,7 +188,7 @@ button,a{touch-action:manipulation}
 /* --- 18. Logo placeholder (22 Dec 2026, Uzair): while article/video images load,
    or when missing/broken, show the denoriva logo centered contain on dark glass.
    No blank purple/orange gradients. Real image covers it once loaded. --- */
-:root{--dn-logo:url("/assets/logo-crown-mark.svg")}
+:root{--dn-logo:url("/assets/logo-original-crown.webp")}
 .img,.card .thumb,.hero-img,.thumb{background-color:rgba(7,12,32,.72);background-image:var(--dn-logo);background-repeat:no-repeat;background-position:center;background-size:contain}
 .img::before{content:none!important;background:none!important}
 .img svg{display:none}
@@ -1358,7 +1358,7 @@ html[data-theme="light"] #dnHead{background:#F8FAFC!important;color:#0F172A!impo
 .dn-search1 .dn-search-box{width:min(760px,100%)!important;max-width:100%!important;max-height:calc(100dvh - 96px)!important;box-sizing:border-box!important}
 main img{max-width:100%!important}
 main .card img,main .video-card img,main article img{object-fit:cover!important}
-main [class*=team] img,main [class*=game] img,main .game-card img,main .shop img,main img[src*="logo-crown-mark"],main img[src*="/assets/tools/"]{object-fit:contain!important;background:transparent!important}
+main [class*=team] img,main [class*=game] img,main .game-card img,main .shop img,main img[src*="logo-original-crown"],main img[src*="/assets/tools/"]{object-fit:contain!important;background:transparent!important}
 html[data-theme="light"] main [class*=team] img,html[data-theme="light"] main [class*=game] img,html[data-theme="light"] main .game-card img{background:#FFFFFF!important}
 @media(max-width:959px){#dnHead .dn-bar{min-height:60px!important;padding:8px 12px!important;flex-wrap:nowrap!important}#dnHead .dn-logo{font-size:1.3rem!important}}
 
@@ -1452,8 +1452,8 @@ main .dn-page-hero p{font-size:1rem!important;line-height:1.55!important;margin:
 main .dn-page-hero p:last-child{margin-bottom:0!important}
 main .art{aspect-ratio:auto!important;height:auto!important;overflow:hidden!important;background:#050B24!important}
 main .art img{width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;display:block!important;background:transparent!important}
-main img[src*="logo-crown-mark"]{object-fit:contain!important;background:transparent!important}
-main .prose>img[src*="logo-crown-mark"],main>img[src*="logo-crown-mark"]{width:64px!important;height:64px!important;max-width:64px!important;max-height:64px!important}
+main img[src*="logo-original-crown"]{object-fit:contain!important;background:transparent!important}
+main .prose>img[src*="logo-original-crown"],main>img[src*="logo-original-crown"]{width:64px!important;height:64px!important;max-width:64px!important;max-height:64px!important}
 @media(max-width:959px){main h1{font-size:clamp(1.85rem,7.5vw,2.6rem)!important;line-height:1.12!important}}
 body main .card .art{aspect-ratio:auto!important;height:auto!important;max-height:none!important}
 body main .card .art img{width:100%!important;height:auto!important;aspect-ratio:auto!important;max-height:none!important;object-fit:contain!important}
@@ -1471,3 +1471,7 @@ main a.dn-wa-channel{display:inline-flex!important;align-items:center!important;
 .dn-foot .dn-foot-logo{display:inline-flex!important;justify-content:center!important;margin:0 auto 10px!important;line-height:0!important}
 #dnFoot .dn-foot-logo img{width:132px!important;height:132px!important;min-width:132px!important;min-height:132px!important;max-width:132px!important;max-height:132px!important;object-fit:contain!important;border-radius:16px!important;background:transparent!important}
 @media(max-width:700px){.dn-foot .dn-foot-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;padding:0!important}.dn-foot .dn-foot-grid a{min-height:44px!important;height:auto!important;padding:8px 6px!important;font-size:.85rem!important;line-height:1.2!important;white-space:normal!important;word-break:normal!important;overflow:visible!important;text-align:center!important}}
+
+/* BV original logo header */
+#dnHead .dn-logo img{width:56px!important;height:42px!important;min-width:56px!important;min-height:42px!important;max-width:56px!important;max-height:42px!important;object-fit:cover!important;border-radius:10px!important;background:#050814!important}
+#dnFoot .dn-foot-logo img{width:132px!important;height:132px!important;min-width:132px!important;max-width:132px!important;max-height:132px!important;object-fit:contain!important;border-radius:18px!important}
