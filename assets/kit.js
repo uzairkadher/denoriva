@@ -577,7 +577,7 @@ setInterval(function(){try{
  document.querySelectorAll('.reveal,main,main section,main article,main .prose').forEach(function(e){e.classList.add('in');e.style.opacity='1';e.style.visibility='visible';e.style.transform='none';e.style.animation='none';});
  document.querySelectorAll('main section').forEach(function(s){var h=s.querySelector('h2,h3');if(h&&/editor|picks|featured|team|shop|videos/i.test(h.textContent)&&!s.querySelector('a[href]'))s.style.display='none';});
  var si=document.querySelector('#dn-art-search,input[type=search],input[placeholder*=Search i]');
- if(si&&!si.dataset.dnFilter){si.dataset.dnFilter='1';si.addEventListener('input',function(){var q=si.value.trim().toLowerCase();document.querySelectorAll('#dn-articles .dn-art-card').forEach(function(c){c.style.display='';});});}
+ if(si&&!si.dataset.dnFilter){si.dataset.dnFilter='1';si.addEventListener('input',function(){var q=si.value.trim().toLowerCase();});}
  if(location.pathname.indexOf('/contact')===0){var b=[].slice.call(document.querySelectorAll('main a')).filter(function(a){return /whatsapp/i.test(a.textContent+a.href)});b.slice(1).forEach(function(a){a.remove()});var h1=document.querySelector('main h1');if(b[0]&&h1){b[0].style.display='inline-flex';if(b[0].previousElementSibling!==h1)h1.after(b[0]);}}
 }catch(e){}}fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1500);})();
 
@@ -603,7 +603,7 @@ setInterval(function(){try{
  var tf=document.querySelector('#todayFact,.hero .fact');if(tf&&tf.textContent.trim()){tf.style.display='block';tf.style.opacity='1';tf.style.visibility='visible';tf.style.color='#fff';}
  document.querySelectorAll('main section').forEach(function(s){var h=s.querySelector(':scope > h2,:scope > h3');if(h&&/editor|picks|featured/i.test(h.textContent)){var has=s.querySelector('a[href^="/articles/"],a[href^="/videos/"]');s.style.display=has?'':'none';}});
  if(location.pathname==='/'){var seen={};document.querySelectorAll('main .card,main .tile').forEach(function(c){if(c.closest('.xov,header,footer,nav'))return;var a=c.querySelector('a[href^="/articles/"],a[href^="/videos/"]');if(!a)return;var u=a.getAttribute('href');if(seen[u]&&seen[u]!==c)c.style.display='none';else{seen[u]=c;if(c.style.display==='none')c.style.display='';}});}
- var ai=document.querySelector('#dn-art-search,input[type="search"]');if(ai&&!ai.dataset.av){ai.dataset.av='1';ai.addEventListener('input',function(){var q=ai.value.trim().toLowerCase();document.querySelectorAll('#dn-articles .dn-art-card').forEach(function(c){c.style.display='';});});}
+ var ai=document.querySelector('#dn-art-search,input[type="search"]');if(ai&&!ai.dataset.av){ai.dataset.av='1';ai.addEventListener('input',function(){var q=ai.value.trim().toLowerCase();});}
  if(location.pathname.indexOf('/contact')===0){var b=[].slice.call(document.querySelectorAll('main a')).filter(function(a){return /whatsapp/i.test(a.textContent+a.href)});b.slice(1).forEach(function(a){a.remove()});var h1=document.querySelector('main h1');if(b[0]&&h1){b[0].style.display='inline-flex';b[0].style.margin='12px 0';if(!/follow/i.test(b[0].textContent))b[0].textContent='Follow on WhatsApp Channel';if(b[0].previousElementSibling!==h1)h1.after(b[0]);}}
 }catch(e){}}fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1500);})();
 
@@ -633,7 +633,16 @@ setInterval(function(){try{
 }catch(e){}}fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,1200);})();
 
 /* R50 ay */(function(){function f(){try{
-var seen={},cards=document.querySelectorAll('main .card,main .tile,main article');cards.forEach(function(c){var a=c.querySelector('a[href*="/articles/"],a[href*="/videos/"]');if(!a)return;var t=(c.querySelector('h2,h3')||{}).textContent||'';t=t.trim().toLowerCase();if(!t)return;if(seen[t])c.style.display='none';else{seen[t]=1;c.style.display=''}});
+if(location.pathname!=='/')return;var seen={},cards=document.querySelectorAll('main .card,main .tile');cards.forEach(function(c){var a=c.querySelector('a[href*="/articles/"],a[href*="/videos/"]');if(!a)return;var t=(c.querySelector('h2,h3')||{}).textContent||'';t=t.trim().toLowerCase();if(!t)return;if(seen[t])c.style.display='none';else seen[t]=1});
 document.querySelectorAll('header a[href="/contact/"],header a[href$="/contact/"]').forEach(function(a){if(!a.closest('#mnav,.mnav,.dn-drawer,.mainnav'))a.remove()});
 document.querySelectorAll('a[href*="wa.me"],a[href*="api.whatsapp.com/send"]').forEach(function(a){a.remove()});
 }catch(e){}}f();setInterval(f,1500)})();
+
+/* PC az: search dedupe/clip, articles filter/showmore, archive offset, header/media/label */
+(function(){function f(){try{
+ var ov=document.querySelector('.xov');if(ov&&!ov.hidden){var seen={};ov.querySelectorAll('a[href]').forEach(function(a){var u=a.getAttribute('href');if(seen[u]){var r=a.closest('li,div,article')||a;if(r!==ov)r.style.display='none';}else seen[u]=1;});}
+ if(location.pathname==='/articles/'){var vis=[].slice.call(document.querySelectorAll('#dn-articles .dn-art-card')).filter(function(c){return c.style.display!=='none'&&!c.hidden});var more=document.querySelector('#dn-art-more,.dn-show-more,[id*=show-more]');if(more&&vis.length<=10)more.style.display='none';var cat=document.querySelector('#dn-art-cat');if(cat){[].slice.call(cat.options).forEach(function(o){if(o.value==='physics')o.remove();});}}
+ if(location.pathname.indexOf('/archive')===0){document.querySelectorAll('main,main section,.dn-fact').forEach(function(e){if(e.textContent.trim()){e.style.opacity='1';e.style.visibility='visible';}});}
+ document.querySelectorAll('a[href*="wa.me"],a[href*="api.whatsapp.com/send"]').forEach(function(a){a.remove()});
+ if(location.pathname.indexOf('/contact')===0){var b=[].slice.call(document.querySelectorAll('main a')).filter(function(a){return /whatsapp/i.test(a.textContent+a.href)});b.slice(1).forEach(function(a){a.remove()});var h1=document.querySelector('main h1');if(b[0]){b[0].textContent='Follow on WhatsApp Channel';b[0].style.display='inline-flex';if(h1&&b[0].previousElementSibling!==h1)h1.after(b[0]);}}
+}catch(e){}}f();document.addEventListener('DOMContentLoaded',f);setInterval(f,1500)})();
