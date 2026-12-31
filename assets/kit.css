@@ -1382,3 +1382,12 @@ main img{max-width:100%}
 main img[src*="logo"],main img[src*="crown"],.game-card img{object-fit:contain!important;background:transparent!important}
 .dn-search1{box-sizing:border-box!important}
 .dn-search-box{max-width:min(760px,calc(100vw - 24px))!important;box-sizing:border-box!important}
+
+/* bk Round52: physics/header69/drawer48/games art/tools text/footer/hero */
+#dnHead .dn-bar{max-width:1400px!important;min-height:69px!important;padding:8px 16px!important;box-sizing:border-box!important;align-items:center!important}
+@media(min-width:960px){#dnHead .dn-bar{flex-wrap:nowrap!important}#dnMenu{flex-wrap:nowrap!important;overflow:visible!important}#dnMenu a{padding:8px 6px!important;font-size:.88rem!important;white-space:nowrap!important}}
+@media(max-width:959px){#dnMenu a{min-height:48px!important;height:auto!important;padding:0 16px!important}html[data-theme="light"] #dnMenu{background:#F8FAFC!important;color:#0F172A!important}html[data-theme="dark"] #dnMenu,#dnMenu{background:#070B1A;color:#F8FAFC}html[data-theme="light"] #dnMenu a{color:#0F172A!important}}
+main .art{aspect-ratio:16/9!important;overflow:hidden!important;background:#050B24!important}
+main .art img{width:100%!important;height:100%!important;object-fit:contain!important;display:block!important;background:transparent!important}
+main p,main li,main label,main small,main output,main pre,main code,main td,main th{font-size:1rem!important}
+@media(min-width:960px){.hero h1{max-width:20ch!important}.hero p{max-width:62ch!important}}

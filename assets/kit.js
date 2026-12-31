@@ -415,7 +415,7 @@ setInterval(function(){document.querySelectorAll('main section').forEach(functio
 setInterval(function(){try{
  if(location.pathname==='/'){var seen={};document.querySelectorAll('main .card').forEach(function(c){var t=(c.querySelector('h2,h3')||{}).textContent;if(!t)return;t=t.trim().toLowerCase();if(seen[t])c.remove();else seen[t]=1;});}
  document.querySelectorAll('header a[href="/__dn_none__/"]').forEach(function(a){if(!a.closest('#dnMenu,#dnMenu,#dnMenu'))a.remove();});
- document.querySelectorAll('main h3').forEach(function(h){var t=h.textContent.trim();if(t.length>45){var s=t.split(/(?<=[.!?])\s/)[0];if(s.length>70)s=s.split(/[:,\u2014-]/)[0];h.textContent=s.replace(/\s+(and|a|an|the|of|to|with)$/i,'');}});
+ document.querySelectorAll('main h3').forEach(function(h){var t=h.textContent.trim();if(t.length>45){var s=t.split(/(?<=[.!?])\s/)[0];if(s.length>70){var cl=s.split(/[:,\u2014-]/)[0];s=cl.length>=30?cl:s.slice(0,70).replace(/\s+\S*$/,'');}h.textContent=s.replace(/\s+(and|a|an|the|of|to|with)$/i,'');}});
 }catch(e){}},1500);
 /* PC privacy search hero duplicates headers archive media final ar */
 (function(){function fix(){try{
@@ -637,3 +637,12 @@ if(qp!==null&&location.pathname!=='/'){openSearch();if(input){input.value=qp;run
  function broken(){document.querySelectorAll('main img').forEach(function(i){if(!i.getAttribute('src')){i.remove();return;}i.addEventListener('error',function(){i.remove();},{once:true});if(i.complete&&i.naturalWidth===0&&i.src.indexOf('.svg')===-1)i.remove();});}
  broken();document.addEventListener('DOMContentLoaded',broken);
 })();
+
+/* bk Round52 guards */
+(function(){function fix(){
+ var sel=document.getElementById('dn-art-cat');
+ if(sel&&!sel.querySelector('option[value="physics"]')){var o=document.createElement('option');o.value='physics';o.textContent='Physics';sel.appendChild(o);}
+ var soc=document.querySelector('#dnFoot .dn-foot-social');
+ if(soc&&!soc.querySelector('a[href*="whatsapp.com/channel"]')){var a=document.createElement('a');a.href='https://whatsapp.com/channel/0029Vb9chYf7DAWsoUQe2n0S';a.innerHTML='<img src="/assets/logos/whatsapp.svg" alt="" loading="lazy" width="20" height="20"><span>WhatsApp</span>';soc.appendChild(a);}
+}
+fix();setInterval(fix,2000);})();
