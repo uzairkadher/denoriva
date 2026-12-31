@@ -67,6 +67,7 @@ input,button,select,textarea{min-height:44px!important} @media(prefers-color-sch
     <button id="refreshBtn" class="ghost">Reload from site</button>
   </div>
 
+<div class="card" id="cmsDashCard"><h2>CMS dashboard</h2><p class="small">Counts, drafts, schedule, revisions, sources, corrections, media, categories, series, games, tools, analytics, roles, activity, calendar, quality, integrations and errors in one place. Builder is restricted: design locked, content/order only.</p><div class="row"><button id="cmsDashLoad" class="ghost" type="button">Refresh dashboard</button></div><div id="cmsDash" class="small" style="white-space:pre-wrap;margin-top:10px">Loading…</div></div>
   <div class="card">
     <h2>Today&rsquo;s fact</h2>
     <div class="row">
@@ -489,6 +490,32 @@ $('smBackup').onclick=function(){var a=document.createElement('a');a.href=URL.cr
 $('smBroken').onclick=async function(){try{var r=await api('/api/admin/tools/broken-links');$('smOut').textContent='Broken links: '+r.broken.length+'\n'+r.broken.map(function(x){return x.url+' ('+x.where+')'}).join('\n');}catch(e){$('smOut').textContent='Broken-link check failed: '+e.message;}};
 $('smUndo').onclick=async function(){try{await api('/api/admin/panel/undo',{method:'POST'});$('smOut').textContent='Undone last section.';load();}catch(e){$('smOut').textContent='Undo failed: '+e.message;}};
 })();
+</script>
+
+<script>
+(function(){var box=document.getElementById('cmsDash');if(!box)return;
+function line(k,v){return k+': '+(typeof v==='object'?JSON.stringify(v):v);}
+async function load(){box.textContent='Loading…';try{var r=await fetch('/api/admin/cms-dashboard',{credentials:'same-origin'});var j=await r.json();if(!j.ok)throw new Error(j.error||'failed');
+box.textContent=['Counts '+JSON.stringify(j.counts),
+'Drafts '+j.draftSchedule.drafts+' · Scheduled '+j.draftSchedule.scheduled+' · Article status '+JSON.stringify(j.draftSchedule.articles)+' · Video status '+JSON.stringify(j.draftSchedule.videos),
+'Calendar next: '+(j.calendar.map(function(x){return (x.times?x.times.iso.slice(0,10):'')+' '+x.title;}).join(' | ')||'none'),
+'Revisions: panel '+j.revisions.panelHistory+', content '+j.revisions.contentHistory+(j.revisions.lastPanel?' · last '+j.revisions.lastPanel.section+' '+j.revisions.lastPanel.at:''),
+'Sources: '+j.sources.total+' · articles missing sources '+j.sources.articlesMissing,
+'Corrections: logged '+j.corrections.logged+' · feedback fixed '+j.corrections.feedbackFixed,
+'Media: '+j.media.images+' images · '+j.media.format+' q'+j.media.quality,
+'Categories: '+JSON.stringify(j.categories),
+'Series: '+JSON.stringify(j.series),
+'Games: '+j.games.map(function(g){return g.order+'. '+g.title;}).join(', '),
+'Tools: configured '+j.tools.configured+' '+JSON.stringify(j.tools.byStatus),
+'Builder: restricted — '+j.builder.note,
+'Analytics: subscribers '+j.analytics.subscribers+' · '+j.analytics.note,
+'Roles: '+j.roles.role+' · sessions '+j.roles.activeSessions+' · MFA '+(j.roles.mfaEnabled?'on':'off'),
+'Activity: '+(j.activity.map(function(x){return (x.at||'').slice(0,16)+' '+(x.action||'');}).join(' | ')||'none'),
+'Quality: '+j.quality.passed+'/'+j.quality.total+(j.quality.failed.length?' · failed: '+j.quality.failed.join(', '):''),
+'Integrations: digest '+(j.integrations.digestEnabled?'on':'off')+' · platforms visible '+j.integrations.platformsVisible+' · menu items '+j.integrations.menuItems+' · shop hidden',
+'Errors: '+(j.errors.length?j.errors.join(' | '):'none')
+].join('\n');}catch(e){box.textContent='Dashboard failed: '+e.message+' (log in first)';}}
+document.getElementById('cmsDashLoad').onclick=load;setTimeout(load,1200);})();
 </script>
 </body>
 </html>
