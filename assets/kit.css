@@ -1512,3 +1512,66 @@ main [class*=game] img,main .game-card img{object-fit:contain!important;backgrou
 .xov{box-sizing:border-box!important;max-width:calc(100vw - 24px)!important}
 .xov *{max-width:100%!important;box-sizing:border-box!important}
 header .logo span,header .dn-logo span{border:0!important;text-decoration:none!important}
+
+/* ===== DN SINGLE COMPONENTS (31 Dec 2026, Uzair order) =====
+   ONE header, ONE menu/drawer, ONE footer, ONE search, everywhere.
+   Markup source: ~/workspace/platform-library/single-components.py
+   Controller: kit.js DN SINGLE COMPONENTS. No per-page variants. */
+#dnHead{position:sticky;top:0;z-index:90;background:#070B1A;color:#F8FAFC;border-bottom:1px solid rgba(120,170,255,.22);backdrop-filter:none}
+html[data-theme="light"] #dnHead{background:#F8FAFC;color:#0F172A;border-bottom-color:#E2E8F0}
+#dnHead .dn-bar{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 16px;flex-wrap:wrap;box-sizing:border-box}
+#dnHead .dn-logo{display:inline-flex;align-items:center;gap:8px;flex:none;text-decoration:none;color:inherit;font-weight:800;font-size:1.35rem;line-height:1;white-space:nowrap}
+#dnHead .dn-logo img{width:36px;height:36px;object-fit:contain;flex:none}
+#dnHead .dn-tools{display:inline-flex;align-items:center;gap:6px;margin-left:auto;flex:none}
+#dnHead .dn-ib{width:44px;height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid rgba(120,170,255,.35);background:transparent;color:inherit;cursor:pointer;padding:0}
+html[data-theme="light"] #dnHead .dn-ib{border-color:#CBD5E1}
+#dnHead .dn-ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:1}
+#dnHead .dn-sun{display:none}
+html[data-theme="light"] #dnHead .dn-sun{display:block}
+html[data-theme="light"] #dnHead .dn-moon{display:none}
+#dnHead .dn-burger{flex-direction:column;gap:5px}
+#dnHead .dn-burger span{display:block;width:20px;height:2.5px;border-radius:2px;background:currentColor;flex:none}
+#dnMenu{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+#dnMenu a{color:inherit;text-decoration:none;font-weight:600;font-size:.92rem;padding:10px 9px;border-radius:999px;white-space:nowrap;line-height:1.2}
+#dnMenu a:hover,#dnMenu a[aria-current="page"]{background:linear-gradient(90deg,rgba(34,211,238,.22),rgba(139,92,246,.22))}
+@media(min-width:960px){
+ #dnHead .dn-burger{display:none!important}
+ #dnMenu{order:2;margin-left:auto}
+ #dnHead .dn-tools{order:3;margin-left:6px}
+}
+@media(min-width:960px) and (max-width:1240px){
+ #dnMenu{order:3;flex-basis:100%;justify-content:center}
+ #dnHead .dn-tools{order:2;margin-left:auto}
+}
+@media(max-width:959px){
+ #dnMenu{position:fixed;top:0;right:0;z-index:120;width:min(84vw,340px);height:100dvh;box-sizing:border-box;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:4px;padding:64px 14px calc(16px + env(safe-area-inset-bottom));overflow-y:auto;background:#070B1A;color:#F8FAFC;box-shadow:-18px 0 50px rgba(0,0,0,.5);transform:translateX(105%);visibility:hidden;transition:transform .25s ease,visibility .25s}
+ html[data-theme="light"] #dnMenu{background:#F8FAFC;color:#0F172A}
+ #dnMenu.open{transform:none;visibility:visible}
+ #dnMenu a{display:flex;align-items:center;min-height:48px;padding:0 16px;font-size:1rem;border-radius:14px;white-space:normal}
+ .dn-scrim1{position:fixed;inset:0;z-index:110;background:rgba(2,6,18,.62);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+ .dn-scrim1.open{opacity:1;visibility:visible}
+ html.dn-menu-open{overflow:hidden}
+}
+#dnFoot{margin-top:48px;padding:36px 16px calc(28px + env(safe-area-inset-bottom));text-align:center;background:#070B1A;color:#E2E8F0;border-top:1px solid rgba(120,170,255,.22)}
+html[data-theme="light"] #dnFoot{background:#F1F5F9;color:#0F172A;border-top-color:#E2E8F0}
+#dnFoot .dn-foot-logo{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none;font-weight:800;font-size:1.3rem}
+#dnFoot .dn-foot-logo img{width:40px;height:40px;object-fit:contain}
+#dnFoot .dn-foot-tag{margin:8px auto 18px;opacity:.85}
+#dnFoot .dn-foot-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:900px;margin:0 auto 18px}
+#dnFoot .dn-foot-grid a{color:inherit;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:999px;border:1px solid rgba(120,170,255,.3)}
+#dnFoot .dn-foot-social{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:760px;margin:0 auto 18px}
+@media(min-width:700px){#dnFoot .dn-foot-social{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#dnFoot .dn-foot-social a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:6px 8px;border-radius:14px;border:1px solid rgba(120,170,255,.3);color:inherit;text-decoration:none;font-weight:600;box-sizing:border-box}
+#dnFoot .dn-foot-social img{width:20px;height:20px;object-fit:contain;flex:none}
+#dnFoot .dn-foot-social span{overflow-wrap:anywhere;text-align:center}
+#dnFoot a{color:inherit}
+.dn-search1{position:fixed;inset:0;z-index:130;background:rgba(2,6,18,.72);display:flex;align-items:flex-start;justify-content:center;padding:84px 16px 16px;box-sizing:border-box}
+.dn-search1[hidden]{display:none!important}
+.dn-search1 .dn-search-box{width:min(760px,100%);max-height:calc(100dvh - 110px);overflow-y:auto;background:#0B1226;color:#F8FAFC;border:1px solid rgba(120,170,255,.35);border-radius:20px;padding:16px;box-sizing:border-box}
+html[data-theme="light"] .dn-search1 .dn-search-box{background:#FFFFFF;color:#0F172A}
+.dn-search1 .dn-search-row{display:flex;gap:8px}
+.dn-search1 input{flex:1;min-width:0;min-height:52px;border-radius:14px;border:1px solid rgba(120,170,255,.4);padding:0 16px;font-size:1rem;background:#fff;color:#0F172A;box-sizing:border-box}
+.dn-search1 .dn-search-close{min-width:52px;min-height:52px;border-radius:14px;border:1px solid rgba(120,170,255,.4);background:transparent;color:inherit;font-weight:700;cursor:pointer}
+.dn-search1 .dn-search-res{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.dn-search1 .dn-search-res a{display:block;padding:14px 16px;border-radius:14px;border:1px solid rgba(120,170,255,.3);color:inherit;text-decoration:none;font-weight:600}
+.dn-search1 .dn-search-res small{display:block;font-weight:400;opacity:.8;margin-top:4px}
