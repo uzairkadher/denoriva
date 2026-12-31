@@ -38,6 +38,29 @@ ul.clean li{padding:6px 0;border-bottom:1px solid var(--edge);font-size:13px;wor
 input,button,select,textarea{min-height:44px!important} @media(prefers-color-scheme:light){body{background:#F8FAFC!important;color:#0F172A!important}.card{background:#fff!important;color:#0F172A!important}}@media(prefers-color-scheme:light){.muted,small,p{color:#334155!important}input,textarea,select{background:#fff!important;color:#0F172A!important;border:1px solid #64748B!important}::placeholder{color:#475569!important}button,.btn{background:linear-gradient(90deg,#0891B2,#0284C7)!important;color:#fff!important;border:1px solid #0369A1!important}}@media(prefers-color-scheme:light){label{color:#334155!important}button,.btn{background:linear-gradient(90deg,#0369A1,#075985)!important}}.easebar{position:sticky;top:8px;z-index:20;background:rgba(7,11,29,.94);border:1px solid var(--edge);border-radius:14px;padding:10px;margin:0 0 14px;backdrop-filter:blur(10px)}
 .easebar .row>*{min-width:120px}.statusline{font-size:13px;color:var(--muted);margin-top:8px}
 @media(prefers-color-scheme:light){.easebar{background:rgba(248,250,252,.96)!important}.statusline{color:#334155!important}}
+
+/* ADMIN 8-GROUP REDESIGN — admin only, public design untouched */
+:root{--panel:#0b1230;--panel2:#111a3d;--line:rgba(148,163,255,.22);--cyan:#22d3ee;--violet:#8b5cf6}
+body{padding:18px 12px 72px}.wrap{max-width:980px}
+#panel>h1{font-size:30px;letter-spacing:-.02em}.card{border-radius:18px;padding:18px;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));box-shadow:0 14px 38px rgba(0,0,0,.22)}
+.card h2{font-size:19px}.card h3{font-size:16px;margin:4px 0 10px}
+.admin-groups{position:sticky;top:8px;z-index:30;display:flex;gap:8px;overflow-x:auto;padding:8px;margin:0 0 14px;border:1px solid var(--line);border-radius:16px;background:rgba(7,11,29,.94);backdrop-filter:blur(12px);scrollbar-width:none}.admin-groups::-webkit-scrollbar{display:none}
+.admin-groups button{flex:0 0 auto;min-height:44px;padding:9px 15px;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--txt)}
+.admin-groups button.active{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#fff;border-color:transparent}
+.group-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:4px 2px 14px}.group-head h2{font-size:24px;margin:0}.group-head p{margin:3px 0 0;color:var(--muted);font-size:13px}.group-count{flex:0 0 auto;color:var(--muted);font-size:12px;border:1px solid var(--line);border-radius:999px;padding:6px 10px}
+.admin-group{display:none}.admin-group.active{display:block}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.stat{border:1px solid var(--line);border-radius:14px;padding:13px;background:rgba(0,0,0,.22);min-width:0}.stat b{display:block;font-size:25px;line-height:1.05}.stat span{display:block;margin-top:5px;color:var(--muted);font-size:12px}.stat.warn b{color:#fbbf24}.stat.bad b{color:#fb7185}.stat.good b{color:#34d399}
+.dash-lines{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dash-line{border:1px solid var(--line);border-radius:12px;padding:11px;background:rgba(0,0,0,.18);font-size:13px;line-height:1.45;overflow-wrap:anywhere}.dash-line b{display:block;margin-bottom:3px}
+.today-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}.today-strip .stat b{font-size:18px}
+.easebar{top:72px}.row>*{min-width:0}input,select,textarea{font-size:16px}button{min-height:44px}
+@media(max-width:640px){body{padding:12px 10px 64px}.wrap{max-width:100%}.card{padding:15px;border-radius:16px}.stat-grid{grid-template-columns:repeat(2,1fr)}.dash-lines{grid-template-columns:1fr}.today-strip{grid-template-columns:1fr 1fr 1fr;gap:7px}.today-strip .stat{padding:10px}.today-strip .stat b{font-size:15px}.row{flex-direction:column;align-items:stretch}.row>*{width:100%}.easebar{top:68px}.group-head h2{font-size:22px}}
+@media(prefers-color-scheme:light){.admin-groups{background:rgba(248,250,252,.96)}.admin-groups button{color:#0f172a}.stat,.dash-line{background:#f8fafc}.group-head p,.stat span,.group-count{color:#475569}}
+
+#cmsDash{color:var(--txt);font-size:14px}.stat b{color:var(--txt)}
+.admin-groups button{background:transparent!important;color:var(--txt)!important;border:1px solid var(--line)!important}
+.admin-groups button.active{background:linear-gradient(90deg,var(--cyan),var(--violet))!important;color:#fff!important;border-color:transparent!important}
+#panel>.row{flex-direction:row!important}#panel>.row button{flex:1;padding:9px 6px;font-size:13px}
+@media(prefers-color-scheme:light){#cmsDash,.stat b{color:#0f172a}.admin-groups button{color:#0f172a!important;background:#fff!important}.admin-groups button.active{color:#fff!important;background:linear-gradient(90deg,#0891b2,#7c3aed)!important}}
 </style>
 <link rel="icon" href="/assets/logo-denoriva-crown-white.webp"></head>
 <body>
@@ -67,7 +90,8 @@ input,button,select,textarea{min-height:44px!important} @media(prefers-color-sch
     <button id="refreshBtn" class="ghost">Reload from site</button>
   </div>
 
-<div class="card" id="cmsDashCard"><h2>CMS dashboard</h2><p class="small">Counts, drafts, schedule, revisions, sources, corrections, media, categories, series, games, tools, analytics, roles, activity, calendar, quality, integrations and errors in one place. Builder is restricted: design locked, content/order only.</p><div class="row"><button id="cmsDashLoad" class="ghost" type="button">Refresh dashboard</button></div><div id="cmsDash" class="small" style="white-space:pre-wrap;margin-top:10px">Loading…</div></div>
+<nav class="admin-groups" id="adminGroups" aria-label="Admin groups"></nav><div id="adminGroupHost"></div>
+<div class="card" id="cmsDashCard"><h2>Live counts</h2><p class="small">Real site data. Public design is locked; admin edits content and order only.</p><div class="row"><button id="cmsDashLoad" class="ghost" type="button">Refresh dashboard</button></div><div id="cmsDash" class="small" style="white-space:pre-wrap;margin-top:10px">Loading…</div></div>
   <div class="card">
     <h2>Today&rsquo;s fact</h2>
     <div class="row">
@@ -318,7 +342,7 @@ document.addEventListener('click',e=>{
 });
 
 
-const ADMIN16=[['designTokens','1. Design System Lock','Tokens locked. New UI component + tokens only, direct custom blocked, Design zero loop.'],['componentLibrary','2. Component Library','Drawer, footer, card, button, FAQ, Show more, email label. Reuse only.'],['menuFooter','3. Menu / Footer Manager','One menu for all pages, 11 sections incl. Text Size under Archive. Edit in Menu Manager card. Footer 16 logo + full name.'],['contentManager','4. Content Manager','Articles minimum 10 visible, cap 10, By Denoriva.'],['certificatesTrust','5. Certificates / Trust','Roman pixel + Dragonfly, no endorsement claim.'],['platformsManager','6. Platforms Manager','16 live platforms, Pakistan / uzair scan.'],['seoFields','7. SEO / AEO / GEO Fields','Title, meta, canonical, alt, schema, FAQ answer-first.'],['gamesToolsShop','8. Games / Tools / Shop','Gridombo first, Play free on Playgama all, shop paused honest.'],['mediaLibrary','9. Media Library','Licence required, WebP, no placeholder.'],['qualityGate','10. Quality Gate','Phone 360/390, dark/light, buttons/links, cutoff, banned, 404.'],['publishSafety','11. Publish Safety','Backup, GitHub deploy-key, Cloudflare saved token, purge, live verify, rollback.'],['auditLog','12. Audit Log','Before/after + version every change.'],['redirectsCleanup','13. Redirects / Deleted Cleanup','Deleted proof count 0, sitemap/schema/links removed.'],['analyticsHealth','14. Analytics / Health','Feed HEAD, sitemap, health checks.'],['scheduleQueue','15. Schedule / Queue','Kill dates, Denoriva 30 review 31 Jan 2027.'],['permissions','16. Permissions','Owner gates: Playgama, CrazyGames, NEVER SPEND.']];
+const ADMIN16=[['designTokens','1. Design System Lock','Tokens locked. New UI component + tokens only, direct custom blocked, Design zero loop.'],['componentLibrary','2. Component Library','Drawer, footer, card, button, FAQ, Show more, email label. Reuse only.'],['menuFooter','3. Menu / Footer Manager','One menu for all pages, 10 sections incl. Text Size under Archive, Shop hidden. Edit in Menu Manager card. Footer 15 logo + full name.'],['contentManager','4. Content Manager','Articles minimum 10 visible, cap 10, By Denoriva.'],['certificatesTrust','5. Certificates / Trust','Roman pixel + Dragonfly, no endorsement claim.'],['platformsManager','6. Platforms Manager','15 live platforms, Rumble removed, public scan.'],['seoFields','7. SEO / AEO / GEO Fields','Title, meta, canonical, alt, schema, FAQ answer-first.'],['gamesToolsShop','8. Games / Tools / Shop','Gridombo first, Play free on Playgama all, shop paused honest.'],['mediaLibrary','9. Media Library','Licence required, WebP, no placeholder.'],['qualityGate','10. Quality Gate','Phone 360/390, dark/light, buttons/links, cutoff, banned, 404.'],['publishSafety','11. Publish Safety','Backup, GitHub deploy-key, Cloudflare saved token, purge, live verify, rollback.'],['auditLog','12. Audit Log','Before/after + version every change.'],['redirectsCleanup','13. Redirects / Deleted Cleanup','Deleted proof count 0, sitemap/schema/links removed.'],['analyticsHealth','14. Analytics / Health','Feed HEAD, sitemap, health checks.'],['scheduleQueue','15. Schedule / Queue','Kill dates, Denoriva 30 review 31 Jan 2027.'],['permissions','16. Permissions','Owner gates: Playgama, CrazyGames, NEVER SPEND.']];
 async function loadAdmin16(){try{const j=await getPanelSections();const box=$('#admin16');box.innerHTML=ADMIN16.map(([k,t,d])=>`<div class="card"><h2>${esc(t)}</h2><p class="small">${esc(d)}</p><textarea id="a16-${k}" style="min-height:110px;font-family:monospace">${esc(JSON.stringify((j.panel||{})[k]||{},null,2))}</textarea><div class="row" style="margin-top:10px"><button data-a16save="${k}">Save ${esc(t.split('. ')[1]||k)}</button><button class="ghost" data-a16check="${k}">Run check</button></div><div class="small" id="a16msg-${k}"></div></div>`).join('');
 box.querySelectorAll('[data-a16save]').forEach(b=>b.onclick=async()=>{const k=b.dataset.a16save;try{const data=JSON.parse($('#a16-'+k).value);const r=await api('/api/admin/panel/publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({section:k,data})});$('#a16msg-'+k).textContent='Saved live.'+((r.warnings||[]).length?' Warnings: '+r.warnings.join('; '):'');}catch(e){$('#a16msg-'+k).textContent='Save failed: '+e.message;}});
 box.querySelectorAll('[data-a16check]').forEach(b=>b.onclick=()=>{const k=b.dataset.a16check;const v=$('#a16-'+k).value;let ok=true,notes=[];try{JSON.parse(v)}catch(e){ok=false;notes.push('bad JSON')}if(/AI-generated|placeholder|lorem/i.test(v)){ok=false;notes.push('banned wording')}if(k!=='platformsManager'&&/Pakistan|uzairkadher/i.test(v))notes.push('public scan hit');$('#a16msg-'+k).textContent=(ok?'Check PASS':'Check FAIL')+(notes.length?': '+notes.join('; '):'');});
@@ -357,7 +381,7 @@ $('#saveBtn').onclick=async ()=>{
 };
 
 
-let panelState=null,panelSectionsPromise=null;function getPanelSections(force){if(force||!panelSectionsPromise)panelSectionsPromise=getPanelSections();return panelSectionsPromise;}
+let panelState=null,panelSectionsPromise=null;function getPanelSections(force){if(force||!panelSectionsPromise)panelSectionsPromise=api('/api/admin/panel/sections');return panelSectionsPromise;}
 async function loadPanel(){loadAdmin16();
   try{const j=await getPanelSections(!!panelState);panelState=j;
     const sel=$('#panelSection');sel.innerHTML=j.sections.map(x=>`<option>${esc(x)}</option>`).join('');
@@ -389,7 +413,7 @@ div.querySelector('[data-del]').onclick=()=>{if(confirm('Delete menu section "'+
 div.querySelector('[data-up]').onclick=()=>{if(i>0){[menuItems[i-1],menuItems[i]]=[menuItems[i],menuItems[i-1]];menuItems.forEach((x,j)=>x.order=j+1);renderMenuAdmin();}};
 div.querySelector('[data-down]').onclick=()=>{if(i<menuItems.length-1){[menuItems[i+1],menuItems[i]]=[menuItems[i],menuItems[i+1]];menuItems.forEach((x,j)=>x.order=j+1);renderMenuAdmin();}};
 box.appendChild(div);});}
-async function loadMenuAdmin(){try{const j=await getPanelSections();const mf=(j.panel&&j.panel.menuFooter)||{};menuFooterExtra={footerPlatforms:mf.footerPlatforms??16,namesVisible:mf.namesVisible!==false};menuItems=(Array.isArray(mf.menuItems)&&mf.menuItems.length)?mf.menuItems:MENU_DEFAULTS.map(x=>({...x}));renderMenuAdmin();}catch(e){menuItems=MENU_DEFAULTS.map(x=>({...x}));renderMenuAdmin();}}
+async function loadMenuAdmin(){try{const j=await getPanelSections();const mf=(j.panel&&j.panel.menuFooter)||{};menuFooterExtra={footerPlatforms:mf.footerPlatforms??15,namesVisible:mf.namesVisible!==false};menuItems=(Array.isArray(mf.menuItems)&&mf.menuItems.length)?mf.menuItems:MENU_DEFAULTS.map(x=>({...x}));renderMenuAdmin();}catch(e){menuItems=MENU_DEFAULTS.map(x=>({...x}));renderMenuAdmin();}}
 $('#addMenuItem').onclick=()=>{menuItems.push({label:'',url:'/',order:menuItems.length+1,visible:true});renderMenuAdmin();};
 $('#saveMenu').onclick=async()=>{try{const items=menuItems.map((x,i)=>({label:String(x.label||'').trim(),url:String(x.url||'').trim(),order:Number(x.order)||i+1,visible:x.visible!==false}));await api('/api/admin/panel/publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({section:'menuFooter',data:{menuItems:items,...menuFooterExtra}})});$('#menuMsg').textContent='Saved. One menu updated on all pages.';loadPanel();}catch(e){$('#menuMsg').textContent='Save failed: '+e.message;}};
 loadMenuAdmin();
@@ -516,27 +540,120 @@ $('smUndo').onclick=async function(){try{await api('/api/admin/panel/undo',{meth
 (function(){var box=document.getElementById('cmsDash');if(!box)return;
 function line(k,v){return k+': '+(typeof v==='object'?JSON.stringify(v):v);}
 async function load(){box.textContent='Loading…';try{var r=await fetch('/api/admin/cms-dashboard',{credentials:'same-origin'});var j=await r.json();if(!j.ok)throw new Error(j.error||'failed');
-box.textContent=['Counts '+JSON.stringify(j.counts),
-'Drafts '+j.draftSchedule.drafts+' · Scheduled '+j.draftSchedule.scheduled+' · Article status '+JSON.stringify(j.draftSchedule.articles)+' · Video status '+JSON.stringify(j.draftSchedule.videos),
-'Calendar next: '+(j.calendar.map(function(x){return (x.times?x.times.iso.slice(0,10):'')+' '+x.title;}).join(' | ')||'none'),
-'Revisions: panel '+j.revisions.panelHistory+', content '+j.revisions.contentHistory+(j.revisions.lastPanel?' · last '+j.revisions.lastPanel.section+' '+j.revisions.lastPanel.at:''),
-'Sources: '+j.sources.total+' · articles missing sources '+j.sources.articlesMissing,
-'Corrections: logged '+j.corrections.logged+' · feedback fixed '+j.corrections.feedbackFixed,
-'Media: '+j.media.images+' images · '+j.media.format+' q'+j.media.quality,
-'Categories: '+JSON.stringify(j.categories),
-'Series: '+JSON.stringify(j.series),
-'Games: '+j.games.map(function(g){return g.order+'. '+g.title;}).join(', '),
-'Tools: configured '+j.tools.configured+' '+JSON.stringify(j.tools.byStatus),
-'Builder: restricted — '+j.builder.note,
-'Analytics: subscribers '+j.analytics.subscribers+' · '+j.analytics.note,
-'Roles: '+j.roles.role+' · sessions '+j.roles.activeSessions+' · MFA '+(j.roles.mfaEnabled?'on':'off'),
-'Activity: '+(j.activity.map(function(x){return (x.at||'').slice(0,16)+' '+(x.action||'');}).join(' | ')||'none'),
-'Quality: '+j.quality.passed+'/'+j.quality.total+(j.quality.failed.length?' · failed: '+j.quality.failed.join(', '):''),
-'Integrations: digest '+(j.integrations.digestEnabled?'on':'off')+' · platforms visible '+j.integrations.platformsVisible+' · menu items '+j.integrations.menuItems+' · shop hidden',
-'Discovery P0: '+JSON.stringify(j.discoveryP0||{}),
-'Errors: '+(j.errors.length?j.errors.join(' | '):'none')
-].join('\n');}catch(e){box.textContent='Dashboard failed: '+e.message+' (log in first)';}}
+var esc2=function(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;')};
+var tile=function(v,l,c){return '<div class="stat '+(c||'')+'"><b>'+esc2(v)+'</b><span>'+esc2(l)+'</span></div>'};
+var line2=function(t,v){return '<div class="dash-line"><b>'+esc2(t)+'</b>'+esc2(v)+'</div>'};
+box.innerHTML='<div class="stat-grid">'
++tile(j.counts.articles,'Articles')+tile(j.counts.shorts,'Shorts')+tile(j.counts.long,'Long videos')+tile(j.counts.facts,'Archived facts')
++tile(j.counts.subscribers,'Email subscribers')+tile(j.counts.feedbackNew,'New feedback',j.counts.feedbackNew?'warn':'good')+tile(j.counts.questionsNew,'New questions',j.counts.questionsNew?'warn':'good')+tile(j.quality.passed+'/'+j.quality.total,'Quality checks',j.quality.failed.length?'bad':'good')
++'</div><div class="dash-lines">'
++line2('Today & schedule','Drafts '+j.draftSchedule.drafts+' · Scheduled '+j.draftSchedule.scheduled+' · Next: '+(j.calendar.map(function(x){return (x.times?x.times.iso.slice(0,10):'')+' '+x.title}).join(' | ')||'none'))
++line2('Quality','Sources '+j.sources.total+' · Missing sources '+j.sources.articlesMissing+' · Errors '+(j.errors.length?j.errors.join(' | '):'none'))
++line2('Discovery gate','Records '+((j.discoveryP0||{}).records||0)+' · Verified claims '+((j.discoveryP0||{}).claimsVerified||0)+' · Gate pass '+((j.discoveryP0||{}).gatePass||0)+' · Gate fail '+((j.discoveryP0||{}).gateFail||0)+' · Missed open '+((j.discoveryP0||{}).missedOpen||0))
++line2('Website','Menu items '+j.integrations.menuItems+' · Platforms visible '+j.integrations.platformsVisible+' · Digest '+(j.integrations.digestEnabled?'on':'off')+' · Shop hidden')
++line2('Content mix','Categories '+JSON.stringify(j.categories)+' · Series '+JSON.stringify(j.series))
++line2('Games & tools','Games: '+j.games.map(function(g){return g.order+'. '+g.title}).join(', ')+' · Tools configured '+j.tools.configured+' '+JSON.stringify(j.tools.byStatus))
++line2('Media & revisions','Images '+j.media.images+' · '+j.media.format+' q'+j.media.quality+' · Panel revisions '+j.revisions.panelHistory+' · Content revisions '+j.revisions.contentHistory)
++line2('Audience & activity','Subscribers '+j.analytics.subscribers+' · '+j.analytics.note+' · Activity: '+(j.activity.map(function(x){return (x.at||'').slice(0,16)+' '+(x.action||'')}).join(' | ')||'none'))
++'</div><p class="small">Updated '+esc2(j.generatedAt||'')+' · Roles: '+esc2(j.roles.role)+' · Sessions '+j.roles.activeSessions+' · MFA '+(j.roles.mfaEnabled?'on':'off')+'</p>';
+}catch(e){box.textContent='Dashboard failed: '+e.message+' (log in first)';}}
 document.getElementById('cmsDashLoad').onclick=load;setTimeout(load,1200);})();
+</script>
+
+<script>
+(function(){
+var GROUPS=[
+ ['dashboard','Dashboard','Real counts, quality and what needs attention'],
+ ['today','Today','Today fact, announcements and schedule'],
+ ['content','Content','Articles, videos, games and tools'],
+ ['quality','Quality','Claims, sources, checks and publish safety'],
+ ['website','Website','Homepage, menu, footer and page settings'],
+ ['audience','Audience','Email, feedback, questions and platforms'],
+ ['growth','Growth','SEO, redirects, analytics and search'],
+ ['system','System','Advanced settings, history and permissions']
+];
+var host=document.getElementById('adminGroupHost'),nav=document.getElementById('adminGroups');if(!host||!nav)return;
+var sections={};
+GROUPS.forEach(function(g,i){
+ var b=document.createElement('button');b.type='button';b.textContent=g[1];b.dataset.group=g[0];if(i===0)b.className='active';nav.appendChild(b);
+ var sec=document.createElement('section');sec.className='admin-group'+(i===0?' active':'');sec.id='group-'+g[0];
+ sec.innerHTML='<div class="group-head"><div><h2>'+g[1]+'</h2><p>'+g[2]+'</p></div><span class="group-count"></span></div>';
+ host.appendChild(sec);sections[g[0]]=sec;
+ b.onclick=function(){activate(g[0]);};
+});
+function activate(id){
+ nav.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.group===id)});
+ GROUPS.forEach(function(g){sections[g[0]].classList.toggle('active',g[0]===id)});
+ try{sessionStorage.setItem('dn-admin-group',id)}catch(e){}
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function heading(card){var h=card.querySelector('h2');return h?h.textContent.replace(/\s+/g,' ').trim():''}
+function groupFor(card){
+ var id=card.id||'',h=heading(card);
+ if(id==='cmsDashCard')return 'dashboard';
+ if(/Today’s fact|Today's fact/.test(h))return 'today';
+ if(/^(Articles|Videos)/.test(h))return 'content';
+ if(/Platform links|Platforms \/ Shops|Featured Designs|Feedback inbox|Reader questions|Email subscribers/.test(h))return 'audience';
+ if(id==='menuManagerCard')return 'website';
+ if(id==='noCodeManager')return 'website';
+ if(/Site sections|Change log/.test(h))return 'system';
+ if(/Publish tools/.test(h))return 'quality';
+ var ta=card.querySelector('textarea[id^="a16-"]');
+ if(ta){var k=ta.id.slice(4);var map={designTokens:'system',componentLibrary:'system',menuFooter:'website',contentManager:'content',certificatesTrust:'quality',platformsManager:'audience',seoFields:'growth',gamesToolsShop:'content',mediaLibrary:'quality',qualityGate:'quality',publishSafety:'quality',auditLog:'system',redirectsCleanup:'growth',analyticsHealth:'growth',scheduleQueue:'today',permissions:'system'};return map[k]||'system';}
+ return 'system';
+}
+function splitSiteManager(){
+ var card=document.getElementById('noCodeManager');if(!card||card.dataset.split)return;card.dataset.split='1';
+ var map={'Homepage featured':'website','Email preview':'audience','Platforms + footer':'website','Today + announcements':'today','SEO + redirects':'growth','Visibility + order + schedule':'today','Digest + search':'audience','FAQ + About + contact':'website','Images + backup + broken links':'quality'};
+ Array.prototype.slice.call(card.querySelectorAll('h3')).forEach(function(h){
+  var title=h.textContent.trim(),target=null;
+  if(/^Daily Discovery/.test(title))target='quality';else target=map[title];
+  if(!target||target==='website')return;
+  var wrap=document.createElement('div');wrap.className='card site-manager-part';
+  var nodes=[h],n=h.nextSibling;
+  while(n&&!(n.nodeType===1&&n.tagName==='H3')&&!(n.nodeType===1&&n.classList&&n.classList.contains('row'))){nodes.push(n);n=n.nextSibling;}
+  nodes.forEach(function(x){wrap.appendChild(x)});
+  var row=document.createElement('div');row.className='row';row.style.marginTop='12px';
+  var pub=document.createElement('button');pub.type='button';pub.textContent='Publish Site Manager changes';
+  pub.onclick=function(){var b=document.getElementById('smPublish');if(b)b.click();};
+  row.appendChild(pub);wrap.appendChild(row);sections[target].appendChild(wrap);
+ });
+}
+function regroup(){
+ splitSiteManager();
+ document.querySelectorAll('#panel > .card, #admin16 > .card').forEach(function(card){
+  if(card.closest('.admin-group'))return;
+  sections[groupFor(card)].appendChild(card);
+ });
+ GROUPS.forEach(function(g){
+  var sec=sections[g[0]],n=sec.querySelectorAll(':scope > .card').length;
+  sec.querySelector('.group-count').textContent=n+(n===1?' section':' sections');
+ });
+ var priority={'Today’s fact':1,"Today's fact":1,'Today + announcements':2,'Visibility + order + schedule':3,'15. Schedule / Queue':4,'Publish tools':1,'Daily Discovery P0 — master, claims, gate, recovery':2,'Images + backup + broken links':3,'Articles':1,'Videos':2,'Live counts':1};
+ GROUPS.forEach(function(g){var sec=sections[g[0]];Array.prototype.slice.call(sec.querySelectorAll(':scope > .card')).sort(function(a,b){return (priority[heading(a)]||50)-(priority[heading(b)]||50)}).forEach(function(c){sec.appendChild(c)});});
+ var st=document.getElementById('adminStatus');if(st)st.textContent=document.querySelectorAll('.admin-group > .card').length+' sections in 8 groups · Save all stays at top';
+
+}
+regroup();
+var obs=new MutationObserver(function(){regroup()});
+var a16=document.getElementById('admin16');if(a16)obs.observe(a16,{childList:true});
+setTimeout(regroup,900);setTimeout(regroup,2200);
+// Search shows matching cards across groups; jump activates owning group.
+var search=document.getElementById('adminSearch');
+if(search){search.addEventListener('input',function(){
+ var q=search.value.trim().toLowerCase();
+ if(!q){document.querySelectorAll('#panel .card').forEach(function(c){c.style.display=''});return;}
+ GROUPS.forEach(function(g){sections[g[0]].classList.add('active')});
+ document.querySelectorAll('.admin-group > .card').forEach(function(c){c.style.display=c.textContent.toLowerCase().indexOf(q)>-1?'':'none';});
+});}
+var jump=document.getElementById('adminJump');
+if(jump){jump.addEventListener('change',function(){
+ var el=document.getElementById(jump.value);if(!el)return;var sec=el.closest('.admin-group');
+ if(sec)activate(sec.id.replace('group-',''));
+ setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'})},80);
+});}
+try{var saved=sessionStorage.getItem('dn-admin-group');if(saved&&sections[saved])activate(saved);}catch(e){}
+})();
 </script>
 </body>
 </html>
