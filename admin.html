@@ -447,13 +447,9 @@ var search=document.querySelector('#adminSearch');search.oninput=function(){var 
 document.querySelector('#stickySave').onclick=function(){var b=document.querySelector('#saveBtn');if(b)b.click();};
 document.querySelector('#adminStatus').textContent=cards.length+' sections, search or jump, Save all stays at top';}
 setTimeout(adminEase,800);
-</script><div class="card" id="adminUxTools"><h2>Quick tools</h2><p class="muted">Bulk import checker, backup, delete safety, collapsed sections.</p><textarea id="bulkImport" placeholder="Paste JSON or lines to check" style="width:100%;min-height:80px"></textarea><button type="button" id="bulkCheck">Check import</button> <button type="button" id="backupBtn">Download backup</button> <button type="button" id="collapseBtn">Collapse all</button><p id="bulkResult" class="muted"></p></div>
-<script>
+</script><script>
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&/delete|remove/i.test(b.textContent)&&!confirm('Delete this? This cannot be undone.')){e.preventDefault();e.stopPropagation();}},true);
 var dirty=false;document.addEventListener('input',function(){dirty=true});window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue='';}});
-document.getElementById('bulkCheck').onclick=function(){var v=document.getElementById('bulkImport').value.trim();var r=document.getElementById('bulkResult');if(!v){r.textContent='Nothing to check.';return;}try{JSON.parse(v);r.textContent='Valid JSON. Safe to import.';}catch(e){r.textContent='Lines: '+v.split(/\n/).length+'. Check truncation before save.';}};
-document.getElementById('backupBtn').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.documentElement.outerHTML],{type:'text/html'}));a.download='denoriva-admin-backup.html';a.click();};
-document.getElementById('collapseBtn').onclick=function(){document.querySelectorAll('.card').forEach(function(c){if(c.id!=='adminUxTools')c.style.display=c.style.display==='none'?'':'none';});};
 </script><script>
 (function(){var $=function(id){return document.getElementById(id)};function lines(id){return $(id).value.split(/\n/).map(function(x){return x.trim()}).filter(Boolean)}
 function data(){var plats=lines('smPlatforms').map(function(l){var a=l.split('|').map(function(x){return x.trim()});return{name:a[0]||'',url:a[1]||'',visible:(a[2]||'yes').toLowerCase()!=='no'}});
@@ -499,10 +495,5 @@ $('smUndo').onclick=async function(){try{await api('/api/admin/panel/undo',{meth
 <script>
 (function(){var cards=[].slice.call(document.querySelectorAll('.card'));var s=document.querySelector('#adminSearch');if(s){s.addEventListener('input',function(){var q=s.value.toLowerCase(),n=0;cards.forEach(function(c){var ok=!q||c.textContent.toLowerCase().indexOf(q)>-1;c.style.display=ok?'':'none';if(ok)n++});var st=document.querySelector('#adminStatus');if(st)st.textContent=n+' of '+cards.length+' sections shown';});}
 document.querySelectorAll('.card').forEach(function(c){c.style.scrollMarginTop='150px'});
-var b=document.querySelector('#backupBtn');if(b)b.onclick=function(){var data={};document.querySelectorAll('input,textarea,select').forEach(function(x,i){data[x.id||i]=x.value});var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='denoriva-admin-backup.json';a.click();};
-var col=document.querySelector('#collapseBtn');if(col)col.onclick=function(){cards.forEach(function(c){c.style.display='none'});if(s)s.value='';var st=document.querySelector('#adminStatus');if(st)st.textContent='0 of '+cards.length+' sections shown — search to show';};
 })();
 </script>
-<div class="card"><h2>Games Playgama status</h2><p>Gridombo, VOTRA.io, Tic Tac Toe — Play free on Playgama. Upload gate: Uzair approval required.</p></div>
-<div class="card"><h2>SEO checklist export</h2><p>Title, meta, canonical, FAQ schema, sitemap, internal links, alt text. Export backup JSON above.</p></div>
-<div class="card"><h2>Platforms Shop Email tools</h2><p>Platforms 16 logo+name. Shop paused, bulk preview before publish. Email consent timestamp, preview, history.</p></div>
