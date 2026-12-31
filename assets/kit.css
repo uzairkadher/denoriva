@@ -1427,3 +1427,10 @@ main section,main .card{opacity:1!important;visibility:visible!important}
 main img{height:auto}
 .card .art img,.art img{height:100%!important;object-fit:contain!important}
 main>img,main article>img{max-height:520px;object-fit:contain}
+
+/* bp PC articles/archive/search/theme/media/taxonomy */
+main h1,main h2,main h3{word-break:normal!important;overflow-wrap:break-word}
+#dn-articles .card img,main .card img.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:#0B1226}
+#dnMenu a[aria-current="page"]{background:linear-gradient(90deg,rgba(34,211,238,.28),rgba(139,92,246,.28))!important}
+.dn-chip{text-transform:none}
+main section:empty{display:none}

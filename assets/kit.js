@@ -439,7 +439,7 @@ setInterval(function(){try{
 
 /* PC final at: privacy prose, hero fact, safe dedupe, WhatsApp */
 (function(){function fix(){try{
- document.querySelectorAll('main article.prose,main .prose,main article').forEach(function(e){if(e.style.display==='none')e.style.display='';e.style.opacity='1';e.style.visibility='visible';});
+ document.querySelectorAll('main article.prose,main .prose').forEach(function(e){if(e.style.display==='none')e.style.display='';e.style.opacity='1';e.style.visibility='visible';});
  var tf=document.querySelector('#todayFact,.hero .fact');if(tf&&tf.textContent.trim()){tf.style.display='block';tf.style.opacity='1';tf.style.visibility='visible';}
  document.querySelectorAll('main section').forEach(function(s){var h=s.querySelector(':scope > h2,:scope > h3');if(h&&/editor|picks|featured/i.test(h.textContent)&&s.querySelector('a[href^="/articles/"],a[href^="/videos/"]')&&s.style.display==='none')s.style.display='';});
  if(location.pathname==='/'){var seen={};document.querySelectorAll('main .card,main .tile').forEach(function(c){if(c.closest('header,footer,nav'))return;var a=c.querySelector('a[href^="/articles/"],a[href^="/videos/"]');if(!a)return;var u=a.getAttribute('href');if(seen[u]&&seen[u]!==c)c.style.display='none';else{seen[u]=c;if(c.style.display==='none')c.style.display='';}});}
@@ -455,7 +455,7 @@ setInterval(function(){try{
 
 /* PC av */
 (function(){function fix(){try{
- document.querySelectorAll('.reveal,main,main section,main article,.prose').forEach(function(e){if(e.style.display==='none'&&e.textContent.trim().length>20&&!/editor|picks|featured/i.test((e.querySelector('h2,h3')||{}).textContent||''))e.style.display='';e.style.opacity='1';e.style.visibility='visible';});
+ document.querySelectorAll('.reveal,main,main section,.prose').forEach(function(e){if(e.style.display==='none'&&e.textContent.trim().length>20&&!/editor|picks|featured/i.test((e.querySelector('h2,h3')||{}).textContent||''))e.style.display='';e.style.opacity='1';e.style.visibility='visible';});
  var tf=document.querySelector('#todayFact,.hero .fact');if(tf&&tf.textContent.trim()){tf.style.display='block';tf.style.opacity='1';tf.style.visibility='visible';tf.style.color='#fff';}
  document.querySelectorAll('main section').forEach(function(s){var h=s.querySelector(':scope > h2,:scope > h3');if(h&&/editor|picks|featured/i.test(h.textContent)){var has=s.querySelector('a[href^="/articles/"],a[href^="/videos/"]');s.style.display=has?'':'none';}});
  if(location.pathname==='/'){var seen={};document.querySelectorAll('main .card,main .tile').forEach(function(c){if(c.closest('header,footer,nav'))return;var a=c.querySelector('a[href^="/articles/"],a[href^="/videos/"]');if(!a)return;var u=a.getAttribute('href');if(seen[u]&&seen[u]!==c)c.style.display='none';else{seen[u]=c;if(c.style.display==='none')c.style.display='';}});}
@@ -468,7 +468,7 @@ setInterval(function(){try{
  var tf=document.querySelector('#todayFact');if(tf&&tf.textContent.trim()){tf.style.display='block';tf.style.opacity='1';tf.style.visibility='visible';tf.style.color='#fff';tf.querySelectorAll('*').forEach(function(e){e.style.opacity='1';e.style.visibility='visible';});}
  var picks=document.querySelector('#picks');if(picks){var has=!!picks.querySelector('a[href^="/articles/"]');['#picks-h','.picks-note','#picks'].forEach(function(sel){var e=document.querySelector(sel);if(e)e.style.display=has?'':'none';});}
  document.querySelectorAll('main section').forEach(function(sec){var h=sec.querySelector(':scope > h2,:scope > h3');if(h&&/featured/i.test(h.textContent)&&!sec.querySelector('a[href]'))sec.style.display='none';});
- if(location.pathname==='/articles/'){document.querySelectorAll('main .card:not(.dn-art-card)').forEach(function(c){c.style.display='';c.style.opacity='1';c.style.visibility='visible';});}
+ if(location.pathname==='/articles/'){document.querySelectorAll('main .card:not(#dn-articles .card)').forEach(function(c){c.style.opacity='1';c.style.visibility='visible';});}
  if(location.pathname.indexOf('/archive')===0){document.querySelectorAll('main,main section,main article,.dn-fact').forEach(function(e){if(e.textContent.trim()){e.style.opacity='1';e.style.visibility='visible';}});}
  if(location.pathname.indexOf('/videos')===0){document.querySelectorAll('main .card,main .tile,main section').forEach(function(e){if(e.querySelector('a[href]')){e.style.opacity='1';e.style.visibility='visible';}});}
  if(location.pathname.indexOf('/contact')===0){var b=[].slice.call(document.querySelectorAll('main a')).filter(function(a){return /whatsapp/i.test(a.textContent+a.href)});b.slice(1).forEach(function(a){a.remove()});var h1=document.querySelector('main h1');if(b[0]){b[0].textContent='Follow on WhatsApp Channel';b[0].style.display='inline-flex';if(h1&&b[0].previousElementSibling!==h1)h1.after(b[0]);}}
@@ -497,7 +497,7 @@ document.querySelectorAll('a[href*="wa.me"],a[href*="api.whatsapp.com/send"]').f
 /* PC az: search dedupe/clip, articles filter/showmore, archive offset, header/media/label */
 (function(){function f(){try{
  var ov=document.querySelector('.dn-search1');if(ov&&!ov.hidden){var seen={};ov.querySelectorAll('a[href]').forEach(function(a){var u=a.getAttribute('href');if(seen[u]){var r=a.closest('li,div,article')||a;if(r!==ov)r.style.display='none';}else seen[u]=1;});}
- if(location.pathname==='/articles/'){var vis=[].slice.call(document.querySelectorAll('#dn-articles .dn-art-card')).filter(function(c){return c.style.display!=='none'&&!c.hidden});var more=document.querySelector('#dn-art-more,.dn-show-more,[id*=show-more]');if(more&&vis.length<=10)more.style.display='none';var cat=document.querySelector('#dn-art-cat');if(cat){[].slice.call(cat.options).forEach(function(o){if(o.value==='physics')o.remove();});}}
+ if(location.pathname==='/articles/'){var vis=[].slice.call(document.querySelectorAll('#dn-articles .dn-art-card')).filter(function(c){return c.style.display!=='none'&&!c.hidden});var more=document.querySelector('#dn-art-more,.dn-show-more,[id*=show-more]');if(more&&vis.length<=10)more.style.display='none';}
  if(location.pathname.indexOf('/archive')===0){document.querySelectorAll('main,main section,.dn-fact').forEach(function(e){if(e.textContent.trim()){e.style.opacity='1';e.style.visibility='visible';}});}
  document.querySelectorAll('a[href*="wa.me"],a[href*="api.whatsapp.com/send"]').forEach(function(a){a.remove()});
  if(location.pathname.indexOf('/contact')===0){var b=[].slice.call(document.querySelectorAll('main a')).filter(function(a){return /whatsapp/i.test(a.textContent+a.href)});b.slice(1).forEach(function(a){a.remove()});var h1=document.querySelector('main h1');if(b[0]){b[0].textContent='Follow on WhatsApp Channel';b[0].style.display='inline-flex';if(h1&&b[0].previousElementSibling!==h1)h1.after(b[0]);}}
@@ -588,7 +588,7 @@ function runSearch(q){
   results.innerHTML='<p>Loading…</p>';
   fetch('/api/content').then(function(r){return r.json();}).then(function(d){
     cache=[];
-    (d.articles||[]).forEach(function(a){if(a&&a.title&&a.slug)cache.push({title:a.title,url:'/articles/'+a.slug+'/',kind:'Article',text:(a.title+' '+(a.category||'')+' '+(a.excerpt||a.summary||'')).toLowerCase()});});
+    (d.articles||[]).forEach(function(a){var sl=a&&((a.seo&&a.seo.slug)||a.slug);if(a&&a.title&&sl)cache.push({title:a.title,url:'/articles/'+sl+'/',kind:'Article',text:(a.title+' '+(a.category||'')+' '+(a.excerpt||a.summary||'')).toLowerCase()});});
     (d.factsArchive||[]).forEach(function(f){if(f&&f.title)cache.push({title:f.title,url:f.slug?'/articles/'+f.slug+'/':'/archive/',kind:'Fact',text:(f.title+' '+(f.category||'')+' '+(f.text||'')).toLowerCase()});});if(d.todayFact&&d.todayFact.title)cache.push({title:d.todayFact.title,url:d.todayFact.slug?'/articles/'+d.todayFact.slug+'/':'/',kind:'Fact',text:(d.todayFact.title+' '+(d.todayFact.category||'')+' '+(d.todayFact.text||'')).toLowerCase()});
     (d.videos||d.shorts||[]).forEach(function(v){if(v&&v.title&&(v.url||v.id))cache.push({title:v.title,url:v.url||('https://www.youtube.com/watch?v='+v.id),kind:'Video',text:v.title.toLowerCase()});});
     render(cache);
@@ -619,17 +619,17 @@ if(qp!==null&&location.pathname!=='/'){openSearch();if(input){input.value=qp;run
  if(location.pathname.indexOf('/archive')===0){
   fetch('/api/content').then(function(r){return r.json();}).then(function(d){
    var grid=document.querySelector('#dn-today')&&document.querySelector('main .grid');
-   var facts=(d.factsArchive||[]).slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date));});
+   var seenF={},todaySlug=d.todayFact&&d.todayFact.slug;var facts=(d.factsArchive||[]).filter(function(f){var k=(f.slug||f.title||'').toLowerCase();if(!k||seenF[k]||k===todaySlug)return false;seenF[k]=1;return true;}).sort(function(a,b){return String(b.date).localeCompare(String(a.date));});
    if(grid&&facts.length){
     grid.innerHTML=facts.map(function(f){
      var url=f.slug?'/articles/'+f.slug+'/':'/archive/';
-     var cat=String(f.category||'Science');cat=cat.charAt(0).toUpperCase()+cat.slice(1);
+     var cat={'earth-science':'Earth Science',physics:'Physics',astronomy:'Astronomy',biology:'Biology',technology:'Technology',history:'History',brain:'Brain'}[f.category]||String(f.category||'Science');
      return '<article class="card dn-fact" data-text="'+esc((human(f.date)+' '+cat+' '+f.title+' '+f.text).toLowerCase())+'"><div class="body"><p class="meta"><strong>'+esc(human(f.date))+'</strong> &middot; '+esc(cat)+'</p><h3>'+esc(f.title)+'</h3><p>'+esc(f.text)+'</p><p><a href="'+esc(url)+'">Read / watch &rarr;</a></p></div></article>';
     }).join('');
    }
    var today=document.querySelector('#dn-today');
    if(today&&d.todayFact){
-    var f=d.todayFact,cat=String(f.category||'Science');cat=cat.charAt(0).toUpperCase()+cat.slice(1);
+    var f=d.todayFact,cat={'earth-science':'Earth Science',physics:'Physics',astronomy:'Astronomy',biology:'Biology',technology:'Technology',history:'History',brain:'Brain'}[f.category]||String(f.category||'Science');
     today.innerHTML='<article class="card"><div class="body"><span class="chip">'+esc(cat)+'</span><p class="meta"><strong>'+esc(human(f.date))+'</strong></p><h3>'+esc(f.title)+'</h3><p>'+esc(f.text)+'</p>'+(f.slug?'<p><a href="/articles/'+esc(f.slug)+'/">Read / watch &rarr;</a></p>':'')+'</div></article>';
    }
   }).catch(function(){});
@@ -641,7 +641,7 @@ if(qp!==null&&location.pathname!=='/'){openSearch();if(input){input.value=qp;run
 /* bk Round52 guards */
 (function(){function fix(){
  var sel=document.getElementById('dn-art-cat');
- if(sel&&!sel.querySelector('option[value="physics"]')){var o=document.createElement('option');o.value='physics';o.textContent='Physics';sel.appendChild(o);}
+ if(sel&&!sel.querySelector('option[value="physics"]')){var o=document.createElement('option');o.value='physics';o.textContent='Physics';var b=sel.querySelector('option[value="biology"]');if(b&&b.nextSibling)sel.insertBefore(o,b.nextSibling);else sel.appendChild(o);}
  var soc=document.querySelector('#dnFoot .dn-foot-social');
  if(soc&&!soc.querySelector('a[href*="whatsapp.com/channel"]')){var a=document.createElement('a');a.href='https://whatsapp.com/channel/0029Vb9chYf7DAWsoUQe2n0S';a.innerHTML='<img src="/assets/logos/whatsapp.svg" alt="" loading="lazy" width="20" height="20"><span>WhatsApp</span>';soc.appendChild(a);}
 }
@@ -681,3 +681,10 @@ fix();setInterval(fix,2000);})();
 
 /* bo old crown gone, theme sync, media */
 (function(){function run(){document.querySelectorAll('img[src*="logo-crown.webp"],img[src*="logo-placeholder"]').forEach(function(i){i.src='/assets/logo-crown-mark.svg';});try{var t=localStorage.getItem('dn-theme');if((t==='light'||t==='dark')&&document.documentElement.dataset.theme!==t)document.documentElement.dataset.theme=t;}catch(e){}}run();document.addEventListener('DOMContentLoaded',run);})();
+
+/* bp PC articles/archive/search/theme/media */
+(function(){function run(){
+ document.querySelectorAll('#dnMenu a').forEach(function(a){if(a.getAttribute('href')===location.pathname)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+ document.querySelectorAll('main h1,main h2,main h3').forEach(function(h){h.style.wordBreak='normal';h.style.overflowWrap='break-word';});
+ document.querySelectorAll('main img').forEach(function(i){if(!i.getAttribute('src'))return;i.style.maxWidth='100%';});
+}run();document.addEventListener('DOMContentLoaded',run);setTimeout(run,1000);})();
