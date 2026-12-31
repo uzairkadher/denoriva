@@ -743,3 +743,9 @@ run();document.addEventListener('DOMContentLoaded',run);window.addEventListener(
 
 /* ch video thumbs (Uzair 31 Dec): never overwrite real custom thumbnail with YouTube placeholder. Newest videos return 120x90 grey dots from i.ytimg.com; stored /api/img thumbs are real (1080x1920 Shorts, 1280x720 long). */
 (function(){if(location.pathname.indexOf('/videos')!==0)return;function fix(){document.querySelectorAll('main .card img').forEach(function(img){var real=img.getAttribute('data-dn-thumb')||'';var cur=img.getAttribute('src')||'';if(real&&cur!==real){img.style.display='';img.src=real;return;}if(/i\.ytimg\.com/.test(cur)&&img.complete&&img.naturalWidth<=120&&img.naturalHeight<=90)img.style.display='none';});}fix();document.addEventListener('DOMContentLoaded',fix);window.addEventListener('load',fix);[400,1200,2500,4500].forEach(function(t){setTimeout(fix,t)});})();
+
+/* DN SITE MANAGER footer text (design locked, text only) */
+(function(){fetch('/api/site-manager').then(function(r){return r.json()}).then(function(d){var f=d.footer||{};var q=function(sel){return document.querySelector(sel)};
+if(f.tagline&&q('.dn-foot-tag'))q('.dn-foot-tag').textContent=f.tagline;
+var heads=document.querySelectorAll('.dn-foot-head');if(heads[0]&&f.exploreHeading)heads[0].textContent=f.exploreHeading;if(heads[1]&&f.platformsHeading)heads[1].textContent=f.platformsHeading;
+if(f.copyright&&q('.dn-copy'))q('.dn-copy').textContent=f.copyright;}).catch(function(){});})();
