@@ -251,7 +251,7 @@ footer{background:color-mix(in srgb,var(--bg) 88%,transparent)}
  div[role="dialog"][aria-label="Cookie consent"]{bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}
 }
 </style>
-<link rel="preload" href="assets/logo-denoriva-white.webp" as="image" fetchpriority="high"><link rel="dns-prefetch" href="https://i.ytimg.com"><link rel="stylesheet" href="assets/kit.css?v=20270101n">
+<link rel="preload" href="assets/logo-denoriva-white.webp" as="image" fetchpriority="high"><link rel="dns-prefetch" href="https://i.ytimg.com"><link rel="stylesheet" href="assets/kit.css?v=20270101o">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Denoriva?", "acceptedAnswer": {"@type": "Answer", "text": "Denoriva is a daily science publication for <span data-audience>students, teachers and busy adults</span>: one checked topic every morning, starting with a 30-second Short, then a matching long video and article with named sources."}}]}</script><meta name="google-adsense-account" content="ca-pub-6938946533858565">
 <link rel="manifest" href="/manifest.webmanifest"><style id="dn-hero-abc">/* A: hero darken/desaturate + solid glass text card, identity unchanged */
@@ -269,17 +269,17 @@ footer{background:color-mix(in srgb,var(--bg) 88%,transparent)}
 
 <section class="view on" id="home">
 <div class="hero"><div class="planet"></div>
-<h1>One science topic every morning. Start in 30 seconds.</h1>
-<p>One topic every day in three formats on the same topic each day: a fast short, a deeper long video, and a written article.</p>
-<div class="row"><a class="btn shine clk" id="todayArticleBtn" href="/articles/">Read today’s article</a><button type="button" class="btn ghost clk" data-go="videos">Watch the videos</button></div></div>
+<h1 data-sm="heroTitle">One science topic every morning. Start in 30 seconds.</h1>
+<p data-sm="heroText">One topic every day in three formats on the same topic each day: a fast short, a deeper long video, and a written article.</p>
+<div class="row"><a class="btn shine clk" id="todayArticleBtn" data-sm="btnRead" href="/articles/">Read today’s article</a><button type="button" class="btn ghost clk" data-go="videos" data-sm="btnWatch">Watch the videos</button></div></div>
 <div class="fact" id="todayFact"><span class="badge s-animals">Today’s fact · Biology</span><b>The Womb May Not Be Completely Dark</b><small>A computer simulation suggests a small amount of red light could reach the womb when bright sunlight falls on a bare pregnant abdomen, up to 0.138 lux, about the level of a clear night between a quarter Moon and a full Moon. This does not show what a baby sees: the model used a virtual detector, not an eye.</small></div>
-<div class="row"><a class="btn ghost clk" href="#archive" data-go="archive">Browse past facts</a></div>
-<h2>Latest articles</h2><div class="grid g3" id="arts"></div>
-<div class="news subform" id="getDaily" data-form-location="home-after-articles"><h2 style="margin-top:0">Get the daily fact by email</h2><p style="color:var(--muted);margin:6px 0 0">One short email each morning. No spam. <a href="/digest/">See a sample digest</a>.</p><p style="color:var(--muted);margin:6px 0 0">By subscribing you agree to receive the free daily Denoriva digest by email through Brevo. One email each morning, unsubscribe any time. See our <a href="/privacy/">Privacy Policy</a>.</p><div class="inl"><div class="fl"><input type="email" name="email" inputmode="email" placeholder=" " aria-label="Email address" autocomplete="email" spellcheck="false"><label>Email address</label></div><button type="button" class="btn shine clk" data-sub-btn>Subscribe</button></div><div class="toast" data-sub-msg></div></div>
-<h2 id="picks-h">Editor's Picks</h2><p class="picks-note">Selected by Uzair Ahmad, founder and editor. <a href="/picks/">See all Editor's Picks</a>.</p><div class="grid g3 xbn" id="picks"></div>
-<h2 id="lists-h">Lists</h2><p class="picks-note" id="lists-note">Curated collections — the best facts of the month and the year. Browse <a href="/category/">categories</a>, <a href="/animal-discoveries/">Animal Discoveries</a>, <a href="/space-missions/">Space Missions</a> and <a href="/what-if/">What If</a>.</p><div class="grid g3" id="lists"></div>
-<h2>Featured videos</h2><div class="shorts" id="hs"></div>
-<h2>Categories</h2><div class="cats" id="cats"></div>
+<div class="row"><a class="btn ghost clk" href="#archive" data-go="archive" data-sm="btnBrowse">Browse past facts</a></div>
+<h2 data-sm="headLatest">Latest articles</h2><div class="grid g3" id="arts"></div>
+<div class="news subform" id="getDaily" data-form-location="home-after-articles"><h2 style="margin-top:0" data-sm="headEmail">Get the daily fact by email</h2><p style="color:var(--muted);margin:6px 0 0">One short email each morning. No spam. <a href="/digest/">See a sample digest</a>.</p><p style="color:var(--muted);margin:6px 0 0">By subscribing you agree to receive the free daily Denoriva digest by email through Brevo. One email each morning, unsubscribe any time. See our <a href="/privacy/">Privacy Policy</a>.</p><div class="inl"><div class="fl"><input type="email" name="email" inputmode="email" placeholder=" " aria-label="Email address" autocomplete="email" spellcheck="false"><label>Email address</label></div><button type="button" class="btn shine clk" data-sub-btn>Subscribe</button></div><div class="toast" data-sub-msg></div></div>
+<h2 id="picks-h" data-sm="headPicks">Editor's Picks</h2><p class="picks-note">Selected by Uzair Ahmad, founder and editor. <a href="/picks/">See all Editor's Picks</a>.</p><div class="grid g3 xbn" id="picks"></div>
+<h2 id="lists-h" data-sm="headLists">Lists</h2><p class="picks-note" id="lists-note">Curated collections — the best facts of the month and the year. Browse <a href="/category/">categories</a>, <a href="/animal-discoveries/">Animal Discoveries</a>, <a href="/space-missions/">Space Missions</a> and <a href="/what-if/">What If</a>.</p><div class="grid g3" id="lists"></div>
+<h2 data-sm="headVideos">Featured videos</h2><div class="shorts" id="hs"></div>
+<h2 data-sm="headCats">Categories</h2><div class="cats" id="cats"></div>
 </section>
 
 <section class="view" id="article"><div class="art">
@@ -582,6 +582,6 @@ go(location.hash.slice(1)||'home');
 /* ?q= from the 404 page search form — open the search overlay so results are visible */
 </script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6a23f040efd34c7397905ee828d8fe38"}'></script>
-<script src="assets/kit.js?v=20270101n" defer></script>
+<script src="assets/kit.js?v=20270101o" defer></script>
 <script src="/assets/share.js?v=20261229v" defer></script></body>
 </html>
