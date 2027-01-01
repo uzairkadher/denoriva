@@ -27,7 +27,7 @@
 
 - [Fact of the Day Archive](https://denoriva.tech/archive/): Every past Denoriva daily fact, with dates — the archive grows by one fact every day. Browse back through every fact so far.
 - [Denoriva Lists](https://denoriva.tech/lists/): Curated Denoriva lists: the best science facts of the month and the year, chosen from the stories readers loved most.
-- [Editor's Picks](https://denoriva.tech/picks/): The Denoriva editors' picks: the best stories on the site, chosen by the editors — the facts and videos most worth your time.
+- [Editor's Picks](https://denoriva.tech/picks/): Editor's Picks: the best stories on the site, chosen by Uzair Ahmad, founder and editor — the facts and videos most worth your time.
 - [Science Discovery Timelines](https://denoriva.tech/timeline/): A chronology of verified dated events behind Denoriva's stories, from Pompeii in 79 AD to November 2026.
 - [Science Resources Hub](https://denoriva.tech/resources/): Free glossary, labelled diagrams, explainers and teacher packs built from daily discoveries.
 - [Science Glossary](https://denoriva.tech/glossary/): Simple explanations of the science words behind Denoriva's stories, from the Kuiper Belt to retrograde rotation.
