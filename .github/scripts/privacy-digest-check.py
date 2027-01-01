@@ -42,12 +42,49 @@ REQUIRED = {
 
 
 def load_live():
+    import shutil
+    import subprocess
     pages = {}
+    if shutil.which("curl"):
+        for name, url in [("privacy", "https://denoriva.tech/privacy/"),
+                          ("digest", "https://denoriva.tech/digest/"),
+                          ("home", "https://denoriva.tech/")]:
+            out = subprocess.run(
+                ["curl", "-fsSL", "--retry", "3", "-A", "Mozilla/5.0", url],
+                capture_output=True, timeout=60, check=True)
+            pages[name] = out.stdout.decode("utf-8", "ignore")
+        return pages
     for name, url in [("privacy", "https://denoriva.tech/privacy/"),
                       ("digest", "https://denoriva.tech/digest/"),
                       ("home", "https://denoriva.tech/")]:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        pages[name] = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
+        last = None
+        for _ in range(3):
+            req = urllib.request.Request(url, headers={
+                "User-Agent": "Mozilla/5.0",
+                "Accept-Encoding": "identity",
+                "Connection": "close",
+            })
+            try:
+                chunks = []
+                with urllib.request.urlopen(req, timeout=30) as resp:
+                    while True:
+                        try:
+                            chunk = resp.read(8192)
+                        except http.client.IncompleteRead as e:
+                            chunks.append(e.partial or b"")
+                            break
+                        if not chunk:
+                            break
+                        chunks.append(chunk)
+                body = b"".join(chunks)
+                if len(body) < 5000 or b"</html>" not in body.lower():
+                    raise http.client.IncompleteRead(body)
+                pages[name] = body.decode("utf-8", "ignore")
+                break
+            except Exception as e:  # retry transient live-read failures
+                last = e
+        else:
+            raise last
     return pages
 
 
