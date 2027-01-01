@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded',dnLogos);
 <p class="meta" id="dn-counts">2 articles · 21 videos</p>
 <section><h2>Articles</h2><div class="grid" id="dn-articles">
 <!-- static snapshot (generated from /api/content; live fetch re-renders) -->
-<article class="card reveal"><img class="thumb" src="/api/img/imgmx5lzayfiq5e" alt="What If: You Were There? The Titanic, Minute by Minute" loading="lazy" width="1200" height="675"><div class="body"><span class="chip earth">Earth</span><span class="chip series">What If: You Were There?</span><h3><a href="https://www.youtube.com/watch?v=z8sxnShDm4A">What If: You Were There? The Titanic, Minute by Minute</a></h3><p>What if you were there on the night of 14 April 1912? The Titanic struck an iceberg at 23:40 and sank at 02:20 — two hours and forty minutes later. This is the sinking, minute by minute: the lookout's bell, six seconds of ice, the lifeboats that were never enough, the band that played until the end, and the rescue by the Carpathia.</p><p class="meta">Article &middot; By Denoriva &middot; 1 min read</p></div></article>
+<article class="card reveal"><img class="thumb" src="/api/img/imgmx5lzayfiq5e" alt="What If: You Were There? The Titanic, Minute by Minute" loading="lazy" width="1200" height="675"><div class="body"><span class="chip earth">Earth</span><span class="chip series">What If: You Were There?</span><h3><a href="https://www.youtube.com/watch?v=z8sxnShDm4A">What If: You Were There? The Titanic, Minute by Minute</a></h3><p>What if you were there on the night of 14 April 1912? The Titanic struck an iceberg at 23:40 and sank at 02:20 — two hours and forty minutes later. This is the sinking, minute by minute: the lookout's bell, six seconds of ice, the lifeboats that were never enough, the band that played until the end, and the rescue by the Carpathia.</p><p class="meta">Article &middot; By Uzair Ahmad &middot; 1 min read</p></div></article>
 </div></section>
 <section><h2>Videos</h2><div class="grid" id="dn-videos">
 <!-- static snapshot (generated from /api/content; live fetch re-renders) -->
@@ -165,7 +165,7 @@ function dnCard(a,isVideo,rel){
   var ex=a.excerpt?'<p>'+a.excerpt+'</p>':' ';
   var series=a.series?'<span class="chip series">'+a.series+'</span>':' ';
   var relHtml=(isVideo&&a.link?'<p><a class="dn-watch" href="'+a.link+'" target="_blank" rel="noopener">Watch the video &rarr;</a></p>':'')+(rel?'<p><a href="'+rel.link+'">'+rel.label+' &rarr;</a></p>':' ');
-  return '<article class="card reveal">'+media+'<div class="body"><span class="chip '+a.category+'">'+a.category+'</span>'+series+'<h3><a href="'+dnArticleUrl(a)+'">'+a.title+'</a></h3>'+ex+relHtml+'<p class="meta">'+(isVideo?'Video':'Article')+(isVideo?'':' &middot; By Denoriva')+dur+read+dt+'</p></div></article>';
+  return '<article class="card reveal">'+media+'<div class="body"><span class="chip '+a.category+'">'+a.category+'</span>'+series+'<h3><a href="'+dnArticleUrl(a)+'">'+a.title+'</a></h3>'+ex+relHtml+'<p class="meta">'+(isVideo?'Video':'Article')+(isVideo?'':' &middot; By Uzair Ahmad')+dur+read+dt+'</p></div></article>';
 }
 function dnLoadContent(cb){
   fetch('/api/content').then(function(r){return r.json();}).then(function(d){
