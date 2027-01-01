@@ -29,6 +29,7 @@
 - [Denoriva Lists](https://denoriva.tech/lists/): Curated Denoriva lists: the best science facts of the month and the year, chosen from the stories readers loved most.
 - [Editor's Picks](https://denoriva.tech/picks/): The Denoriva editors' picks: the best stories on the site, chosen by the editors — the facts and videos most worth your time.
 - [Science Discovery Timelines](https://denoriva.tech/timeline/): A chronology of verified dated events behind Denoriva's stories, from Pompeii in 79 AD to November 2026.
+- [Science Resources Hub](https://denoriva.tech/resources/): Free glossary, labelled diagrams, explainers and teacher packs built from daily discoveries.
 - [Science Glossary](https://denoriva.tech/glossary/): Simple explanations of the science words behind Denoriva's stories, from the Kuiper Belt to retrograde rotation.
 - [Can You Answer These 5 Science Questions?](https://denoriva.tech/quiz/): A 5-question science quiz from Denoriva: Venus, the Kuiper Belt, a 156-million-year-old tiny dragon, and a very old black hole.
 - [Sources Behind Denoriva's Facts](https://denoriva.tech/sources/): The real sources behind Denoriva's published facts, each linked to the article or video it supports.
