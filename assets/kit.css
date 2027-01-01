@@ -1587,3 +1587,21 @@ main .card.dn-fact .body>p:last-child{margin-top:auto!important;margin-bottom:0!
 main .grid .card .body>p:has(>a[href*="/articles/"]):not(.meta){margin-top:auto!important}
 main .grid .card .body>p:has(>a[href*="/articles/"])+p.meta{margin-bottom:0!important}
 main .dn-read-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:48px!important;padding:12px 26px!important;border-radius:999px!important;font-weight:700!important;text-decoration:none!important;box-sizing:border-box!important}
+
+/* 20270101g search result text centred in box everywhere (Uzair 1 Jan).
+   Root cause: result row was a bare text node + block <small> label; the
+   flex rule that was meant to centre them had no !important on alignment,
+   so earlier display:block layers / global link rules could win on some
+   browsers and the title sat in the top half with the kind label dropped
+   to the bottom half. Fix: title and kind are real flex items (spans in
+   kit.js) and every alignment property is !important in this final layer,
+   so title and label share one vertically centred line in the box on
+   every page (single search component) and every browser. Same centring
+   locked for the other boxed link rows (TOC, drawer menu, footer boxes).
+   Alignment only, no design change. */
+.dn-search1 .dn-search-res a{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;box-sizing:border-box!important}
+.dn-search1 .dn-search-title{flex:1 1 auto!important;min-width:0!important;display:block!important;text-align:left!important}
+.dn-search1 .dn-search-kind{flex:none!important;display:block!important;margin:0!important;padding:0!important;align-self:center!important;text-align:right!important}
+.toc a,.on-this-page a,[class*="toc"] a{align-items:center!important}
+@media(max-width:959px){#dnMenu a{display:flex!important;align-items:center!important}}
+#dnFoot .dn-foot-social a,#dnFoot .dn-foot-grid a{align-items:center!important}

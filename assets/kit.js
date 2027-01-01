@@ -644,7 +644,7 @@ function runSearch(q){
   var render=function(items){
     var terms=q.split(/\s+/).filter(Boolean);var seen={};var hits=items.filter(function(x){if(seen[x.url])return false;seen[x.url]=1;return !terms.length||terms.every(function(t){return x.text.indexOf(t)>-1;});});if(!hits.length&&terms.length>1){seen={};hits=items.filter(function(x){if(seen[x.url])return false;seen[x.url]=1;return terms.some(function(t){return x.text.indexOf(t)>-1;});});}hits=hits.slice(0,20);
     results.innerHTML=hits.length?hits.map(function(x){
-      return '<a href="'+esc(x.url)+'">'+esc(x.title)+'<small>'+esc(x.kind)+'</small></a>';
+      return '<a href="'+esc(x.url)+'"><span class="dn-search-title">'+esc(x.title)+'</span><small class="dn-search-kind">'+esc(x.kind)+'</small></a>';
     }).join(''):'<p>No matches. Try another word.</p>';
   };
   if(cache){render(cache);return;}
