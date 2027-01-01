@@ -791,6 +791,7 @@ function dnAutoYear(t){var y=new Date().getFullYear(),r=y>2026?'2026–'+y:'2026
 (function(){fetch('/api/site-manager').then(function(r){return r.json()}).then(function(d){var f=d.footer||{};var q=function(sel){return document.querySelector(sel)};
 if(f.tagline&&q('.dn-foot-tag'))q('.dn-foot-tag').textContent=f.tagline;
 var heads=document.querySelectorAll('.dn-foot-head');if(heads[0]&&f.exploreHeading)heads[0].textContent=f.exploreHeading;if(heads[1]&&f.platformsHeading)heads[1].textContent=f.platformsHeading;
+var aud=d.audience||(d.faqAboutContact||{}).audience;if(aud)document.querySelectorAll('[data-audience]').forEach(function(e){e.textContent=aud});
 if(f.copyright&&q('.dn-copy'))q('.dn-copy').textContent=dnAutoYear(f.copyright);}).catch(function(){});})();
 
 /* Admin controls: announcement, visibility, search placeholder (text only, design locked) */
