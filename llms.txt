@@ -37,6 +37,12 @@
 ## How Denoriva works
 
 - [How Denoriva Checks Every Fact](https://denoriva.tech/editorial-standards/): How Denoriva checks every fact before publishing, and how we correct errors — sources named, claims verified, mistakes fixed.
+- [Corrections](https://denoriva.tech/corrections/): Dated corrections to Denoriva facts, openly listed when a published claim needed fixing.
+- [How Denoriva Is Produced](https://denoriva.tech/how-we-produce/): How each daily topic is chosen, checked against original sources, written and published.
+- [Image & Data Attribution](https://denoriva.tech/attribution/): Credits and licences for images and data used on Denoriva.
+- [Animal Discoveries](https://denoriva.tech/animal-discoveries/): Surprising verified animal facts and discoveries from Denoriva.
+- [Space Missions](https://denoriva.tech/space-missions/): Space missions and astronomy discoveries covered by Denoriva.
+- [Accessibility](https://denoriva.tech/accessibility/): Denoriva accessibility statement: themes, keyboard navigation, readable text and how to report a problem.
 - [Privacy Policy](https://denoriva.tech/privacy/): Denoriva's privacy policy: what this site collects, and what it does not — your email is only used for the daily fact.
 - [Terms of Use](https://denoriva.tech/terms/): Denoriva's terms of use: read and share freely with attribution; do not re-upload our work as your own.
 
