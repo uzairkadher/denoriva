@@ -1588,7 +1588,7 @@ main .grid .card .body>p:has(>a[href*="/articles/"]):not(.meta){margin-top:auto!
 main .grid .card .body>p:has(>a[href*="/articles/"])+p.meta{margin-bottom:0!important}
 main .dn-read-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:48px!important;padding:12px 26px!important;border-radius:999px!important;font-weight:700!important;text-decoration:none!important;box-sizing:border-box!important}
 
-/* 20270101g search result text centred in box everywhere (Uzair 1 Jan).
+/* 20270101h search result text centred in box everywhere (Uzair 1 Jan).
    Root cause: result row was a bare text node + block <small> label; the
    flex rule that was meant to centre them had no !important on alignment,
    so earlier display:block layers / global link rules could win on some
@@ -1605,3 +1605,23 @@ main .dn-read-btn{display:inline-flex!important;align-items:center!important;jus
 .toc a,.on-this-page a,[class*="toc"] a{align-items:center!important}
 @media(max-width:959px){#dnMenu a{display:flex!important;align-items:center!important}}
 #dnFoot .dn-foot-social a,#dnFoot .dn-foot-grid a{align-items:center!important}
+
+/* 20270101h date + read minutes directly above Read button everywhere
+   (Uzair 1 Jan). Root cause: the 20270101e fix pinned only the Read
+   button to the card bottom (margin-top:auto on the button wrapper),
+   while the date/read meta line stayed directly under the variable-length
+   excerpt, so all free space opened between meta and button and the meta
+   sat at a different height in every card. Prevention: the auto margin
+   now lives on the meta line itself and the button follows it with one
+   fixed 10px gap, so meta + button move as one aligned block pinned to
+   the card bottom in every card type (Worker articles, static articles,
+   archive facts, category/picks/related grid cards). Alignment only. */
+main .card .body>p.meta:has(+p>.dn-read-btn){margin-top:auto!important;padding-top:14px!important;margin-bottom:0!important}
+main .card .body>p:has(>.dn-read-btn){margin-top:10px!important;padding-top:0!important;margin-bottom:0!important}
+main .dn-art-card>p.meta{order:1!important;margin-top:auto!important;padding-top:14px!important;margin-bottom:0!important}
+main .dn-art-card>.btn{order:2!important;margin-top:10px!important}
+main .grid .card:has(>.body>p.meta){display:flex!important;flex-direction:column!important}
+main .grid .card:has(>.body>p.meta)>.body{flex:1 1 auto!important;display:flex!important;flex-direction:column!important}
+main .grid .card .body>p.meta{order:1!important;margin-top:auto!important;padding-top:14px!important;margin-bottom:0!important}
+main .grid .card .body>p:has(>a[href*="/articles/"],>a[href*="youtube"],>a[href*="youtu.be"]):not(.meta){order:2!important;margin-top:10px!important;margin-bottom:0!important}
+main .card.dn-fact .body>p:last-child{order:2!important;margin-top:10px!important;padding-top:0!important;margin-bottom:0!important}
