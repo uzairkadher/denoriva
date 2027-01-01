@@ -1659,3 +1659,15 @@ summary{display:flex!important;align-items:center!important;justify-content:cent
 select,input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]){text-align:center!important;text-align-last:center!important}
 input::placeholder{text-align:center!important}
 th,td{vertical-align:middle!important}
+
+/* 20270101l WhatsApp footer static, no hide/seek, no overlap (Uzair 1 Jan).
+   Root cause: one Contact dedupe guard scanned ALL whatsapp links on the
+   page, deleted the footer WhatsApp box every 1.5s, and the footer guard
+   re-added it every 2s, so the box blinked and the grid reflowed/shifted
+   neighbouring boxes. Prevention: that guard is scoped to main only
+   (kit.js), the footer box stays in its static place before Pocket Casts,
+   and this layer locks every footer platform box inside its grid cell:
+   min-width 0, no overflow into neighbours, icon+name centred. */
+#dnFoot .dn-foot-social a{min-width:0!important;max-width:100%!important;overflow:hidden!important;position:static!important;visibility:visible!important;opacity:1!important}
+#dnFoot .dn-foot-social span{min-width:0!important;max-width:100%!important;overflow:hidden!important}
+#dnFoot .dn-foot-social img{flex:0 0 20px!important}
