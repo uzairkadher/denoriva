@@ -330,7 +330,9 @@ document.addEventListener('change',async e=>{
   const reader=new FileReader();
   reader.onload=async ()=>{
     try{
-      const j=await api('/api/admin/upload',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({data:reader.result,mime:file.type||'image/jpeg'})});
+      let data=reader.result,mime=file.type||'image/jpeg';
+      try{const bmp=await createImageBitmap(file);const sc=Math.min(1,(bmp.width>=bmp.height?1280:1600)/(bmp.width>=bmp.height?bmp.width:bmp.height));const cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(bmp.width*sc));cv.height=Math.max(1,Math.round(bmp.height*sc));cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);const webp=cv.toDataURL('image/webp',0.82);if(webp.indexOf('data:image/webp')===0&&webp.length<data.length){data=webp;mime='image/webp';}}catch(e){}
+      const j=await api('/api/admin/upload',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({data,mime})});
       const item=e.target.closest('.item');
       const img=item.querySelector('.f-image');
       if(img)img.value=j.url;
