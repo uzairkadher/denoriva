@@ -590,8 +590,11 @@ document.addEventListener('keydown',function(e){
     }
     return;
   }
-  /* Menu links (drawer on mobile, inline nav on desktop) */
-  if(menu&&menu.contains(document.activeElement)){
+  /* Menu links: arrows move only inside the OPEN mobile drawer.
+     Desktop inline nav must never steal ArrowUp/ArrowDown/Home/End:
+     after clicking a menu link it keeps focus, and intercepting here
+     stopped the page scrolling (Uzair, 1 Jan 2027). Native scroll wins. */
+  if(menuOpen&&menu&&menu.contains(document.activeElement)){
     var items=menuItems().filter(function(el){return el.tagName==='A';});
     var mi=items.indexOf(document.activeElement);
     if(mi<0)return;
