@@ -1625,3 +1625,37 @@ main .grid .card:has(>.body>p.meta)>.body{flex:1 1 auto!important;display:flex!i
 main .grid .card .body>p.meta{order:1!important;margin-top:auto!important;padding-top:14px!important;margin-bottom:0!important}
 main .grid .card .body>p:has(>a[href*="/articles/"],>a[href*="youtube"],>a[href*="youtu.be"]):not(.meta){order:2!important;margin-top:10px!important;margin-bottom:0!important}
 main .card.dn-fact .body>p:last-child{order:2!important;margin-top:10px!important;padding-top:0!important;margin-bottom:0!important}
+
+/* 20270101i boxed text exact centre everywhere, all text sizes (Uzair 1 Jan).
+   Root cause: boxed labels were styled component by component. Some were
+   block/inline boxes inheriting left text alignment, some had asymmetric
+   padding or line-height, and flex card bodies stretched category chips
+   full width while their text stayed left. Root font scaling (90-140%)
+   then exposed the offsets differently at every text size. Prevention:
+   one final shared centring layer for every boxed label/control/row.
+   Prose paragraphs and article body copy keep normal reading alignment;
+   the text inside pills, chips, buttons, nav/menu/footer boxes, search
+   rows, TOC rows, FAQ summaries, filters, stats and form controls is
+   centred on both axes with symmetric box sizing. */
+button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],
+.btn,a.btn,.dn-read-btn,.play,a.play,.pill,.chip,.dn-chip,.badge,.cat,.category,.series,.tag,.label,
+.mode-btn,.sort-btn,.main-btn,.clear-btn,.copy-btn,.paste-btn,.download-btn,.upload-btn,.make-btn,.cap-btn,.fix-btn,.share-btn,.dn-watch,
+#dnMenu a,#dnFoot .dn-foot-grid a,#dnFoot .dn-foot-social a,main nav a,.more a,.dn-more a,
+.toc a,.dn-toc a,.on-this-page a,[class*="toc"] a,.dn-search1 .dn-search-res a,
+.actions a,.actions button,.share a,.share button,.dn-art-tools button,.fb-type label,.size-seg button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ text-align:center!important;vertical-align:middle!important;line-height:1.25!important;box-sizing:border-box!important}
+#dnMenu a,#dnFoot .dn-foot-grid a,#dnFoot .dn-foot-social a,main nav a,.toc a,.dn-toc a,.on-this-page a,[class*="toc"] a,
+.dn-search1 .dn-search-res a,.fb-type label{display:flex!important}
+.chip,.dn-chip,.badge,.cat,.category,.series,.tag,.label{padding-top:.45em!important;padding-bottom:.45em!important}
+.dn-search1 .dn-search-res a{justify-content:center!important}
+.dn-search1 .dn-search-title{flex:0 1 auto!important;text-align:center!important}
+.dn-search1 .dn-search-kind{text-align:center!important}
+#dnHead .dn-ib,#dnHead .dn-tools button{display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+#dnHead .dn-burger{flex-direction:column!important}
+.dn-menu-head,.dn-foot-head,.dn-foot-tag,.dn-foot-contact,.dn-copy,.stat,.stat-label,.stat-value,.group-count,.list-num,.empty{text-align:center!important}
+.stat,.empty{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}
+summary{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;line-height:1.3!important;box-sizing:border-box!important}
+select,input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]){text-align:center!important;text-align-last:center!important}
+input::placeholder{text-align:center!important}
+th,td{vertical-align:middle!important}
