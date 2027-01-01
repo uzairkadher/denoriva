@@ -137,7 +137,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 /* Round3: tool footer + slim cookie + videos cap */
 (function(){function run2(){try{
- if(location.pathname.indexOf('/tools/')===0&&location.pathname!=='/tools/'&&!document.querySelector('footer')){var f=document.createElement('footer');f.className='dn-foot';f.innerHTML='<div><a href="/">Home</a> · <a href="/tools/">Tools</a> · <a href="/games/">Games</a> · <a href="/articles/">Articles</a> · <a href="/contact/">Contact</a></div><p>© '+new Date().getFullYear()+' Denoriva · contact@denoriva.tech</p><p class="dn-powered">Powered by DENORIVA</p>';document.body.appendChild(f);}
+ if(location.pathname.indexOf('/tools/')===0&&location.pathname!=='/tools/'&&!document.querySelector('footer')){var f=document.createElement('footer');f.className='dn-foot';f.innerHTML='<div><a href="/">Home</a> · <a href="/tools/">Tools</a> · <a href="/games/">Games</a> · <a href="/articles/">Articles</a> · <a href="/contact/">Contact</a></div><p>'+dnAutoYear('© {year} Denoriva')+' · contact@denoriva.tech</p><p class="dn-powered">Powered by DENORIVA</p>';document.body.appendChild(f);}
  document.querySelectorAll('[role="dialog"][aria-label="Cookie consent"]').forEach(function(b){b.style.cssText+=';display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;max-height:96px;overflow:hidden';var p=b.querySelector('p');if(p)p.style.cssText='margin:0;flex:1 1 180px;font-size:14px';});
  if(false){var cards=[].slice.call(document.querySelectorAll('main .card:not(.dn-faq)'));var shown=parseInt(document.body.dataset.dnVid||(innerWidth<=380?'6':'8'),10);cards.forEach(function(c,i){c.classList.toggle('dn-hidden',i>=shown)});if(cards.length>shown&&!document.querySelector('.dn-vid-more')){var btn=document.createElement('button');btn.className='btn dn-showmore dn-vid-more';btn.textContent='Show more';cards[shown-1].parentNode.insertBefore(btn,cards[shown]);btn.onclick=function(){document.body.dataset.dnVid=String(shown+8);btn.remove();run2();};}}
 }catch(e){}}
@@ -747,9 +747,9 @@ run();document.addEventListener('DOMContentLoaded',run);window.addEventListener(
 (function(){if(location.pathname.indexOf('/videos')!==0)return;function fix(){document.querySelectorAll('main .card img').forEach(function(img){var real=img.getAttribute('data-dn-thumb')||'';var cur=img.getAttribute('src')||'';if(real&&cur!==real){img.style.display='';img.src=real;return;}if(/i\.ytimg\.com/.test(cur)&&img.complete&&img.naturalWidth<=120&&img.naturalHeight<=90)img.style.display='none';});}fix();document.addEventListener('DOMContentLoaded',fix);window.addEventListener('load',fix);[400,1200,2500,4500].forEach(function(t){setTimeout(fix,t)});})();
 
 /* DN SITE MANAGER footer text (design locked, text only) */
-/* Footer year automatic (Uzair 1 Jan 2027): {year} token or the year after
-   the copyright sign always becomes the current year, including admin text. */
-function dnAutoYear(t){var y=String(new Date().getFullYear());return String(t||'').replace(/\{year\}/gi,y).replace(/(©\s*\d{4}\s*[–—-]\s*)\d{4}/,'$1'+y).replace(/(©\s*)\d{4}(?!\s*[–—-]\s*\d{4})/,'$1'+y);}
+/* Footer copyright range automatic (Uzair 1 Jan 2027): always
+   2026-current year, including admin text; {year} means current year. */
+function dnAutoYear(t){var y=new Date().getFullYear(),r=y>2026?'2026–'+y:'2026';return String(t||'').replace(/©\s*(?:\d{4}|\{year\})(?:\s*[–—-]\s*(?:\d{4}|\{year\}))?/gi,'© '+r).replace(/\{year\}/gi,String(y));}
 (function(){var c=document.querySelector('.dn-copy');if(c)c.textContent=dnAutoYear(c.textContent);})();
 (function(){fetch('/api/site-manager').then(function(r){return r.json()}).then(function(d){var f=d.footer||{};var q=function(sel){return document.querySelector(sel)};
 if(f.tagline&&q('.dn-foot-tag'))q('.dn-foot-tag').textContent=f.tagline;
