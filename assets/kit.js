@@ -571,39 +571,16 @@ document.addEventListener('keydown',function(e){
     else if(!e.shiftKey&&(document.activeElement===last||!box.contains(document.activeElement))){e.preventDefault();first.focus();}
     return;
   }
-  var navKeys=['ArrowDown','ArrowUp','ArrowRight','ArrowLeft','Home','End'];
-  if(navKeys.indexOf(e.key)<0)return;
-  /* Search results */
-  if(searchOpen){
-    var links=[].slice.call(results.querySelectorAll('a[href]'));
-    if(document.activeElement===input){
-      if(e.key==='ArrowDown'&&links.length){e.preventDefault();links[0].focus();}
-      return;
-    }
-    var si=links.indexOf(document.activeElement);
-    if(si>-1){
-      e.preventDefault();
-      if(e.key==='ArrowDown'||e.key==='ArrowRight')links[Math.min(si+1,links.length-1)].focus();
-      else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){if(si===0)input.focus();else links[si-1].focus();}
-      else if(e.key==='Home')links[0].focus();
-      else if(e.key==='End')links[links.length-1].focus();
-    }
-    return;
-  }
-  /* Menu links: arrows move only inside the OPEN mobile drawer.
-     Desktop inline nav must never steal ArrowUp/ArrowDown/Home/End:
-     after clicking a menu link it keeps focus, and intercepting here
-     stopped the page scrolling (Uzair, 1 Jan 2027). Native scroll wins. */
-  if(menuOpen&&menu&&menu.contains(document.activeElement)){
-    var items=menuItems().filter(function(el){return el.tagName==='A';});
-    var mi=items.indexOf(document.activeElement);
-    if(mi<0)return;
-    e.preventDefault();
-    if(e.key==='ArrowDown'||e.key==='ArrowRight')items[(mi+1)%items.length].focus();
-    else if(e.key==='ArrowUp'||e.key==='ArrowLeft')items[(mi-1+items.length)%items.length].focus();
-    else if(e.key==='Home')items[0].focus();
-    else if(e.key==='End')items[items.length-1].focus();
-  }
+  /* ArrowUp/ArrowDown ALWAYS scroll the page, nothing else (Uzair,
+     1 Jan 2027: easier to read articles). No menu/search/select arrow
+     navigation: focus on a nav link, button, category select or the
+     articles filter input must never swallow the keys. Only multi-line
+     text editing keeps native arrows. */
+  if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+  var ae=document.activeElement;
+  if(ae&&(ae.tagName==='TEXTAREA'||ae.isContentEditable))return;
+  e.preventDefault();
+  window.scrollBy(0,e.key==='ArrowDown'?140:-140);
 });
 window.addEventListener('resize',function(){if(window.innerWidth>=960)setMenu(false);});
 if(menu){
