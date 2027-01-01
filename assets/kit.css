@@ -1561,3 +1561,11 @@ html[data-theme="light"] #dnFoot .dn-foot-head,html[data-theme="day"] #dnFoot .d
 #dnFoot .dn-foot-social a{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:8px!important;padding-left:8px!important;padding-right:8px!important}
 #dnFoot .dn-foot-social img{display:block!important;margin:0!important;flex:0 0 20px!important}
 #dnFoot .dn-foot-social span{display:block!important;margin:0!important;padding:0!important;text-align:center!important;flex:0 1 auto!important}
+
+/* 20270101c thumbnail ratio no-cutoff (Uzair 1 Jan): correct-ratio thumbs unchanged;
+   mismatched legacy thumbs letterbox on dark bg instead of cropping text/subject.
+   Article/long = 16/9, Short = 9/16. max-height caps removed so box ratio never distorts. */
+main .card img.thumb:not(.short),main .dn-art-card img,#dn-long img,.video-card img:not(.short),main .hero-img{aspect-ratio:16/9!important;object-fit:contain!important;object-position:center!important;background:#0B1026!important;max-height:none!important}
+main .card img.thumb.short,#dn-shorts img{aspect-ratio:9/16!important;object-fit:contain!important;object-position:center!important;background:#0B1026!important;max-height:none!important}
+main .card .img img{object-fit:contain!important;object-position:center!important}
+main .short .img{aspect-ratio:9/16!important}
