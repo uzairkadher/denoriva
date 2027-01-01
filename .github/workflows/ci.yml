@@ -21,6 +21,8 @@ jobs:
         run: python3 .github/scripts/privacy-digest-check.py
       - name: Inline JavaScript syntax (all pages)
         run: python3 .github/scripts/inline-js-check.py .
+      - name: VideoObject uploadDate present on every video
+        run: python3 .github/scripts/videoobject-check.py .
       - name: Key files present
         run: |
           for f in index.html robots.txt sitemap.xml llms.txt; do test -f "$f" || { echo "missing $f"; exit 1; }; done
