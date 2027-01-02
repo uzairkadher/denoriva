@@ -1671,3 +1671,6 @@ th,td{vertical-align:middle!important}
 #dnFoot .dn-foot-social a{min-width:0!important;max-width:100%!important;overflow:hidden!important;position:static!important;visibility:visible!important;opacity:1!important}
 #dnFoot .dn-foot-social span{min-width:0!important;max-width:100%!important;overflow:hidden!important}
 #dnFoot .dn-foot-social img{flex:0 0 20px!important}
+
+/* dn-home-glitch-fix: anchored headings clear sticky header, no overlap */
+main h2[id],main section[id],#getDaily,#todayFact{scroll-margin-top:96px}

@@ -251,7 +251,7 @@ footer{background:color-mix(in srgb,var(--bg) 88%,transparent)}
  div[role="dialog"][aria-label="Cookie consent"]{bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}
 }
 </style>
-<link rel="preload" href="assets/logo-denoriva-white.webp" as="image" fetchpriority="high"><link rel="dns-prefetch" href="https://i.ytimg.com"><link rel="stylesheet" href="assets/kit.css?v=20270102a">
+<link rel="preload" href="assets/logo-denoriva-white.webp" as="image" fetchpriority="high"><link rel="dns-prefetch" href="https://i.ytimg.com"><link rel="stylesheet" href="assets/kit.css?v=20270102b">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Denoriva?", "acceptedAnswer": {"@type": "Answer", "text": "Denoriva is a daily science publication for <span data-audience>students, teachers and busy adults</span>: one checked topic every morning, starting with a 30-second Short, then a matching long video and article with named sources."}}]}</script><meta name="google-adsense-account" content="ca-pub-6938946533858565">
 <link rel="manifest" href="/manifest.webmanifest"><style id="dn-hero-abc">/* A: hero darken/desaturate + solid glass text card, identity unchanged */
@@ -390,7 +390,7 @@ let seriesFilter='';
 function renderAll(){
 const _pk=picksList().map(a=>a[1]);$('#arts').innerHTML=ARTS.slice().sort((x,y)=>String(y[7]||'').localeCompare(String(x[7]||''))).filter(a=>_pk.indexOf(a[1])<0).map(a=>card(a,'article',true)).join('');
 renderRelated();
-$('#picks').innerHTML=picksList().map(a=>card(a,'article',true)).join('');
+const _pkl=picksList();$('#picks').innerHTML=_pkl.map(a=>card(a,'article',true)).join('');const _hasPicks=_pkl.length>0;$('#picks-h').style.display=_hasPicks?'':'none';document.querySelector('.picks-note').style.display=_hasPicks?'':'none';$('#picks').style.display=_hasPicks?'':'none';
 const hasLists=LISTS.length>0;
 $('#lists-h').style.display=hasLists?'':'none';
 $('#lists-note').style.display=hasLists?'':'none';
@@ -420,7 +420,7 @@ function go(id){
  if(id==='article'){location.href='/articles/';return}
  if(id==='games'){location.href='/games/';return}
  if(id==='tools'){location.href='/tools/';return}
- if(!PAGES.some(p=>p[0]===id))id='home';
+ if(!PAGES.some(p=>p[0]===id)){if(id&&document.getElementById(id))return;id='home';}
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));
  $('#sr').style.display='none';scrollTo({top:0,left:0,behavior:'instant'});
  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
@@ -583,6 +583,6 @@ go(location.hash.slice(1)||'home');
 /* ?q= from the 404 page search form — open the search overlay so results are visible */
 </script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6a23f040efd34c7397905ee828d8fe38"}'></script>
-<script src="assets/kit.js?v=20270102a" defer></script>
+<script src="assets/kit.js?v=20270102b" defer></script>
 <script src="/assets/share.js?v=20261229v" defer></script></body>
 </html>
