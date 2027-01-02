@@ -6,8 +6,9 @@
 // homepageWithFact() in admin-panel-v2/worker.js. Category mapping
 // replicates mapTag()/nm() in index.html exactly. Any error, KV failure,
 // missing or unpublished fact serves the static HTML unmodified (never a
-// 500). The response is stored in the Cache API with s-maxage=300, so KV
-// is read at most once per colo per 300s.
+// 500). Homepage is never edge-cached (2 Jan 2027): no Cache API read or
+// store here, and "/" is excluded from the zone HTML edge-cache rule, so a
+// todayFact change is visible on the next request, not after a 3600s TTL.
 const FACT_TAG_MAP = { 'astronomy': 'space', 'biology': 'animals', 'earth-science': 'earth', 'technology': 'tech', 'history': 'earth', 'physics': 'space' };
 const FACT_TAG_NAMES = { astronomy: 'Astronomy', biology: 'Biology', 'earth-science': 'Earth Science', technology: 'Technology', history: 'History', physics: 'Physics', space: 'Space', ocean: 'Ocean', body: 'Body', animals: 'Animals', earth: 'Earth', tech: 'Tech' };
 
@@ -25,13 +26,6 @@ export async function onRequest(context) {
   if (request.method !== 'GET' || url.pathname !== '/') {
     return context.next();
   }
-  const cache = caches.default;
-  try {
-    const cacheKey = new Request(url.origin + '/?dnv=20261231cd', request);
-    const hit = await cache.match(cacheKey);
-    if (hit) return hit;
-  } catch (e) { /* cache unavailable: fall through to origin */ }
-
   const response = await context.next();
   const contentType = response.headers.get('content-type') || '';
   if (!response.ok || contentType.indexOf('text/html') === -1) {
@@ -46,10 +40,11 @@ export async function onRequest(context) {
       const f = obj && obj.todayFact;
       if (f && f.title && isPublishedEntry(f)) fact = f;
     } catch (e) { fact = null; }
-    // Preserve origin headers (CSP/HSTS/etc. from _headers); override
-    // only cache-control so the injected fact refreshes within 300s.
+    // Preserve origin headers (CSP/HSTS/etc. from _headers); homepage is
+    // never stored at the edge so the injected fact is always current.
     const headers = new Headers(response.headers);
     headers.set('cache-control', 'no-cache, must-revalidate');
+    headers.set('cdn-cache-control', 'no-store');
     if (!fact) {
       const plain = new Response(response.body, { status: 200, headers });
       return plain;
